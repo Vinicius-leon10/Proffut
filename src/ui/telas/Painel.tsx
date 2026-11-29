@@ -20,7 +20,8 @@ import { CartaoDaSelecao } from "./Selecao";
 const SITUACAO = {
   encaminhada: { texto: "Encaminhado", cor: "verde" },
   "em-risco": { texto: "Em risco", cor: "amarelo" },
-  abaixo: { texto: "Abaixo do esperado", cor: "vermelho" },
+  // Curto para caber numa linha na coluna da faixa (R160); a linha "meta: até Nº" embaixo diz qual é a meta.
+  abaixo: { texto: "Abaixo", cor: "vermelho" },
 } as const;
 
 export function Painel() {
@@ -126,7 +127,7 @@ export function Painel() {
         <div>
           <h3>{nomeDaLiga} {estado.temporada}</h3>
           <span className="numero num">{linha.j ? `${linha.pos}º` : "—"}</span>
-          <span className={`chip ${SITUACAO[situacao].cor}`}>{situacao === "abaixo" ? "Abaixo da meta" : SITUACAO[situacao].texto}</span>
+          <span className={`chip ${SITUACAO[situacao].cor}`}>{SITUACAO[situacao].texto}</span>
           {meta && <span className="mini fraco">meta: {meta}</span>}
         </div>
         <button className="coluna-botao" aria-label="Finanças" onClick={() => abrir({ tipo: "financas" })}>

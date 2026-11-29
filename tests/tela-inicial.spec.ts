@@ -1,4 +1,4 @@
-import { botao, cartaoDoProximoJogo, expect, novoJogo, test } from "./ajuda";
+import { botao, cartaoDoProximoJogo, expect, mexerNoSave, novoJogo, test } from "./ajuda";
 
 // Tela inicial em blocos (pedido: "Mande exemplos de como podemos melhorar essa tela inicial, otimizar as informações, tem
 // muita coisa, temos que rolar muito pra baixo"; ele escolheu a opção C: "Gostei letra C, guarde a informação, utilizaremos
@@ -99,4 +99,29 @@ test("R137 tela inicial opção D (pedido: \"Aplique a D em um cenário real pra
   await page.getByRole("button", { name: "Voltar", exact: true }).click();
   await principal.locator(".linha-do-painel", { hasText: "Libertadores" }).click();
   await expect(page.getByRole("tab", { name: "Copas" })).toBeVisible();
+});
+
+// R136 falhava de vez em quando (1 em 6): o mundo do jogo novo é sorteado e, quando o selo da meta saía "Abaixo da meta", ele
+// quebrava em duas linhas na coluna estreita e o painel passava dos 600 pt. O selo fica numa linha só, em qualquer situação.
+test("R160 o selo da meta no painel fica numa linha só, também quando o time está abaixo da meta, e o painel continua cabendo na área do iPhone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await novoJogo(page, { serie: "Série A", clube: "Bahia" });
+  // Meta impossível: o selo mostra a situação "abaixo".
+  await mexerNoSave(page, "estado.objetivo.posicaoAlvo = -10");
+  const principal = page.locator("main.conteudo");
+  const selo = principal.locator(".faixa-status .chip");
+  await expect(selo).toHaveClass(/vermelho/);
+  const medida = await selo.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    const coluna = el.parentElement!.getBoundingClientRect();
+    const linha = parseFloat(getComputedStyle(el).lineHeight) || parseFloat(getComputedStyle(el).fontSize) * 1.2;
+    return { altura: r.height, linha, dentro: r.right <= coluna.right + 0.5 && el.scrollWidth <= el.clientWidth + 0.5 };
+  });
+  expect(medida.altura, "o selo numa linha só").toBeLessThan(medida.linha * 2);
+  expect(medida.dentro, "o selo cabe na coluna, sem cortar o texto").toBe(true);
+  const altura = await principal.locator("> *").evaluateAll((els) => {
+    const r = els.map((e) => e.getBoundingClientRect());
+    return r[r.length - 1].bottom - r[0].top;
+  });
+  expect(altura, "altura do painel").toBeLessThan(600);
 });

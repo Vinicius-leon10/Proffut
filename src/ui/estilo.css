@@ -892,7 +892,7 @@ div.linha-do-painel { cursor: pointer; }
 .linha-do-painel .seta { color: var(--texto-3); margin-left: 6px; }
 .linha-do-painel .cortar { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .linha-do-painel > span:last-child { flex-shrink: 0; }
-.faixa-status .chip { white-space: normal; max-width: 100%; line-height: 1.2; }
+.faixa-status .chip { white-space: nowrap; max-width: 100%; line-height: 1.2; } /* uma linha só (R160) */
 
 /* Páginas da busca do Mercado (R156). */
 .paginas { gap: 8px; flex-wrap: nowrap; }
