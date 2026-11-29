@@ -138,6 +138,21 @@ export async function pularTutorial(page: Page) {
     .toBe(true);
 }
 
+/**
+ * Abre a folha "Jogos salvos" da tela de abertura (R159), onde ficam a lista dos jogos, a lixeira de cada um e o
+ * "Importar save". Sem jogo salvo não há folha (a abertura mostra o "Importar save" direto) e nada acontece.
+ */
+export async function abrirJogosSalvos(page: Page) {
+  const folha = page.getByRole("dialog", { name: "Jogos salvos" });
+  const botaoSalvos = page.getByRole("button", { name: /^Jogos salvos/ });
+  const semJogos = page.locator(".inicio").getByRole("button", { name: "Importar save de arquivo" });
+  await expect(folha.or(botaoSalvos).or(semJogos).first()).toBeVisible({ timeout: 20_000 });
+  if (await botaoSalvos.isVisible()) {
+    await botaoSalvos.click();
+    await expect(folha).toBeVisible();
+  }
+}
+
 /** O adversário no placar da partida: a coluna com o escudo que mostra o time titular dele. */
 export const adversarioNoPlacar = (page: Page) =>
   page.locator(".placar .time").filter({ has: page.getByRole("button", { name: /^Ver o time titular d[oa] / }) });

@@ -3,7 +3,7 @@ import { formatarData } from "../../engine/calendario";
 import { FICHAS } from "../../engine/jogo";
 import { prontoParaOffline } from "../../save/aparelho";
 import { apagarJogo, carregar, espacoLivre, importarTexto, ligarOContinuar, listarSaves, podeTrocarOContinuar, type ResumoSave } from "../../save/salvamento";
-import { Cartao, Escudo } from "../componentes";
+import { Escudo } from "../componentes";
 import { esperarGravacaoAoSair, useLoja } from "../store";
 
 function ehIphone(): boolean {
@@ -20,6 +20,8 @@ export function Inicio() {
   const arquivo = useRef<HTMLInputElement>(null);
 
   const [offline, setOffline] = useState(false);
+  // Os jogos salvos ficam numa folha (R159), aberta pelo botão "Jogos salvos".
+  const [verSalvos, setVerSalvos] = useState(false);
 
   useEffect(() => {
     // Antes de listar: o jogo do Continuar vai para um espaço, se ainda não estiver (saves antigos, R86).
@@ -75,71 +77,114 @@ export function Inicio() {
     ...espacos.filter((r) => r.espaco !== ligado).map((r) => ({ r, continuar: false })),
   ];
 
+  const ultimo = linhas.find((l) => l.continuar)?.r;
+  // Apagou o último jogo da folha: ela fecha.
+  useEffect(() => {
+    if (saves && linhas.length === 0) setVerSalvos(false);
+  }, [saves, linhas.length]);
+
+  const lixeira = (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" />
+    </svg>
+  );
+  const iconeImportar = (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 3v12M17 8l-5-5-5 5M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+    </svg>
+  );
+  const importarSave = (
+    <button className="linha-abertura" onClick={() => arquivo.current?.click()}>{iconeImportar}<span>Importar save de arquivo</span></button>
+  );
+
   return (
     <main className="inicio">
+      {/* Estádio ao amanhecer (imagem escolhida pelo usuário) descendo para o verde-floresta. */}
+      <div className="fundo-abertura" style={{ backgroundImage: "url(./abertura/estadio-amanhecer.webp)" }} aria-hidden="true" />
       <div className="marca">
-        <img src="./icone-192.png" alt="" />
         <h1>Proffut</h1>
-        <p className="fraco">Seja o técnico.</p>
-        {offline && <span className="chip verde" data-offline="pronto">✓ Disponível sem internet</span>}
+        <p>Seja o técnico.</p>
+        {offline && <span className="mini" data-offline="pronto">Funciona sem internet</span>}
       </div>
 
-      {ehIphone() && !instalado() && (
-        <Cartao titulo="Instale no iPhone">
-          <p className="pequeno">
-            Toque em <b>Compartilhar</b> (o quadrado com a seta) e depois em <b>Adicionar à Tela de Início</b>.
-            Assim o jogo abre em tela cheia e o seu save fica guardado com segurança no aparelho.
-          </p>
-        </Cartao>
-      )}
+      <div className="acoes-abertura">
+        {ultimo ? (
+          <>
+            <button className="botao grande cheio primario continuar-abertura" onClick={() => abrir(ultimo)}>
+              <span>Continuar</span>
+              <span className="mini">{ultimo.clube} · {formatarData(ultimo.data)} · {ultimo.temporada}</span>
+            </button>
+            <button className="botao grande cheio contorno-abertura" onClick={() => irParaTela("novo")}>Novo jogo</button>
+          </>
+        ) : (
+          <button className="botao grande cheio primario" onClick={() => irParaTela("novo")}>Novo jogo</button>
+        )}
+        {linhas.length > 0 ? (
+          <button className="linha-abertura centro" onClick={() => setVerSalvos(true)}>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h10" />
+            </svg>
+            <span>Jogos salvos · {linhas.length}</span>
+          </button>
+        ) : (
+          saves && importarSave
+        )}
+      </div>
+      <input ref={arquivo} type="file" className="oculto" onChange={(e) => importar(e.target.files?.[0])} />
 
-      <button className="botao grande cheio primario" onClick={() => irParaTela("novo")}>
-        Novo jogo
-      </button>
+      <div className="pe-abertura">
+        {ehIphone() && !instalado() && (
+          <p className="mini">Para instalar no iPhone: <b>Compartilhar</b> e depois <b>Adicionar à Tela de Início</b>.</p>
+        )}
+        <a className="link-instagram" href="https://www.instagram.com/proffut.jogo" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
+          </svg>
+          <span>Siga <b>@proffut.jogo</b></span>
+          <span className="abrir-insta">Abrir</span>
+        </a>
+      </div>
 
-      {linhas.length > 0 && (
-        <div className="coluna" style={{ gap: 6 }}>
-          <div className="rotulo-secao">Seus jogos</div>
-          <div className="cartao lista jogos-salvos">
-            {linhas.map(({ r, continuar }) => (
-              <div key={r.espaco} className="item" data-espaco={r.espaco} data-continuar={continuar ? "" : undefined}>
-                <button className="linha cresce abrir-jogo" onClick={() => abrir(r)}>
-                  {ficha(r.clubeId) && <Escudo clube={ficha(r.clubeId)!} tamanho={34} />}
-                  <div className="cresce">
-                    <div className="negrito"><span>{r.clube}</span>{continuar && <span className="selo-continuar">Continuar</span>}</div>
-                    <div className="mini fraco">{r.tecnico} · {r.temporada} · {formatarData(r.data)}</div>
-                    <div className="mini muito-fraco">
-                      {r.espaco === "auto" ? "Fora dos espaços" : continuar ? `Espaço ${r.espaco} · salva sozinho` : `Espaço ${r.espaco}`}
+      {verSalvos && linhas.length > 0 && (
+        <div className="veu-salvos" onClick={() => setVerSalvos(false)}>
+          <div className="folha-salvos" role="dialog" aria-modal="true" aria-label="Jogos salvos" onClick={(e) => e.stopPropagation()}>
+            <div className="cabeca-salvos">
+              <h2>Jogos salvos</h2>
+              <button className="fechar-salvos" aria-label="Fechar" onClick={() => setVerSalvos(false)}>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                  <path d="M18 6 6 18M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+            <div className="lista jogos-salvos">
+              {linhas.map(({ r, continuar }) => (
+                <div key={r.espaco} className="item" data-espaco={r.espaco} data-continuar={continuar ? "" : undefined}>
+                  <button className="linha cresce abrir-jogo" onClick={() => abrir(r)}>
+                    {ficha(r.clubeId) && <Escudo clube={ficha(r.clubeId)!} tamanho={34} />}
+                    <div className="cresce">
+                      <div className="nome-jogo"><span>{r.clube}</span>{continuar && <span className="selo-ultimo">Último jogo</span>}</div>
+                      <div className="mini">{r.tecnico} · {r.temporada} · {formatarData(r.data)}</div>
+                      <div className="mini fraco-salvos">
+                        {r.espaco === "auto" ? "Fora dos espaços" : continuar ? `Espaço ${r.espaco} · salva sozinho` : `Espaço ${r.espaco}`}
+                      </div>
                     </div>
-                  </div>
-                  <span className={`botao pequeno${continuar ? " primario" : ""}`}>{continuar ? "Jogar" : "Abrir"}</span>
-                </button>
-                <button className="lixeira" onClick={() => apagarSave(r)}
-                  aria-label={`Apagar ${r.clube} (${r.espaco === "auto" ? "Continuar" : `Espaço ${r.espaco}`})`}>
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" />
-                  </svg>
-                </button>
-              </div>
-            ))}
+                    <span className={`botao pequeno${continuar ? " primario" : " contorno-abertura"}`}>{continuar ? "Jogar" : "Abrir"}</span>
+                  </button>
+                  <button className="lixeira" onClick={() => apagarSave(r)}
+                    aria-label={`Apagar ${r.clube} (${r.espaco === "auto" ? "Continuar" : `Espaço ${r.espaco}`})`}>
+                    {lixeira}
+                  </button>
+                </div>
+              ))}
+            </div>
+            {importarSave}
+            <p className="mini fraco-salvos">
+              Cada espaço guarda um jogo e salva sozinho a cada rodada. Clubes e jogadores reais (força calculada pelo jogo);
+              os escudos pertencem aos clubes. Projeto pessoal, sem fins comerciais.
+            </p>
           </div>
         </div>
       )}
-
-      <button className="botao cheio" onClick={() => arquivo.current?.click()}>Importar save de arquivo</button>
-      <input ref={arquivo} type="file" className="oculto" onChange={(e) => importar(e.target.files?.[0])} />
-
-      <a className="link-instagram" href="https://www.instagram.com/proffut.jogo" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-          <rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
-        </svg>
-        <span>Siga <b>@proffut.jogo</b></span>
-        <span className="botao pequeno">Abrir</span>
-      </a>
-
-      <p className="mini muito-fraco centro">
-        Clubes e jogadores reais (força calculada pelo jogo). Os escudos pertencem aos clubes. Projeto pessoal, sem fins comerciais.
-      </p>
     </main>
   );
 }

@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { abrirSite, agora, botao, cartaoDoProximoJogo, dataNoTopo, esperarNoSave, esperarSalvar, expect, jogarPartida, novoJogo, test } from "./ajuda";
+import { abrirJogosSalvos, abrirSite, agora, botao, cartaoDoProximoJogo, dataNoTopo, esperarNoSave, esperarSalvar, expect, jogarPartida, novoJogo, test } from "./ajuda";
 
 // Espaços de save que acompanham o jogo (pedido: "Quero que esse save embaixo seja automático, a cada rodada, posso
 // alterna entre os saves sem me preocupar"). Antes, o espaço era uma foto do momento em que o jogo foi salvo: abrir o
@@ -10,11 +10,12 @@ const semAno = (data: string | undefined) => data!.replace(/ \d{4}$/, "");
 
 const espaco = (page: Page, n: number) => page.locator(`.inicio .item[data-espaco="${n}"]`);
 
-/** Volta ao menu inicial pelas Configurações. */
+/** Volta ao menu inicial pelas Configurações e abre a folha "Jogos salvos", onde ficam os espaços (R159). */
 async function irAoMenu(page: Page) {
   await page.getByRole("button", { name: "Configurações" }).click();
   await botao(page, "Voltar ao menu inicial").click();
   await expect(page.getByRole("heading", { name: "Proffut" })).toBeVisible();
+  await abrirJogosSalvos(page);
 }
 
 /** A data do jogo guardado no espaço (o resumo no banco do aparelho). */
@@ -70,6 +71,7 @@ test("R84 cada jogo novo vai sozinho para um espaço livre, que salva junto a ca
   // Fecha e abre o app: o espaço 1 está na rodada nova, e o Avaí continua no espaço 2.
   await page.reload();
   await expect(page.getByRole("heading", { name: "Proffut" })).toBeVisible({ timeout: 20_000 });
+  await abrirJogosSalvos(page);
   await expect(espaco(page, 1)).toContainText(semAno(dataPonte2));
   await abrirEspaco(page, 2);
   await expect(page.locator(".topo")).toContainText("Avaí");
@@ -104,6 +106,7 @@ test("R85 com os 3 espaços ocupados, o jogo novo fica só no Continuar e o apar
   await esperarSalvar(page, antes);
   await expect(page.locator(".topo")).toContainText("Ponte Preta");
   await abrirSite(page);
+  await abrirJogosSalvos(page);
   await expect(page.locator(".inicio .item[data-continuar]")).toContainText("Ponte Preta");
 });
 
@@ -138,6 +141,7 @@ test("R86 save de antes dos espaços que acompanham o jogo: o Continuar igual a 
       }),
   );
   await page.reload();
+  await abrirJogosSalvos(page);
   await expect(page.locator(".inicio .item[data-continuar]")).toContainText("Espaço 2 · salva sozinho");
 
   // Joga uma rodada pelo Continuar: ela vai para o espaço 2.
@@ -178,6 +182,7 @@ test("R87 o espaço ligado ao Continuar abre o Continuar, que pode estar mais no
   );
   await page.reload();
   await expect(page.getByRole("heading", { name: "Proffut" })).toBeVisible({ timeout: 20_000 });
+  await abrirJogosSalvos(page);
   const antes = await agora(page);
   await abrirEspaco(page, 1);
   await esperarSalvar(page, antes);
@@ -209,6 +214,7 @@ test("R95 apagar jogos salvos no menu: o Apagar de um espaço pergunta antes, ti
   await expect(page.locator(".inicio")).not.toContainText("Continuar");
   await page.reload();
   await expect(page.getByRole("heading", { name: "Proffut" })).toBeVisible({ timeout: 20_000 });
+  await abrirJogosSalvos(page);
   await expect(page.locator(".inicio .item")).toHaveCount(0);
   await expect(page.locator(".inicio")).not.toContainText("Continuar");
 });

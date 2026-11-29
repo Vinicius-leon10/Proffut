@@ -674,39 +674,92 @@ p { margin: 0; }
 
 /* ---- início ----------------------------------------------------------------------------------- */
 
+/* Abertura (R159): o estádio ao amanhecer descendo para o verde-floresta, "Proffut" no alto, os botões no meio e
+   os jogos salvos numa folha transparente verde. A página já é escura (verde-floresta), então a hora e a bateria do
+   iPhone continuam brancas (R32). */
 .inicio {
+  position: relative;
+  isolation: isolate;
   height: 100%;
   height: var(--altura);
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  padding: calc(var(--topo) + 40px) 20px calc(var(--base) + 24px);
-  gap: 18px;
-  background:
-    radial-gradient(120% 55% at 50% 0%, #dde9dd 0%, transparent 62%),
-    var(--fundo);
+  padding: calc(var(--topo) + 72px) 24px calc(var(--base) + 22px);
+  gap: 12px;
+  background: var(--floresta);
+  color: #eef3ee;
 }
-.marca { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 8px; }
-.marca img { width: 88px; height: 88px; border-radius: 22px; box-shadow: var(--sombra); }
-.rotulo-secao { margin: 0 4px; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 800; color: var(--texto-2); }
-.jogos-salvos { padding: 4px 12px; }
-.jogos-salvos .item { gap: 8px; }
-.abrir-jogo { background: none; border: 0; padding: 6px 0; text-align: left; gap: 10px; color: inherit; min-width: 0; }
-.selo-continuar { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: #e3efe6; color: var(--floresta); font-size: 0.72rem; font-weight: 800; vertical-align: 2px; }
+.fundo-abertura {
+  position: absolute; inset: 0; z-index: -1;
+  background-color: var(--floresta);
+  background-position: center top; background-size: cover; background-repeat: no-repeat;
+}
+.fundo-abertura::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(rgb(20 56 38 / 90%), rgb(20 56 38 / 45%) 20%, rgb(20 56 38 / 5%) 34%,
+    rgb(20 56 38 / 55%) 50%, rgb(20 56 38 / 85%) 66%, var(--floresta) 82%);
+}
+.marca { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.marca h1 { font-family: var(--serifa); font-weight: 400; font-size: 3.6rem; line-height: 1; color: #fff; text-shadow: 0 2px 18px rgb(20 56 38 / 35%); }
+.marca p { margin: 0; font-size: 1rem; color: #fff; }
+.marca .mini { color: #d5e0d8; }
+.acoes-abertura { margin-block: auto; padding-top: 72px; display: flex; flex-direction: column; gap: 12px; }
+.continuar-abertura { flex-direction: column; gap: 1px; min-height: 60px; }
+.continuar-abertura .mini { font-weight: 500; color: #4a3d05; }
+.botao.contorno-abertura { background: transparent; border-color: rgb(255 255 255 / 40%); color: #fff; font-weight: 500; }
+.linha-abertura {
+  display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 4px;
+  background: none; border: 0; color: #fff; font-size: 1rem; text-align: left;
+}
+.linha-abertura.centro { justify-content: center; }
+.pe-abertura { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.pe-abertura .mini { color: #c7d4cb; }
+.link-instagram {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  color: #d5e0d8; font-size: 0.95rem; text-decoration: none;
+}
+.link-instagram b { color: #fff; }
+.link-instagram svg { color: #fff; flex-shrink: 0; }
+.abrir-insta { padding: 2px 10px; border-radius: 8px; border: 1px solid rgb(255 255 255 / 30%); color: #fff; font-size: 0.8rem; }
+/* Folha dos jogos salvos: vidro verde sobre a abertura. */
+.veu-salvos {
+  position: fixed; inset: 0; z-index: 30; display: flex; align-items: flex-end;
+  background: rgb(6 16 11 / 18%);
+  animation: aparecer 0.15s ease-out;
+}
+.folha-salvos {
+  width: 100%; max-height: 88dvh; overflow-y: auto;
+  padding: 10px 20px calc(var(--base) + 20px);
+  display: flex; flex-direction: column; gap: 8px;
+  border-radius: 24px 24px 0 0;
+  border-top: 1px solid rgb(255 255 255 / 18%);
+  background: rgb(14 40 27 / 55%);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+  color: #fff;
+  animation: subir 0.2s ease-out;
+}
+.folha-salvos::before { content: ""; width: 38px; height: 4px; border-radius: 2px; background: rgb(255 255 255 / 45%); margin: 0 auto 4px; }
+.cabeca-salvos { display: flex; align-items: center; justify-content: space-between; }
+.cabeca-salvos h2 { font-size: 1.5rem; color: #fff; }
+.fechar-salvos { width: 36px; height: 36px; border: 0; background: none; color: rgb(255 255 255 / 80%); display: grid; place-items: center; }
+.jogos-salvos { padding: 0; }
+.jogos-salvos .item { gap: 8px; border-color: rgb(255 255 255 / 18%); }
+.jogos-salvos .item:active { background: rgb(255 255 255 / 6%); }
+.abrir-jogo { background: none; border: 0; padding: 8px 0; text-align: left; gap: 10px; color: inherit; min-width: 0; }
+.nome-jogo { font-size: 1rem; font-weight: 600; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+.selo-ultimo { display: inline-flex; align-items: center; gap: 5px; font-size: 0.75rem; font-weight: 500; color: var(--dourado); }
+.selo-ultimo::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.folha-salvos .mini { color: rgb(255 255 255 / 80%); }
+.folha-salvos .fraco-salvos { color: rgb(255 255 255 / 68%); }
 .lixeira {
   width: 38px; height: 38px; flex-shrink: 0;
   border: 0; border-radius: 10px;
-  background: var(--cartao-2); color: var(--vermelho);
+  background: transparent; color: rgb(255 255 255 / 80%);
   display: inline-flex; align-items: center; justify-content: center;
 }
-.link-instagram {
-  margin-top: auto;
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-  color: var(--texto-2); font-size: 0.95rem; text-decoration: none;
-}
-.link-instagram b { color: var(--texto); }
-.link-instagram svg { color: var(--texto); flex-shrink: 0; }
-.marca h1 { font-family: inherit; font-weight: 800; font-size: 2.6rem; letter-spacing: -0.01em; color: var(--texto); }
+.folha-salvos .linha-abertura { border-top: 1px solid rgb(255 255 255 / 18%); }
 
 /* ---- sala de troféus ------------------------------------------------------------------------ */
 

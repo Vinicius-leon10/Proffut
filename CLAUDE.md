@@ -793,6 +793,17 @@ artifact claude.ai/artifact/X6BakUHMc941PPk81tz9Wd. Achados no Painel/Tática: e
 Ponte Preta!", negrito 700–800, cartões todos iguais, botão amarelo gigante, barras verdes grossas. **Pedido seguinte (numa conversa nova):** revisão completa do
 app com a unslop, só com exemplos, **sem aplicar nada**; ele escolhe o que aplicar depois.
 
+**Abertura nova com o estádio (29/nov/2026, R159; pedido "O proffut, não tera login, vamos construir essa tela nova"):** a
+skill `tela-de-entrada` (feita a partir do reel do @ericsampx, ainda fora do git, esperando o "ok" dele; sem login, arte de verdade,
+um destaque só) guiou as prévias (artifact claude.ai/artifact/VUo9JXjC2B3V9k4ExuzNGC). Ele escolheu a imagem do estádio ao
+amanhecer (`public/abertura/estadio-amanhecer.webp`, gerada por ele a partir do prompt "A · Pintura"), a versão C com os
+botões no meio e a folha "Jogos salvos" transparente verde. `Inicio.tsx`: `.fundo-abertura` (imagem + degradê para o
+verde-floresta), "Proffut" em DM Serif, "Continuar" dourado com clube e data do último jogo (o jogo do Continuar), "Novo jogo"
+com contorno e "Jogos salvos · N" (abre `.folha-salvos`, `role="dialog"` com o nome "Jogos salvos", dentro do `.inicio`, não
+no portal da `Folha`, para os testes acharem `.inicio .item`); sem jogo, "Novo jogo" dourado e "Importar save" na tela. O
+selo do jogo do Continuar diz "Último jogo". Nos testes, `abrirJogosSalvos` (`tests/ajuda.ts`) abre a folha. O aviso "Jogo
+guardado no aparelho" da primeira visita ainda aparece por cima do "Proffut" (era assim antes; R11 manda o aviso no topo).
+
 **Ideia para o futuro: liga online privada (15/nov/2026, só anotado):** pedido "pensei em a gente futuramente criar um modo
 que seja online privado... eu crio uma liga com 20 jogadores, pegando times da série C, e eles vão jogando online junto com o
 campeonato brasileiro... todas quartas e domingo... se dois jogadores fossem se enfrentar, como é que ia funcionar essa
