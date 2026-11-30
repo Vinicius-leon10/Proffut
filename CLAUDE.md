@@ -587,7 +587,7 @@ seleções pelo tipo, com as páginas da Wikipédia); o robô (`elencos.yml`, fa
 quadro da página e, pelo Wikidata, a da liga (da página da temporada) e grava até 3 por campeonato na branch `dados-ligas`.
 Conferidos na prancha: 184 certos, preparados com `tools/escudos/preparar.py --quantizar` em `public/ligas/<chave>.png` (chave
 "A", "CB", "E-SP", "L-AR2", "K-LIB", "S-copa-ouro"); fonte de cada um em `docs/SIMBOLOS_FONTES.csv`; os 69 que faltam (bandeira,
-taça, foto, mapa ou sem imagem) foram para o Claude no Chrome: o `lotes/simbolos-lote-01` (branch `claude/ecstatic-thompson-nw204h`) trouxe 41, todos certos (as Eliminatórias Sul e Oceania usam a imagem da CAF, com o círculo preto: a enviada era branca sem fundo); 225 no jogo; os 28 que faltam em `docs/SIMBOLOS_QUE_FALTAM.md`. No jogo: `SimboloDaLiga` e
+taça, foto, mapa ou sem imagem) foram para o Claude no Chrome: o `lotes/simbolos-lote-01` (branch `claude/ecstatic-thompson-nw204h`) trouxe 41, todos certos (as Eliminatórias Sul e Oceania usam a imagem da CAF, com o círculo preto: a enviada era branca sem fundo); o `simbolos-lote-02` mais 8 (Mineiro 2025, Pernambucano 2024, Acreano 2025: os de 2026 não existiam; a Challenge League é o pictograma da Swiss Football League); 233 no jogo; os 20 que faltam em `docs/SIMBOLOS_QUE_FALTAM.md` ficam sem símbolo por enquanto (pedido do usuário). No jogo: `SimboloDaLiga` e
 `chaveDoSimbolo` (`componentes.tsx`, lista `__LIGAS__` do vite.config.ts, fora da fila do service worker, cache `ligas-<hash>`),
 no painel (faixa do campeonato, jogo do dia, estadual e copas), num fundo branco pequeno. Próximo teste: **R162**.
 **Onde parou (30/nov/2026; branch `claude/focused-wright-8ynop9`, publicado na `main`, commit 542f98e):** abertura nova com o
