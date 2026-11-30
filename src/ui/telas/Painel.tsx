@@ -125,8 +125,8 @@ export function Painel() {
 
       <section className="cartao faixa-status">
         <div>
-          <h3 className="com-simbolo"><SimboloDaLiga competicao={ehSerie(serie) ? serie : principal?.id} />{nomeDaLiga} {estado.temporada}</h3>
-          <span className="numero num">{linha.j ? `${linha.pos}º` : "—"}</span>
+          <h3>{nomeDaLiga} {estado.temporada}</h3>
+          <span className="com-simbolo"><span className="numero num">{linha.j ? `${linha.pos}º` : "—"}</span><SimboloDaLiga competicao={ehSerie(serie) ? serie : principal?.id} /></span>
           <span className={`chip ${SITUACAO[situacao].cor}`}>{SITUACAO[situacao].texto}</span>
           {meta && <span className="mini fraco">meta: {meta}</span>}
         </div>
