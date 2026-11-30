@@ -1,0 +1,3934 @@
+[
+ {
+  "chave": "A",
+  "nome": "Série A",
+  "imagens": [
+   {
+    "arquivo": "A__1.png",
+    "imagem": "Campeonato Brasileiro Série A logo (2026).svg",
+    "pagina": "en:Campeonato Brasileiro Série A",
+    "url": "https://commons.wikimedia.org/wiki/File:Campeonato_Brasileiro_S%C3%A9rie_A_logo_(2026).svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "B",
+  "nome": "Série B",
+  "imagens": [
+   {
+    "arquivo": "B__1.png",
+    "imagem": "Campeonato Brasileiro Série B logo (2025).svg",
+    "pagina": "en:Campeonato Brasileiro Série B",
+    "url": "https://commons.wikimedia.org/wiki/File:Campeonato_Brasileiro_S%C3%A9rie_B_logo_(2025).svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "B__2.png",
+    "imagem": "Campeonato Brasileiro de Futebol Série B.png",
+    "pagina": "pt:Campeonato Brasileiro de Futebol - Série B",
+    "url": "https://pt.wikipedia.org/wiki/Ficheiro:Campeonato_Brasileiro_de_Futebol_S%C3%A9rie_B.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "B__3.png",
+    "imagem": "BrasileiraoB2014-.png",
+    "pagina": "commons:BrasileiraoB2014-.png",
+    "url": "https://commons.wikimedia.org/wiki/File:BrasileiraoB2014-.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "C",
+  "nome": "Série C",
+  "imagens": [
+   {
+    "arquivo": "C__1.png",
+    "imagem": "Campeonato Brasileiro Série C logo (2022).svg",
+    "pagina": "en:Campeonato Brasileiro Série C",
+    "url": "https://commons.wikimedia.org/wiki/File:Campeonato_Brasileiro_S%C3%A9rie_C_logo_(2022).svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "C__2.png",
+    "imagem": "BrasileiraoC2015-.png",
+    "pagina": "commons:BrasileiraoC2015-.png",
+    "url": "https://commons.wikimedia.org/wiki/File:BrasileiraoC2015-.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "D",
+  "nome": "Série D",
+  "imagens": [
+   {
+    "arquivo": "D__1.png",
+    "imagem": "Campeonato Brasileiro Série D logo (2022).svg",
+    "pagina": "en:Campeonato Brasileiro Série D",
+    "url": "https://commons.wikimedia.org/wiki/File:Campeonato_Brasileiro_S%C3%A9rie_D_logo_(2022).svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "D__2.png",
+    "imagem": "BrasileiraoD2015-.png",
+    "pagina": "commons:BrasileiraoD2015-.png",
+    "url": "https://commons.wikimedia.org/wiki/File:BrasileiraoD2015-.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "CB",
+  "nome": "Copa do Brasil",
+  "imagens": [
+   {
+    "arquivo": "CB__1.png",
+    "imagem": "Copa do Brasil logo (2018).svg",
+    "pagina": "en:Copa do Brasil",
+    "url": "https://commons.wikimedia.org/wiki/File:Copa_do_Brasil_logo_(2018).svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "CB__2.png",
+    "imagem": "CopaDoBrasil.png",
+    "pagina": "pt:Copa do Brasil de Futebol",
+    "url": "https://pt.wikipedia.org/wiki/Ficheiro:CopaDoBrasil.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "CB__3.png",
+    "imagem": "CopadoBrasil2013-.png",
+    "pagina": "commons:CopadoBrasil2013-.png",
+    "url": "https://commons.wikimedia.org/wiki/File:CopadoBrasil2013-.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "E-AC",
+  "nome": "Campeonato Acriano",
+  "imagens": []
+ },
+ {
+  "chave": "E-AL",
+  "nome": "Campeonato Alagoano",
+  "imagens": []
+ },
+ {
+  "chave": "E-AM",
+  "nome": "Campeonato Amazonense",
+  "imagens": [
+   {
+    "arquivo": "E-AM__1.png",
+    "imagem": "Barezão de 2026.png",
+    "pagina": "pt:Campeonato Amazonense de Futebol de 2026",
+    "url": "https://pt.wikipedia.org/wiki/Ficheiro:Barez%C3%A3o_de_2026.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "E-AP",
+  "nome": "Campeonato Amapaense",
+  "imagens": []
+ },
+ {
+  "chave": "E-BA",
+  "nome": "Campeonato Baiano",
+  "imagens": [
+   {
+    "arquivo": "E-BA__1.png",
+    "imagem": "Bandeira da Bahia.svg",
+    "pagina": "es:Campeonato Baiano",
+    "url": "https://commons.wikimedia.org/wiki/File:Bandeira_da_Bahia.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "E-BA__2.png",
+    "imagem": "CampeonatoBaiano2019-.png",
+    "pagina": "commons:CampeonatoBaiano2019-.png",
+    "url": "https://commons.wikimedia.org/wiki/File:CampeonatoBaiano2019-.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "E-CE",
+  "nome": "Campeonato Cearense",
+  "imagens": [
+   {
+    "arquivo": "E-CE__1.png",
+    "imagem": "Campeonato Cearense 2026.png",
+    "pagina": "pt:Campeonato Cearense de Futebol de 2026",
+    "url": "https://pt.wikipedia.org/wiki/Ficheiro:Campeonato_Cearense_2026.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "E-CE__2.png",
+    "imagem": "Bandeira do Ceará.svg",
+    "pagina": "pt:Campeonato Cearense de Futebol Masculino",
+    "url": "https://commons.wikimedia.org/wiki/File:Bandeira_do_Cear%C3%A1.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "E-CE__3.png",
+    "imagem": "CampeonatoCearense2019-.png",
+    "pagina": "commons:CampeonatoCearense2019-.png",
+    "url": "https://commons.wikimedia.org/wiki/File:CampeonatoCearense2019-.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "E-DF",
+  "nome": "Campeonato Brasiliense",
+  "imagens": []
+ },
+ {
+  "chave": "E-ES",
+  "nome": "Campeonato Capixaba",
+  "imagens": []
+ },
+ {
+  "chave": "E-GO",
+  "nome": "Campeonato Goiano",
+  "imagens": [
+   {
+    "arquivo": "E-GO__1.png",
+    "imagem": "Bandeira de Goiás.svg",
+    "pagina": "pt:Campeonato Goiano de Futebol Masculino",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Goi%C3%A1s.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "E-GO__2.png",
+    "imagem": "Flag of Goiás.svg",
+    "pagina": "es:Campeonato Goiano",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Goi%C3%A1s.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "E-GO__3.png",
+    "imagem": "GOtrophy.png",
+    "pagina": "commons:GOtrophy.png",
+    "url": "https://commons.wikimedia.org/wiki/File:GOtrophy.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "E-MA",
+  "nome": "Campeonato Maranhense",
+  "imagens": [
+   {
+    "arquivo": "E-MA__1.png",
+    "imagem": "Campeonato Maranhense 2026.png",
+    "pagina": "pt:Campeonato Maranhense de Futebol Masculino de 2026",
+    "url": "https://pt.wikipedia.org/wiki/Ficheiro:Campeonato_Maranhense_2026.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "E-MG",
+  "nome": "Campeonato Mineiro",
+  "imagens": [
+   {
+    "arquivo": "E-MG__1.png",
+    "imagem": "Bandeira de Minas Gerais.svg",
+    "pagina": "pt:Campeonato Mineiro de Futebol de 2026 - Módulo I",
+    "url": "https://commons.wikimedia.org/wiki/File:Bandeira_de_Minas_Gerais.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "E-MG__2.png",
+    "imagem": "Federação Mineira de Futebol logo.svg",
+    "pagina": "pt:Campeonato Mineiro de Futebol Masculino",
+    "url": "https://commons.wikimedia.org/wiki/File:Federa%C3%A7%C3%A3o_Mineira_de_Futebol_logo.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "E-MG__3.png",
+    "imagem": "CampeonatoMineiro2016-.png",
+    "pagina": "commons:CampeonatoMineiro2016-.png",
+    "url": "https://commons.wikimedia.org/wiki/File:CampeonatoMineiro2016-.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "E-MS",
+  "nome": "Campeonato Sul-Mato-Grossense",
+  "imagens": [
+   {
+    "arquivo": "E-MS__1.png",
+    "imagem": "Sul-Mato-Grossense 2025 logo.png",
+    "pagina": "pt:Campeonato Sul-Mato-Grossense de Futebol de 2025",
+    "url": "https://pt.wikipedia.org/wiki/Ficheiro:Sul-Mato-Grossense_2025_logo.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "E-MT",
+  "nome": "Campeonato Mato-Grossense",
+  "imagens": []
+ },
+ {
+  "chave": "E-PA",
+  "nome": "Campeonato Paraense",
+  "imagens": [
+   {
+    "arquivo": "E-PA__1.png",
+    "imagem": "Bandeira do Pará.svg",
+    "pagina": "pt:Campeonato Paraense de Futebol Masculino",
+    "url": "https://commons.wikimedia.org/wiki/File:Bandeira_do_Par%C3%A1.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "E-PA__2.png",
+    "imagem": "CampeonatoParaense2020-.png",
+    "pagina": "commons:CampeonatoParaense2020-.png",
+    "url": "https://commons.wikimedia.org/wiki/File:CampeonatoParaense2020-.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "E-PB",
+  "nome": "Campeonato Paraibano",
+  "imagens": [
+   {
+    "arquivo": "E-PB__1.png",
+    "imagem": "Paraibano 2026 logo.png",
+    "pagina": "pt:Campeonato Paraibano de Futebol de 2026",
+    "url": "https://pt.wikipedia.org/wiki/Ficheiro:Paraibano_2026_logo.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "E-PE",
+  "nome": "Campeonato Pernambucano",
+  "imagens": [
+   {
+    "arquivo": "E-PE__1.png",
+    "imagem": "Bandeira de Pernambuco.svg",
+    "pagina": "pt:Campeonato Pernambucano de Futebol de 2026",
+    "url": "https://commons.wikimedia.org/wiki/File:Bandeira_de_Pernambuco.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "E-PE__2.png",
+    "imagem": "CampeonatoPernambucano2021-.png",
+    "pagina": "commons:CampeonatoPernambucano2021-.png",
+    "url": "https://commons.wikimedia.org/wiki/File:CampeonatoPernambucano2021-.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "E-PI",
+  "nome": "Campeonato Piauiense",
+  "imagens": []
+ },
+ {
+  "chave": "E-PR",
+  "nome": "Campeonato Paranaense",
+  "imagens": [
+   {
+    "arquivo": "E-PR__1.png",
+    "imagem": "ParanaenseFutebol.png",
+    "pagina": "pt:Campeonato Paranaense de Futebol de 2026",
+    "url": "https://pt.wikipedia.org/wiki/Ficheiro:ParanaenseFutebol.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "E-RJ",
+  "nome": "Campeonato Carioca",
+  "imagens": [
+   {
+    "arquivo": "E-RJ__1.jpg",
+    "imagem": "Carioca2026.jpg",
+    "pagina": "pt:Campeonato Carioca de Futebol de 2026",
+    "url": "https://pt.wikipedia.org/wiki/Ficheiro:Carioca2026.jpg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "E-RN",
+  "nome": "Campeonato Potiguar",
+  "imagens": [
+   {
+    "arquivo": "E-RN__1.png",
+    "imagem": "Potiguar 2025 logo.png",
+    "pagina": "pt:Campeonato Potiguar de Futebol de 2025",
+    "url": "https://pt.wikipedia.org/wiki/Ficheiro:Potiguar_2025_logo.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "E-RO",
+  "nome": "Campeonato Rondoniense",
+  "imagens": []
+ },
+ {
+  "chave": "E-RR",
+  "nome": "Campeonato Roraimense",
+  "imagens": []
+ },
+ {
+  "chave": "E-RS",
+  "nome": "Campeonato Gaúcho",
+  "imagens": [
+   {
+    "arquivo": "E-RS__1.png",
+    "imagem": "Gauchão 2025.png",
+    "pagina": "pt:Campeonato Gaúcho de Futebol de 2026 - Série A",
+    "url": "https://pt.wikipedia.org/wiki/Ficheiro:Gauch%C3%A3o_2025.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "E-RS__2.png",
+    "imagem": "Gauchão logo.png",
+    "pagina": "en:Campeonato Gaúcho",
+    "url": "https://en.wikipedia.org/wiki/File:Gauch%C3%A3o_logo.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "E-RS__3.png",
+    "imagem": "Bandeira do Rio Grande do Sul.svg",
+    "pagina": "es:Campeonato Gaúcho",
+    "url": "https://commons.wikimedia.org/wiki/File:Bandeira_do_Rio_Grande_do_Sul.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "E-SC",
+  "nome": "Campeonato Catarinense",
+  "imagens": [
+   {
+    "arquivo": "E-SC__1.jpg",
+    "imagem": "Campeonatocatarinense2026.jpg",
+    "pagina": "pt:Campeonato Catarinense de Futebol de 2026 - Série A",
+    "url": "https://commons.wikimedia.org/wiki/File:Campeonatocatarinense2026.jpg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "E-SE",
+  "nome": "Campeonato Sergipano",
+  "imagens": []
+ },
+ {
+  "chave": "E-SP",
+  "nome": "Campeonato Paulista",
+  "imagens": [
+   {
+    "arquivo": "E-SP__1.png",
+    "imagem": "Paulistão 2026.png",
+    "pagina": "pt:Campeonato Paulista de Futebol de 2026",
+    "url": "https://pt.wikipedia.org/wiki/Ficheiro:Paulist%C3%A3o_2026.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "E-TO",
+  "nome": "Campeonato Tocantinense",
+  "imagens": []
+ },
+ {
+  "chave": "L-AD",
+  "nome": "Campeonato Andorrano",
+  "imagens": [
+   {
+    "arquivo": "L-AD__1.png",
+    "imagem": "Multisegur league badge.png",
+    "pagina": "en:Primera Divisió",
+    "url": "https://commons.wikimedia.org/wiki/File:Multisegur_league_badge.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-AD__2.png",
+    "imagem": "Flag of Andorra.svg",
+    "pagina": "pt:Primeira Divisão de Andorra",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Andorra.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-AE",
+  "nome": "Campeonato Emiradense",
+  "imagens": [
+   {
+    "arquivo": "L-AE__1.png",
+    "imagem": "UAE Pro League logo.svg",
+    "pagina": "en:UAE Pro League",
+    "url": "https://en.wikipedia.org/wiki/File:UAE_Pro_League_logo.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-AE__2.png",
+    "imagem": "Flag of the United Arab Emirates.svg",
+    "pagina": "pt:Campeonato Emiradense de Futebol",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Arab_Emirates.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-AG",
+  "nome": "Campeonato Antiguano",
+  "imagens": []
+ },
+ {
+  "chave": "L-AI",
+  "nome": "Campeonato de Anguila",
+  "imagens": []
+ },
+ {
+  "chave": "L-AL",
+  "nome": "Campeonato Albanês",
+  "imagens": [
+   {
+    "arquivo": "L-AL__1.png",
+    "imagem": "Abissnet Superiore.svg",
+    "pagina": "en:Kategoria Superiore",
+    "url": "https://en.wikipedia.org/wiki/File:Abissnet_Superiore.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-AL__2.png",
+    "imagem": "Kategoria Superiore Logo.png",
+    "pagina": "pt:Superliga Albanesa",
+    "url": "https://pt.wikipedia.org/wiki/Ficheiro:Kategoria_Superiore_Logo.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-AM",
+  "nome": "Campeonato Armênio",
+  "imagens": [
+   {
+    "arquivo": "L-AM__1.png",
+    "imagem": "FASTEX PREMIER LEAGUE.png",
+    "pagina": "en:Armenian Premier League",
+    "url": "https://commons.wikimedia.org/wiki/File:FASTEX_PREMIER_LEAGUE.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-AO",
+  "nome": "Campeonato Angolano",
+  "imagens": [
+   {
+    "arquivo": "L-AO__1.png",
+    "imagem": "Girabola logo.png",
+    "pagina": "en:Girabola",
+    "url": "https://en.wikipedia.org/wiki/File:Girabola_logo.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-AO__2.png",
+    "imagem": "Girabola.svg",
+    "pagina": "pt:Girabola",
+    "url": "https://pt.wikipedia.org/wiki/Ficheiro:Girabola.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-AO__3.png",
+    "imagem": "Flag of Angola.svg",
+    "pagina": "es:Girabola",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Angola.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-AR",
+  "nome": "Campeonato Argentino",
+  "imagens": [
+   {
+    "arquivo": "L-AR__1.png",
+    "imagem": "Liga Profesional de Fútbol (Argentina) logo.svg",
+    "pagina": "en:AFA Liga Profesional de Fútbol",
+    "url": "https://en.wikipedia.org/wiki/File:Liga_Profesional_de_F%C3%BAtbol_(Argentina)_logo.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-AR2",
+  "nome": "Campeonato Argentino – 2ª divisão",
+  "imagens": [
+   {
+    "arquivo": "L-AR2__1.png",
+    "imagem": "Primera Nacional Logo.svg",
+    "pagina": "en:Primera Nacional",
+    "url": "https://en.wikipedia.org/wiki/File:Primera_Nacional_Logo.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-AR2__2.jpg",
+    "imagem": "Gigante de alberdi.jpg",
+    "pagina": "es:Campeonato de Primera Nacional 2026",
+    "url": "https://commons.wikimedia.org/wiki/File:Gigante_de_alberdi.jpg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-AR3",
+  "nome": "Campeonato Argentino – 3ª divisão",
+  "imagens": []
+ },
+ {
+  "chave": "L-AT",
+  "nome": "Campeonato Austríaco",
+  "imagens": [
+   {
+    "arquivo": "L-AT__1.png",
+    "imagem": "Admiral Bundesliga.svg",
+    "pagina": "en:Austrian Football Bundesliga",
+    "url": "https://en.wikipedia.org/wiki/File:Admiral_Bundesliga.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-AT2",
+  "nome": "Campeonato Austríaco – 2ª divisão",
+  "imagens": [
+   {
+    "arquivo": "L-AT2__1.png",
+    "imagem": "Admiral Austrian Football Second League.svg",
+    "pagina": "en:2. Liga (Austria)",
+    "url": "https://en.wikipedia.org/wiki/File:Admiral_Austrian_Football_Second_League.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-AT2__2.png",
+    "imagem": "2. Liga (Österreich) Logo.svg",
+    "pagina": "pt:2. Liga",
+    "url": "https://commons.wikimedia.org/wiki/File:2._Liga_(%C3%96sterreich)_Logo.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-AU",
+  "nome": "Campeonato Australiano",
+  "imagens": [
+   {
+    "arquivo": "L-AU__1.png",
+    "imagem": "A-League text logo 2.png",
+    "pagina": "commons:A-League text logo 2.png",
+    "url": "https://commons.wikimedia.org/wiki/File:A-League_text_logo_2.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-AZ",
+  "nome": "Campeonato Azeri",
+  "imagens": [
+   {
+    "arquivo": "L-AZ__1.png",
+    "imagem": "Azerbaijan Premier League logo.png",
+    "pagina": "en:Azerbaijan Premier League",
+    "url": "https://en.wikipedia.org/wiki/File:Azerbaijan_Premier_League_logo.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-AZ__2.png",
+    "imagem": "Misli Premyer Liqası.png",
+    "pagina": "pt:Campeonato Azeri de Futebol",
+    "url": "https://pt.wikipedia.org/wiki/Ficheiro:Misli_Premyer_Liqas%C4%B1.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-AZ__3.jpg",
+    "imagem": "Azerbaijan Premier League trophy 2011-2012.jpg",
+    "pagina": "es:Liga Premier de Azerbaiyán",
+    "url": "https://commons.wikimedia.org/wiki/File:Azerbaijan_Premier_League_trophy_2011-2012.jpg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-BA",
+  "nome": "Campeonato Bósnio",
+  "imagens": [
+   {
+    "arquivo": "L-BA__1.png",
+    "imagem": "WWin liga BiH.svg",
+    "pagina": "en:Premier League of Bosnia and Herzegovina",
+    "url": "https://en.wikipedia.org/wiki/File:WWin_liga_BiH.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-BA__2.png",
+    "imagem": "Flag of Bosnia and Herzegovina.svg",
+    "pagina": "es:Liga Premier de Bosnia y Herzegovina",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Bosnia_and_Herzegovina.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-BE",
+  "nome": "Campeonato Belga",
+  "imagens": [
+   {
+    "arquivo": "L-BE__1.png",
+    "imagem": "Jupilier Pro League (black).png",
+    "pagina": "en:Belgian Pro League",
+    "url": "https://commons.wikimedia.org/wiki/File:Jupilier_Pro_League_(black).png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-BE2",
+  "nome": "Campeonato Belga – 2ª divisão",
+  "imagens": [
+   {
+    "arquivo": "L-BE2__1.png",
+    "imagem": "Challenger Pro League (logo).svg",
+    "pagina": "en:2025–26 Challenger Pro League",
+    "url": "https://commons.wikimedia.org/wiki/File:Challenger_Pro_League_(logo).svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-BE2__2.png",
+    "imagem": "Challenger Pro League (black).png",
+    "pagina": "en:Challenger Pro League",
+    "url": "https://commons.wikimedia.org/wiki/File:Challenger_Pro_League_(black).png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-BG",
+  "nome": "Campeonato Búlgaro",
+  "imagens": [
+   {
+    "arquivo": "L-BG__1.png",
+    "imagem": "Efbet league logo.png",
+    "pagina": "en:2025–26 First Professional Football League (Bulgaria)",
+    "url": "https://commons.wikimedia.org/wiki/File:Efbet_league_logo.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-BG__2.png",
+    "imagem": "efbet Liga logo.png",
+    "pagina": "en:First Professional Football League (Bulgaria)",
+    "url": "https://en.wikipedia.org/wiki/File:Efbet_Liga_logo.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-BG__3.png",
+    "imagem": "BG Champ cup.png",
+    "pagina": "es:Primera Liga de Bulgaria",
+    "url": "https://commons.wikimedia.org/wiki/File:BG_Champ_cup.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-BH",
+  "nome": "Campeonato Bareinita",
+  "imagens": [
+   {
+    "arquivo": "L-BH__1.png",
+    "imagem": "Bahraini Premier League logo.png",
+    "pagina": "en:Bahraini Premier League",
+    "url": "https://en.wikipedia.org/wiki/File:Bahraini_Premier_League_logo.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-BH__2.png",
+    "imagem": "Flag of Bahrain.svg",
+    "pagina": "es:Liga Premier de Baréin",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Bahrain.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-BO",
+  "nome": "Campeonato Boliviano",
+  "imagens": []
+ },
+ {
+  "chave": "L-BO2",
+  "nome": "Campeonato Boliviano – 2ª divisão",
+  "imagens": []
+ },
+ {
+  "chave": "L-BY",
+  "nome": "Campeonato Bielorrusso",
+  "imagens": [
+   {
+    "arquivo": "L-BY__1.png",
+    "imagem": "BETERA Premier League Logo.svg",
+    "pagina": "en:Belarusian Premier League",
+    "url": "https://en.wikipedia.org/wiki/File:BETERA_Premier_League_Logo.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-BY__2.png",
+    "imagem": "Vysshaya Liga.png",
+    "pagina": "pt:Vysshaya Liga",
+    "url": "https://pt.wikipedia.org/wiki/Ficheiro:Vysshaya_Liga.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-BY__3.png",
+    "imagem": "flag of Belarus.svg",
+    "pagina": "es:Liga Premier de Bielorrusia",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Belarus.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-BZ",
+  "nome": "Campeonato Belizenho",
+  "imagens": []
+ },
+ {
+  "chave": "L-CA",
+  "nome": "Campeonato Canadense",
+  "imagens": [
+   {
+    "arquivo": "L-CA__1.png",
+    "imagem": "Canadian Premier League badge 2026.svg",
+    "pagina": "en:Canadian Premier League",
+    "url": "https://commons.wikimedia.org/wiki/File:Canadian_Premier_League_badge_2026.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-CA__2.png",
+    "imagem": "Canadian Premier League logo with name 2026.svg",
+    "pagina": "commons:Canadian Premier League logo with name 2026.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:Canadian_Premier_League_logo_with_name_2026.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-CH",
+  "nome": "Campeonato Suíço",
+  "imagens": [
+   {
+    "arquivo": "L-CH__1.png",
+    "imagem": "Swiss Super League logo (2025).svg",
+    "pagina": "en:Swiss Super League",
+    "url": "https://en.wikipedia.org/wiki/File:Swiss_Super_League_logo_(2025).svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-CH2",
+  "nome": "Campeonato Suíço – 2ª divisão",
+  "imagens": []
+ },
+ {
+  "chave": "L-CL",
+  "nome": "Campeonato Chileno",
+  "imagens": [
+   {
+    "arquivo": "L-CL__1.png",
+    "imagem": "LigaPrimeraChile.png",
+    "pagina": "en:Liga de Primera",
+    "url": "https://en.wikipedia.org/wiki/File:LigaPrimeraChile.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-CL__2.jpg",
+    "imagem": "Colo-Colo 2026.jpg",
+    "pagina": "es:Liga de Primera 2026",
+    "url": "https://commons.wikimedia.org/wiki/File:Colo-Colo_2026.jpg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-CL2",
+  "nome": "Campeonato Chileno – 2ª divisão",
+  "imagens": [
+   {
+    "arquivo": "L-CL2__1.jpg",
+    "imagem": "Estadio Santa Laura, Independencia, Santiago 20230723.jpg",
+    "pagina": "es:Liga de Ascenso de Chile 2026",
+    "url": "https://commons.wikimedia.org/wiki/File:Estadio_Santa_Laura,_Independencia,_Santiago_20230723.jpg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-CL2__2.png",
+    "imagem": "LigaAscensoChile.png",
+    "pagina": "en:Campeonato Nacional Primera B",
+    "url": "https://en.wikipedia.org/wiki/File:LigaAscensoChile.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-CL2__3.png",
+    "imagem": "Campeonato Chileno de Futebol de 2025 – Segunda Divisão.png",
+    "pagina": "pt:Campeonato Chileno de Futebol - Segunda Divisão",
+    "url": "https://pt.wikipedia.org/wiki/Ficheiro:Campeonato_Chileno_de_Futebol_de_2025_%E2%80%93_Segunda_Divis%C3%A3o.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-CL3",
+  "nome": "Campeonato Chileno – 3ª divisão",
+  "imagens": [
+   {
+    "arquivo": "L-CL3__1.jpg",
+    "imagem": "Estadio La Pintana 1.JPG",
+    "pagina": "en:2026 Segunda División Profesional de Chile",
+    "url": "https://commons.wikimedia.org/wiki/File:Estadio_La_Pintana_1.JPG",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-CL3__2.png",
+    "imagem": "Logo-segundadivision.png",
+    "pagina": "en:Segunda División Profesional de Chile",
+    "url": "https://en.wikipedia.org/wiki/File:Logo-segundadivision.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-CL3__3.png",
+    "imagem": "Logo Segunda División Profesional do Chile.png",
+    "pagina": "pt:Campeonato Chileno de Futebol - Terceira Divisão",
+    "url": "https://pt.wikipedia.org/wiki/Ficheiro:Logo_Segunda_Divisi%C3%B3n_Profesional_do_Chile.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-CN",
+  "nome": "Campeonato Chinês",
+  "imagens": [
+   {
+    "arquivo": "L-CN__1.png",
+    "imagem": "Chinese Super League.svg",
+    "pagina": "en:Chinese Super League",
+    "url": "https://en.wikipedia.org/wiki/File:Chinese_Super_League.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-CN__2.png",
+    "imagem": "Flag-map of the People's Republic of China.svg",
+    "pagina": "es:Superliga de China",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag-map_of_the_People%27s_Republic_of_China.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-CO",
+  "nome": "Campeonato Colombiano",
+  "imagens": [
+   {
+    "arquivo": "L-CO__1.png",
+    "imagem": "BetPlay-Dimayor logo.svg",
+    "pagina": "en:Liga DIMAYOR",
+    "url": "https://commons.wikimedia.org/wiki/File:BetPlay-Dimayor_logo.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-CO__2.jpg",
+    "imagem": "Cucuta704.jpg",
+    "pagina": "es:Torneo Apertura 2026 (Colombia)",
+    "url": "https://commons.wikimedia.org/wiki/File:Cucuta704.jpg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-CO2",
+  "nome": "Campeonato Colombiano – 2ª divisão",
+  "imagens": [
+   {
+    "arquivo": "L-CO2__1.png",
+    "imagem": "Torneo Betplay Dimayor Colombia.svg",
+    "pagina": "en:Categoría Primera B",
+    "url": "https://commons.wikimedia.org/wiki/File:Torneo_Betplay_Dimayor_Colombia.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-CR",
+  "nome": "Campeonato Costarriquenho",
+  "imagens": [
+   {
+    "arquivo": "L-CR__1.png",
+    "imagem": "Liga Promerica.svg",
+    "pagina": "en:Liga FPD",
+    "url": "https://commons.wikimedia.org/wiki/File:Liga_Promerica.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-CR__2.png",
+    "imagem": "Liga FPD Logo.svg",
+    "pagina": "commons:Liga FPD Logo.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:Liga_FPD_Logo.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-CU",
+  "nome": "Campeonato Cubano",
+  "imagens": [
+   {
+    "arquivo": "L-CU__1.jpg",
+    "imagem": "Liga Nacional de Cuba.jpg",
+    "pagina": "en:Liga Nacional de Cuba",
+    "url": "https://en.wikipedia.org/wiki/File:Liga_Nacional_de_Cuba.jpg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-CU__2.png",
+    "imagem": "Flag of Cuba.svg",
+    "pagina": "pt:Campeonato Cubano de Futebol",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Cuba.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-CU__3.png",
+    "imagem": "Flag-map of Cuba.svg",
+    "pagina": "es:Campeonato Nacional de Fútbol de Cuba",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag-map_of_Cuba.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-CW",
+  "nome": "Campeonato de Curaçao",
+  "imagens": []
+ },
+ {
+  "chave": "L-CY",
+  "nome": "Campeonato Cipriota",
+  "imagens": [
+   {
+    "arquivo": "L-CY__1.png",
+    "imagem": "Cyta Championship.png",
+    "pagina": "pt:Campeonato Cipriota de Futebol",
+    "url": "https://pt.wikipedia.org/wiki/Ficheiro:Cyta_Championship.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-CY__2.png",
+    "imagem": "Flag-map of Cyprus.svg",
+    "pagina": "es:Primera División de Chipre",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag-map_of_Cyprus.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-CZ",
+  "nome": "Campeonato Tcheco",
+  "imagens": [
+   {
+    "arquivo": "L-CZ__1.png",
+    "imagem": "ChanceLiga-Horiz-DeepBlue-RGB.png",
+    "pagina": "en:Czech First League",
+    "url": "https://commons.wikimedia.org/wiki/File:ChanceLiga-Horiz-DeepBlue-RGB.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-CZ2",
+  "nome": "Campeonato Tcheco – 2ª divisão",
+  "imagens": [
+   {
+    "arquivo": "L-CZ2__1.jpg",
+    "imagem": "Chance National League, Czech National Football League, since 2024.jpg",
+    "pagina": "en:Czech National Football League",
+    "url": "https://en.wikipedia.org/wiki/File:Chance_National_League,_Czech_National_Football_League,_since_2024.jpg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-DE",
+  "nome": "Campeonato Alemão",
+  "imagens": [
+   {
+    "arquivo": "L-DE__1.png",
+    "imagem": "Bundesliga logo (2017).svg",
+    "pagina": "en:Bundesliga",
+    "url": "https://en.wikipedia.org/wiki/File:Bundesliga_logo_(2017).svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-DE__2.png",
+    "imagem": "Bundesliga logo.svg",
+    "pagina": "commons:Bundesliga logo.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesliga_logo.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-DE__3.png",
+    "imagem": "Bundesliga Wordmark (2002-2010).svg",
+    "pagina": "commons:Bundesliga Wordmark (2002-2010).svg",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesliga_Wordmark_(2002-2010).svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-DE2",
+  "nome": "Campeonato Alemão – 2ª divisão",
+  "imagens": [
+   {
+    "arquivo": "L-DE2__1.png",
+    "imagem": "2. Bundesliga logo.svg",
+    "pagina": "en:2. Bundesliga",
+    "url": "https://en.wikipedia.org/wiki/File:2._Bundesliga_logo.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-DE2__2.png",
+    "imagem": "2. Bundesliga Wordmark.svg",
+    "pagina": "commons:2. Bundesliga Wordmark.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:2._Bundesliga_Wordmark.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-DE2__3.png",
+    "imagem": "Bundesliga2.png",
+    "pagina": "commons:Bundesliga2.png",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesliga2.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-DE3",
+  "nome": "Campeonato Alemão – 3ª divisão",
+  "imagens": [
+   {
+    "arquivo": "L-DE3__1.png",
+    "imagem": "3. Liga logo (2019).svg",
+    "pagina": "en:3. Liga",
+    "url": "https://en.wikipedia.org/wiki/File:3._Liga_logo_(2019).svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-DE3__2.png",
+    "imagem": "3. Liga Wordmark.svg",
+    "pagina": "commons:3. Liga Wordmark.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:3._Liga_Wordmark.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-DE3__3.png",
+    "imagem": "3. Liga Wordmark (2014-2019).svg",
+    "pagina": "commons:3. Liga Wordmark (2014-2019).svg",
+    "url": "https://commons.wikimedia.org/wiki/File:3._Liga_Wordmark_(2014-2019).svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-DK",
+  "nome": "Campeonato Dinamarquês",
+  "imagens": [
+   {
+    "arquivo": "L-DK__1.png",
+    "imagem": "Superliga 2010.svg",
+    "pagina": "commons:Superliga 2010.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:Superliga_2010.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-DK2",
+  "nome": "Campeonato Dinamarquês – 2ª divisão",
+  "imagens": [
+   {
+    "arquivo": "L-DK2__1.png",
+    "imagem": "Danish 1st Division 2011.svg",
+    "pagina": "en:2025–26 Danish 1st Division",
+    "url": "https://commons.wikimedia.org/wiki/File:Danish_1st_Division_2011.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-DK2__2.png",
+    "imagem": "BetiniaLIGA Logo Vertical Black.svg",
+    "pagina": "en:Danish 1st Division",
+    "url": "https://commons.wikimedia.org/wiki/File:BetiniaLIGA_Logo_Vertical_Black.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-DK2__3.png",
+    "imagem": "NordicBet Liga 2017.svg",
+    "pagina": "es:Primera División de Dinamarca",
+    "url": "https://commons.wikimedia.org/wiki/File:NordicBet_Liga_2017.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-DO",
+  "nome": "Campeonato Dominicano",
+  "imagens": []
+ },
+ {
+  "chave": "L-DZ",
+  "nome": "Campeonato Argelino",
+  "imagens": [
+   {
+    "arquivo": "L-DZ__1.png",
+    "imagem": "Ligue 1 Mobilis (logo).png",
+    "pagina": "en:Algerian Ligue Professionnelle 1",
+    "url": "https://commons.wikimedia.org/wiki/File:Ligue_1_Mobilis_(logo).png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-DZ__2.png",
+    "imagem": "Ligue 1 Mobilis.png",
+    "pagina": "commons:Ligue 1 Mobilis.png",
+    "url": "https://commons.wikimedia.org/wiki/File:Ligue_1_Mobilis.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-EC",
+  "nome": "Campeonato Equatoriano",
+  "imagens": [
+   {
+    "arquivo": "L-EC__1.png",
+    "imagem": "Football of Ecuador - Liga Pro logo (normal).svg",
+    "pagina": "en:LigaPro Serie A",
+    "url": "https://commons.wikimedia.org/wiki/File:Football_of_Ecuador_-_Liga_Pro_logo_(normal).svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-EC__2.jpg",
+    "imagem": "Estadio Chucho Benítez.jpg",
+    "pagina": "es:Serie A de Ecuador 2026",
+    "url": "https://commons.wikimedia.org/wiki/File:Estadio_Chucho_Ben%C3%ADtez.jpg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-EC__3.png",
+    "imagem": "Football of Ecuador - Liga Pro logo (mini).svg",
+    "pagina": "commons:Football of Ecuador - Liga Pro logo (mini).svg",
+    "url": "https://commons.wikimedia.org/wiki/File:Football_of_Ecuador_-_Liga_Pro_logo_(mini).svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-EC2",
+  "nome": "Campeonato Equatoriano – 2ª divisão",
+  "imagens": [
+   {
+    "arquivo": "L-EC2__1.jpg",
+    "imagem": "Estadio reales tamarindos 19.jpg",
+    "pagina": "es:Serie B de Ecuador 2026",
+    "url": "https://commons.wikimedia.org/wiki/File:Estadio_reales_tamarindos_19.jpg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-EE",
+  "nome": "Campeonato Estoniano",
+  "imagens": [
+   {
+    "arquivo": "L-EE__1.png",
+    "imagem": "Premium Liiga logo 2024.png",
+    "pagina": "en:Meistriliiga",
+    "url": "https://en.wikipedia.org/wiki/File:Premium_Liiga_logo_2024.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-EE__2.png",
+    "imagem": "A. Le Coq Premium Liiga.png",
+    "pagina": "pt:Meistriliiga",
+    "url": "https://pt.wikipedia.org/wiki/Ficheiro:A._Le_Coq_Premium_Liiga.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-EE__3.png",
+    "imagem": "Flag-map of Estonia.svg",
+    "pagina": "es:Meistriliiga",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag-map_of_Estonia.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-EG",
+  "nome": "Campeonato Egípcio",
+  "imagens": [
+   {
+    "arquivo": "L-EG__1.png",
+    "imagem": "ORA League.png",
+    "pagina": "en:Egyptian Premier League",
+    "url": "https://commons.wikimedia.org/wiki/File:ORA_League.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-EG__2.png",
+    "imagem": "Egyptian Premier League logo 2023.png",
+    "pagina": "pt:Campeonato Egípcio de Futebol",
+    "url": "https://commons.wikimedia.org/wiki/File:Egyptian_Premier_League_logo_2023.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-EN",
+  "nome": "Campeonato Inglês",
+  "imagens": [
+   {
+    "arquivo": "L-EN__1.png",
+    "imagem": "Pl-logo-light.svg",
+    "pagina": "commons:Pl-logo-light.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:Pl-logo-light.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-EN2",
+  "nome": "Campeonato Inglês – 2ª divisão",
+  "imagens": [
+   {
+    "arquivo": "L-EN2__1.png",
+    "imagem": "EFL Championship Logo.svg",
+    "pagina": "en:EFL Championship",
+    "url": "https://en.wikipedia.org/wiki/File:EFL_Championship_Logo.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-EN2__2.png",
+    "imagem": "EFL Championship Wordmark.svg",
+    "pagina": "commons:EFL Championship Wordmark.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:EFL_Championship_Wordmark.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-EN3",
+  "nome": "Campeonato Inglês – 3ª divisão",
+  "imagens": [
+   {
+    "arquivo": "L-EN3__1.png",
+    "imagem": "EFL League One Logo.svg",
+    "pagina": "en:EFL League One",
+    "url": "https://en.wikipedia.org/wiki/File:EFL_League_One_Logo.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-EN3__2.png",
+    "imagem": "EFL League One Wordmark.svg",
+    "pagina": "commons:EFL League One Wordmark.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:EFL_League_One_Wordmark.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-ES",
+  "nome": "Campeonato Espanhol",
+  "imagens": [
+   {
+    "arquivo": "L-ES__1.png",
+    "imagem": "LaLiga EA Sports 2023 Vertical Logo.svg",
+    "pagina": "en:La Liga",
+    "url": "https://commons.wikimedia.org/wiki/File:LaLiga_EA_Sports_2023_Vertical_Logo.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-ES2",
+  "nome": "Campeonato Espanhol – 2ª divisão",
+  "imagens": [
+   {
+    "arquivo": "L-ES2__1.png",
+    "imagem": "LaLiga Hypermotion 2023 Vertical Logo.svg",
+    "pagina": "en:Segunda División",
+    "url": "https://commons.wikimedia.org/wiki/File:LaLiga_Hypermotion_2023_Vertical_Logo.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-ES2__2.png",
+    "imagem": "LaLiga Hypermotion 2023 Horizontal Logo.svg",
+    "pagina": "commons:LaLiga Hypermotion 2023 Horizontal Logo.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:LaLiga_Hypermotion_2023_Horizontal_Logo.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-ES3",
+  "nome": "Campeonato Espanhol – 3ª divisão",
+  "imagens": [
+   {
+    "arquivo": "L-ES3__1.png",
+    "imagem": "Primera Federación.svg",
+    "pagina": "en:Primera Federación",
+    "url": "https://commons.wikimedia.org/wiki/File:Primera_Federaci%C3%B3n.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-ES3__2.jpg",
+    "imagem": "Pontevedra CF - Racing de Ferrol 2026.jpg",
+    "pagina": "en:2025–26 Primera Federación",
+    "url": "https://commons.wikimedia.org/wiki/File:Pontevedra_CF_-_Racing_de_Ferrol_2026.jpg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-FI",
+  "nome": "Campeonato Finlandês",
+  "imagens": [
+   {
+    "arquivo": "L-FI__1.png",
+    "imagem": "Veikkausliiga logo 2025.png",
+    "pagina": "en:Veikkausliiga",
+    "url": "https://en.wikipedia.org/wiki/File:Veikkausliiga_logo_2025.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-FI__2.png",
+    "imagem": "Flag of Finland.svg",
+    "pagina": "es:Veikkausliiga",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Finland.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-FO",
+  "nome": "Campeonato Faroense",
+  "imagens": [
+   {
+    "arquivo": "L-FO__1.png",
+    "imagem": "Flag of Faroe Islands.svg",
+    "pagina": "pt:Campeonato Faroês de Futebol",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Faroe_Islands.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-FO__2.png",
+    "imagem": "Flag of the Faroe Islands.svg",
+    "pagina": "es:Primera División de las Islas Feroe",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Faroe_Islands.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-FO__3.png",
+    "imagem": "MeistaraDeildin logo.svg",
+    "pagina": "commons:MeistaraDeildin logo.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:MeistaraDeildin_logo.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-FR",
+  "nome": "Campeonato Francês",
+  "imagens": [
+   {
+    "arquivo": "L-FR__1.png",
+    "imagem": "Logo Ligue 1 McDonald's 2024.svg",
+    "pagina": "en:Ligue 1",
+    "url": "https://commons.wikimedia.org/wiki/File:Logo_Ligue_1_McDonald%27s_2024.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-FR2",
+  "nome": "Campeonato Francês – 2ª divisão",
+  "imagens": [
+   {
+    "arquivo": "L-FR2__1.png",
+    "imagem": "Logo Ligue 2 BKT 2024.svg",
+    "pagina": "en:Ligue 2",
+    "url": "https://commons.wikimedia.org/wiki/File:Logo_Ligue_2_BKT_2024.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-FR3",
+  "nome": "Campeonato Francês – 3ª divisão",
+  "imagens": [
+   {
+    "arquivo": "L-FR3__1.png",
+    "imagem": "Logo de la Ligue 3.svg",
+    "pagina": "en:Ligue 3",
+    "url": "https://commons.wikimedia.org/wiki/File:Logo_de_la_Ligue_3.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-FR3__2.png",
+    "imagem": "Championnat National.png",
+    "pagina": "en:2025–26 Championnat National",
+    "url": "https://commons.wikimedia.org/wiki/File:Championnat_National.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-GE",
+  "nome": "Campeonato Georgiano",
+  "imagens": [
+   {
+    "arquivo": "L-GE__1.png",
+    "imagem": "Erovnuli Liga Logo.svg",
+    "pagina": "en:Erovnuli Liga",
+    "url": "https://en.wikipedia.org/wiki/File:Erovnuli_Liga_Logo.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-GE__2.png",
+    "imagem": "Flag of Georgia.svg",
+    "pagina": "es:Erovnuli Liga",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Georgia.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-GE__3.png",
+    "imagem": "ErLigaLogo.png",
+    "pagina": "commons:ErLigaLogo.png",
+    "url": "https://commons.wikimedia.org/wiki/File:ErLigaLogo.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-GH",
+  "nome": "Campeonato Ganês",
+  "imagens": [
+   {
+    "arquivo": "L-GH__1.png",
+    "imagem": "Ghana Premier League 2022.png",
+    "pagina": "en:Ghana Premier League",
+    "url": "https://en.wikipedia.org/wiki/File:Ghana_Premier_League_2022.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-GH__2.png",
+    "imagem": "Flag of Ghana.svg",
+    "pagina": "pt:Campeonato Ganês de Futebol",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Ghana.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-GI",
+  "nome": "Campeonato Gibraltarino",
+  "imagens": [
+   {
+    "arquivo": "L-GI__1.jpg",
+    "imagem": "Europa Point, Gibraltar - panoramio.jpg",
+    "pagina": "en:2025–26 Gibraltar Football League",
+    "url": "https://commons.wikimedia.org/wiki/File:Europa_Point,_Gibraltar_-_panoramio.jpg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-GI__2.jpg",
+    "imagem": "Victoria Stadium (Gibraltar).jpg",
+    "pagina": "en:Gibraltar Football League",
+    "url": "https://commons.wikimedia.org/wiki/File:Victoria_Stadium_(Gibraltar).jpg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-GI__3.png",
+    "imagem": "GibraltarFA2020.png",
+    "pagina": "pt:Campeonato Gibraltino de Futebol",
+    "url": "https://pt.wikipedia.org/wiki/Ficheiro:GibraltarFA2020.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-GR",
+  "nome": "Campeonato Grego",
+  "imagens": [
+   {
+    "arquivo": "L-GR__1.png",
+    "imagem": "Super League Greece logo.svg",
+    "pagina": "en:Super League Greece",
+    "url": "https://en.wikipedia.org/wiki/File:Super_League_Greece_logo.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-GR2",
+  "nome": "Campeonato Grego – 2ª divisão",
+  "imagens": []
+ },
+ {
+  "chave": "L-GT",
+  "nome": "Campeonato Guatemalteco",
+  "imagens": [
+   {
+    "arquivo": "L-GT__1.png",
+    "imagem": "Liga bantrab gt.png",
+    "pagina": "en:Liga Bantrab",
+    "url": "https://commons.wikimedia.org/wiki/File:Liga_bantrab_gt.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-GT2",
+  "nome": "Campeonato Guatemalteco – 2ª divisão",
+  "imagens": []
+ },
+ {
+  "chave": "L-GY",
+  "nome": "Campeonato Guianense",
+  "imagens": []
+ },
+ {
+  "chave": "L-HN",
+  "nome": "Campeonato Hondurenho",
+  "imagens": [
+   {
+    "arquivo": "L-HN__1.jpg",
+    "imagem": "LIGA SALVAVIDA logo.jpg",
+    "pagina": "pt:Campeonato Hondurenho de Futebol",
+    "url": "https://commons.wikimedia.org/wiki/File:LIGA_SALVAVIDA_logo.jpg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-HN2",
+  "nome": "Campeonato Hondurenho – 2ª divisão",
+  "imagens": []
+ },
+ {
+  "chave": "L-HR",
+  "nome": "Campeonato Croata",
+  "imagens": [
+   {
+    "arquivo": "L-HR__1.png",
+    "imagem": "SuperSport HNL.png",
+    "pagina": "en:Croatian Football League",
+    "url": "https://en.wikipedia.org/wiki/File:SuperSport_HNL.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-HR2",
+  "nome": "Campeonato Croata – 2ª divisão",
+  "imagens": [
+   {
+    "arquivo": "L-HR2__1.png",
+    "imagem": "Flag map of Croatia.svg",
+    "pagina": "es:Segunda Liga de Croacia",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag_map_of_Croatia.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-HT",
+  "nome": "Campeonato Haitiano",
+  "imagens": []
+ },
+ {
+  "chave": "L-HU",
+  "nome": "Campeonato Húngaro",
+  "imagens": [
+   {
+    "arquivo": "L-HU__1.jpg",
+    "imagem": "ETO FC Győr Nemzeti Bajnokság I champions 2026.jpg",
+    "pagina": "en:2025–26 Nemzeti Bajnokság I",
+    "url": "https://commons.wikimedia.org/wiki/File:ETO_FC_Gy%C5%91r_Nemzeti_Bajnoks%C3%A1g_I_champions_2026.jpg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-HU__2.png",
+    "imagem": "OTP Bank Liga logo.png",
+    "pagina": "en:Nemzeti Bajnokság I",
+    "url": "https://commons.wikimedia.org/wiki/File:OTP_Bank_Liga_logo.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-HU__3.png",
+    "imagem": "Fizz Liga NBI.png",
+    "pagina": "commons:Fizz Liga NBI.png",
+    "url": "https://commons.wikimedia.org/wiki/File:Fizz_Liga_NBI.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-ID",
+  "nome": "Campeonato Indonésio",
+  "imagens": [
+   {
+    "arquivo": "L-ID__1.png",
+    "imagem": "BRI Super League Indonesia (Alt, text only).svg",
+    "pagina": "en:2025–26 Super League (Indonesia)",
+    "url": "https://commons.wikimedia.org/wiki/File:BRI_Super_League_Indonesia_(Alt,_text_only).svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-ID__2.png",
+    "imagem": "BRI Super League 2026.svg",
+    "pagina": "en:Super League (Indonesia)",
+    "url": "https://en.wikipedia.org/wiki/File:BRI_Super_League_2026.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-ID__3.png",
+    "imagem": "Flag of Indonesia.svg",
+    "pagina": "es:Liga 1 de Indonesia",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Indonesia.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-IE",
+  "nome": "Campeonato Irlandês",
+  "imagens": [
+   {
+    "arquivo": "L-IE__1.png",
+    "imagem": "League of Ireland Men's Premier Division logo.png",
+    "pagina": "en:League of Ireland Premier Division",
+    "url": "https://en.wikipedia.org/wiki/File:League_of_Ireland_Men%27s_Premier_Division_logo.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-IE__2.png",
+    "imagem": "Flag of Ireland.svg",
+    "pagina": "es:Premier Division de la Liga de Irlanda",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Ireland.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-IL",
+  "nome": "Campeonato Israelense",
+  "imagens": [
+   {
+    "arquivo": "L-IL__1.png",
+    "imagem": "winnerleague.png",
+    "pagina": "en:Israeli Premier League",
+    "url": "https://en.wikipedia.org/wiki/File:Winnerleague.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-IL__2.png",
+    "imagem": "Ligat One Zero.png",
+    "pagina": "pt:Campeonato Israelense de Futebol",
+    "url": "https://pt.wikipedia.org/wiki/Ficheiro:Ligat_One_Zero.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-IN",
+  "nome": "Campeonato Indiano",
+  "imagens": [
+   {
+    "arquivo": "L-IN__1.png",
+    "imagem": "MG Indian Super League official.svg",
+    "pagina": "en:Indian Super League",
+    "url": "https://en.wikipedia.org/wiki/File:MG_Indian_Super_League_official.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-IQ",
+  "nome": "Campeonato Iraquiano",
+  "imagens": []
+ },
+ {
+  "chave": "L-IR",
+  "nome": "Campeonato Iraniano",
+  "imagens": [
+   {
+    "arquivo": "L-IR__1.png",
+    "imagem": "Persian Gulf Pro League Logo.svg",
+    "pagina": "en:Persian Gulf Pro League",
+    "url": "https://en.wikipedia.org/wiki/File:Persian_Gulf_Pro_League_Logo.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-IR__2.png",
+    "imagem": "Flag of Iran.svg",
+    "pagina": "es:Iran Pro League",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Iran.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-IS",
+  "nome": "Campeonato Islandês",
+  "imagens": [
+   {
+    "arquivo": "L-IS__1.png",
+    "imagem": "BestaLeague.png",
+    "pagina": "en:Besta deild karla",
+    "url": "https://commons.wikimedia.org/wiki/File:BestaLeague.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-IT",
+  "nome": "Campeonato Italiano",
+  "imagens": [
+   {
+    "arquivo": "L-IT__1.png",
+    "imagem": "Serie A ENILIVE logo.svg",
+    "pagina": "en:Serie A",
+    "url": "https://en.wikipedia.org/wiki/File:Serie_A_ENILIVE_logo.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-IT__2.png",
+    "imagem": "Serie A.svg",
+    "pagina": "commons:Serie A.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:Serie_A.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-IT2",
+  "nome": "Campeonato Italiano – 2ª divisão",
+  "imagens": [
+   {
+    "arquivo": "L-IT2__1.png",
+    "imagem": "Serie BKT logo.svg",
+    "pagina": "en:Serie B",
+    "url": "https://en.wikipedia.org/wiki/File:Serie_BKT_logo.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-IT3",
+  "nome": "Campeonato Italiano – 3ª divisão",
+  "imagens": [
+   {
+    "arquivo": "L-IT3__1.png",
+    "imagem": "Serie C sky wifi 2025-2026.png",
+    "pagina": "en:Serie C",
+    "url": "https://commons.wikimedia.org/wiki/File:Serie_C_sky_wifi_2025-2026.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-IT3__2.png",
+    "imagem": "Serie C NOW.png",
+    "pagina": "commons:Serie C NOW.png",
+    "url": "https://commons.wikimedia.org/wiki/File:Serie_C_NOW.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-JM",
+  "nome": "Campeonato Jamaicano",
+  "imagens": []
+ },
+ {
+  "chave": "L-JO",
+  "nome": "Campeonato Jordaniano",
+  "imagens": [
+   {
+    "arquivo": "L-JO__1.png",
+    "imagem": "Logo of the Jordanian Pro League.png",
+    "pagina": "en:Jordanian Pro League",
+    "url": "https://en.wikipedia.org/wiki/File:Logo_of_the_Jordanian_Pro_League.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-JO__2.png",
+    "imagem": "Flag of Jordan.svg",
+    "pagina": "es:Liga Premier de Jordania",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Jordan.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-JP",
+  "nome": "Campeonato Japonês",
+  "imagens": [
+   {
+    "arquivo": "L-JP__1.png",
+    "imagem": "J1 league logo 2026.svg",
+    "pagina": "en:J1 League",
+    "url": "https://commons.wikimedia.org/wiki/File:J1_league_logo_2026.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-JP__2.png",
+    "imagem": "J1-100-year-vision.svg",
+    "pagina": "en:J1 100 Year Vision League",
+    "url": "https://commons.wikimedia.org/wiki/File:J1-100-year-vision.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-KE",
+  "nome": "Campeonato Queniano",
+  "imagens": [
+   {
+    "arquivo": "L-KE__1.png",
+    "imagem": "Kenyan Premier League logo.png",
+    "pagina": "en:Kenyan Premier League",
+    "url": "https://en.wikipedia.org/wiki/File:Kenyan_Premier_League_logo.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-KE__2.png",
+    "imagem": "Flag of Kenya.svg",
+    "pagina": "pt:Campeonato Queniano de Futebol",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Kenya.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-KR",
+  "nome": "Campeonato Sul-Coreano",
+  "imagens": [
+   {
+    "arquivo": "L-KR__1.png",
+    "imagem": "K League 1.svg",
+    "pagina": "en:K League 1",
+    "url": "https://en.wikipedia.org/wiki/File:K_League_1.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-KW",
+  "nome": "Campeonato Kuwaitiano",
+  "imagens": [
+   {
+    "arquivo": "L-KW__1.png",
+    "imagem": "Flag of Kuwait.svg",
+    "pagina": "es:Liga Premier de Kuwait",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Kuwait.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-KZ",
+  "nome": "Campeonato Cazaque",
+  "imagens": [
+   {
+    "arquivo": "L-KZ__1.png",
+    "imagem": "Kazakhstanpremierleague.svg",
+    "pagina": "en:Kazakhstan Premier League",
+    "url": "https://en.wikipedia.org/wiki/File:Kazakhstanpremierleague.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-KZ__2.png",
+    "imagem": "Flag of Kazakhstan.svg",
+    "pagina": "pt:Campeonato Cazaque de Futebol",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Kazakhstan.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-KZ__3.png",
+    "imagem": "Flag map of Kazakhstan.svg",
+    "pagina": "es:Liga Premier de Kazajistán",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag_map_of_Kazakhstan.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-LT",
+  "nome": "Campeonato Lituano",
+  "imagens": [
+   {
+    "arquivo": "L-LT__1.png",
+    "imagem": "Toplyga logo.svg",
+    "pagina": "en:Toplyga",
+    "url": "https://en.wikipedia.org/wiki/File:Toplyga_logo.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-LT__2.png",
+    "imagem": "Flag-map of Lithuania.svg",
+    "pagina": "es:TOPLYGA",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag-map_of_Lithuania.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-LU",
+  "nome": "Campeonato Luxemburguês",
+  "imagens": [
+   {
+    "arquivo": "L-LU__1.jpg",
+    "imagem": "BGL Ligue logo.jpg",
+    "pagina": "en:Luxembourg National Division",
+    "url": "https://en.wikipedia.org/wiki/File:BGL_Ligue_logo.jpg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-LU__2.png",
+    "imagem": "Flag of Luxembourg.svg",
+    "pagina": "pt:Campeonato Luxemburguês de Futebol",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Luxembourg.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-LV",
+  "nome": "Campeonato Letão",
+  "imagens": [
+   {
+    "arquivo": "L-LV__1.png",
+    "imagem": "Tonybet Virslīga logo.svg",
+    "pagina": "en:Latvian Higher League",
+    "url": "https://commons.wikimedia.org/wiki/File:Tonybet_Virsl%C4%ABga_logo.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-LV__2.png",
+    "imagem": "Logo virsliga.svg",
+    "pagina": "pt:Virslīga",
+    "url": "https://commons.wikimedia.org/wiki/File:Logo_virsliga.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-MA",
+  "nome": "Campeonato Marroquino",
+  "imagens": [
+   {
+    "arquivo": "L-MA__1.png",
+    "imagem": "BotolaPro-logo.png",
+    "pagina": "en:Botola Pro",
+    "url": "https://en.wikipedia.org/wiki/File:BotolaPro-logo.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-MD",
+  "nome": "Campeonato Moldávio",
+  "imagens": [
+   {
+    "arquivo": "L-MD__1.jpg",
+    "imagem": "St. Olimpia din Bălți CN.JPG",
+    "pagina": "en:2025–26 Moldovan Liga",
+    "url": "https://commons.wikimedia.org/wiki/File:St._Olimpia_din_B%C4%83l%C8%9Bi_CN.JPG",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-MD__2.png",
+    "imagem": "Moldovan Liga logo.png",
+    "pagina": "en:Moldovan Liga",
+    "url": "https://en.wikipedia.org/wiki/File:Moldovan_Liga_logo.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-MD__3.png",
+    "imagem": "Flag of Moldova.svg",
+    "pagina": "pt:Campeonato Moldavo de Futebol",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Moldova.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-ME",
+  "nome": "Campeonato Montenegrino",
+  "imagens": [
+   {
+    "arquivo": "L-ME__1.png",
+    "imagem": "Meridianbet Prva CFL.png",
+    "pagina": "en:Montenegrin First League",
+    "url": "https://en.wikipedia.org/wiki/File:Meridianbet_Prva_CFL.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-ME__2.png",
+    "imagem": "flag of Montenegro.svg",
+    "pagina": "es:Primera División de Montenegro",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Montenegro.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-MK",
+  "nome": "Campeonato Macedônio",
+  "imagens": [
+   {
+    "arquivo": "L-MK__1.png",
+    "imagem": "Macedonian First Football League.png",
+    "pagina": "en:Macedonian First Football League",
+    "url": "https://en.wikipedia.org/wiki/File:Macedonian_First_Football_League.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-MK__2.jpg",
+    "imagem": "Macedonian First Football League logo.jpg",
+    "pagina": "pt:Macedonian Prva Liga",
+    "url": "https://pt.wikipedia.org/wiki/Ficheiro:Macedonian_First_Football_League_logo.jpg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-MK__3.png",
+    "imagem": "FMFL trophy.png",
+    "pagina": "es:Primera División de Macedonia del Norte",
+    "url": "https://commons.wikimedia.org/wiki/File:FMFL_trophy.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-MT",
+  "nome": "Campeonato Maltês",
+  "imagens": [
+   {
+    "arquivo": "L-MT__1.png",
+    "imagem": "Flag of Malta.svg",
+    "pagina": "es:Premier League de Malta",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Malta.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-MX",
+  "nome": "Campeonato Mexicano",
+  "imagens": [
+   {
+    "arquivo": "L-MX__1.png",
+    "imagem": "Liga MX logo.svg",
+    "pagina": "en:Liga MX",
+    "url": "https://commons.wikimedia.org/wiki/File:Liga_MX_logo.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-MX__2.jpg",
+    "imagem": "Estadio Olímpico Universitario - aerial view.jpg",
+    "pagina": "es:Torneo Clausura 2026 (México)",
+    "url": "https://commons.wikimedia.org/wiki/File:Estadio_Ol%C3%ADmpico_Universitario_-_aerial_view.jpg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-MX__3.png",
+    "imagem": "MX logo.png",
+    "pagina": "commons:MX logo.png",
+    "url": "https://commons.wikimedia.org/wiki/File:MX_logo.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-MX2",
+  "nome": "Campeonato Mexicano – 2ª divisão",
+  "imagens": [
+   {
+    "arquivo": "L-MX2__1.png",
+    "imagem": "Liga de expansión MX.logopng.png",
+    "pagina": "en:Liga de Expansión MX",
+    "url": "https://commons.wikimedia.org/wiki/File:Liga_de_expansi%C3%B3n_MX.logopng.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-MX3",
+  "nome": "Campeonato Mexicano – 3ª divisão",
+  "imagens": []
+ },
+ {
+  "chave": "L-MY",
+  "nome": "Campeonato Malaio",
+  "imagens": [
+   {
+    "arquivo": "L-MY__1.png",
+    "imagem": "UnifiLigaSuper2026-27.png",
+    "pagina": "en:Malaysia Super League",
+    "url": "https://commons.wikimedia.org/wiki/File:UnifiLigaSuper2026-27.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-MY__2.png",
+    "imagem": "Flag of Malaysia.svg",
+    "pagina": "es:Superliga de Malasia",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Malaysia.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-NG",
+  "nome": "Campeonato Nigeriano",
+  "imagens": [
+   {
+    "arquivo": "L-NG__1.png",
+    "imagem": "Nigeria Premier Football League logo.png",
+    "pagina": "en:Nigeria Premier Football League",
+    "url": "https://en.wikipedia.org/wiki/File:Nigeria_Premier_Football_League_logo.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-NG__2.png",
+    "imagem": "NPFL Nigeria logo.png",
+    "pagina": "pt:Liga Profissional de Futebol da Nigéria",
+    "url": "https://pt.wikipedia.org/wiki/Ficheiro:NPFL_Nigeria_logo.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-NG__3.png",
+    "imagem": "Flag map of Nigeria.svg",
+    "pagina": "es:Primera Liga de Fútbol de Nigeria",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag_map_of_Nigeria.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-NI",
+  "nome": "Campeonato Nicaraguense",
+  "imagens": [
+   {
+    "arquivo": "L-NI__1.png",
+    "imagem": "Estadio Nacional de Fútbol de Nicaragua.png",
+    "pagina": "es:Torneo Clausura 2026 (Nicaragua)",
+    "url": "https://commons.wikimedia.org/wiki/File:Estadio_Nacional_de_F%C3%BAtbol_de_Nicaragua.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-NI__2.png",
+    "imagem": "Liga Primera de Nicaragua.png",
+    "pagina": "en:Liga Primera",
+    "url": "https://en.wikipedia.org/wiki/File:Liga_Primera_de_Nicaragua.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-NI__3.png",
+    "imagem": "Liga Primera.png",
+    "pagina": "es:Liga Primera de Nicaragua",
+    "url": "https://commons.wikimedia.org/wiki/File:Liga_Primera.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-NL",
+  "nome": "Campeonato Holandês",
+  "imagens": [
+   {
+    "arquivo": "L-NL__1.png",
+    "imagem": "VriendenLoterij Eredivisie Logo.png",
+    "pagina": "en:Eredivisie",
+    "url": "https://commons.wikimedia.org/wiki/File:VriendenLoterij_Eredivisie_Logo.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-NL__2.png",
+    "imagem": "Eredivisie nieuw logo 2017-.svg",
+    "pagina": "commons:Eredivisie nieuw logo 2017-.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:Eredivisie_nieuw_logo_2017-.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-NL2",
+  "nome": "Campeonato Holandês – 2ª divisão",
+  "imagens": [
+   {
+    "arquivo": "L-NL2__1.png",
+    "imagem": "Keuken Kampioen Divisie.png",
+    "pagina": "en:Eerste Divisie",
+    "url": "https://en.wikipedia.org/wiki/File:Keuken_Kampioen_Divisie.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-NL2__2.png",
+    "imagem": "Eerste Divisie.png",
+    "pagina": "commons:Eerste Divisie.png",
+    "url": "https://commons.wikimedia.org/wiki/File:Eerste_Divisie.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-NL3",
+  "nome": "Campeonato Holandês – 3ª divisão",
+  "imagens": [
+   {
+    "arquivo": "L-NL3__1.jpg",
+    "imagem": "Tweede Divisie logo.jpg",
+    "pagina": "en:Tweede Divisie",
+    "url": "https://en.wikipedia.org/wiki/File:Tweede_Divisie_logo.jpg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-NO",
+  "nome": "Campeonato Norueguês",
+  "imagens": [
+   {
+    "arquivo": "L-NO__1.png",
+    "imagem": "Eliteserien logo.svg",
+    "pagina": "en:Eliteserien",
+    "url": "https://en.wikipedia.org/wiki/File:Eliteserien_logo.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-NO2",
+  "nome": "Campeonato Norueguês – 2ª divisão",
+  "imagens": [
+   {
+    "arquivo": "L-NO2__1.png",
+    "imagem": "OBOS-ligaen logo.svg",
+    "pagina": "en:Norwegian First Division",
+    "url": "https://en.wikipedia.org/wiki/File:OBOS-ligaen_logo.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-NZ",
+  "nome": "Campeonato Neozelandês",
+  "imagens": [
+   {
+    "arquivo": "L-NZ__1.png",
+    "imagem": "New Zealand National League.png",
+    "pagina": "en:New Zealand National League",
+    "url": "https://en.wikipedia.org/wiki/File:New_Zealand_National_League.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-NZ__2.png",
+    "imagem": "Flag-map of New Zealand.svg",
+    "pagina": "es:New Zealand National League",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag-map_of_New_Zealand.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-PA",
+  "nome": "Campeonato Panamenho",
+  "imagens": [
+   {
+    "arquivo": "L-PA__1.jpg",
+    "imagem": "Estadio virgilio tejeira.jpg",
+    "pagina": "es:Torneo Apertura 2026 (Panamá)",
+    "url": "https://commons.wikimedia.org/wiki/File:Estadio_virgilio_tejeira.jpg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-PA2",
+  "nome": "Campeonato Panamenho – 2ª divisão",
+  "imagens": []
+ },
+ {
+  "chave": "L-PE",
+  "nome": "Campeonato Peruano",
+  "imagens": [
+   {
+    "arquivo": "L-PE__1.png",
+    "imagem": "Liga 1 (Peru) logo.svg",
+    "pagina": "en:Liga 1 (Peru)",
+    "url": "https://commons.wikimedia.org/wiki/File:Liga_1_(Peru)_logo.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-PE2",
+  "nome": "Campeonato Peruano – 2ª divisão",
+  "imagens": []
+ },
+ {
+  "chave": "L-PE3",
+  "nome": "Campeonato Peruano – 3ª divisão",
+  "imagens": [
+   {
+    "arquivo": "L-PE3__1.png",
+    "imagem": "Liga3 (Peru) logo.png",
+    "pagina": "pt:Liga 3 (Campeonato Peruano de Futebol)",
+    "url": "https://commons.wikimedia.org/wiki/File:Liga3_(Peru)_logo.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-PL",
+  "nome": "Campeonato Polonês",
+  "imagens": [
+   {
+    "arquivo": "L-PL__1.png",
+    "imagem": "PKO ESA tąo tonalne rgb.svg",
+    "pagina": "en:Ekstraklasa",
+    "url": "https://en.wikipedia.org/wiki/File:PKO_ESA_t%C4%85o_tonalne_rgb.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-PL__2.png",
+    "imagem": "Logo ekstraklasa.png",
+    "pagina": "commons:Logo ekstraklasa.png",
+    "url": "https://commons.wikimedia.org/wiki/File:Logo_ekstraklasa.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-PL2",
+  "nome": "Campeonato Polonês – 2ª divisão",
+  "imagens": [
+   {
+    "arquivo": "L-PL2__1.png",
+    "imagem": "I liga logo.png",
+    "pagina": "en:I liga",
+    "url": "https://en.wikipedia.org/wiki/File:I_liga_logo.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-PT",
+  "nome": "Campeonato Português",
+  "imagens": [
+   {
+    "arquivo": "L-PT__1.png",
+    "imagem": "Liga Portugal Betclic logo.svg",
+    "pagina": "en:Primeira Liga",
+    "url": "https://commons.wikimedia.org/wiki/File:Liga_Portugal_Betclic_logo.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-PT__2.png",
+    "imagem": "Liga NOS logo.png",
+    "pagina": "commons:Liga NOS logo.png",
+    "url": "https://commons.wikimedia.org/wiki/File:Liga_NOS_logo.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-PT2",
+  "nome": "Campeonato Português – 2ª divisão",
+  "imagens": [
+   {
+    "arquivo": "L-PT2__1.png",
+    "imagem": "Liga Portugal Meu Super logo.svg",
+    "pagina": "en:Liga Portugal 2",
+    "url": "https://commons.wikimedia.org/wiki/File:Liga_Portugal_Meu_Super_logo.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-PT3",
+  "nome": "Campeonato Português – 3ª divisão",
+  "imagens": [
+   {
+    "arquivo": "L-PT3__1.png",
+    "imagem": "Símbolo da Liga 3.png",
+    "pagina": "en:Liga 3 (Portugal)",
+    "url": "https://commons.wikimedia.org/wiki/File:S%C3%ADmbolo_da_Liga_3.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-PY",
+  "nome": "Campeonato Paraguaio",
+  "imagens": [
+   {
+    "arquivo": "L-PY__1.png",
+    "imagem": "Logo-division-de-honor.png",
+    "pagina": "en:APF División de Honor",
+    "url": "https://commons.wikimedia.org/wiki/File:Logo-division-de-honor.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-PY2",
+  "nome": "Campeonato Paraguaio – 2ª divisão",
+  "imagens": []
+ },
+ {
+  "chave": "L-QA",
+  "nome": "Campeonato Catariano",
+  "imagens": [
+   {
+    "arquivo": "L-QA__1.png",
+    "imagem": "Doha bank stars league.png",
+    "pagina": "en:Qatar Stars League",
+    "url": "https://commons.wikimedia.org/wiki/File:Doha_bank_stars_league.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-QA__2.png",
+    "imagem": "Flag of Qatar.svg",
+    "pagina": "es:Liga de fútbol de Catar",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Qatar.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-RO",
+  "nome": "Campeonato Romeno",
+  "imagens": [
+   {
+    "arquivo": "L-RO__1.png",
+    "imagem": "Liga I (Romania) logo.svg",
+    "pagina": "en:Liga I",
+    "url": "https://en.wikipedia.org/wiki/File:Liga_I_(Romania)_logo.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-RO2",
+  "nome": "Campeonato Romeno – 2ª divisão",
+  "imagens": [
+   {
+    "arquivo": "L-RO2__1.png",
+    "imagem": "Liga 2 Casa Pariurilor 2019.png",
+    "pagina": "en:Liga II",
+    "url": "https://en.wikipedia.org/wiki/File:Liga_2_Casa_Pariurilor_2019.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-RS",
+  "nome": "Campeonato Sérvio",
+  "imagens": [
+   {
+    "arquivo": "L-RS__1.png",
+    "imagem": "Serbian SuperLiga logo.svg",
+    "pagina": "en:Serbian SuperLiga",
+    "url": "https://en.wikipedia.org/wiki/File:Serbian_SuperLiga_logo.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-RS2",
+  "nome": "Campeonato Sérvio – 2ª divisão",
+  "imagens": []
+ },
+ {
+  "chave": "L-RU",
+  "nome": "Campeonato Russo",
+  "imagens": [
+   {
+    "arquivo": "L-RU__1.png",
+    "imagem": "Russian Premier League.svg",
+    "pagina": "en:Russian Premier League",
+    "url": "https://en.wikipedia.org/wiki/File:Russian_Premier_League.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-RU2",
+  "nome": "Campeonato Russo – 2ª divisão",
+  "imagens": [
+   {
+    "arquivo": "L-RU2__1.png",
+    "imagem": "Russian First League.svg",
+    "pagina": "en:Russian First League",
+    "url": "https://commons.wikimedia.org/wiki/File:Russian_First_League.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-RU2__2.png",
+    "imagem": "1st League Logo 2022.png",
+    "pagina": "commons:1st League Logo 2022.png",
+    "url": "https://commons.wikimedia.org/wiki/File:1st_League_Logo_2022.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-SA",
+  "nome": "Campeonato Saudita",
+  "imagens": [
+   {
+    "arquivo": "L-SA__1.png",
+    "imagem": "Roshn Saudi League Logo.svg",
+    "pagina": "en:Saudi Pro League",
+    "url": "https://en.wikipedia.org/wiki/File:Roshn_Saudi_League_Logo.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-SA__2.png",
+    "imagem": "Saudi Pro League Logo.svg",
+    "pagina": "commons:Saudi Pro League Logo.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:Saudi_Pro_League_Logo.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-SE",
+  "nome": "Campeonato Sueco",
+  "imagens": [
+   {
+    "arquivo": "L-SE__1.png",
+    "imagem": "Allsvenskan logo.svg",
+    "pagina": "en:Allsvenskan",
+    "url": "https://en.wikipedia.org/wiki/File:Allsvenskan_logo.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-SE2",
+  "nome": "Campeonato Sueco – 2ª divisão",
+  "imagens": [
+   {
+    "arquivo": "L-SE2__1.webp",
+    "imagem": "Superettan logo (2024).webp",
+    "pagina": "en:Superettan",
+    "url": "https://commons.wikimedia.org/wiki/File:Superettan_logo_(2024).webp",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-SE2__2.png",
+    "imagem": "Flag of Sweden.svg",
+    "pagina": "es:Superettan",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Sweden.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-SI",
+  "nome": "Campeonato Esloveno",
+  "imagens": [
+   {
+    "arquivo": "L-SI__1.png",
+    "imagem": "Slovenian PrvaLiga logo.png",
+    "pagina": "en:Slovenian PrvaLiga",
+    "url": "https://en.wikipedia.org/wiki/File:Slovenian_PrvaLiga_logo.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-SK",
+  "nome": "Campeonato Eslovaco",
+  "imagens": [
+   {
+    "arquivo": "L-SK__1.jpg",
+    "imagem": "Niké Liga logo.jpg",
+    "pagina": "en:Slovak First Football League",
+    "url": "https://commons.wikimedia.org/wiki/File:Nik%C3%A9_Liga_logo.jpg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-SK__2.png",
+    "imagem": "flag-map of Slovakia.svg",
+    "pagina": "es:Superliga de Eslovaquia",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag-map_of_Slovakia.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-SM",
+  "nome": "Campeonato Samarinês",
+  "imagens": [
+   {
+    "arquivo": "L-SM__1.jpg",
+    "imagem": "Campionato-BKN.jpg",
+    "pagina": "en:Campionato Sammarinese",
+    "url": "https://commons.wikimedia.org/wiki/File:Campionato-BKN.jpg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-SM__2.png",
+    "imagem": "Federazione Sammarinese Giuoco Calcio.svg",
+    "pagina": "commons:Federazione Sammarinese Giuoco Calcio.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:Federazione_Sammarinese_Giuoco_Calcio.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-SR",
+  "nome": "Campeonato Surinamês",
+  "imagens": []
+ },
+ {
+  "chave": "L-SV",
+  "nome": "Campeonato Salvadorenho",
+  "imagens": [
+   {
+    "arquivo": "L-SV__1.jpg",
+    "imagem": "Logo Primera División de El Salvador.jpg",
+    "pagina": "en:Primera División de El Salvador",
+    "url": "https://commons.wikimedia.org/wiki/File:Logo_Primera_Divisi%C3%B3n_de_El_Salvador.jpg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-SV2",
+  "nome": "Campeonato Salvadorenho – 2ª divisão",
+  "imagens": [
+   {
+    "arquivo": "L-SV2__1.png",
+    "imagem": "Flag map of El Salvador.png",
+    "pagina": "es:Liga de Ascenso de El Salvador",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag_map_of_El_Salvador.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-TH",
+  "nome": "Campeonato Tailandês",
+  "imagens": [
+   {
+    "arquivo": "L-TH__1.png",
+    "imagem": "2024 Thai League 1 logo.png",
+    "pagina": "en:Thai League 1",
+    "url": "https://en.wikipedia.org/wiki/File:2024_Thai_League_1_logo.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-TH__2.jpg",
+    "imagem": "Thai League 1 Trophy 2017.jpg",
+    "pagina": "es:Liga de Tailandia",
+    "url": "https://commons.wikimedia.org/wiki/File:Thai_League_1_Trophy_2017.jpg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-TN",
+  "nome": "Campeonato Tunisiano",
+  "imagens": [
+   {
+    "arquivo": "L-TN__1.png",
+    "imagem": "Ligue 1 Pro.png",
+    "pagina": "en:Tunisian Ligue Professionnelle 1",
+    "url": "https://en.wikipedia.org/wiki/File:Ligue_1_Pro.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-TR",
+  "nome": "Campeonato Turco",
+  "imagens": [
+   {
+    "arquivo": "L-TR__1.png",
+    "imagem": "Turkish Süper Lig logo (2024).svg",
+    "pagina": "en:Süper Lig",
+    "url": "https://en.wikipedia.org/wiki/File:Turkish_S%C3%BCper_Lig_logo_(2024).svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-TR__2.png",
+    "imagem": "Trendyol Süper Lig logo dikey.svg",
+    "pagina": "commons:Trendyol Süper Lig logo dikey.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:Trendyol_S%C3%BCper_Lig_logo_dikey.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-TR2",
+  "nome": "Campeonato Turco – 2ª divisão",
+  "imagens": [
+   {
+    "arquivo": "L-TR2__1.png",
+    "imagem": "TFF 1.Lig logo.png",
+    "pagina": "en:TFF 1. Lig",
+    "url": "https://en.wikipedia.org/wiki/File:TFF_1.Lig_logo.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-TR2__2.png",
+    "imagem": "TFF 1.Lig logotipo.png",
+    "pagina": "pt:TFF 1. Lig",
+    "url": "https://pt.wikipedia.org/wiki/Ficheiro:TFF_1.Lig_logotipo.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-TR2__3.png",
+    "imagem": "Flag-map of Turkey.svg",
+    "pagina": "es:TFF Primera División",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag-map_of_Turkey.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-TT",
+  "nome": "Campeonato Trinitino",
+  "imagens": []
+ },
+ {
+  "chave": "L-TZ",
+  "nome": "Campeonato Tanzaniano",
+  "imagens": [
+   {
+    "arquivo": "L-TZ__1.jpg",
+    "imagem": "TFF Ligi Kuu Premier League Tanzania Logo.jpg",
+    "pagina": "en:Tanzanian Premier League",
+    "url": "https://en.wikipedia.org/wiki/File:TFF_Ligi_Kuu_Premier_League_Tanzania_Logo.jpg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-TZ__2.png",
+    "imagem": "Flag of Tanzania.svg",
+    "pagina": "pt:Campeonato Tanzaniano de Futebol",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Tanzania.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-UA",
+  "nome": "Campeonato Ucraniano",
+  "imagens": [
+   {
+    "arquivo": "L-UA__1.png",
+    "imagem": "Upl logo 2026-2027.png",
+    "pagina": "en:Ukrainian Premier League",
+    "url": "https://commons.wikimedia.org/wiki/File:Upl_logo_2026-2027.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-UA__2.png",
+    "imagem": "Ukrainian Premier League Logo UK.svg",
+    "pagina": "commons:Ukrainian Premier League Logo UK.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:Ukrainian_Premier_League_Logo_UK.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-UA2",
+  "nome": "Campeonato Ucraniano – 2ª divisão",
+  "imagens": [
+   {
+    "arquivo": "L-UA2__1.png",
+    "imagem": "Ukrainian First League logo.png",
+    "pagina": "en:2025–26 Ukrainian First League",
+    "url": "https://commons.wikimedia.org/wiki/File:Ukrainian_First_League_logo.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-UA2__2.png",
+    "imagem": "Flag of Ukraine.svg",
+    "pagina": "pt:Campeonato Ucraniano de Futebol - Segunda Divisão",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Ukraine.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-UA2__3.gif",
+    "imagem": "PFL logo.gif",
+    "pagina": "es:Persha Liha",
+    "url": "https://commons.wikimedia.org/wiki/File:PFL_logo.gif",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-US",
+  "nome": "MLS",
+  "imagens": [
+   {
+    "arquivo": "L-US__1.png",
+    "imagem": "Major League Soccer logo.svg",
+    "pagina": "en:Major League Soccer",
+    "url": "https://en.wikipedia.org/wiki/File:Major_League_Soccer_logo.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-US__2.png",
+    "imagem": "Major League Soccer MLS wordmark 2007.svg",
+    "pagina": "commons:Major League Soccer MLS wordmark 2007.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:Major_League_Soccer_MLS_wordmark_2007.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-US2",
+  "nome": "MLS – 2ª divisão",
+  "imagens": [
+   {
+    "arquivo": "L-US2__1.png",
+    "imagem": "USL Championship abbr light logo.svg",
+    "pagina": "en:USL Championship",
+    "url": "https://commons.wikimedia.org/wiki/File:USL_Championship_abbr_light_logo.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-US2__2.png",
+    "imagem": "USL Championship vert dark logo.svg",
+    "pagina": "commons:USL Championship vert dark logo.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:USL_Championship_vert_dark_logo.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-US2__3.png",
+    "imagem": "United Soccer League 2015 logo.svg",
+    "pagina": "commons:United Soccer League 2015 logo.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:United_Soccer_League_2015_logo.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-US3",
+  "nome": "MLS – 3ª divisão",
+  "imagens": [
+   {
+    "arquivo": "L-US3__1.png",
+    "imagem": "USL League One abbr light logo.svg",
+    "pagina": "en:USL League One",
+    "url": "https://commons.wikimedia.org/wiki/File:USL_League_One_abbr_light_logo.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-US3__2.png",
+    "imagem": "USL League One horz dark logo.svg",
+    "pagina": "commons:USL League One horz dark logo.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:USL_League_One_horz_dark_logo.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-US3__3.png",
+    "imagem": "USL League One vert dark logo.svg",
+    "pagina": "commons:USL League One vert dark logo.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:USL_League_One_vert_dark_logo.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-UY",
+  "nome": "Campeonato Uruguaio",
+  "imagens": [
+   {
+    "arquivo": "L-UY__1.png",
+    "imagem": "Liga AUF Uruguaya - logo azul.png",
+    "pagina": "en:Liga AUF Uruguaya",
+    "url": "https://commons.wikimedia.org/wiki/File:Liga_AUF_Uruguaya_-_logo_azul.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-UY2",
+  "nome": "Campeonato Uruguaio – 2ª divisão",
+  "imagens": [
+   {
+    "arquivo": "L-UY2__1.png",
+    "imagem": "Logo Campeonato Uruguayo Segunda División Profesional.png",
+    "pagina": "es:Campeonato Uruguayo de Segunda División 2026",
+    "url": "https://commons.wikimedia.org/wiki/File:Logo_Campeonato_Uruguayo_Segunda_Divisi%C3%B3n_Profesional.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-UY3",
+  "nome": "Campeonato Uruguaio – 3ª divisão",
+  "imagens": []
+ },
+ {
+  "chave": "L-UZ",
+  "nome": "Campeonato Uzbeque",
+  "imagens": [
+   {
+    "arquivo": "L-UZ__1.png",
+    "imagem": "Uzbekistan super league logo 2024.png",
+    "pagina": "en:2026 Uzbekistan Super League",
+    "url": "https://commons.wikimedia.org/wiki/File:Uzbekistan_super_league_logo_2024.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-VE",
+  "nome": "Campeonato Venezuelano",
+  "imagens": [
+   {
+    "arquivo": "L-VE__1.png",
+    "imagem": "Liga FUTVE 2023.png",
+    "pagina": "en:Liga FUTVE",
+    "url": "https://commons.wikimedia.org/wiki/File:Liga_FUTVE_2023.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-VE__2.png",
+    "imagem": "Logo-futve-2026.png",
+    "pagina": "commons:Logo-futve-2026.png",
+    "url": "https://commons.wikimedia.org/wiki/File:Logo-futve-2026.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-VE2",
+  "nome": "Campeonato Venezuelano – 2ª divisão",
+  "imagens": []
+ },
+ {
+  "chave": "L-VN",
+  "nome": "Campeonato Vietnamita",
+  "imagens": [
+   {
+    "arquivo": "L-VN__1.png",
+    "imagem": "V.League 1 2025-26 logo.svg",
+    "pagina": "en:2025–26 V.League 1",
+    "url": "https://en.wikipedia.org/wiki/File:V.League_1_2025-26_logo.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-VN__2.png",
+    "imagem": "VLEAGUE1 logotype.svg",
+    "pagina": "en:V.League 1",
+    "url": "https://commons.wikimedia.org/wiki/File:VLEAGUE1_logotype.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-VN__3.png",
+    "imagem": "Flag of Vietnam.svg",
+    "pagina": "pt:Campeonato Vietnamita de Futebol",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Vietnam.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-XK",
+  "nome": "Campeonato Kosovar",
+  "imagens": [
+   {
+    "arquivo": "L-XK__1.png",
+    "imagem": "Albi Mall Superliga 2023 24 Logo.svg",
+    "pagina": "en:Football Superleague of Kosovo",
+    "url": "https://en.wikipedia.org/wiki/File:Albi_Mall_Superliga_2023_24_Logo.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-XK__2.png",
+    "imagem": "Flag of Kosovo.svg",
+    "pagina": "es:Superliga de Kosovo",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Kosovo.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-XN",
+  "nome": "Campeonato Norte-Irlandês",
+  "imagens": [
+   {
+    "arquivo": "L-XN__1.png",
+    "imagem": "NIFL Premiership.png",
+    "pagina": "en:NIFL Premiership",
+    "url": "https://en.wikipedia.org/wiki/File:NIFL_Premiership.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-XN__2.png",
+    "imagem": "Flag-map of Northern Ireland.svg",
+    "pagina": "es:NIFL Premiership",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag-map_of_Northern_Ireland.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-XS",
+  "nome": "Campeonato Escocês",
+  "imagens": [
+   {
+    "arquivo": "L-XS__1.png",
+    "imagem": "Scottish Premiership logo.svg",
+    "pagina": "en:Scottish Premiership",
+    "url": "https://en.wikipedia.org/wiki/File:Scottish_Premiership_logo.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-XS2",
+  "nome": "Campeonato Escocês – 2ª divisão",
+  "imagens": [
+   {
+    "arquivo": "L-XS2__1.png",
+    "imagem": "Scottish Championship.svg",
+    "pagina": "en:Scottish Championship",
+    "url": "https://en.wikipedia.org/wiki/File:Scottish_Championship.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-XS2__2.png",
+    "imagem": "Flag map of Scotland.svg",
+    "pagina": "es:Campeonato de Escocia",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag_map_of_Scotland.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-XW",
+  "nome": "Campeonato Galês",
+  "imagens": [
+   {
+    "arquivo": "L-XW__1.png",
+    "imagem": "Welsh football.svg",
+    "pagina": "pt:Campeonato Galês de Futebol",
+    "url": "https://commons.wikimedia.org/wiki/File:Welsh_football.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-XW__2.png",
+    "imagem": "Flag map of Wales.svg",
+    "pagina": "es:Cymru Premier",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag_map_of_Wales.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-ZA",
+  "nome": "Campeonato Sul-Africano",
+  "imagens": [
+   {
+    "arquivo": "L-ZA__1.png",
+    "imagem": "Flag map of South Africa.svg",
+    "pagina": "es:Liga Premier de Sudáfrica",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag_map_of_South_Africa.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "L-ZM",
+  "nome": "Campeonato Zambiano",
+  "imagens": [
+   {
+    "arquivo": "L-ZM__1.png",
+    "imagem": "Zambia Super League.png",
+    "pagina": "en:Zambia Super League",
+    "url": "https://en.wikipedia.org/wiki/File:Zambia_Super_League.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "L-ZM__2.png",
+    "imagem": "Flag of Zambia.svg",
+    "pagina": "pt:Campeonato Zambiano de Futebol",
+    "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Zambia.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "K-SUP",
+  "nome": "Supercopa do Brasil",
+  "imagens": [
+   {
+    "arquivo": "K-SUP__1.png",
+    "imagem": "Supercopa Rei logo (2023).svg",
+    "pagina": "en:Supercopa do Brasil",
+    "url": "https://commons.wikimedia.org/wiki/File:Supercopa_Rei_logo_(2023).svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "K-REC",
+  "nome": "Recopa Sul-Americana",
+  "imagens": [
+   {
+    "arquivo": "K-REC__1.png",
+    "imagem": "Recopa sudamericana logo.png",
+    "pagina": "en:Recopa Sudamericana",
+    "url": "https://en.wikipedia.org/wiki/File:Recopa_sudamericana_logo.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "K-LIB",
+  "nome": "Libertadores",
+  "imagens": [
+   {
+    "arquivo": "K-LIB__1.png",
+    "imagem": "Copa Libertadores logo.svg",
+    "pagina": "en:Copa Libertadores",
+    "url": "https://en.wikipedia.org/wiki/File:Copa_Libertadores_logo.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "K-LIB__2.png",
+    "imagem": "Conmebol-libertadores.svg",
+    "pagina": "commons:Conmebol-libertadores.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:Conmebol-libertadores.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "K-SUL",
+  "nome": "Sul-Americana",
+  "imagens": [
+   {
+    "arquivo": "K-SUL__1.png",
+    "imagem": "CONMEBOL Sudamericana logo (2017).svg",
+    "pagina": "en:Copa Sudamericana",
+    "url": "https://en.wikipedia.org/wiki/File:CONMEBOL_Sudamericana_logo_(2017).svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "K-SUL__2.png",
+    "imagem": "Conmebol-sudamericana.svg",
+    "pagina": "commons:Conmebol-sudamericana.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:Conmebol-sudamericana.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "K-NE",
+  "nome": "Copa do Nordeste",
+  "imagens": [
+   {
+    "arquivo": "K-NE__1.png",
+    "imagem": "Copa do Nordeste.png",
+    "pagina": "en:Copa do Nordeste",
+    "url": "https://en.wikipedia.org/wiki/File:Copa_do_Nordeste.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "K-VER",
+  "nome": "Copa Verde",
+  "imagens": [
+   {
+    "arquivo": "K-VER__1.png",
+    "imagem": "Copa Verde de Futebol.png",
+    "pagina": "en:Copa Verde",
+    "url": "https://en.wikipedia.org/wiki/File:Copa_Verde_de_Futebol.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "K-SSE",
+  "nome": "Copa Sul-Sudeste",
+  "imagens": [
+   {
+    "arquivo": "K-SSE__1.png",
+    "imagem": "Copa Sul-Sudeste.png",
+    "pagina": "pt:Copa Sul-Sudeste de Futebol",
+    "url": "https://pt.wikipedia.org/wiki/Ficheiro:Copa_Sul-Sudeste.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "K-CONC",
+  "nome": "Copa dos Campeões da Concacaf",
+  "imagens": [
+   {
+    "arquivo": "K-CONC__1.png",
+    "imagem": "CONCACAF Champions Cup logo.svg",
+    "pagina": "en:CONCACAF Champions Cup",
+    "url": "https://commons.wikimedia.org/wiki/File:CONCACAF_Champions_Cup_logo.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "K-CONC__2.png",
+    "imagem": "Concacaf Liga de Campeones logo.svg",
+    "pagina": "commons:Concacaf Liga de Campeones logo.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:Concacaf_Liga_de_Campeones_logo.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "K-LEAG",
+  "nome": "Leagues Cup",
+  "imagens": [
+   {
+    "arquivo": "K-LEAG__1.png",
+    "imagem": "Leagues Cup logo white-on-black.svg",
+    "pagina": "en:Leagues Cup",
+    "url": "https://commons.wikimedia.org/wiki/File:Leagues_Cup_logo_white-on-black.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "K-CAM",
+  "nome": "Copa Centro-Americana",
+  "imagens": [
+   {
+    "arquivo": "K-CAM__1.png",
+    "imagem": "Logo CONCACAF Central American Cup.svg",
+    "pagina": "commons:Logo CONCACAF Central American Cup.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:Logo_CONCACAF_Central_American_Cup.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "K-CAR",
+  "nome": "Copa do Caribe",
+  "imagens": [
+   {
+    "arquivo": "K-CAR__1.png",
+    "imagem": "Logo CONCACAF Caribbean Cup.svg",
+    "pagina": "en:CONCACAF Caribbean Cup",
+    "url": "https://commons.wikimedia.org/wiki/File:Logo_CONCACAF_Caribbean_Cup.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "K-AR",
+  "nome": "Copa Argentina",
+  "imagens": [
+   {
+    "arquivo": "K-AR__1.png",
+    "imagem": "Copa argentina logo22.png",
+    "pagina": "en:Copa Argentina",
+    "url": "https://en.wikipedia.org/wiki/File:Copa_argentina_logo22.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "K-CL",
+  "nome": "Copa Chile",
+  "imagens": [
+   {
+    "arquivo": "K-CL__1.jpg",
+    "imagem": "Copa Chile mts.jpg",
+    "pagina": "commons:Copa Chile mts.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Copa_Chile_mts.jpg",
+    "largura": 256
+   },
+   {
+    "arquivo": "K-CL__2.png",
+    "imagem": "Logocopa.png",
+    "pagina": "commons:Logocopa.png",
+    "url": "https://commons.wikimedia.org/wiki/File:Logocopa.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "K-CO",
+  "nome": "Copa Colômbia",
+  "imagens": [
+   {
+    "arquivo": "K-CO__1.png",
+    "imagem": "CopaColombia1.png",
+    "pagina": "en:Copa Colombia",
+    "url": "https://en.wikipedia.org/wiki/File:CopaColombia1.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "K-CO__2.png",
+    "imagem": "Copa Betplay Dimayor Colombia.svg",
+    "pagina": "commons:Copa Betplay Dimayor Colombia.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:Copa_Betplay_Dimayor_Colombia.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "K-EC",
+  "nome": "Copa Equador",
+  "imagens": []
+ },
+ {
+  "chave": "K-PY",
+  "nome": "Copa Paraguai",
+  "imagens": []
+ },
+ {
+  "chave": "K-UY",
+  "nome": "Copa AUF Uruguai",
+  "imagens": [
+   {
+    "arquivo": "K-UY__1.png",
+    "imagem": "Copa Uruguay.png",
+    "pagina": "en:Copa Uruguay",
+    "url": "https://en.wikipedia.org/wiki/File:Copa_Uruguay.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "K-VE",
+  "nome": "Copa Venezuela",
+  "imagens": []
+ },
+ {
+  "chave": "K-US",
+  "nome": "U.S. Open Cup",
+  "imagens": [
+   {
+    "arquivo": "K-US__1.png",
+    "imagem": "U.S. Open Cup logo.svg",
+    "pagina": "en:U.S. Open Cup",
+    "url": "https://en.wikipedia.org/wiki/File:U.S._Open_Cup_logo.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "K-US__2.png",
+    "imagem": "Us open cup textlogo.svg",
+    "pagina": "commons:Us open cup textlogo.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:Us_open_cup_textlogo.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "K-CA",
+  "nome": "Campeonato Canadense",
+  "imagens": [
+   {
+    "arquivo": "K-CA__1.png",
+    "imagem": "Canadian Championship 2021 logo.png",
+    "pagina": "en:Canadian Championship",
+    "url": "https://en.wikipedia.org/wiki/File:Canadian_Championship_2021_logo.png",
+    "largura": 256
+   },
+   {
+    "arquivo": "K-CA__2.png",
+    "imagem": "Canadian Championship Logo (2012).png",
+    "pagina": "commons:Canadian Championship Logo (2012).png",
+    "url": "https://commons.wikimedia.org/wiki/File:Canadian_Championship_Logo_(2012).png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "K-USC",
+  "nome": "Supercopa da UEFA",
+  "imagens": [
+   {
+    "arquivo": "K-USC__1.png",
+    "imagem": "UEFA Super Cup logo.svg",
+    "pagina": "en:UEFA Super Cup",
+    "url": "https://en.wikipedia.org/wiki/File:UEFA_Super_Cup_logo.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "K-USC__2.png",
+    "imagem": "UEFA Supercup logo.png",
+    "pagina": "commons:UEFA Supercup logo.png",
+    "url": "https://commons.wikimedia.org/wiki/File:UEFA_Supercup_logo.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "K-UCL",
+  "nome": "Liga dos Campeões",
+  "imagens": [
+   {
+    "arquivo": "K-UCL__1.png",
+    "imagem": "UEFA Champions League.svg",
+    "pagina": "en:UEFA Champions League",
+    "url": "https://en.wikipedia.org/wiki/File:UEFA_Champions_League.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "K-UCL__2.png",
+    "imagem": "UEFA Champions League Logo Wordmark.svg",
+    "pagina": "commons:UEFA Champions League Logo Wordmark.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:UEFA_Champions_League_Logo_Wordmark.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "K-UEL",
+  "nome": "Liga Europa",
+  "imagens": [
+   {
+    "arquivo": "K-UEL__1.png",
+    "imagem": "UEFA Europa League logo (2024 version).svg",
+    "pagina": "en:UEFA Europa League",
+    "url": "https://commons.wikimedia.org/wiki/File:UEFA_Europa_League_logo_(2024_version).svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "K-UECL",
+  "nome": "Conference League",
+  "imagens": [
+   {
+    "arquivo": "K-UECL__1.png",
+    "imagem": "UEFA Conference League full logo (2024 version).svg",
+    "pagina": "en:UEFA Conference League",
+    "url": "https://commons.wikimedia.org/wiki/File:UEFA_Conference_League_full_logo_(2024_version).svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "K-UECL__2.png",
+    "imagem": "UEFA Conference League logo (2024 version).svg",
+    "pagina": "commons:UEFA Conference League logo (2024 version).svg",
+    "url": "https://commons.wikimedia.org/wiki/File:UEFA_Conference_League_logo_(2024_version).svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "K-AFC",
+  "nome": "Liga dos Campeões da Ásia",
+  "imagens": [
+   {
+    "arquivo": "K-AFC__1.png",
+    "imagem": "AFC Champions League Elite logo.svg",
+    "pagina": "en:AFC Champions League Elite",
+    "url": "https://en.wikipedia.org/wiki/File:AFC_Champions_League_Elite_logo.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "K-CAF",
+  "nome": "Liga dos Campeões da África",
+  "imagens": [
+   {
+    "arquivo": "K-CAF__1.png",
+    "imagem": "CAF Champions League.png",
+    "pagina": "en:CAF Champions League",
+    "url": "https://en.wikipedia.org/wiki/File:CAF_Champions_League.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "K-MUN",
+  "nome": "Mundial de Clubes",
+  "imagens": [
+   {
+    "arquivo": "K-MUN__1.png",
+    "imagem": "FIFA Club World Cup logo.svg",
+    "pagina": "en:FIFA Club World Cup",
+    "url": "https://commons.wikimedia.org/wiki/File:FIFA_Club_World_Cup_logo.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "K-SEN",
+  "nome": "Supercopa da Inglaterra",
+  "imagens": [
+   {
+    "arquivo": "K-SEN__1.png",
+    "imagem": "FA Community Shield logo.svg",
+    "pagina": "en:FA Community Shield",
+    "url": "https://en.wikipedia.org/wiki/File:FA_Community_Shield_logo.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "K-EN",
+  "nome": "FA Cup",
+  "imagens": [
+   {
+    "arquivo": "K-EN__1.png",
+    "imagem": "FA Cup logo (2020).svg",
+    "pagina": "en:FA Cup",
+    "url": "https://en.wikipedia.org/wiki/File:FA_Cup_logo_(2020).svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "K-EN__2.jpg",
+    "imagem": "Emirates FA Cup Logo 2020.jpg",
+    "pagina": "commons:Emirates FA Cup Logo 2020.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Emirates_FA_Cup_Logo_2020.jpg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "K-SES",
+  "nome": "Supercopa da Espanha",
+  "imagens": []
+ },
+ {
+  "chave": "K-ES",
+  "nome": "Copa do Rei",
+  "imagens": [
+   {
+    "arquivo": "K-ES__1.png",
+    "imagem": "Copa del Rey logo (2021).svg",
+    "pagina": "commons:Copa del Rey logo (2021).svg",
+    "url": "https://commons.wikimedia.org/wiki/File:Copa_del_Rey_logo_(2021).svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "K-SIT",
+  "nome": "Supercopa da Itália",
+  "imagens": [
+   {
+    "arquivo": "K-SIT__1.png",
+    "imagem": "Supercoppa Italiana logo.svg",
+    "pagina": "en:Supercoppa Italiana",
+    "url": "https://en.wikipedia.org/wiki/File:Supercoppa_Italiana_logo.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "K-IT",
+  "nome": "Copa da Itália",
+  "imagens": [
+   {
+    "arquivo": "K-IT__1.png",
+    "imagem": "Logo of Coppa Italia Frecciarossa (2024-2025).svg",
+    "pagina": "en:Coppa Italia",
+    "url": "https://commons.wikimedia.org/wiki/File:Logo_of_Coppa_Italia_Frecciarossa_(2024-2025).svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "K-IT__2.png",
+    "imagem": "Coccarda Coppa Italia.svg",
+    "pagina": "commons:Coccarda Coppa Italia.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:Coccarda_Coppa_Italia.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "K-SDE",
+  "nome": "Supercopa da Alemanha",
+  "imagens": [
+   {
+    "arquivo": "K-SDE__1.png",
+    "imagem": "Franz Beckenbauer Supercup logo.svg",
+    "pagina": "en:Franz Beckenbauer Supercup",
+    "url": "https://en.wikipedia.org/wiki/File:Franz_Beckenbauer_Supercup_logo.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "K-SDE__2.png",
+    "imagem": "DFL-Supercup Wordmark.svg",
+    "pagina": "commons:DFL-Supercup Wordmark.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:DFL-Supercup_Wordmark.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "K-SDE__3.png",
+    "imagem": "DFLSupercupTrofeo.png",
+    "pagina": "commons:DFLSupercupTrofeo.png",
+    "url": "https://commons.wikimedia.org/wiki/File:DFLSupercupTrofeo.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "K-DE",
+  "nome": "Copa da Alemanha",
+  "imagens": [
+   {
+    "arquivo": "K-DE__1.png",
+    "imagem": "DFB-Pokal Logo 2026.svg",
+    "pagina": "en:DFB-Pokal",
+    "url": "https://en.wikipedia.org/wiki/File:DFB-Pokal_Logo_2026.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "K-DE__2.png",
+    "imagem": "DFB-Pokal Wordmark.svg",
+    "pagina": "commons:DFB-Pokal Wordmark.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:DFB-Pokal_Wordmark.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "K-SFR",
+  "nome": "Supercopa da França",
+  "imagens": [
+   {
+    "arquivo": "K-SFR__1.png",
+    "imagem": "Trophée des Champions logo (2024).svg",
+    "pagina": "en:Trophée des Champions",
+    "url": "https://commons.wikimedia.org/wiki/File:Troph%C3%A9e_des_Champions_logo_(2024).svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "K-FR",
+  "nome": "Copa da França",
+  "imagens": [
+   {
+    "arquivo": "K-FR__1.png",
+    "imagem": "Coupe de France logo (2022).svg",
+    "pagina": "en:Coupe de France",
+    "url": "https://en.wikipedia.org/wiki/File:Coupe_de_France_logo_(2022).svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "K-SPT",
+  "nome": "Supertaça de Portugal",
+  "imagens": []
+ },
+ {
+  "chave": "K-PT",
+  "nome": "Taça de Portugal",
+  "imagens": [
+   {
+    "arquivo": "K-PT__1.png",
+    "imagem": "Taça de Portugal Trophy.svg",
+    "pagina": "en:Taça de Portugal",
+    "url": "https://commons.wikimedia.org/wiki/File:Ta%C3%A7a_de_Portugal_Trophy.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "K-SNL",
+  "nome": "Supercopa da Holanda",
+  "imagens": []
+ },
+ {
+  "chave": "K-NL",
+  "nome": "Copa da Holanda",
+  "imagens": [
+   {
+    "arquivo": "K-NL__1.png",
+    "imagem": "KNVB Cup logo.png",
+    "pagina": "en:KNVB Cup",
+    "url": "https://en.wikipedia.org/wiki/File:KNVB_Cup_logo.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "S-copa-do-mundo",
+  "nome": "Copa do Mundo",
+  "imagens": [
+   {
+    "arquivo": "S-copa-do-mundo__1.jpg",
+    "imagem": "FIFA World Cup Trophy photo by Djuradj Vujcic.jpg",
+    "pagina": "commons:FIFA World Cup Trophy photo by Djuradj Vujcic.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:FIFA_World_Cup_Trophy_photo_by_Djuradj_Vujcic.jpg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "S-copa-america",
+  "nome": "Copa América",
+  "imagens": [
+   {
+    "arquivo": "S-copa-america__1.png",
+    "imagem": "Copa America wordmark.svg",
+    "pagina": "commons:Copa America wordmark.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:Copa_America_wordmark.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "S-copa-ouro",
+  "nome": "Copa Ouro",
+  "imagens": [
+   {
+    "arquivo": "S-copa-ouro__1.png",
+    "imagem": "Concacaf Gold Cup 2021.svg",
+    "pagina": "en:CONCACAF Gold Cup",
+    "url": "https://commons.wikimedia.org/wiki/File:Concacaf_Gold_Cup_2021.svg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "S-liga-das-nacoes",
+  "nome": "Liga das Nações",
+  "imagens": [
+   {
+    "arquivo": "S-liga-das-nacoes__1.png",
+    "imagem": "UEFA Nations League.svg",
+    "pagina": "en:UEFA Nations League",
+    "url": "https://en.wikipedia.org/wiki/File:UEFA_Nations_League.svg",
+    "largura": 256
+   },
+   {
+    "arquivo": "S-liga-das-nacoes__2.png",
+    "imagem": "Uefa nations league textlogo.png",
+    "pagina": "commons:Uefa nations league textlogo.png",
+    "url": "https://commons.wikimedia.org/wiki/File:Uefa_nations_league_textlogo.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "S-eurocopa",
+  "nome": "Eurocopa",
+  "imagens": [
+   {
+    "arquivo": "S-eurocopa__1.jpg",
+    "imagem": "Coupe Henri Delaunay 2017.jpg",
+    "pagina": "en:UEFA European Championship",
+    "url": "https://commons.wikimedia.org/wiki/File:Coupe_Henri_Delaunay_2017.jpg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "S-copa-africana",
+  "nome": "Copa Africana de Nações",
+  "imagens": [
+   {
+    "arquivo": "S-copa-africana__1.png",
+    "imagem": "Africa Cup of Nation official logo.png",
+    "pagina": "en:Africa Cup of Nations",
+    "url": "https://en.wikipedia.org/wiki/File:Africa_Cup_of_Nation_official_logo.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "S-copa-da-asia",
+  "nome": "Copa da Ásia",
+  "imagens": [
+   {
+    "arquivo": "S-copa-da-asia__1.png",
+    "imagem": "AFC Asian Cup.png",
+    "pagina": "en:AFC Asian Cup",
+    "url": "https://en.wikipedia.org/wiki/File:AFC_Asian_Cup.png",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "S-copa-da-oceania",
+  "nome": "Copa da Oceania",
+  "imagens": [
+   {
+    "arquivo": "S-copa-da-oceania__1.jpg",
+    "imagem": "OFC Men's Nations Cup.jpg",
+    "pagina": "en:OFC Men's Nations Cup",
+    "url": "https://en.wikipedia.org/wiki/File:OFC_Men%27s_Nations_Cup.jpg",
+    "largura": 256
+   }
+  ]
+ },
+ {
+  "chave": "S-eliminatorias-sul",
+  "nome": "Eliminatórias da Conmebol",
+  "imagens": []
+ },
+ {
+  "chave": "S-eliminatorias-concacaf",
+  "nome": "Eliminatórias da Concacaf",
+  "imagens": []
+ },
+ {
+  "chave": "S-eliminatorias-euro",
+  "nome": "Eliminatórias da Eurocopa",
+  "imagens": []
+ },
+ {
+  "chave": "S-eliminatorias-uefa",
+  "nome": "Eliminatórias da Europa",
+  "imagens": []
+ },
+ {
+  "chave": "S-eliminatorias-caf",
+  "nome": "Eliminatórias da África",
+  "imagens": []
+ },
+ {
+  "chave": "S-eliminatorias-afc",
+  "nome": "Eliminatórias da Ásia",
+  "imagens": []
+ },
+ {
+  "chave": "S-eliminatorias-ofc",
+  "nome": "Eliminatórias da Oceania",
+  "imagens": []
+ },
+ {
+  "chave": "S-repescagem-mundial",
+  "nome": "Repescagem mundial",
+  "imagens": []
+ }
+]
