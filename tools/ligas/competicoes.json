@@ -1,0 +1,1946 @@
+[
+ {
+  "chave": "A",
+  "nome": "Série A",
+  "candidatos": [
+   "en:Campeonato Brasileiro Série A",
+   "pt:Campeonato Brasileiro de Futebol - Série A"
+  ]
+ },
+ {
+  "chave": "B",
+  "nome": "Série B",
+  "candidatos": [
+   "en:Campeonato Brasileiro Série B",
+   "pt:Campeonato Brasileiro de Futebol - Série B"
+  ]
+ },
+ {
+  "chave": "C",
+  "nome": "Série C",
+  "candidatos": [
+   "en:Campeonato Brasileiro Série C",
+   "pt:Campeonato Brasileiro de Futebol - Série C"
+  ]
+ },
+ {
+  "chave": "D",
+  "nome": "Série D",
+  "candidatos": [
+   "en:Campeonato Brasileiro Série D",
+   "pt:Campeonato Brasileiro de Futebol - Série D"
+  ]
+ },
+ {
+  "chave": "CB",
+  "nome": "Copa do Brasil",
+  "candidatos": [
+   "en:Copa do Brasil",
+   "pt:Copa do Brasil de Futebol"
+  ]
+ },
+ {
+  "chave": "E-AC",
+  "nome": "Campeonato Acriano",
+  "candidatos": [
+   "pt:Campeonato Acreano de Futebol de 2026",
+   "pt:Campeonato Acriano de Futebol de 2026"
+  ]
+ },
+ {
+  "chave": "E-AL",
+  "nome": "Campeonato Alagoano",
+  "candidatos": [
+   "pt:Campeonato Alagoano de Futebol de 2026",
+   "pt:Campeonato Alagoano de Futebol de 2025"
+  ]
+ },
+ {
+  "chave": "E-AM",
+  "nome": "Campeonato Amazonense",
+  "candidatos": [
+   "pt:Campeonato Amazonense de Futebol de 2026"
+  ]
+ },
+ {
+  "chave": "E-AP",
+  "nome": "Campeonato Amapaense",
+  "candidatos": [
+   "pt:Campeonato Amapaense de Futebol de 2026",
+   "pt:Campeonato Amapaense de Futebol de 2026 - Série A"
+  ]
+ },
+ {
+  "chave": "E-BA",
+  "nome": "Campeonato Baiano",
+  "candidatos": [
+   "pt:Campeonato Baiano de Futebol de 2026"
+  ]
+ },
+ {
+  "chave": "E-CE",
+  "nome": "Campeonato Cearense",
+  "candidatos": [
+   "pt:Campeonato Cearense de Futebol de 2026"
+  ]
+ },
+ {
+  "chave": "E-DF",
+  "nome": "Campeonato Brasiliense",
+  "candidatos": [
+   "pt:Campeonato Brasiliense de Futebol de 2026",
+   "pt:Campeonato Brasiliense de Futebol de 2025"
+  ]
+ },
+ {
+  "chave": "E-ES",
+  "nome": "Campeonato Capixaba",
+  "candidatos": [
+   "pt:Campeonato Capixaba de Futebol de 2026",
+   "pt:Campeonato Capixaba de Futebol de 2025"
+  ]
+ },
+ {
+  "chave": "E-GO",
+  "nome": "Campeonato Goiano",
+  "candidatos": [
+   "pt:Campeonato Goiano de Futebol de 2026"
+  ]
+ },
+ {
+  "chave": "E-MA",
+  "nome": "Campeonato Maranhense",
+  "candidatos": [
+   "pt:Campeonato Maranhense de Futebol Masculino de 2026"
+  ]
+ },
+ {
+  "chave": "E-MG",
+  "nome": "Campeonato Mineiro",
+  "candidatos": [
+   "pt:Campeonato Mineiro de Futebol de 2026 - Módulo I"
+  ]
+ },
+ {
+  "chave": "E-MS",
+  "nome": "Campeonato Sul-Mato-Grossense",
+  "candidatos": [
+   "pt:Campeonato Sul-Mato-Grossense de Futebol de 2026",
+   "pt:Campeonato Sul-Mato-Grossense de Futebol de 2025"
+  ]
+ },
+ {
+  "chave": "E-MT",
+  "nome": "Campeonato Mato-Grossense",
+  "candidatos": [
+   "pt:Campeonato Mato-Grossense de Futebol de 2026",
+   "pt:Campeonato Mato-Grossense de Futebol de 2025"
+  ]
+ },
+ {
+  "chave": "E-PA",
+  "nome": "Campeonato Paraense",
+  "candidatos": [
+   "pt:Campeonato Paraense de Futebol de 2026 - Série A"
+  ]
+ },
+ {
+  "chave": "E-PB",
+  "nome": "Campeonato Paraibano",
+  "candidatos": [
+   "pt:Campeonato Paraibano de Futebol de 2026"
+  ]
+ },
+ {
+  "chave": "E-PE",
+  "nome": "Campeonato Pernambucano",
+  "candidatos": [
+   "pt:Campeonato Pernambucano de Futebol de 2026"
+  ]
+ },
+ {
+  "chave": "E-PI",
+  "nome": "Campeonato Piauiense",
+  "candidatos": [
+   "pt:Campeonato Piauiense de Futebol de 2026",
+   "pt:Campeonato Piauiense de Futebol de 2026 - Série A"
+  ]
+ },
+ {
+  "chave": "E-PR",
+  "nome": "Campeonato Paranaense",
+  "candidatos": [
+   "pt:Campeonato Paranaense de Futebol de 2026"
+  ]
+ },
+ {
+  "chave": "E-RJ",
+  "nome": "Campeonato Carioca",
+  "candidatos": [
+   "pt:Campeonato Carioca de Futebol de 2026"
+  ]
+ },
+ {
+  "chave": "E-RN",
+  "nome": "Campeonato Potiguar",
+  "candidatos": [
+   "pt:Campeonato Potiguar de Futebol de 2026",
+   "pt:Campeonato Potiguar de Futebol de 2025"
+  ]
+ },
+ {
+  "chave": "E-RO",
+  "nome": "Campeonato Rondoniense",
+  "candidatos": [
+   "pt:Campeonato Rondoniense de Futebol de 2026",
+   "pt:Campeonato Rondoniense de Futebol de 2025"
+  ]
+ },
+ {
+  "chave": "E-RR",
+  "nome": "Campeonato Roraimense",
+  "candidatos": [
+   "pt:Campeonato Roraimense de Futebol de 2026"
+  ]
+ },
+ {
+  "chave": "E-RS",
+  "nome": "Campeonato Gaúcho",
+  "candidatos": [
+   "pt:Campeonato Gaúcho de Futebol de 2026 - Série A"
+  ]
+ },
+ {
+  "chave": "E-SC",
+  "nome": "Campeonato Catarinense",
+  "candidatos": [
+   "pt:Campeonato Catarinense de Futebol de 2026 - Série A"
+  ]
+ },
+ {
+  "chave": "E-SE",
+  "nome": "Campeonato Sergipano",
+  "candidatos": [
+   "pt:Campeonato Sergipano de Futebol de 2026"
+  ]
+ },
+ {
+  "chave": "E-SP",
+  "nome": "Campeonato Paulista",
+  "candidatos": [
+   "pt:Campeonato Paulista de Futebol de 2026"
+  ]
+ },
+ {
+  "chave": "E-TO",
+  "nome": "Campeonato Tocantinense",
+  "candidatos": [
+   "pt:Campeonato Tocantinense de Futebol de 2026",
+   "pt:Campeonato Tocantinense de Futebol de 2025"
+  ]
+ },
+ {
+  "chave": "L-AD",
+  "nome": "Campeonato Andorrano",
+  "candidatos": [
+   "en:2025–26 Primera Divisió"
+  ]
+ },
+ {
+  "chave": "L-AE",
+  "nome": "Campeonato Emiradense",
+  "candidatos": [
+   "en:2025–26 UAE Pro League"
+  ]
+ },
+ {
+  "chave": "L-AG",
+  "nome": "Campeonato Antiguano",
+  "candidatos": [
+   "en:2025–26 Antigua and Barbuda Premier Division"
+  ]
+ },
+ {
+  "chave": "L-AI",
+  "nome": "Campeonato de Anguila",
+  "candidatos": [
+   "en:2025–26 AFA Senior Male League"
+  ]
+ },
+ {
+  "chave": "L-AL",
+  "nome": "Campeonato Albanês",
+  "candidatos": [
+   "en:2025–26 Kategoria Superiore"
+  ]
+ },
+ {
+  "chave": "L-AM",
+  "nome": "Campeonato Armênio",
+  "candidatos": [
+   "en:2025–26 Armenian Premier League"
+  ]
+ },
+ {
+  "chave": "L-AO",
+  "nome": "Campeonato Angolano",
+  "candidatos": [
+   "en:2025–26 Girabola"
+  ]
+ },
+ {
+  "chave": "L-AR",
+  "nome": "Campeonato Argentino",
+  "candidatos": [
+   "en:Argentine Primera División",
+   "en:2026 AFA Liga Profesional de Fútbol",
+   "es:Campeonato de Primera División 2026 (Argentina)",
+   "es:Torneo Apertura 2026 (Argentina)"
+  ]
+ },
+ {
+  "chave": "L-AR2",
+  "nome": "Campeonato Argentino – 2ª divisão",
+  "candidatos": [
+   "en:Primera Nacional",
+   "en:2026 Primera Nacional",
+   "en:2026 Primera Nacional season",
+   "es:Primera Nacional 2026",
+   "es:Campeonato de Primera Nacional 2026"
+  ]
+ },
+ {
+  "chave": "L-AR3",
+  "nome": "Campeonato Argentino – 3ª divisão",
+  "candidatos": [
+   "en:Primera B Metropolitana",
+   "en:2026 Primera B Metropolitana",
+   "es:Campeonato de Primera B 2026 (Argentina)",
+   "es:Primera B Metropolitana 2026"
+  ]
+ },
+ {
+  "chave": "L-AT",
+  "nome": "Campeonato Austríaco",
+  "candidatos": [
+   "en:Austrian Football Bundesliga"
+  ]
+ },
+ {
+  "chave": "L-AT2",
+  "nome": "Campeonato Austríaco – 2ª divisão",
+  "candidatos": [
+   "en:2025–26 2. Liga (Austria)",
+   "en:2025–26 Austrian Football Second League"
+  ]
+ },
+ {
+  "chave": "L-AU",
+  "nome": "Campeonato Australiano",
+  "candidatos": [
+   "en:A-League Men",
+   "en:2025–26 A-League Men"
+  ]
+ },
+ {
+  "chave": "L-AZ",
+  "nome": "Campeonato Azeri",
+  "candidatos": [
+   "en:2025–26 Azerbaijan Premier League"
+  ]
+ },
+ {
+  "chave": "L-BA",
+  "nome": "Campeonato Bósnio",
+  "candidatos": [
+   "en:2025–26 Premier League of Bosnia and Herzegovina"
+  ]
+ },
+ {
+  "chave": "L-BE",
+  "nome": "Campeonato Belga",
+  "candidatos": [
+   "en:Belgian Pro League"
+  ]
+ },
+ {
+  "chave": "L-BE2",
+  "nome": "Campeonato Belga – 2ª divisão",
+  "candidatos": [
+   "en:2025–26 Challenger Pro League"
+  ]
+ },
+ {
+  "chave": "L-BG",
+  "nome": "Campeonato Búlgaro",
+  "candidatos": [
+   "en:2025–26 First Professional Football League (Bulgaria)",
+   "en:2025–26 Bulgarian First League"
+  ]
+ },
+ {
+  "chave": "L-BH",
+  "nome": "Campeonato Bareinita",
+  "candidatos": [
+   "en:2025–26 Bahraini Premier League"
+  ]
+ },
+ {
+  "chave": "L-BO",
+  "nome": "Campeonato Boliviano",
+  "candidatos": [
+   "en:Bolivian Primera División",
+   "en:2026 FBF División Profesional",
+   "es:División Profesional 2026 (Bolivia)",
+   "es:Campeonato de Primera División 2026 (Bolivia)"
+  ]
+ },
+ {
+  "chave": "L-BO2",
+  "nome": "Campeonato Boliviano – 2ª divisão",
+  "candidatos": [
+   "en:2026 Copa Simón Bolívar",
+   "en:2026 Copa Simón Bolívar (Bolivia)",
+   "es:Copa Simón Bolívar 2026",
+   "es:Copa Simón Bolívar 2026 (Bolivia)"
+  ]
+ },
+ {
+  "chave": "L-BY",
+  "nome": "Campeonato Bielorrusso",
+  "candidatos": [
+   "en:2026 Belarusian Premier League",
+   "en:2025 Belarusian Premier League"
+  ]
+ },
+ {
+  "chave": "L-BZ",
+  "nome": "Campeonato Belizenho",
+  "candidatos": [
+   "en:2025–26 Premier League of Belize",
+   "es:Liga Premier de Belice 2025-26"
+  ]
+ },
+ {
+  "chave": "L-CA",
+  "nome": "Campeonato Canadense",
+  "candidatos": [
+   "en:Canadian Premier League",
+   "en:2026 Canadian Premier League season",
+   "es:Temporada 2026 de la Canadian Premier League"
+  ]
+ },
+ {
+  "chave": "L-CH",
+  "nome": "Campeonato Suíço",
+  "candidatos": [
+   "en:Swiss Super League"
+  ]
+ },
+ {
+  "chave": "L-CH2",
+  "nome": "Campeonato Suíço – 2ª divisão",
+  "candidatos": [
+   "en:2025–26 Swiss Challenge League"
+  ]
+ },
+ {
+  "chave": "L-CL",
+  "nome": "Campeonato Chileno",
+  "candidatos": [
+   "en:Chilean Primera División",
+   "en:2026 Liga de Primera",
+   "en:2026 Chilean Primera División",
+   "es:Liga de Primera 2026"
+  ]
+ },
+ {
+  "chave": "L-CL2",
+  "nome": "Campeonato Chileno – 2ª divisão",
+  "candidatos": [
+   "en:2026 Primera B de Chile",
+   "en:2026 Liga de Ascenso (Chile)",
+   "es:Primera B de Chile 2026",
+   "es:Campeonato de Primera B 2026 (Chile)"
+  ]
+ },
+ {
+  "chave": "L-CL3",
+  "nome": "Campeonato Chileno – 3ª divisão",
+  "candidatos": [
+   "en:2026 Segunda División Profesional de Chile",
+   "es:Segunda División Profesional de Chile 2026"
+  ]
+ },
+ {
+  "chave": "L-CN",
+  "nome": "Campeonato Chinês",
+  "candidatos": [
+   "en:2026 Chinese Super League"
+  ]
+ },
+ {
+  "chave": "L-CO",
+  "nome": "Campeonato Colombiano",
+  "candidatos": [
+   "en:Categoría Primera A",
+   "en:2026 Liga DIMAYOR",
+   "es:Liga DIMAYOR 2026",
+   "es:Torneo Apertura 2026 (Colombia)"
+  ]
+ },
+ {
+  "chave": "L-CO2",
+  "nome": "Campeonato Colombiano – 2ª divisão",
+  "candidatos": [
+   "en:Categoría Primera B",
+   "en:2026 Categoría Primera B",
+   "en:2026 Categoría Primera B season",
+   "es:Primera B de Colombia 2026",
+   "es:Torneo BetPlay 2026"
+  ]
+ },
+ {
+  "chave": "L-CR",
+  "nome": "Campeonato Costarriquenho",
+  "candidatos": [
+   "en:2025–26 Liga FPD season",
+   "en:2025–26 Liga FPD",
+   "es:Torneo de Clausura 2026 (Costa Rica)",
+   "es:Campeonato de Primera División de Costa Rica 2025-26"
+  ]
+ },
+ {
+  "chave": "L-CU",
+  "nome": "Campeonato Cubano",
+  "candidatos": [
+   "en:2026 Campeonato Nacional de Fútbol de Cuba",
+   "en:2025 Campeonato Nacional de Fútbol de Cuba",
+   "es:Campeonato Nacional de Fútbol de Cuba 2026",
+   "es:Campeonato Nacional de Fútbol de Cuba 2025"
+  ]
+ },
+ {
+  "chave": "L-CW",
+  "nome": "Campeonato de Curaçao",
+  "candidatos": [
+   "en:2025–26 Curaçao Promé Divishon",
+   "es:Promé Divishon 2025-26"
+  ]
+ },
+ {
+  "chave": "L-CY",
+  "nome": "Campeonato Cipriota",
+  "candidatos": [
+   "en:2025–26 Cypriot First Division"
+  ]
+ },
+ {
+  "chave": "L-CZ",
+  "nome": "Campeonato Tcheco",
+  "candidatos": [
+   "en:Czech First League"
+  ]
+ },
+ {
+  "chave": "L-CZ2",
+  "nome": "Campeonato Tcheco – 2ª divisão",
+  "candidatos": [
+   "en:2025–26 Czech National Football League"
+  ]
+ },
+ {
+  "chave": "L-DE",
+  "nome": "Campeonato Alemão",
+  "candidatos": [
+   "en:Bundesliga"
+  ]
+ },
+ {
+  "chave": "L-DE2",
+  "nome": "Campeonato Alemão – 2ª divisão",
+  "candidatos": [
+   "en:2. Bundesliga",
+   "en:2025–26 2. Bundesliga"
+  ]
+ },
+ {
+  "chave": "L-DE3",
+  "nome": "Campeonato Alemão – 3ª divisão",
+  "candidatos": [
+   "en:3. Liga",
+   "en:2025–26 3. Liga"
+  ]
+ },
+ {
+  "chave": "L-DK",
+  "nome": "Campeonato Dinamarquês",
+  "candidatos": [
+   "en:Danish Superliga"
+  ]
+ },
+ {
+  "chave": "L-DK2",
+  "nome": "Campeonato Dinamarquês – 2ª divisão",
+  "candidatos": [
+   "en:2025–26 Danish 1st Division"
+  ]
+ },
+ {
+  "chave": "L-DO",
+  "nome": "Campeonato Dominicano",
+  "candidatos": [
+   "en:2026 Liga Dominicana de Fútbol",
+   "es:Liga Dominicana de Fútbol 2026"
+  ]
+ },
+ {
+  "chave": "L-DZ",
+  "nome": "Campeonato Argelino",
+  "candidatos": [
+   "en:2025–26 Algerian Ligue Professionnelle 1"
+  ]
+ },
+ {
+  "chave": "L-EC",
+  "nome": "Campeonato Equatoriano",
+  "candidatos": [
+   "en:Ecuadorian Serie A",
+   "en:2026 LigaPro Serie A",
+   "es:Serie A de Ecuador 2026"
+  ]
+ },
+ {
+  "chave": "L-EC2",
+  "nome": "Campeonato Equatoriano – 2ª divisão",
+  "candidatos": [
+   "en:2026 Ecuadorian Serie B",
+   "en:2026 Serie B (Ecuador)",
+   "es:Serie B de Ecuador 2026",
+   "es:Campeonato Ecuatoriano de Fútbol Serie B 2026"
+  ]
+ },
+ {
+  "chave": "L-EE",
+  "nome": "Campeonato Estoniano",
+  "candidatos": [
+   "en:2026 Meistriliiga",
+   "en:2025 Meistriliiga"
+  ]
+ },
+ {
+  "chave": "L-EG",
+  "nome": "Campeonato Egípcio",
+  "candidatos": [
+   "en:2025–26 Egyptian Premier League"
+  ]
+ },
+ {
+  "chave": "L-EN",
+  "nome": "Campeonato Inglês",
+  "candidatos": [
+   "en:Premier League"
+  ]
+ },
+ {
+  "chave": "L-EN2",
+  "nome": "Campeonato Inglês – 2ª divisão",
+  "candidatos": [
+   "en:EFL Championship",
+   "en:2025–26 EFL Championship"
+  ]
+ },
+ {
+  "chave": "L-EN3",
+  "nome": "Campeonato Inglês – 3ª divisão",
+  "candidatos": [
+   "en:EFL League One",
+   "en:2025–26 EFL League One"
+  ]
+ },
+ {
+  "chave": "L-ES",
+  "nome": "Campeonato Espanhol",
+  "candidatos": [
+   "en:La Liga"
+  ]
+ },
+ {
+  "chave": "L-ES2",
+  "nome": "Campeonato Espanhol – 2ª divisão",
+  "candidatos": [
+   "en:Segunda División",
+   "en:2025–26 Segunda División"
+  ]
+ },
+ {
+  "chave": "L-ES3",
+  "nome": "Campeonato Espanhol – 3ª divisão",
+  "candidatos": [
+   "en:Primera Federación",
+   "en:2025–26 Primera Federación"
+  ]
+ },
+ {
+  "chave": "L-FI",
+  "nome": "Campeonato Finlandês",
+  "candidatos": [
+   "en:2026 Veikkausliiga",
+   "en:2025 Veikkausliiga"
+  ]
+ },
+ {
+  "chave": "L-FO",
+  "nome": "Campeonato Faroense",
+  "candidatos": [
+   "en:2026 Faroe Islands Premier League",
+   "en:2025 Faroe Islands Premier League"
+  ]
+ },
+ {
+  "chave": "L-FR",
+  "nome": "Campeonato Francês",
+  "candidatos": [
+   "en:Ligue 1"
+  ]
+ },
+ {
+  "chave": "L-FR2",
+  "nome": "Campeonato Francês – 2ª divisão",
+  "candidatos": [
+   "en:Ligue 2",
+   "en:2025–26 Ligue 2"
+  ]
+ },
+ {
+  "chave": "L-FR3",
+  "nome": "Campeonato Francês – 3ª divisão",
+  "candidatos": [
+   "en:Championnat National",
+   "en:2025–26 Championnat National"
+  ]
+ },
+ {
+  "chave": "L-GE",
+  "nome": "Campeonato Georgiano",
+  "candidatos": [
+   "en:2026 Erovnuli Liga",
+   "en:2025 Erovnuli Liga"
+  ]
+ },
+ {
+  "chave": "L-GH",
+  "nome": "Campeonato Ganês",
+  "candidatos": [
+   "en:2025–26 Ghana Premier League"
+  ]
+ },
+ {
+  "chave": "L-GI",
+  "nome": "Campeonato Gibraltarino",
+  "candidatos": [
+   "en:2025–26 Gibraltar Football League"
+  ]
+ },
+ {
+  "chave": "L-GR",
+  "nome": "Campeonato Grego",
+  "candidatos": [
+   "en:Super League Greece"
+  ]
+ },
+ {
+  "chave": "L-GR2",
+  "nome": "Campeonato Grego – 2ª divisão",
+  "candidatos": [
+   "en:2025–26 Super League Greece 2"
+  ]
+ },
+ {
+  "chave": "L-GT",
+  "nome": "Campeonato Guatemalteco",
+  "candidatos": [
+   "en:2025–26 Liga Nacional de Guatemala",
+   "es:Liga Nacional de Guatemala 2025-26",
+   "es:Torneo Clausura 2026 (Guatemala)"
+  ]
+ },
+ {
+  "chave": "L-GT2",
+  "nome": "Campeonato Guatemalteco – 2ª divisão",
+  "candidatos": [
+   "en:2025–26 Primera División de Guatemala",
+   "es:Primera División de Guatemala 2025-26"
+  ]
+ },
+ {
+  "chave": "L-GY",
+  "nome": "Campeonato Guianense",
+  "candidatos": [
+   "en:2025–26 GFF Elite League",
+   "en:2026 GFF Elite League",
+   "es:GFF Elite League 2025-26"
+  ]
+ },
+ {
+  "chave": "L-HN",
+  "nome": "Campeonato Hondurenho",
+  "candidatos": [
+   "en:2025–26 Liga Nacional de Fútbol Profesional de Honduras",
+   "en:2025–26 Honduran Liga Nacional",
+   "es:Liga Nacional de Fútbol Profesional de Honduras 2025-26",
+   "es:Torneo Clausura 2026 (Honduras)"
+  ]
+ },
+ {
+  "chave": "L-HN2",
+  "nome": "Campeonato Hondurenho – 2ª divisão",
+  "candidatos": [
+   "en:2025–26 Liga de Ascenso de Honduras",
+   "es:Liga de Ascenso de Honduras 2025-26"
+  ]
+ },
+ {
+  "chave": "L-HR",
+  "nome": "Campeonato Croata",
+  "candidatos": [
+   "en:Croatian Football League"
+  ]
+ },
+ {
+  "chave": "L-HR2",
+  "nome": "Campeonato Croata – 2ª divisão",
+  "candidatos": [
+   "en:2025–26 Prva NL",
+   "en:2025–26 First Football League (Croatia)"
+  ]
+ },
+ {
+  "chave": "L-HT",
+  "nome": "Campeonato Haitiano",
+  "candidatos": [
+   "en:2025–26 Ligue Haïtienne",
+   "en:2025–26 Championnat National (Haiti)",
+   "es:Liga Haitiana 2025-26"
+  ]
+ },
+ {
+  "chave": "L-HU",
+  "nome": "Campeonato Húngaro",
+  "candidatos": [
+   "en:2025–26 Nemzeti Bajnokság I"
+  ]
+ },
+ {
+  "chave": "L-ID",
+  "nome": "Campeonato Indonésio",
+  "candidatos": [
+   "en:2025–26 Super League (Indonesia)",
+   "en:2025–26 Liga 1 (Indonesia)"
+  ]
+ },
+ {
+  "chave": "L-IE",
+  "nome": "Campeonato Irlandês",
+  "candidatos": [
+   "en:2026 League of Ireland Premier Division",
+   "en:2025 League of Ireland Premier Division"
+  ]
+ },
+ {
+  "chave": "L-IL",
+  "nome": "Campeonato Israelense",
+  "candidatos": [
+   "en:2025–26 Israeli Premier League"
+  ]
+ },
+ {
+  "chave": "L-IN",
+  "nome": "Campeonato Indiano",
+  "candidatos": [
+   "en:2025–26 Indian Super League"
+  ]
+ },
+ {
+  "chave": "L-IQ",
+  "nome": "Campeonato Iraquiano",
+  "candidatos": [
+   "en:2025–26 Iraq Stars League"
+  ]
+ },
+ {
+  "chave": "L-IR",
+  "nome": "Campeonato Iraniano",
+  "candidatos": [
+   "en:2025–26 Persian Gulf Pro League"
+  ]
+ },
+ {
+  "chave": "L-IS",
+  "nome": "Campeonato Islandês",
+  "candidatos": [
+   "en:2026 Besta deild karla",
+   "en:2025 Besta deild karla"
+  ]
+ },
+ {
+  "chave": "L-IT",
+  "nome": "Campeonato Italiano",
+  "candidatos": [
+   "en:Serie A"
+  ]
+ },
+ {
+  "chave": "L-IT2",
+  "nome": "Campeonato Italiano – 2ª divisão",
+  "candidatos": [
+   "en:Serie B",
+   "en:2025–26 Serie B"
+  ]
+ },
+ {
+  "chave": "L-IT3",
+  "nome": "Campeonato Italiano – 3ª divisão",
+  "candidatos": [
+   "en:Serie C",
+   "en:2025–26 Serie C"
+  ]
+ },
+ {
+  "chave": "L-JM",
+  "nome": "Campeonato Jamaicano",
+  "candidatos": [
+   "en:2025–26 Jamaica Premier League",
+   "es:Liga Premier de Jamaica 2025-26"
+  ]
+ },
+ {
+  "chave": "L-JO",
+  "nome": "Campeonato Jordaniano",
+  "candidatos": [
+   "en:2025–26 Jordanian Pro League"
+  ]
+ },
+ {
+  "chave": "L-JP",
+  "nome": "Campeonato Japonês",
+  "candidatos": [
+   "en:J1 League",
+   "en:2026 J1 League",
+   "en:2026 J1 100 Year Vision League"
+  ]
+ },
+ {
+  "chave": "L-KE",
+  "nome": "Campeonato Queniano",
+  "candidatos": [
+   "en:2025–26 Kenyan Premier League"
+  ]
+ },
+ {
+  "chave": "L-KR",
+  "nome": "Campeonato Sul-Coreano",
+  "candidatos": [
+   "en:K League 1",
+   "en:2026 K League 1"
+  ]
+ },
+ {
+  "chave": "L-KW",
+  "nome": "Campeonato Kuwaitiano",
+  "candidatos": [
+   "en:2025–26 Kuwaiti Premier League"
+  ]
+ },
+ {
+  "chave": "L-KZ",
+  "nome": "Campeonato Cazaque",
+  "candidatos": [
+   "en:2026 Kazakhstan Premier League",
+   "en:2025 Kazakhstan Premier League"
+  ]
+ },
+ {
+  "chave": "L-LT",
+  "nome": "Campeonato Lituano",
+  "candidatos": [
+   "en:2026 A Lyga",
+   "en:2025 A Lyga"
+  ]
+ },
+ {
+  "chave": "L-LU",
+  "nome": "Campeonato Luxemburguês",
+  "candidatos": [
+   "en:2025–26 Luxembourg National Division"
+  ]
+ },
+ {
+  "chave": "L-LV",
+  "nome": "Campeonato Letão",
+  "candidatos": [
+   "en:2026 Latvian Higher League",
+   "en:2025 Latvian Higher League"
+  ]
+ },
+ {
+  "chave": "L-MA",
+  "nome": "Campeonato Marroquino",
+  "candidatos": [
+   "en:2025–26 Botola Pro",
+   "en:2025–26 Botola"
+  ]
+ },
+ {
+  "chave": "L-MD",
+  "nome": "Campeonato Moldávio",
+  "candidatos": [
+   "en:2025–26 Moldovan Super Liga"
+  ]
+ },
+ {
+  "chave": "L-ME",
+  "nome": "Campeonato Montenegrino",
+  "candidatos": [
+   "en:2025–26 Montenegrin First League"
+  ]
+ },
+ {
+  "chave": "L-MK",
+  "nome": "Campeonato Macedônio",
+  "candidatos": [
+   "en:2025–26 Macedonian First Football League"
+  ]
+ },
+ {
+  "chave": "L-MT",
+  "nome": "Campeonato Maltês",
+  "candidatos": [
+   "en:2025–26 Maltese Premier League"
+  ]
+ },
+ {
+  "chave": "L-MX",
+  "nome": "Campeonato Mexicano",
+  "candidatos": [
+   "en:Liga MX",
+   "en:2025–26 Liga MX season",
+   "es:Torneo Clausura 2026 (México)",
+   "es:Liga MX 2025-26"
+  ]
+ },
+ {
+  "chave": "L-MX2",
+  "nome": "Campeonato Mexicano – 2ª divisão",
+  "candidatos": [
+   "en:Liga de Expansión MX",
+   "en:2025–26 Liga de Expansión MX season",
+   "es:Torneo Clausura 2026 Liga de Expansión MX",
+   "es:Liga de Expansión MX 2025-26"
+  ]
+ },
+ {
+  "chave": "L-MX3",
+  "nome": "Campeonato Mexicano – 3ª divisão",
+  "candidatos": [
+   "en:2025–26 Liga Premier de México season",
+   "en:2025–26 Liga Premier season",
+   "es:Liga Premier de México 2025-26"
+  ]
+ },
+ {
+  "chave": "L-MY",
+  "nome": "Campeonato Malaio",
+  "candidatos": [
+   "en:2025–26 Malaysia Super League"
+  ]
+ },
+ {
+  "chave": "L-NG",
+  "nome": "Campeonato Nigeriano",
+  "candidatos": [
+   "en:2025–26 Nigeria Premier Football League",
+   "en:2025–26 Nigeria Professional Football League"
+  ]
+ },
+ {
+  "chave": "L-NI",
+  "nome": "Campeonato Nicaraguense",
+  "candidatos": [
+   "en:2025–26 Liga Primera de Nicaragua",
+   "es:Liga Primera de Nicaragua 2025-26",
+   "es:Torneo Clausura 2026 (Nicaragua)"
+  ]
+ },
+ {
+  "chave": "L-NL",
+  "nome": "Campeonato Holandês",
+  "candidatos": [
+   "en:Eredivisie"
+  ]
+ },
+ {
+  "chave": "L-NL2",
+  "nome": "Campeonato Holandês – 2ª divisão",
+  "candidatos": [
+   "en:Eerste Divisie",
+   "en:2025–26 Eerste Divisie"
+  ]
+ },
+ {
+  "chave": "L-NL3",
+  "nome": "Campeonato Holandês – 3ª divisão",
+  "candidatos": [
+   "en:Tweede Divisie",
+   "en:2025–26 Tweede Divisie"
+  ]
+ },
+ {
+  "chave": "L-NO",
+  "nome": "Campeonato Norueguês",
+  "candidatos": [
+   "en:Eliteserien"
+  ]
+ },
+ {
+  "chave": "L-NO2",
+  "nome": "Campeonato Norueguês – 2ª divisão",
+  "candidatos": [
+   "en:2026 Norwegian First Division",
+   "en:2025 Norwegian First Division"
+  ]
+ },
+ {
+  "chave": "L-NZ",
+  "nome": "Campeonato Neozelandês",
+  "candidatos": [
+   "en:2026 New Zealand National League",
+   "en:2025 New Zealand National League",
+   "en:2026 New Zealand National League",
+   "en:2025 New Zealand National League"
+  ]
+ },
+ {
+  "chave": "L-PA",
+  "nome": "Campeonato Panamenho",
+  "candidatos": [
+   "en:2026 Liga Panameña de Fútbol",
+   "en:2026 Liga Panameña de Fútbol season",
+   "es:Liga Panameña de Fútbol 2026",
+   "es:Torneo Apertura 2026 (Panamá)"
+  ]
+ },
+ {
+  "chave": "L-PA2",
+  "nome": "Campeonato Panamenho – 2ª divisão",
+  "candidatos": [
+   "en:2026 Liga Prom",
+   "es:Liga Prom 2026"
+  ]
+ },
+ {
+  "chave": "L-PE",
+  "nome": "Campeonato Peruano",
+  "candidatos": [
+   "en:Liga 1 (Peru)",
+   "en:2026 Liga 1 (Peru)",
+   "es:Liga1 2026 (Perú)"
+  ]
+ },
+ {
+  "chave": "L-PE2",
+  "nome": "Campeonato Peruano – 2ª divisão",
+  "candidatos": [
+   "en:2026 Liga 2 (Peru)",
+   "en:2026 Peruvian Liga 2",
+   "es:Liga 2 2026 (Perú)",
+   "es:Liga 2 de Perú 2026"
+  ]
+ },
+ {
+  "chave": "L-PE3",
+  "nome": "Campeonato Peruano – 3ª divisão",
+  "candidatos": [
+   "en:2026 Liga 3 (Peru)",
+   "es:Liga 3 2026 (Perú)",
+   "es:Liga 3 de Perú 2026"
+  ]
+ },
+ {
+  "chave": "L-PL",
+  "nome": "Campeonato Polonês",
+  "candidatos": [
+   "en:Ekstraklasa"
+  ]
+ },
+ {
+  "chave": "L-PL2",
+  "nome": "Campeonato Polonês – 2ª divisão",
+  "candidatos": [
+   "en:2025–26 I liga"
+  ]
+ },
+ {
+  "chave": "L-PT",
+  "nome": "Campeonato Português",
+  "candidatos": [
+   "en:Primeira Liga"
+  ]
+ },
+ {
+  "chave": "L-PT2",
+  "nome": "Campeonato Português – 2ª divisão",
+  "candidatos": [
+   "en:Liga Portugal 2",
+   "en:2025–26 Liga Portugal 2"
+  ]
+ },
+ {
+  "chave": "L-PT3",
+  "nome": "Campeonato Português – 3ª divisão",
+  "candidatos": [
+   "en:Liga 3 (Portugal)",
+   "en:2025–26 Liga 3"
+  ]
+ },
+ {
+  "chave": "L-PY",
+  "nome": "Campeonato Paraguaio",
+  "candidatos": [
+   "en:Paraguayan Primera División",
+   "en:2026 Copa de Primera",
+   "es:Torneo Apertura 2026 (Paraguay)"
+  ]
+ },
+ {
+  "chave": "L-PY2",
+  "nome": "Campeonato Paraguaio – 2ª divisão",
+  "candidatos": [
+   "en:2026 Paraguayan División Intermedia",
+   "en:2026 División Intermedia (Paraguay)",
+   "es:División Intermedia 2026",
+   "es:División Intermedia 2026 (Paraguay)"
+  ]
+ },
+ {
+  "chave": "L-QA",
+  "nome": "Campeonato Catariano",
+  "candidatos": [
+   "en:2025–26 Qatar Stars League"
+  ]
+ },
+ {
+  "chave": "L-RO",
+  "nome": "Campeonato Romeno",
+  "candidatos": [
+   "en:Liga I"
+  ]
+ },
+ {
+  "chave": "L-RO2",
+  "nome": "Campeonato Romeno – 2ª divisão",
+  "candidatos": [
+   "en:2025–26 Liga II"
+  ]
+ },
+ {
+  "chave": "L-RS",
+  "nome": "Campeonato Sérvio",
+  "candidatos": [
+   "en:Serbian SuperLiga"
+  ]
+ },
+ {
+  "chave": "L-RS2",
+  "nome": "Campeonato Sérvio – 2ª divisão",
+  "candidatos": [
+   "en:2025–26 Serbian First League"
+  ]
+ },
+ {
+  "chave": "L-RU",
+  "nome": "Campeonato Russo",
+  "candidatos": [
+   "en:Russian Premier League"
+  ]
+ },
+ {
+  "chave": "L-RU2",
+  "nome": "Campeonato Russo – 2ª divisão",
+  "candidatos": [
+   "en:2025–26 Russian First League"
+  ]
+ },
+ {
+  "chave": "L-SA",
+  "nome": "Campeonato Saudita",
+  "candidatos": [
+   "en:Saudi Pro League",
+   "en:2025–26 Saudi Pro League"
+  ]
+ },
+ {
+  "chave": "L-SE",
+  "nome": "Campeonato Sueco",
+  "candidatos": [
+   "en:Allsvenskan"
+  ]
+ },
+ {
+  "chave": "L-SE2",
+  "nome": "Campeonato Sueco – 2ª divisão",
+  "candidatos": [
+   "en:2026 Superettan",
+   "en:2025 Superettan"
+  ]
+ },
+ {
+  "chave": "L-SI",
+  "nome": "Campeonato Esloveno",
+  "candidatos": [
+   "en:2025–26 Slovenian PrvaLiga"
+  ]
+ },
+ {
+  "chave": "L-SK",
+  "nome": "Campeonato Eslovaco",
+  "candidatos": [
+   "en:2025–26 Slovak First Football League"
+  ]
+ },
+ {
+  "chave": "L-SM",
+  "nome": "Campeonato Samarinês",
+  "candidatos": [
+   "en:2025–26 Campionato Sammarinese di Calcio"
+  ]
+ },
+ {
+  "chave": "L-SR",
+  "nome": "Campeonato Surinamês",
+  "candidatos": [
+   "en:2025–26 SVB Eerste Divisie",
+   "en:2025–26 Suriname Major League",
+   "es:Primera División de Surinam 2025-26"
+  ]
+ },
+ {
+  "chave": "L-SV",
+  "nome": "Campeonato Salvadorenho",
+  "candidatos": [
+   "en:2025–26 Primera División de El Salvador",
+   "en:2025–26 Salvadoran Primera División",
+   "es:Primera División de El Salvador 2025-26",
+   "es:Torneo Clausura 2026 (El Salvador)"
+  ]
+ },
+ {
+  "chave": "L-SV2",
+  "nome": "Campeonato Salvadorenho – 2ª divisão",
+  "candidatos": [
+   "en:2025–26 Segunda División de El Salvador",
+   "es:Segunda División de El Salvador 2025-26"
+  ]
+ },
+ {
+  "chave": "L-TH",
+  "nome": "Campeonato Tailandês",
+  "candidatos": [
+   "en:2025–26 Thai League 1"
+  ]
+ },
+ {
+  "chave": "L-TN",
+  "nome": "Campeonato Tunisiano",
+  "candidatos": [
+   "en:2025–26 Tunisian Ligue Professionnelle 1"
+  ]
+ },
+ {
+  "chave": "L-TR",
+  "nome": "Campeonato Turco",
+  "candidatos": [
+   "en:Süper Lig"
+  ]
+ },
+ {
+  "chave": "L-TR2",
+  "nome": "Campeonato Turco – 2ª divisão",
+  "candidatos": [
+   "en:2025–26 TFF 1. Lig"
+  ]
+ },
+ {
+  "chave": "L-TT",
+  "nome": "Campeonato Trinitino",
+  "candidatos": [
+   "en:2025–26 TT Premier League",
+   "en:2025–26 TT Premier League season",
+   "es:TT Premier League 2025-26"
+  ]
+ },
+ {
+  "chave": "L-TZ",
+  "nome": "Campeonato Tanzaniano",
+  "candidatos": [
+   "en:2025–26 Tanzanian Premier League"
+  ]
+ },
+ {
+  "chave": "L-UA",
+  "nome": "Campeonato Ucraniano",
+  "candidatos": [
+   "en:Ukrainian Premier League"
+  ]
+ },
+ {
+  "chave": "L-UA2",
+  "nome": "Campeonato Ucraniano – 2ª divisão",
+  "candidatos": [
+   "en:2025–26 Ukrainian First League"
+  ]
+ },
+ {
+  "chave": "L-US",
+  "nome": "MLS",
+  "candidatos": [
+   "en:Major League Soccer",
+   "en:2026 Major League Soccer season",
+   "es:Temporada 2026 de la Major League Soccer",
+   "es:Major League Soccer 2026"
+  ]
+ },
+ {
+  "chave": "L-US2",
+  "nome": "MLS – 2ª divisão",
+  "candidatos": [
+   "en:USL Championship",
+   "en:2026 USL Championship season",
+   "es:Temporada 2026 del USL Championship"
+  ]
+ },
+ {
+  "chave": "L-US3",
+  "nome": "MLS – 3ª divisão",
+  "candidatos": [
+   "en:USL League One",
+   "en:2026 USL League One season",
+   "es:Temporada 2026 de la USL League One"
+  ]
+ },
+ {
+  "chave": "L-UY",
+  "nome": "Campeonato Uruguaio",
+  "candidatos": [
+   "en:Uruguayan Primera División",
+   "en:2026 Uruguayan Primera División season",
+   "en:2026 Liga AUF Uruguaya",
+   "es:Campeonato Uruguayo de Primera División 2026"
+  ]
+ },
+ {
+  "chave": "L-UY2",
+  "nome": "Campeonato Uruguaio – 2ª divisão",
+  "candidatos": [
+   "en:2026 Uruguayan Segunda División",
+   "en:2026 Segunda División (Uruguay)",
+   "es:Campeonato Uruguayo de Segunda División 2026",
+   "es:Segunda División de Uruguay 2026"
+  ]
+ },
+ {
+  "chave": "L-UY3",
+  "nome": "Campeonato Uruguaio – 3ª divisão",
+  "candidatos": [
+   "en:2026 Uruguayan Primera División Amateur",
+   "en:2026 Uruguayan Divisional C",
+   "es:Campeonato Uruguayo de Primera División Amateur 2026",
+   "es:Divisional C 2026"
+  ]
+ },
+ {
+  "chave": "L-UZ",
+  "nome": "Campeonato Uzbeque",
+  "candidatos": [
+   "en:2026 Uzbekistan Super League"
+  ]
+ },
+ {
+  "chave": "L-VE",
+  "nome": "Campeonato Venezuelano",
+  "candidatos": [
+   "en:Venezuelan Primera División",
+   "en:2026 Venezuelan Primera División season",
+   "en:2026 Liga FUTVE",
+   "es:Primera División de Venezuela 2026",
+   "es:Liga FUTVE 2026"
+  ]
+ },
+ {
+  "chave": "L-VE2",
+  "nome": "Campeonato Venezuelano – 2ª divisão",
+  "candidatos": [
+   "en:2026 Liga FUTVE 2",
+   "en:2026 Venezuelan Segunda División",
+   "es:Liga FUTVE 2 2026",
+   "es:Segunda División de Venezuela 2026"
+  ]
+ },
+ {
+  "chave": "L-VN",
+  "nome": "Campeonato Vietnamita",
+  "candidatos": [
+   "en:2025–26 V.League 1"
+  ]
+ },
+ {
+  "chave": "L-XK",
+  "nome": "Campeonato Kosovar",
+  "candidatos": [
+   "en:2025–26 Football Superleague of Kosovo"
+  ]
+ },
+ {
+  "chave": "L-XN",
+  "nome": "Campeonato Norte-Irlandês",
+  "candidatos": [
+   "en:2025–26 NIFL Premiership"
+  ]
+ },
+ {
+  "chave": "L-XS",
+  "nome": "Campeonato Escocês",
+  "candidatos": [
+   "en:Scottish Premiership"
+  ]
+ },
+ {
+  "chave": "L-XS2",
+  "nome": "Campeonato Escocês – 2ª divisão",
+  "candidatos": [
+   "en:2025–26 Scottish Championship"
+  ]
+ },
+ {
+  "chave": "L-XW",
+  "nome": "Campeonato Galês",
+  "candidatos": [
+   "en:2025–26 Cymru Premier"
+  ]
+ },
+ {
+  "chave": "L-ZA",
+  "nome": "Campeonato Sul-Africano",
+  "candidatos": [
+   "en:2025–26 South African Premiership",
+   "en:2025–26 South African Premier Division"
+  ]
+ },
+ {
+  "chave": "L-ZM",
+  "nome": "Campeonato Zambiano",
+  "candidatos": [
+   "en:2025–26 Zambia Super League"
+  ]
+ },
+ {
+  "chave": "K-SUP",
+  "nome": "Supercopa do Brasil",
+  "candidatos": [
+   "en:Supercopa do Brasil"
+  ]
+ },
+ {
+  "chave": "K-REC",
+  "nome": "Recopa Sul-Americana",
+  "candidatos": [
+   "en:Recopa Sudamericana"
+  ]
+ },
+ {
+  "chave": "K-LIB",
+  "nome": "Libertadores",
+  "candidatos": [
+   "en:Copa Libertadores"
+  ]
+ },
+ {
+  "chave": "K-SUL",
+  "nome": "Sul-Americana",
+  "candidatos": [
+   "en:Copa Sudamericana"
+  ]
+ },
+ {
+  "chave": "K-NE",
+  "nome": "Copa do Nordeste",
+  "candidatos": [
+   "en:Copa do Nordeste"
+  ]
+ },
+ {
+  "chave": "K-VER",
+  "nome": "Copa Verde",
+  "candidatos": [
+   "en:Copa Verde"
+  ]
+ },
+ {
+  "chave": "K-SSE",
+  "nome": "Copa Sul-Sudeste",
+  "candidatos": [
+   "en:Copa Sul-Sudeste",
+   "pt:Copa Sul-Sudeste"
+  ]
+ },
+ {
+  "chave": "K-CONC",
+  "nome": "Copa dos Campeões da Concacaf",
+  "candidatos": [
+   "en:CONCACAF Champions Cup"
+  ]
+ },
+ {
+  "chave": "K-LEAG",
+  "nome": "Leagues Cup",
+  "candidatos": [
+   "en:Leagues Cup"
+  ]
+ },
+ {
+  "chave": "K-CAM",
+  "nome": "Copa Centro-Americana",
+  "candidatos": [
+   "en:CONCACAF Central American Cup"
+  ]
+ },
+ {
+  "chave": "K-CAR",
+  "nome": "Copa do Caribe",
+  "candidatos": [
+   "en:CONCACAF Caribbean Cup"
+  ]
+ },
+ {
+  "chave": "K-AR",
+  "nome": "Copa Argentina",
+  "candidatos": [
+   "en:Copa Argentina"
+  ]
+ },
+ {
+  "chave": "K-CL",
+  "nome": "Copa Chile",
+  "candidatos": [
+   "en:Copa Chile"
+  ]
+ },
+ {
+  "chave": "K-CO",
+  "nome": "Copa Colômbia",
+  "candidatos": [
+   "en:Copa Colombia"
+  ]
+ },
+ {
+  "chave": "K-EC",
+  "nome": "Copa Equador",
+  "candidatos": [
+   "en:Copa Ecuador"
+  ]
+ },
+ {
+  "chave": "K-PY",
+  "nome": "Copa Paraguai",
+  "candidatos": [
+   "en:Copa Paraguay"
+  ]
+ },
+ {
+  "chave": "K-UY",
+  "nome": "Copa AUF Uruguai",
+  "candidatos": [
+   "en:Copa AUF Uruguay"
+  ]
+ },
+ {
+  "chave": "K-VE",
+  "nome": "Copa Venezuela",
+  "candidatos": [
+   "en:Copa Venezuela"
+  ]
+ },
+ {
+  "chave": "K-US",
+  "nome": "U.S. Open Cup",
+  "candidatos": [
+   "en:U.S. Open Cup"
+  ]
+ },
+ {
+  "chave": "K-CA",
+  "nome": "Campeonato Canadense",
+  "candidatos": [
+   "en:Canadian Championship"
+  ]
+ },
+ {
+  "chave": "K-USC",
+  "nome": "Supercopa da UEFA",
+  "candidatos": [
+   "en:UEFA Super Cup"
+  ]
+ },
+ {
+  "chave": "K-UCL",
+  "nome": "Liga dos Campeões",
+  "candidatos": [
+   "en:UEFA Champions League"
+  ]
+ },
+ {
+  "chave": "K-UEL",
+  "nome": "Liga Europa",
+  "candidatos": [
+   "en:UEFA Europa League"
+  ]
+ },
+ {
+  "chave": "K-UECL",
+  "nome": "Conference League",
+  "candidatos": [
+   "en:UEFA Conference League"
+  ]
+ },
+ {
+  "chave": "K-AFC",
+  "nome": "Liga dos Campeões da Ásia",
+  "candidatos": [
+   "en:AFC Champions League Elite"
+  ]
+ },
+ {
+  "chave": "K-CAF",
+  "nome": "Liga dos Campeões da África",
+  "candidatos": [
+   "en:CAF Champions League"
+  ]
+ },
+ {
+  "chave": "K-MUN",
+  "nome": "Mundial de Clubes",
+  "candidatos": [
+   "en:FIFA Club World Cup"
+  ]
+ },
+ {
+  "chave": "K-SEN",
+  "nome": "Supercopa da Inglaterra",
+  "candidatos": [
+   "en:FA Community Shield"
+  ]
+ },
+ {
+  "chave": "K-EN",
+  "nome": "FA Cup",
+  "candidatos": [
+   "en:FA Cup"
+  ]
+ },
+ {
+  "chave": "K-SES",
+  "nome": "Supercopa da Espanha",
+  "candidatos": [
+   "en:Supercopa de España"
+  ]
+ },
+ {
+  "chave": "K-ES",
+  "nome": "Copa do Rei",
+  "candidatos": [
+   "en:Copa del Rey"
+  ]
+ },
+ {
+  "chave": "K-SIT",
+  "nome": "Supercopa da Itália",
+  "candidatos": [
+   "en:Supercoppa Italiana"
+  ]
+ },
+ {
+  "chave": "K-IT",
+  "nome": "Copa da Itália",
+  "candidatos": [
+   "en:Coppa Italia"
+  ]
+ },
+ {
+  "chave": "K-SDE",
+  "nome": "Supercopa da Alemanha",
+  "candidatos": [
+   "en:DFL-Supercup"
+  ]
+ },
+ {
+  "chave": "K-DE",
+  "nome": "Copa da Alemanha",
+  "candidatos": [
+   "en:DFB-Pokal"
+  ]
+ },
+ {
+  "chave": "K-SFR",
+  "nome": "Supercopa da França",
+  "candidatos": [
+   "en:Trophée des Champions"
+  ]
+ },
+ {
+  "chave": "K-FR",
+  "nome": "Copa da França",
+  "candidatos": [
+   "en:Coupe de France"
+  ]
+ },
+ {
+  "chave": "K-SPT",
+  "nome": "Supertaça de Portugal",
+  "candidatos": [
+   "en:Supertaça Cândido de Oliveira"
+  ]
+ },
+ {
+  "chave": "K-PT",
+  "nome": "Taça de Portugal",
+  "candidatos": [
+   "en:Taça de Portugal"
+  ]
+ },
+ {
+  "chave": "K-SNL",
+  "nome": "Supercopa da Holanda",
+  "candidatos": [
+   "en:Johan Cruyff Shield"
+  ]
+ },
+ {
+  "chave": "K-NL",
+  "nome": "Copa da Holanda",
+  "candidatos": [
+   "en:KNVB Cup"
+  ]
+ },
+ {
+  "chave": "S-copa-do-mundo",
+  "nome": "Copa do Mundo",
+  "candidatos": [
+   "en:FIFA World Cup"
+  ]
+ },
+ {
+  "chave": "S-copa-america",
+  "nome": "Copa América",
+  "candidatos": [
+   "en:Copa América"
+  ]
+ },
+ {
+  "chave": "S-copa-ouro",
+  "nome": "Copa Ouro",
+  "candidatos": [
+   "en:CONCACAF Gold Cup"
+  ]
+ },
+ {
+  "chave": "S-liga-das-nacoes",
+  "nome": "Liga das Nações",
+  "candidatos": [
+   "en:UEFA Nations League"
+  ]
+ },
+ {
+  "chave": "S-eurocopa",
+  "nome": "Eurocopa",
+  "candidatos": [
+   "en:UEFA European Championship"
+  ]
+ },
+ {
+  "chave": "S-copa-africana",
+  "nome": "Copa Africana de Nações",
+  "candidatos": [
+   "en:Africa Cup of Nations"
+  ]
+ },
+ {
+  "chave": "S-copa-da-asia",
+  "nome": "Copa da Ásia",
+  "candidatos": [
+   "en:AFC Asian Cup"
+  ]
+ },
+ {
+  "chave": "S-copa-da-oceania",
+  "nome": "Copa da Oceania",
+  "candidatos": [
+   "en:OFC Nations Cup"
+  ]
+ },
+ {
+  "chave": "S-eliminatorias-sul",
+  "nome": "Eliminatórias da Conmebol",
+  "candidatos": [
+   "en:FIFA World Cup qualification (CONMEBOL)"
+  ]
+ },
+ {
+  "chave": "S-eliminatorias-concacaf",
+  "nome": "Eliminatórias da Concacaf",
+  "candidatos": [
+   "en:FIFA World Cup qualification (CONCACAF)"
+  ]
+ },
+ {
+  "chave": "S-eliminatorias-euro",
+  "nome": "Eliminatórias da Eurocopa",
+  "candidatos": [
+   "en:UEFA European Championship qualifying"
+  ]
+ },
+ {
+  "chave": "S-eliminatorias-uefa",
+  "nome": "Eliminatórias da Europa",
+  "candidatos": [
+   "en:FIFA World Cup qualification (UEFA)"
+  ]
+ },
+ {
+  "chave": "S-eliminatorias-caf",
+  "nome": "Eliminatórias da África",
+  "candidatos": [
+   "en:FIFA World Cup qualification (CAF)"
+  ]
+ },
+ {
+  "chave": "S-eliminatorias-afc",
+  "nome": "Eliminatórias da Ásia",
+  "candidatos": [
+   "en:FIFA World Cup qualification (AFC)"
+  ]
+ },
+ {
+  "chave": "S-eliminatorias-ofc",
+  "nome": "Eliminatórias da Oceania",
+  "candidatos": [
+   "en:FIFA World Cup qualification (OFC)"
+  ]
+ },
+ {
+  "chave": "S-repescagem-mundial",
+  "nome": "Repescagem mundial",
+  "candidatos": [
+   "en:FIFA World Cup qualification (inter-confederation play-offs)"
+  ]
+ }
+]
