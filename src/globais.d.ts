@@ -6,3 +6,5 @@ declare const __ESCUDOS__: string[];
 declare const __CACHE_ESCUDOS__: string;
 /** Os ids dos clubes (e seleções) com a camisa oficial em public/camisas (vite.config.ts, R133). */
 declare const __CAMISAS__: string[];
+/** As chaves dos campeonatos com o símbolo em public/ligas ("A", "E-SP", "L-EN", "K-LIB", "S-copa-ouro"; R161). */
+declare const __LIGAS__: string[];

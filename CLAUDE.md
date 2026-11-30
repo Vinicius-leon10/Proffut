@@ -580,6 +580,16 @@ já classificado) jogou as Eliminatórias da África e ganhou a vaga da repescag
 semifinal contra "ninguém". `completarRepescagem` (selecoes.ts) dá a vaga que sobra à melhor do mesmo continente fora da Copa.
 Simplificação que ficou: as sedes jogam as Eliminatórias. Save que já tem a repescagem quebrada (criada em novembro do ano
 anterior com o código velho) não é consertado.
+**Símbolos dos campeonatos (30/nov/2026, R161):** pedido "toda liga tem uma imagem da liga... vai aparecer também o símbolo do
+Brasileirão da Série A" e "Faça pelo github, vc confere depois e buscamos no claude desktop as que faltarem". `tools/ligas/lista.ts`
+grava `tools/ligas/competicoes.json` (os 253 campeonatos: Séries, Copa do Brasil, estaduais, ligas, copas e as competições de
+seleções pelo tipo, com as páginas da Wikipédia); o robô (`elencos.yml`, fase `ligas`, `tools/ligas/baixar.py`) pega a imagem do
+quadro da página e, pelo Wikidata, a da liga (da página da temporada) e grava até 3 por campeonato na branch `dados-ligas`.
+Conferidos na prancha: 184 certos, preparados com `tools/escudos/preparar.py --quantizar` em `public/ligas/<chave>.png` (chave
+"A", "CB", "E-SP", "L-AR2", "K-LIB", "S-copa-ouro"); fonte de cada um em `docs/SIMBOLOS_FONTES.csv`; os 69 que faltam (bandeira,
+taça, foto, mapa ou sem imagem) em `docs/SIMBOLOS_QUE_FALTAM.md`, para o Claude no Chrome buscar. No jogo: `SimboloDaLiga` e
+`chaveDoSimbolo` (`componentes.tsx`, lista `__LIGAS__` do vite.config.ts, fora da fila do service worker, cache `ligas-<hash>`),
+no painel (faixa do campeonato, jogo do dia, estadual e copas), num fundo branco pequeno. Próximo teste: **R162**.
 **Onde parou (30/nov/2026; branch `claude/focused-wright-8ynop9`, publicado na `main`, commit 542f98e):** abertura nova com o
 estádio (R159) e o selo "Abaixo" do painel (R160) no site oficial; skill `tela-de-entrada` no git. Próximo teste: **R161**.
 **Pedido em aberto:** "Como colocamos transição, animação quando clica nos botões" → ele quer **uma página de exemplos** (artifact,

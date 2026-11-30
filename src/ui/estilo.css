@@ -888,6 +888,10 @@ p { margin: 0; }
 .linha-do-painel:last-child { border-bottom: 0; }
 .linha-do-painel h4 { margin: 0; font-size: 0.92rem; font-weight: 400; cursor: pointer; }
 div.linha-do-painel { cursor: pointer; }
+/* Símbolo do campeonato ao lado do nome (R161): pequeno, num fundo branco para os de letra escura e os de letra clara. */
+.com-simbolo { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.mini.com-simbolo { display: flex; justify-content: center; }
+.simbolo-liga { flex-shrink: 0; width: auto; max-width: 44px; object-fit: contain; background: #fff; border-radius: 4px; padding: 1px; }
 .linha-do-painel b { font-weight: 700; }
 .linha-do-painel .seta { color: var(--texto-3); margin-left: 6px; }
 .linha-do-painel .cortar { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }

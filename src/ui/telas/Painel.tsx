@@ -10,7 +10,7 @@ import { copasDoClube, situacaoCurtaNaCopa } from "../../engine/copas";
 import { emPreTemporada, meuJogoHoje, meuTimeNaPartida, provavelTime, proximaDataComJogo, proximoJogoDoClube, temporadaDoUsuarioEncerrada } from "../../engine/jogo";
 import { NOME_FASE_TORNEIO, posicaoNoTorneio, torneiosDoClube } from "../../engine/torneios";
 import { avancarJogo, simularFimDaTemporada } from "../acoes";
-import { Cartao, Escudo } from "../componentes";
+import { Cartao, Escudo, SimboloDaLiga } from "../componentes";
 import { rotuloPartida } from "../formatos";
 import { useJogo, useLoja } from "../store";
 import { MensagemItem } from "./Mensagens";
@@ -101,7 +101,7 @@ export function Painel() {
                 <b>{adversario.nome}{posAdversario ? <span className="fraco"> ({posAdversario}º)</span> : null}</b>
               </div>
             </div>
-            <div className="mini fraco centro">{rotuloPartida(proximo)} · {ondeJoga}</div>
+            <div className="mini fraco centro com-simbolo"><SimboloDaLiga competicao={proximo.serie} tamanho={16} />{rotuloPartida(proximo)} · {ondeJoga}</div>
           </>
         ) : (
           <p className="fraco pequeno">{encerrada ? "A temporada terminou." : minhaSerieAcabou ? `${nomeDaLiga} terminou para você. Os outros campeonatos ainda estão em andamento.` : "Sem jogos marcados."}</p>
@@ -125,7 +125,7 @@ export function Painel() {
 
       <section className="cartao faixa-status">
         <div>
-          <h3>{nomeDaLiga} {estado.temporada}</h3>
+          <h3 className="com-simbolo"><SimboloDaLiga competicao={ehSerie(serie) ? serie : principal?.id} />{nomeDaLiga} {estado.temporada}</h3>
           <span className="numero num">{linha.j ? `${linha.pos}º` : "—"}</span>
           <span className={`chip ${SITUACAO[situacao].cor}`}>{SITUACAO[situacao].texto}</span>
           {meta && <span className="mini fraco">meta: {meta}</span>}
@@ -148,14 +148,14 @@ export function Painel() {
       <section className="cartao lista-do-painel">
         {estadual && (
           <div className="linha-do-painel" onClick={irParaTabelas}>
-            <h4>{estadual.nome} {estado.temporada}</h4><span><b>{textoDoEstadual}</b><span className="seta">›</span></span>
+            <h4 className="com-simbolo"><SimboloDaLiga competicao={estadual.id} />{estadual.nome} {estado.temporada}</h4><span><b>{textoDoEstadual}</b><span className="seta">›</span></span>
           </div>
         )}
         {minhasCopas.map((c) => {
           const { copa, situacao: sit } = situacaoCurtaNaCopa(estado, c.id, meuId);
           return (
             <button key={c.id} className="linha-do-painel" onClick={irParaTabelas}>
-              <span>{copa}</span><span><b>{sit}</b><span className="seta">›</span></span>
+              <span className="com-simbolo"><SimboloDaLiga competicao={c.id} />{copa}</span><span><b>{sit}</b><span className="seta">›</span></span>
             </button>
           );
         })}

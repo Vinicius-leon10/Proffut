@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { hashTexto } from "../engine/rng";
 import { bandeira, ehSelecao, paisDaSelecao } from "../engine/selecoes";
-import type { Clube, Posicao } from "../engine/tipos";
+import type { Clube, EstadoJogo, Posicao } from "../engine/tipos";
 import FOLHA_BANDEIRAS from "./bandeiras.json";
 import { bandeiraDaNacionalidade } from "./formatos";
 import { useLoja } from "./store";
@@ -244,4 +244,33 @@ export function Aviso() {
   }, [aviso]);
   if (!aviso) return null;
   return <div className="aviso" role="status" onClick={limpar} key={aviso.id}>{aviso.texto}</div>;
+}
+
+/** Os campeonatos com o símbolo em public/ligas (R161). */
+const LIGAS = new Set(__LIGAS__);
+
+/**
+ * Chave do símbolo de um campeonato: a própria competição ("A", "CB", "E-SP", "L-AR2", "K-LIB"); nas de seleções, o tipo
+ * ("S-copa-do-mundo"), que vale para todos os anos. Sem símbolo no jogo: undefined.
+ */
+export function chaveDoSimbolo(estado: EstadoJogo | undefined, competicao: string | undefined): string | undefined {
+  if (!competicao) return undefined;
+  let chave = competicao;
+  if (competicao.startsWith("S-")) {
+    const tipo = estado?.selecoes?.competicoes[competicao as never]?.tipo;
+    chave = tipo ? `S-${tipo}` : competicao;
+  }
+  return LIGAS.has(chave) ? chave : undefined;
+}
+
+/** O símbolo do campeonato (o do Brasileirão, o da Libertadores...), pequeno, ao lado do nome; sem símbolo, nada. */
+export function SimboloDaLiga({ competicao, tamanho = 22 }: { competicao: string | undefined; tamanho?: number }) {
+  const estado = useLoja((s) => s.estado) ?? undefined;
+  const chave = chaveDoSimbolo(estado, competicao);
+  const [falhou, setFalhou] = useState(false);
+  if (!chave || falhou) return null;
+  return (
+    <img className="simbolo-liga" data-liga={chave} src={`ligas/${chave}.png`} alt="" aria-hidden="true"
+      style={{ height: tamanho }} onError={() => setFalhou(true)} />
+  );
 }

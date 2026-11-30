@@ -19,6 +19,12 @@ const CAMISAS = readdirSync("public/camisas").filter((f) => f.endsWith(".png")).
 const conteudoCamisas = createHash("sha1");
 for (const f of CAMISAS) conteudoCamisas.update(f).update(readFileSync(`public/camisas/${f}`));
 const CACHE_CAMISAS = `camisas-${conteudoCamisas.digest("hex").slice(0, 10)}`;
+// Os símbolos dos campeonatos (public/ligas/<chave>.png, nov/2026, R161): fora da fila, como as camisas; campeonato fora
+// da lista fica só com o nome.
+const LIGAS = readdirSync("public/ligas").filter((f) => f.endsWith(".png")).sort();
+const conteudoLigas = createHash("sha1");
+for (const f of LIGAS) conteudoLigas.update(f).update(readFileSync(`public/ligas/${f}`));
+const CACHE_LIGAS = `ligas-${conteudoLigas.digest("hex").slice(0, 10)}`;
 
 export default defineConfig({
   // Caminho relativo: o site funciona tanto em /Proffut/ (GitHub Pages) quanto na raiz.
@@ -28,6 +34,7 @@ export default defineConfig({
     __ESCUDOS__: JSON.stringify(ESCUDOS.map((f) => f.slice(0, -4))),
     __CACHE_ESCUDOS__: JSON.stringify(CACHE_ESCUDOS),
     __CAMISAS__: JSON.stringify(CAMISAS.map((f) => f.slice(0, -4))),
+    __LIGAS__: JSON.stringify(LIGAS.map((f) => f.slice(0, -4))),
   },
   // Os elencos reais (data/brasil-2026/jogadores.json) vão junto no pacote (~120 KB, 30 KB compactados):
   // o jogo precisa deles sem internet e o app guarda tudo no aparelho de uma vez.
@@ -60,13 +67,14 @@ export default defineConfig({
         // O pacote do jogo leva os dados de todos os clubes e jogadores do mundo (passou de 2 MB, o limite padrão, com
         // as copas, e de 6 MB com o resto da Europa, nov/2026): precisa ser guardado inteiro para jogar sem internet.
         maximumFileSizeToCacheInBytes: 12 * 1024 * 1024,
-        globIgnores: ["**/node_modules/**/*", "**/escudos/**", "**/camisas/**"],
+        globIgnores: ["**/node_modules/**/*", "**/escudos/**", "**/camisas/**", "**/ligas/**"],
         // Recebe do app a lista dos escudos e baixa os que faltam, fora da tela (public/guardar-escudos.js).
         importScripts: ["guardar-escudos.js"],
         // O escudo que aparece na tela é guardado na hora; sem internet, sai do aparelho.
         runtimeCaching: [
           { urlPattern: /\/escudos\/[^/]+\.png$/, handler: "CacheFirst", options: { cacheName: CACHE_ESCUDOS } },
           { urlPattern: /\/camisas\/[^/]+\.png$/, handler: "CacheFirst", options: { cacheName: CACHE_CAMISAS } },
+          { urlPattern: /\/ligas\/[^/]+\.png$/, handler: "CacheFirst", options: { cacheName: CACHE_LIGAS } },
         ],
       },
     }),
