@@ -601,6 +601,10 @@ Itália, Alemanha, França e Portugal, Mundial, Liga dos Campeões da Ásia e da
 `Principal`: no dia do jogo de copa (`meuJogoHoje`) e na aba Clube, `.app.tema-copa` com `data-copa`; `Painel` troca o "Jogo de hoje"
 pela `.faixa-da-copa` (símbolo, nome e o h3 "Jogo de hoje", que os testes procuram); `AoVivo`: `.tela-cheia.tema-copa` e o símbolo
 no alto antes do jogo. CSS `.tema-copa` em estilo.css (tokens escuros, como o Modo Copa; o campinho continua verde). Próximo teste: **R163**.
+**Onde parou (1º/dez/2026; branch `claude/focused-wright-8ynop9`, publicado na `main`, commit 869eceb):** símbolos dos
+campeonatos (R161, 233 de 253) e visual de cada copa no dia do jogo (R162) no site oficial. Próximo teste: **R163**.
+Esperando o usuário: escolher os estilos de animação na página de exemplos (artifact claude.ai/artifact/84pFECGNPJYtZ3o2aL83HH).
+A divulgação passou para uma conversa nova ("Proffut – vídeos e redes"), começando com 10 temas de vídeos; o jogo segue aqui.
 **Onde parou (30/nov/2026; branch `claude/focused-wright-8ynop9`, publicado na `main`, commit 542f98e):** abertura nova com o
 estádio (R159) e o selo "Abaixo" do painel (R160) no site oficial; skill `tela-de-entrada` no git. Próximo teste: **R161**.
 **Pedido em aberto:** "Como colocamos transição, animação quando clica nos botões" → ele quer **uma página de exemplos** (artifact,
