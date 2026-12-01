@@ -737,6 +737,7 @@ legenda; texto em `FALAS` de cada `EpisodioNN.tsx`, peças comuns em `videos/src
 já sem legenda.** Músicas já sugeridas (não repetir): Love Me Again (usada no 1), Waka Waka, Kids (MGMT), Seven Nation Army,
 Song 2, Club Foot, We Are One (Ole Ola), Kernkraft 400, Bad Habit, Wavin' Flag, Chelsea Dagger, Feel Good Inc. A skill
 `gatilhos-retencao` (do usuário) pode ser usada nos roteiros, se ele quiser.
+**Nome do jogo nas falas (pedido do usuário, 1º/dez/2026):** "Para os próximos vídeos não diga meu jogo, fale No Proffut": nas falas, legendas e telas dos vídeos, dizer "o Proffut"/"no Proffut", nunca "meu jogo". Vídeo "Cada copa muda o jogo" feito (`videos/src/CadaCopa.tsx`, voz do usuário em `public/voz-copas.mp3`; música sugerida: La Copa de la Vida e, de reserva, Jerk It Out).
 **Stories do Instagram (nov/2026):** composição `Stories` em `videos/src/Stories.tsx` (1080 × 1920, uma imagem por quadro,
 telas do jogo em `videos/public/stories/`, capturadas com o Playwright no `vite preview`, que serve na raiz `/`). Plano
 semanal combinado: segunda bastidor com enquete, terça repost do vídeo, quarta quiz, quinta Do Zero ao Topo, sexta caixinha de
