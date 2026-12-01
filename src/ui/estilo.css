@@ -67,7 +67,7 @@ body::before {
   left: 0;
   right: 0;
   height: var(--topo);
-  background: var(--floresta);
+  background: var(--cor-faixa-topo, var(--floresta));
   z-index: 100;
   pointer-events: none;
 }
@@ -932,3 +932,45 @@ div.linha-do-painel { cursor: pointer; }
 .grupo-filtro { display: flex; flex-direction: column; gap: 6px; }
 .paginas > span { text-align: left; }
 .paginas select { min-width: 92px; }
+
+/* Dia de jogo de copa (R162, temasDasCopas.ts): o painel do clube e a tela da partida tomados pelas cores da copa
+   (--copa-1 e --copa-2 no degradê do fundo, --copa-segunda num brilho no canto, --copa-destaque no botão principal, na
+   aba escolhida e no relógio). Os tokens claros viram escuros, como no Modo Copa; o campinho continua verde. */
+.tema-copa {
+  --floresta: var(--copa-2);
+  --fundo: var(--copa-2);
+  --cartao: color-mix(in srgb, var(--copa-1) 78%, #ffffff 9%);
+  --cartao-2: color-mix(in srgb, var(--copa-1) 66%, #ffffff 17%);
+  --borda: color-mix(in srgb, var(--copa-1) 55%, #ffffff 22%);
+  --divisor: color-mix(in srgb, var(--copa-1) 60%, #ffffff 16%);
+  --texto: #f7f5ee;
+  --texto-2: #d4d6dc;
+  --texto-3: #b9bcc6;
+  --destaque: color-mix(in srgb, var(--copa-1) 60%, #ffffff 20%);
+  --verde: #7be0a8;
+  --vermelho: #ff9a8a;
+  --azul: #9cc4ff;
+  --amarelo: #ffd75e;
+  --dourado: var(--copa-destaque);
+  color: var(--texto);
+}
+.tema-copa .conteudo, .tela-cheia.tema-copa {
+  background:
+    radial-gradient(110% 45% at 100% 0%, color-mix(in srgb, var(--copa-segunda) 38%, transparent), transparent 62%),
+    linear-gradient(170deg, var(--copa-1), var(--copa-2));
+}
+.tema-copa .topo, .tema-copa .placar { background-color: var(--copa-1); background-image: linear-gradient(160deg, var(--copa-1), var(--copa-2)); }
+.tema-copa .abas { background: var(--copa-2); border-top: 1px solid var(--borda); }
+.tema-copa .aba.ativa { color: var(--copa-destaque); }
+.tema-copa .botao.primario { background: var(--copa-destaque); color: var(--copa-tinta); box-shadow: 0 4px 14px rgb(0 0 0 / 35%); }
+.tema-copa .cartao { background: var(--cartao); border-color: var(--borda); color: var(--texto); }
+.tema-copa .fraco, .tema-copa .mini.fraco { color: var(--texto-2); }
+.tema-copa .placar .relogio { color: var(--copa-destaque); }
+.tema-copa select, .tema-copa input { color-scheme: light; }
+.faixa-da-copa { display: flex; align-items: center; gap: 12px; padding-bottom: 10px; margin-bottom: 4px; border-bottom: 2px solid var(--copa-destaque); }
+.faixa-da-copa .simbolo-liga { margin-block: 0; padding: 3px; border-radius: 9px; }
+.faixa-da-copa .nome-da-copa { font-family: var(--serifa); font-size: 1.3rem; line-height: 1.1; color: var(--texto); }
+.faixa-da-copa h3 { color: var(--copa-destaque); }
+.tema-copa .segmentado { background: var(--cartao-2); border-color: var(--borda); }
+.tema-copa .segmentado button { color: var(--texto-2); }
+.tema-copa .segmentado button.ativo { background: var(--copa-destaque); color: var(--copa-tinta); }

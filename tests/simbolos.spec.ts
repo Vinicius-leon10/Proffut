@@ -1,4 +1,4 @@
-import { expect, novoJogo, test } from "./ajuda";
+import { abrirSite, botao, cartaoDoProximoJogo, expect, jogarPartida, montarSave, novoJogo, test } from "./ajuda";
 
 // Símbolo de cada campeonato (pedido do usuário, 30/nov/2026: "toda liga tem uma imagem da liga... quando a pessoa estiver
 // jogando no Brasileirão Série A, vai aparecer também o símbolo do Brasileirão da Série A"; "Faça pelo github, vc confere
@@ -37,4 +37,35 @@ test("R161 símbolo do campeonato: no painel, o do Brasileirão ao lado da Séri
   // Tudo continua cabendo na tela do iPhone sem rolar.
   const sobra = await principal.evaluate((el) => el.scrollHeight - el.clientHeight);
   expect(sobra, "o painel do clube não precisa rolar").toBeLessThanOrEqual(1);
+});
+
+// Visual de cada copa no dia do jogo (pedido do usuário, 1º/dez/2026: "vai jogar a Copa do Brasil, muda a tela para a Copa do
+// Brasil... jogou aquela partida, voltou para o Brasileirão, o jogo volta ao normal"; "Quero algo tipo tomando a tela do jogo
+// toda, pesquise as cores das copas"; "Gostei, aplique").
+test("R162 dia de copa: no dia do jogo da Libertadores o painel e a partida ficam com as cores e o símbolo da copa; depois do jogo, o visual normal volta", async ({ page }) => {
+  test.setTimeout(150_000);
+  const save = montarSave("libertadores-grupos");
+  await abrirSite(page);
+  await page.locator('input[type="file"]').setInputFiles({ name: "save.json", mimeType: "application/json", buffer: Buffer.from(save) });
+  await expect(cartaoDoProximoJogo(page)).toBeVisible({ timeout: 20_000 });
+
+  // O painel inteiro na cor da Libertadores, com a faixa da copa (símbolo e nome).
+  const app = page.locator(".app");
+  await expect(app).toHaveAttribute("data-copa", "K-LIB");
+  const faixa = page.locator("main .faixa-da-copa");
+  await expect(faixa).toContainText("Libertadores");
+  await expect(faixa.locator('img.simbolo-liga[data-liga="K-LIB"]')).toBeVisible();
+  const fundo = await page.locator("main.conteudo").evaluate((el) => getComputedStyle(el).backgroundImage);
+  expect(fundo, "o fundo do painel vira o degradê da copa").toContain("gradient");
+
+  // A tela do jogo também.
+  await botao(page, /Avançar|Ir para o jogo/).click();
+  await expect(botao(page, "Começar o jogo")).toBeVisible({ timeout: 15_000 });
+  await expect(page.locator(".tela-cheia")).toHaveAttribute("data-copa", "K-LIB");
+  await page.getByRole("button", { name: "Voltar ao clube" }).click();
+
+  // Depois de jogar, o painel volta ao visual normal do campeonato.
+  await jogarPartida(page);
+  await expect(app).not.toHaveAttribute("data-copa", /.+/);
+  await expect(page.locator("main .faixa-da-copa")).toHaveCount(0);
 });

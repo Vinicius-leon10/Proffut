@@ -6,6 +6,7 @@ import type { Clube, EstadoJogo, Posicao } from "../engine/tipos";
 import FOLHA_BANDEIRAS from "./bandeiras.json";
 import { bandeiraDaNacionalidade } from "./formatos";
 import { useLoja } from "./store";
+import { chaveDaCompeticao } from "./temasDasCopas";
 
 // ---- bandeiras ----------------------------------------------------------------------
 
@@ -254,13 +255,8 @@ const LIGAS = new Set(__LIGAS__);
  * ("S-copa-do-mundo"), que vale para todos os anos. Sem símbolo no jogo: undefined.
  */
 export function chaveDoSimbolo(estado: EstadoJogo | undefined, competicao: string | undefined): string | undefined {
-  if (!competicao) return undefined;
-  let chave = competicao;
-  if (competicao.startsWith("S-")) {
-    const tipo = estado?.selecoes?.competicoes[competicao as never]?.tipo;
-    chave = tipo ? `S-${tipo}` : competicao;
-  }
-  return LIGAS.has(chave) ? chave : undefined;
+  const chave = chaveDaCompeticao(estado, competicao);
+  return chave && LIGAS.has(chave) ? chave : undefined;
 }
 
 /** O símbolo do campeonato (o do Brasileirão, o da Libertadores...), pequeno, ao lado do nome; sem símbolo, nada. */

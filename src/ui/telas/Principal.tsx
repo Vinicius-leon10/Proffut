@@ -10,6 +10,8 @@ import { Mercado } from "./Mercado";
 import { Painel } from "./Painel";
 import { ModoCopa } from "./ModoCopa";
 import { emModoCopa } from "../../engine/modoCopa";
+import { meuJogoHoje } from "../../engine/jogo";
+import { estiloDoTema, temaDaCompeticao, useFaixaDoTopo } from "../temasDasCopas";
 import { Tabelas } from "./Tabelas";
 import { Tatica } from "./Tatica";
 import { Tutorial } from "./Tutorial";
@@ -31,13 +33,16 @@ export function Principal() {
   const propostas = propostasPendentes(estado).length;
   // Modo Copa do Mundo: durante a Copa, a aba do clube vira a tela da Copa (R116–R118).
   const copa = emModoCopa(estado);
+  // Dia de jogo de copa (R162): o painel do clube fica com as cores e o símbolo da copa; depois do jogo, volta ao normal.
+  const diaDeCopa = aba === "clube" && !copa ? temaDaCompeticao(estado, meuJogoHoje(estado)?.serie) : undefined;
+  useFaixaDoTopo(estado.tecnico.demissao ? undefined : diaDeCopa?.tema);
   // Demitido: precisa escolher um novo clube, também depois de fechar e abrir o app. Logo depois da virada, a tela do fim
   // da temporada já está aberta por cima com as propostas: aqui embaixo não se repete.
   if (estado.tecnico.demissao && sobreposta?.tipo === "fim-temporada") return null;
   if (estado.tecnico.demissao) return <Demissao />;
 
   return (
-    <div className="app">
+    <div className={`app${diaDeCopa ? " tema-copa" : ""}`} data-copa={diaDeCopa?.chave} style={diaDeCopa ? estiloDoTema(diaDeCopa.tema) : undefined}>
       <header className="topo">
         <Escudo clube={clube} tamanho={44} />
         <div className="cresce">

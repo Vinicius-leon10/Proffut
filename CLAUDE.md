@@ -589,7 +589,18 @@ Conferidos na prancha: 184 certos, preparados com `tools/escudos/preparar.py --q
 "A", "CB", "E-SP", "L-AR2", "K-LIB", "S-copa-ouro"); fonte de cada um em `docs/SIMBOLOS_FONTES.csv`; os 69 que faltam (bandeira,
 taça, foto, mapa ou sem imagem) foram para o Claude no Chrome: o `lotes/simbolos-lote-01` (branch `claude/ecstatic-thompson-nw204h`) trouxe 41, todos certos (as Eliminatórias Sul e Oceania usam a imagem da CAF, com o círculo preto: a enviada era branca sem fundo); o `simbolos-lote-02` mais 8 (Mineiro 2025, Pernambucano 2024, Acreano 2025: os de 2026 não existiam; a Challenge League é o pictograma da Swiss Football League); 233 no jogo; os 20 que faltam em `docs/SIMBOLOS_QUE_FALTAM.md` ficam sem símbolo por enquanto (pedido do usuário). No jogo: `SimboloDaLiga` e
 `chaveDoSimbolo` (`componentes.tsx`, lista `__LIGAS__` do vite.config.ts, fora da fila do service worker, cache `ligas-<hash>`),
-no painel (faixa do campeonato, jogo do dia, estadual e copas), num fundo branco pequeno. Próximo teste: **R162**.
+no painel (faixa do campeonato, jogo do dia, estadual e copas), num fundo branco pequeno.
+**Visual de cada copa no dia do jogo (1º/dez/2026, R162; prévia aprovada no artifact claude.ai/artifact/ExnRArkS3y1ftuLNFx6ECR, "Gostei,
+aplique"):** pedido "vai jogar a Copa do Brasil, muda a tela para a Copa do Brasil... jogou aquela partida, voltou para o Brasileirão,
+o jogo volta ao normal" e "tomando a tela do jogo toda, pesquise as cores das copas". `src/ui/temasDasCopas.ts`: `TEMAS_DAS_COPAS` (23:
+Copa do Brasil, Nordeste, Libertadores, Sul-Americana, Recopa, Supercopa do Brasil, as 4 da UEFA, as copas da Espanha, Inglaterra,
+Itália, Alemanha, França e Portugal, Mundial, Liga dos Campeões da Ásia e da África, Copa América, Eurocopa, Copa Africana e Copa da
+Ásia; sem estaduais nem Copa Ouro, decisão dele; a Copa do Mundo tem o Modo Copa), com degradê, destaque, tinta e segunda cor
+(tiradas dos símbolos de `public/ligas` e do que as ligas divulgam; aproximadas), `chaveDaCompeticao` (a mesma chave do símbolo),
+`temaDaCompeticao`, `estiloDoTema` (variáveis `--copa-*`) e `useFaixaDoTopo` (a faixa atrás da hora no iPhone, `--cor-faixa-topo`).
+`Principal`: no dia do jogo de copa (`meuJogoHoje`) e na aba Clube, `.app.tema-copa` com `data-copa`; `Painel` troca o "Jogo de hoje"
+pela `.faixa-da-copa` (símbolo, nome e o h3 "Jogo de hoje", que os testes procuram); `AoVivo`: `.tela-cheia.tema-copa` e o símbolo
+no alto antes do jogo. CSS `.tema-copa` em estilo.css (tokens escuros, como o Modo Copa; o campinho continua verde). Próximo teste: **R163**.
 **Onde parou (30/nov/2026; branch `claude/focused-wright-8ynop9`, publicado na `main`, commit 542f98e):** abertura nova com o
 estádio (R159) e o selo "Abaixo" do painel (R160) no site oficial; skill `tela-de-entrada` no git. Próximo teste: **R161**.
 **Pedido em aberto:** "Como colocamos transição, animação quando clica nos botões" → ele quer **uma página de exemplos** (artifact,

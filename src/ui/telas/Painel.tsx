@@ -12,6 +12,7 @@ import { NOME_FASE_TORNEIO, posicaoNoTorneio, torneiosDoClube } from "../../engi
 import { avancarJogo, simularFimDaTemporada } from "../acoes";
 import { Cartao, Escudo, SimboloDaLiga } from "../componentes";
 import { rotuloPartida } from "../formatos";
+import { temaDaCompeticao } from "../temasDasCopas";
 import { useJogo, useLoja } from "../store";
 import { MensagemItem } from "./Mensagens";
 import { FolhaDoTime } from "./Tatica";
@@ -33,6 +34,8 @@ export function Painel() {
   const serie = clube.serie;
   const hoje = meuJogoHoje(estado);
   const proximo = hoje ?? proximoJogoDoClube(estado);
+  // Dia de jogo de copa (R162): a faixa da copa no lugar do "Jogo de hoje" (as cores vêm da classe tema-copa do .app).
+  const diaDeCopa = hoje ? temaDaCompeticao(estado, hoje.serie) : undefined;
   const encerrada = temporadaDoUsuarioEncerrada(estado);
   // Fora das Séries A, B e C (Série D, liga de fora, estadual): o campeonato acaba para o usuário quando ele não tem mais
   // jogos nele (nos de mata-mata, depois da fase de grupos).
@@ -85,10 +88,21 @@ export function Painel() {
   return (
     <>
       <section className="cartao placar-do-dia">
-        <div className="linha entre">
-          <h3>{hoje ? "Jogo de hoje" : "Próximo jogo"}</h3>
-          {proximo && <span className="mini fraco">{formatarData(proximo.data)}</span>}
-        </div>
+        {diaDeCopa && hoje ? (
+          <div className="faixa-da-copa">
+            <SimboloDaLiga competicao={hoje.serie} tamanho={44} />
+            <div className="cresce">
+              <div className="nome-da-copa">{diaDeCopa.tema.nome}</div>
+              <h3>Jogo de hoje</h3>
+            </div>
+            <span className="mini fraco">{formatarData(hoje.data)}</span>
+          </div>
+        ) : (
+          <div className="linha entre">
+            <h3>{hoje ? "Jogo de hoje" : "Próximo jogo"}</h3>
+            {proximo && <span className="mini fraco">{formatarData(proximo.data)}</span>}
+          </div>
+        )}
         {proximo && adversario ? (
           <>
             <div className="frente-a-frente">

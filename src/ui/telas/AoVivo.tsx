@@ -12,7 +12,8 @@ import type { Clube, Competicao, Estilo, EventoPartida, Formacao, Partida } from
 import { nomeDaCompeticao } from "../../engine/competicoes";
 import { competicoesDoUsuario } from "../../engine/torneios";
 import { formatarNota, melhorEmCampo, notasDaPartida, type NotaDoJogador } from "../../engine/notas";
-import { Barra, Escudo, Folha, Icone, Opcoes, Pos, Segmentado } from "../componentes";
+import { Barra, Escudo, Folha, Icone, Opcoes, Pos, Segmentado, SimboloDaLiga } from "../componentes";
+import { estiloDoTema, temaDaCompeticao, useFaixaDoTopo } from "../temasDasCopas";
 import { rotuloPartida } from "../formatos";
 import { apito, liberarSom, pararSons, tocarLances } from "../sons";
 import { useJogo, useLoja } from "../store";
@@ -62,6 +63,9 @@ export function AoVivo({ vivas }: { vivas: PartidaViva[] }) {
   const meuLado: 0 | 1 = meu.lados[0].controlado ? 0 : meu.lados[1].controlado ? 1 : soAssistir || meu.lados[0].clubeId === estado.tecnico.clubeId ? 0 : 1;
   const meuId = meu.lados[meuLado].clubeId;
   const partida = estado.partidas.find((p) => p.id === meu.partidaId)!;
+  // Jogo de copa (R162): a tela da partida nas cores da copa.
+  const daCopa = temaDaCompeticao(estado, partida.serie);
+  useFaixaDoTopo(daCopa?.tema);
 
   const [iniciado, setIniciado] = useState(false);
   const [pausado, setPausado] = useState(false);
@@ -196,7 +200,7 @@ export function AoVivo({ vivas }: { vivas: PartidaViva[] }) {
     );
 
   return (
-    <div className="tela-cheia">
+    <div className={`tela-cheia${daCopa ? " tema-copa" : ""}`} data-copa={daCopa?.chave} style={daCopa ? estiloDoTema(daCopa.tema) : undefined}>
       {iniciado ? (
         <div className="placar ao-vivo" style={{ "--cor-m": corDoLado(0), "--cor-v": corDoLado(1) } as CSSProperties}>
           <CampoDaPartida pv={meu} meuLado={meuLado} duracao={Math.round(INTERVALO_MS[velocidade] * 0.8)} relogio={relogio(meu)} rotulo={rotuloPartida(partida)} />
@@ -208,7 +212,7 @@ export function AoVivo({ vivas }: { vivas: PartidaViva[] }) {
         </div>
       ) : (
         <div className="placar">
-          <div className="mini fraco centro" style={{ marginBottom: 6 }}>{rotuloPartida(partida)}</div>
+          <div className="mini fraco centro com-simbolo" style={{ marginBottom: 6 }}>{daCopa && <SimboloDaLiga competicao={partida.serie} tamanho={26} />}{rotuloPartida(partida)}</div>
           <div className="times">
             {timeNoPlacar(0, lm, clubeM)}
             <div className="centro">
