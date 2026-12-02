@@ -127,6 +127,8 @@ async function lerEstado($: Engine): Promise<EstadoJogo> {
 
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
+    // Só nas conversas abertas na pasta do Proffut (ou numa cópia dele).
+    if (!/proffut/i.test(e.cwd)) return next(e)
     await $.command.register({ name: 'proffut', description: 'Abre o painel das 6 conversas do Proffut' })
     await $.command.register({
       name: 'so-leitura',
