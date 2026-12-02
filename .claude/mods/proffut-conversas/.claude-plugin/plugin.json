@@ -1,0 +1,1 @@
+{ "name": "proffut-conversas", "version": "0.1.0", "description": "Painel com as 6 conversas do Proffut e o estado do jogo", "types": "./types/index.d.ts" }
