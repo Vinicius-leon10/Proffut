@@ -31,6 +31,26 @@ Leia isto antes de mexer no projeto. Detalhes de design em [PLANO.md](PLANO.md);
 
 7. **Pergunta ou ação, e qual modelo (skill `escolher-modelo`, nov/2026):** a cada pedido, dizer se é pergunta (responde direto, com o modelo mais barato que serve) ou ação (dizer em uma linha o modelo e o esforço e esperar o "ok"), para ele gastar o mínimo de crédito. Tabela em `.claude/skills/escolher-modelo/SKILL.md`.
 
+## Conversas do Proffut (decisão do usuário, 01/dez/2026)
+
+- **Duas conversas fixas:**
+  - **Mexer no jogo:** a ÚNICA que altera o código. Segue as regras acima (teste R antes, verificar, publicar).
+  - **Vídeos:** roteiros, reels, legendas e música. Não mexe em `src/`, `tests/` nem `public/` e não publica.
+- **Fora disso, uma conversa nova por tarefa**, no modelo e no esforço da skill `escolher-modelo`; perguntas rápidas no
+  Haiku. Motivo: conversa longa encarece cada mensagem e compactar perde detalhe. Terminou a tarefa, abra outra em vez de
+  compactar. O que mais economiza crédito é o modelo certo, não o número de conversas.
+- **Pelo celular (Remote Control):** o usuário pede numa conversa do PC "abre a conversa de vídeos" ou "abre a de mexer
+  no jogo", e o Claude abre uma conversa nova no PC já com o prompt, o modelo e o esforço certos. Uma conversa não digita
+  comandos (`/…`) dentro de outra.
+- **Mod `proffut-conversas` (teste de 01/12/2026):** um painel ao lado do chat com as conversas, o modelo sugerido de
+  cada uma, um botão "Copiar prompt" e o estado do jogo lido do GitHub (último commit da `main`, próximo teste R, o que
+  espera decisão). Também tem o comando `/so-leitura`, que bloqueia alterar arquivos na conversa onde foi digitado.
+  Guardado na branch `claude/teste-mods` (`.claude/mods/proffut-conversas/`; nunca na `main`). No PC do usuário ele
+  liga pela linha `CLAUDE_CODE_PLUGIN_DIRS` no `env` de `~/.claude/settings.json`, apontando para
+  `C:\Users\vinic\.claude\mods\proffut-conversas`, e só aparece em conversas da pasta Proffut. Para desligar, basta tirar
+  essa linha. Ainda lista as 6 conversas do teste. Limites de um mod: não abre conversas, não troca o modelo de verdade,
+  não enxerga a janela do Claude, e o `/so-leitura` só vale onde o mod está ligado e é um filtro, não um bloqueio total.
+
 ## Endereços
 
 - **Oficial:** https://vinicius-leon10.github.io/Proffut/ (branch `main` → workflow → branch `gh-pages`).
