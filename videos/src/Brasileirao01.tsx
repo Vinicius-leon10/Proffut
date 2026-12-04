@@ -2,7 +2,7 @@
 // Brasileirão da Série A feita no motor do jogo (videos/brasileirao/simular.ts, semente 23; dados em
 // videos/brasileirao/dados/brasileirao.json): o começo (quem liderava), as goleadas, o meio, a reta final e quem caiu.
 // Padrão dos vídeos (padrao.tsx), sem legenda e sem voz (o usuário grava a fala FALAS e põe no CapCut), com os sons bem baixos.
-import { AbsoluteFill, Img, interpolate, Sequence, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, Img, interpolate, Sequence, staticFile, useCurrentFrame } from "remotion";
 import type { ReactNode } from "react";
 import dados from "../brasileirao/dados/brasileirao.json";
 import { COR, FONTE, Fundo, Palavras, SERIFADA, Selo, titulo, useFontes, useMola } from "./estilo";
@@ -18,8 +18,10 @@ const REBAIXADOS = dados.rebaixados as unknown as (Final & { caiuNaRodada: numbe
 const NOME = Object.fromEntries(FINAL.map((l) => [l.id, l.nome])) as Record<string, string>;
 const jogo = (rodada: number, mandante: string, visitante: string) => JOGOS.find((j) => j.rodada === rodada && j.mandante === mandante && j.visitante === visitante)!;
 
-// Duração de cada cena (segundos).
-const DURACOES = [5.5, 12.5, 10.5, 11, 8.5, 13.5, 5.5];
+// Duração de cada cena (segundos): os cortes seguem a voz gravada pelo usuário (public/voz-brasileirao01.mp3, que começa a falar
+// em 2,4 s; o vídeo corta os primeiros 1,9 s para a voz entrar em 0,5 s).
+const DURACOES = [6.4, 13.66, 10.7, 11.4, 6.9, 10.5, 4.0];
+const VOZ_DESDE = 1.9;
 export const CENAS = DURACOES.reduce<number[]>((a, d) => [...a, a[a.length - 1] + d], [0]);
 export const DURACAO_BR01 = s(CENAS[CENAS.length - 1]);
 
@@ -36,10 +38,10 @@ export const FALAS = [
 
 // Efeitos sonoros bem baixos (o volume final é o da escala em Sons): só marcam as trocas e as revelações.
 const EFEITOS: [number, string, number][] = [
-  [0.2, "riser", 0.3], [2.5, "boom", 0.4],
-  [CENAS[2] + 1.2, "tecla", 0.4], [CENAS[2] + 3.5, "tecla", 0.4], [CENAS[2] + 5.4, "tecla", 0.4], [CENAS[2] + 7.4, "tecla", 0.4],
-  [CENAS[5] + 1.2, "boom", 0.4], [CENAS[5] + 4.6, "boom", 0.4], [CENAS[5] + 8.8, "boom", 0.5], [CENAS[5] + 9.1, "vaia", 0.2],
-  [CENAS[6] + 0.5, "boom", 0.4],
+  [0.1, "riser", 0.3], [3.4, "boom", 0.4],
+  [CENAS[2] + 2.0, "tecla", 0.4], [CENAS[2] + 4.3, "tecla", 0.4], [CENAS[2] + 5.9, "tecla", 0.4], [CENAS[2] + 7.6, "tecla", 0.4],
+  [CENAS[5] + 1.2, "boom", 0.4], [CENAS[5] + 3.5, "boom", 0.4], [CENAS[5] + 8.9, "boom", 0.5], [CENAS[5] + 9.2, "vaia", 0.2],
+  [CENAS[6] + 0.3, "boom", 0.4],
 ];
 
 export function Brasileirao01() {
@@ -57,6 +59,7 @@ export function Brasileirao01() {
           </Sequence>
         );
       })}
+      <Audio src={staticFile("voz-brasileirao01.mp3")} startFrom={s(VOZ_DESDE)} />
       <Flashes cenas={CENAS} />
       <Sons cenas={CENAS} efeitos={EFEITOS} escala={0.3} />
     </AbsoluteFill>
@@ -73,7 +76,7 @@ const suave = (t: number) => t * t * (3 - 2 * t);
 // "Eu simulei o Brasileirão inteiro no Profut: trinta e oito rodadas, trezentos e oitenta jogos."
 function Abertura() {
   const f = useCurrentFrame();
-  const n = Math.round(interpolate(f, [s(1.6), s(3.4)], [0, 380], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: (t) => 1 - (1 - t) ** 3 }));
+  const n = Math.round(interpolate(f, [s(4.9), s(5.9)], [0, 380], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: (t) => 1 - (1 - t) ** 3 }));
   return (
     <Palco gap={44}>
       <Icone tamanho={220} desde={2} />
@@ -81,9 +84,10 @@ function Abertura() {
         <Palavras texto="Simulei o Brasileirão" desde={s(0.2)} />
         <Palavras texto="inteiro" desde={s(1.0)} cor={COR.dourado} estilo={{ marginTop: 6 }} />
       </div>
-      <div style={{ display: "flex", gap: 30, alignItems: "baseline" }}>
+      <Selo desde={s(3.4)} fundo={COR.esmeralda} cor="white" estilo={{ fontSize: 60 }}>38 rodadas</Selo>
+      <div style={{ display: "flex", gap: 30, alignItems: "baseline", opacity: f > s(4.8) ? 1 : 0 }}>
         <span style={{ fontFamily: FONTE, fontWeight: 900, fontSize: 180, color: COR.dourado, fontVariantNumeric: "tabular-nums", letterSpacing: -6 }}>{n}</span>
-        <span style={{ fontFamily: FONTE, fontWeight: 800, fontSize: 60, color: "white" }}>jogos · 38 rodadas</span>
+        <span style={{ fontFamily: FONTE, fontWeight: 800, fontSize: 60, color: "white" }}>jogos</span>
       </div>
     </Palco>
   );
@@ -105,14 +109,14 @@ function rodadaNoTempo(roteiro: Roteiro, seg: number): number {
   return interpolate(seg, roteiro.map((p) => p[0]), roteiro.map((p) => p[1]), { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: suave });
 }
 
-function Corrida({ rotulo, roteiro, legendas }: { rotulo: string; roteiro: Roteiro; legendas: [number, string][] }) {
+function Corrida({ rotulo, roteiro, legendas }: { rotulo: string; roteiro: Roteiro; legendas: [number, string][] }) {   // [segundo da cena, texto]
   const f = useCurrentFrame();
   const r = rodadaNoTempo(roteiro, f / 30);
   const lo = Math.min(38, Math.max(1, Math.floor(r)));
   const hi = Math.min(38, lo + 1);
   const frac = r - lo;
   const e = suave(Math.min(1, Math.max(0, frac)));
-  const legenda = [...legendas].reverse().find(([desde]) => r + 0.001 >= desde)?.[1];
+  const legenda = [...legendas].reverse().find(([desde]) => f / 30 >= desde)?.[1];
   return (
     <AbsoluteFill style={{ alignItems: "center" }}>
       <div style={{ position: "absolute", top: 70, width: 960, textAlign: "center" }}>
@@ -148,16 +152,16 @@ function Corrida({ rotulo, roteiro, legendas }: { rotulo: string; roteiro: Rotei
 function Inicio() {
   return (
     <Corrida rotulo="Começo do campeonato"
-      roteiro={[[0, 1], [0.6, 1], [2.2, 3], [5.8, 3], [6.8, 8], [8.8, 8], [9.6, 10], [12.5, 10]]}
-      legendas={[[3, "Vitória 3º · Flamengo 18º"], [8, "Athletico-PR: 4 pontos à frente"], [10, "Fluminense assume a ponta"]]} />
+      roteiro={[[0, 1], [0.4, 1], [1.5, 3], [6.4, 3], [7.4, 8], [10.4, 8], [11.2, 10], [13.66, 10]]}
+      legendas={[[1.5, "Athletico-PR lidera"], [3.2, "Vitória 3º · Flamengo 18º"], [7.4, "Athletico-PR: 4 pontos à frente"], [11.2, "Fluminense assume a ponta"]]} />
   );
 }
 
 // "Aí vieram as goleadas..."
 function Goleadas() {
   const itens: { j: Jogo; de: number }[] = [
-    { j: jogo(6, "mirassol", "palmeiras"), de: 1.2 }, { j: jogo(7, "flamengo", "bahia"), de: 3.5 },
-    { j: jogo(8, "flamengo", "vitoria"), de: 5.4 }, { j: jogo(19, "fluminense", "mirassol"), de: 7.4 },
+    { j: jogo(6, "mirassol", "palmeiras"), de: 2.0 }, { j: jogo(7, "flamengo", "bahia"), de: 4.3 },
+    { j: jogo(8, "flamengo", "vitoria"), de: 5.9 }, { j: jogo(19, "fluminense", "mirassol"), de: 7.6 },
   ];
   return (
     <Palco gap={30}>
@@ -196,8 +200,8 @@ function CartaoDoJogo({ j, de }: { j: Jogo; de: number }) {
 function Meio() {
   return (
     <Corrida rotulo="Meio do campeonato"
-      roteiro={[[0, 10], [0.4, 10], [3.0, 18], [4.4, 18], [6.0, 22], [7.0, 22], [10.6, 28]]}
-      legendas={[[10, "Vitória: 17º desde a 11ª rodada"], [18, "Flamengo na ponta"], [22, "Atlético-MG assume a ponta"]]} />
+      roteiro={[[0, 10], [0.4, 10], [3.2, 18], [3.9, 18], [5.6, 22], [6.5, 22], [11.0, 28]]}
+      legendas={[[3.2, "Flamengo na ponta (18ª rodada)"], [5.6, "Atlético-MG assume a ponta (22ª)"], [7.0, "Vitória: 17º desde a 11ª rodada"]]} />
   );
 }
 
@@ -205,8 +209,8 @@ function Meio() {
 function RetaFinal() {
   return (
     <Corrida rotulo="Reta final"
-      roteiro={[[0, 28], [0.4, 28], [5.8, 34], [8.2, 36]]}
-      legendas={[[28, "Flamengo: do 18º para o 2º"], [33, "Mirassol já caiu"]]} />
+      roteiro={[[0, 28], [0.4, 28], [4.4, 34], [6.9, 36]]}
+      legendas={[[1.2, "Flamengo: do 18º para o 2º"], [4.9, "Mirassol já caiu"]]} />
   );
 }
 
@@ -214,9 +218,9 @@ function RetaFinal() {
 function Rebaixados() {
   const linhas: { l: Final & { caiuNaRodada: number }; de: number; nota: string }[] = [
     { l: REBAIXADOS[0], de: 1.2, nota: `${REBAIXADOS[0].v} vitórias em 38 jogos` },
-    { l: REBAIXADOS[1], de: 4.4, nota: `${REBAIXADOS[1].v} vitórias e ${REBAIXADOS[1].e} empates` },
-    { l: REBAIXADOS[2], de: 8.6, nota: `${REBAIXADOS[2].d} derrotas, saldo ${REBAIXADOS[2].sg}` },
-    { l: REBAIXADOS[3], de: 9.4, nota: "foi o 3º na 3ª rodada" },
+    { l: REBAIXADOS[1], de: 3.5, nota: `${REBAIXADOS[1].v} vitórias e ${REBAIXADOS[1].e} empates` },
+    { l: REBAIXADOS[2], de: 8.0, nota: `${REBAIXADOS[2].d} derrotas, saldo ${REBAIXADOS[2].sg}` },
+    { l: REBAIXADOS[3], de: 9.0, nota: "foi o 3º na 3ª rodada" },
   ];
   return (
     <Palco gap={34}>
@@ -249,8 +253,8 @@ function CartaoRebaixado({ l, de, nota }: { l: Final & { caiuNaRodada: number };
 function Final() {
   const f = useCurrentFrame();
   const balao = useMola(s(0.3), 120);
-  const proximo = useMola(s(1.6));
-  const toque = f - s(3.2);
+  const proximo = useMola(s(1.0));
+  const toque = f - s(2.5);
   const aperta = toque >= 0 && toque < 8 ? 0.92 : 1;
   return (
     <Palco gap={44}>
