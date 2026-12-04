@@ -2,14 +2,16 @@
 // Conta quem liderou, o confronto direto, o tropeço do Atlético-MG, a arrancada do Flamengo e a última rodada, sem dizer
 // quem foi o campeão (fica para o episódio 3). Padrão dos vídeos, sem legenda; a voz o usuário grava (FALAS) e depois os
 // cortes passam a seguir a gravação, como no episódio 1.
-import { AbsoluteFill, Img, interpolate, Sequence, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, Img, interpolate, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { COR, FONTE, Fundo, Palavras, SERIFADA, Selo, titulo, useFontes, useMola } from "./estilo";
 import { Icone } from "./pecas";
 import { Flashes, Sons, Troca, s } from "./padrao";
 import { CartaoDoJogo, escudo, jogo, NOME, Palco, RODADAS } from "./Brasileirao01";
 
-// Duração de cada cena (segundos), estimada pelo tamanho de cada fala; acerta-se pela gravação.
-const DURACOES = [7.4, 9.6, 8.2, 9.6, 11.9, 6.6, 7.0, 6.2];
+// Duração de cada cena (segundos): os cortes seguem a voz gravada pelo usuário (public/voz-brasileirao02.mp3, que começa a
+// falar em 1,27 s; o vídeo corta os primeiros 0,8 s).
+const DURACOES = [7.41, 8.53, 5.73, 7.3, 9.67, 6.46, 5.35, 6.05];
+const VOZ_DESDE = 0.8;
 export const CENAS = DURACOES.reduce<number[]>((a, d) => [...a, a[a.length - 1] + d], [0]);
 export const DURACAO_BR02 = s(CENAS[CENAS.length - 1]);
 
@@ -26,12 +28,12 @@ export const FALAS = [
 ];
 
 const EFEITOS: [number, string, number][] = [
-  [0.1, "riser", 0.3], [2.4, "boom", 0.4],
-  [CENAS[2] + 1.0, "tecla", 0.4], [CENAS[2] + 2.6, "tecla", 0.4], [CENAS[2] + 5.6, "boom", 0.4],
-  [CENAS[3] + 1.4, "tecla", 0.4], [CENAS[3] + 2.6, "tecla", 0.4], [CENAS[3] + 6.0, "boom", 0.4],
-  [CENAS[4] + 5.0, "boom", 0.45], [CENAS[4] + 5.2, "torcida", 0.25],
-  [CENAS[5] + 1.0, "tique", 0.35], [CENAS[5] + 3.2, "boom", 0.45],
-  [CENAS[6] + 0.4, "drone", 0.3],
+  [0.1, "riser", 0.3], [2.6, "boom", 0.4],
+  [CENAS[2] + 0.9, "tecla", 0.4], [CENAS[2] + 1.9, "tecla", 0.4], [CENAS[2] + 3.5, "boom", 0.4],
+  [CENAS[3] + 1.8, "tecla", 0.4], [CENAS[3] + 2.4, "tecla", 0.4], [CENAS[3] + 3.0, "tecla", 0.4], [CENAS[3] + 4.4, "boom", 0.4],
+  [CENAS[4] + 3.3, "tecla", 0.4], [CENAS[4] + 6.1, "boom", 0.45], [CENAS[4] + 6.3, "torcida", 0.25],
+  [CENAS[5] + 2.2, "tique", 0.35], [CENAS[5] + 4.7, "tique", 0.35], [CENAS[5] + 5.6, "boom", 0.45],
+  [CENAS[6] + 1.2, "drone", 0.3],
   [CENAS[7] + 0.3, "boom", 0.4],
 ];
 
@@ -50,6 +52,7 @@ export function Brasileirao02() {
           </Sequence>
         );
       })}
+      <Audio src={staticFile("voz-brasileirao02.mp3")} startFrom={s(VOZ_DESDE)} />
       <Flashes cenas={CENAS} />
       <Sons cenas={CENAS} efeitos={EFEITOS} escala={0.3} />
     </AbsoluteFill>
@@ -68,11 +71,11 @@ function Gancho() {
   return (
     <Palco gap={50}>
       <div style={{ fontFamily: FONTE, fontWeight: 900, fontSize: 300, color: COR.dourado, lineHeight: 1 }}>{LIDERES.length}</div>
-      <div style={{ ...titulo, fontSize: 84 }}><Palavras texto="times passaram pela liderança" desde={s(0.3)} /></div>
+      <div style={{ ...titulo, fontSize: 84 }}><Palavras texto="times passaram pela liderança" desde={s(2.0)} /></div>
       <div style={{ display: "flex", gap: 26 }}>
-        {LIDERES.map((id, i) => <EscudoQueEntra key={id} id={id} de={1.0 + i * 0.25} tamanho={150} />)}
+        {LIDERES.map((id, i) => <EscudoQueEntra key={id} id={id} de={2.6 + i * 0.25} tamanho={150} />)}
       </div>
-      <Selo desde={s(3.6)} estilo={{ fontSize: 58 }}>decidido na última rodada</Selo>
+      <Selo desde={s(4.4)} estilo={{ fontSize: 58 }}>decidido na última rodada</Selo>
     </Palco>
   );
 }
@@ -98,7 +101,7 @@ function LinhaDosLideres({ ate }: { ate: number }) {
 // "O Athletico Paranaense começou com oito vitórias seguidas. Depois vieram o Fluminense e o Flamengo, ..."
 function Lideres() {
   const f = useCurrentFrame();
-  const r = interpolate(f / 30, [0.3, 3.0, 4.2, 6.0, 7.6, 9.0], [1, 9, 9, 13, 18, 19], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: suave });
+  const r = interpolate(f / 30, [0.3, 3.0, 3.6, 4.8, 6.6, 8.4], [1, 9, 9, 13, 18, 19], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: suave });
   const rodada = Math.max(1, Math.floor(r));
   const lider = LIDER[rodada - 1];
   const vezes = LIDER.slice(0, rodada).reduce<Record<string, number>>((a, id) => ({ ...a, [id]: (a[id] ?? 0) + 1 }), {});
@@ -135,12 +138,12 @@ function Confronto() {
     <Palco gap={30}>
       <div style={{ ...titulo, fontSize: 76 }}><Palavras texto="O confronto direto" desde={s(0.1)} /></div>
       <div style={{ display: "flex", flexDirection: "column", gap: 22, width: 960 }}>
-        <CartaoDoJogo j={ida} de={1.0} />
-        <Autor texto={autor(ida)} de={1.3} />
-        <CartaoDoJogo j={volta} de={2.6} />
-        <Autor texto={autor(volta)} de={2.9} />
+        <CartaoDoJogo j={ida} de={0.9} />
+        <Autor texto={autor(ida)} de={1.2} />
+        <CartaoDoJogo j={volta} de={1.9} />
+        <Autor texto={autor(volta)} de={2.2} />
       </div>
-      <Selo desde={s(5.6)} estilo={{ fontSize: 50 }}>22ª rodada: Atlético-MG na ponta</Selo>
+      <Selo desde={s(3.5)} estilo={{ fontSize: 50 }}>22ª rodada: Atlético-MG na ponta</Selo>
     </Palco>
   );
 }
@@ -153,12 +156,12 @@ function Autor({ texto, de }: { texto?: string; de: number }) {
 // "Na reta final, tropeçou: perdeu para o São Paulo e para o Coritiba, e na rodada trinta e dois o Athletico voltou a liderar."
 function Tropeco() {
   const jogos = [jogo(27, "sao-paulo", "atletico-mg"), jogo(28, "atletico-mg", "athletico-pr"), jogo(29, "coritiba", "atletico-mg")];
-  const m = useMola(s(6.0), 140);
+  const m = useMola(s(4.4), 140);
   return (
     <Palco gap={28}>
       <div style={{ ...titulo, fontSize: 76 }}><Palavras texto="O tropeço" desde={s(0.1)} /></div>
       <div style={{ display: "flex", flexDirection: "column", gap: 18, width: 960 }}>
-        {jogos.map((j, i) => <CartaoDoJogo key={j.rodada} j={j} de={1.0 + i * 1.0} />)}
+        {jogos.map((j, i) => <CartaoDoJogo key={j.rodada} j={j} de={[1.8, 2.4, 3.0][i]} />)}
       </div>
       <div style={{ opacity: m, transform: `scale(${0.8 + m * 0.2})`, display: "flex", alignItems: "center", gap: 22, padding: "20px 34px", borderRadius: 30, background: "rgba(229,72,77,0.2)", border: `3px solid ${COR.vermelho}` }}>
         <span style={{ fontFamily: FONTE, fontWeight: 800, fontSize: 38, color: "white" }}>32ª rodada</span>
@@ -182,13 +185,13 @@ function Arrancada() {
   });
   const decisivo = jogo(35, "athletico-pr", "flamengo");
   const gol = decisivo.gols!.filter((g) => g.nome === "Samuel Lino").slice(-1)[0];
-  const relogio = useMola(s(7.4), 150);
+  const relogio = useMola(s(6.1), 150);
   return (
     <Palco gap={34}>
       <div style={{ ...titulo, fontSize: 76 }}><Palavras texto="A arrancada do Flamengo" desde={s(0.1)} /></div>
       <div style={{ display: "flex", gap: 14 }}>
         {seq.map(({ r, res }, i) => {
-          const v = interpolate(f, [s(0.9 + i * 0.22), s(0.9 + i * 0.22) + 6], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+          const v = interpolate(f, [s(1.5 + i * 0.18), s(1.5 + i * 0.18) + 6], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
           return (
             <div key={r} style={{ opacity: v, transform: `translateY(${(1 - v) * 40}px)`, textAlign: "center" }}>
               <div style={{ width: 98, height: 98, borderRadius: 22, display: "flex", alignItems: "center", justifyContent: "center", background: res === "V" ? COR.esmeralda : "rgba(255,255,255,0.16)", fontFamily: FONTE, fontWeight: 900, fontSize: 52, color: "white" }}>{res}</div>
@@ -197,7 +200,7 @@ function Arrancada() {
           );
         })}
       </div>
-      <div style={{ width: 960 }}><CartaoDoJogo j={decisivo} de={3.6} /></div>
+      <div style={{ width: 960 }}><CartaoDoJogo j={decisivo} de={3.3} /></div>
       <div style={{ opacity: relogio, transform: `scale(${0.7 + relogio * 0.3})`, display: "flex", alignItems: "center", gap: 20, padding: "16px 36px", borderRadius: 999, background: COR.dourado }}>
         <span style={{ fontFamily: FONTE, fontWeight: 900, fontSize: 52, color: "#10221a" }}>⏱ {gol.min}'</span>
         <span style={{ fontFamily: FONTE, fontWeight: 800, fontSize: 44, color: "#10221a" }}>gol de {gol.nome}</span>
@@ -218,8 +221,8 @@ function jogoDo(id: string, rodada: number) {
 function UltimaRodada() {
   const f = useCurrentFrame();
   const ids = Object.entries(RODADAS[36].pos).sort((a, b) => a[1][0] - b[1][0]).slice(0, 4).map(([id]) => id);
-  const cresce = interpolate(f, [s(0.6), s(2.6)], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: (t) => 1 - (1 - t) ** 3 });
-  const gap = useMola(s(3.2), 150);
+  const crescer = (de: number) => interpolate(f, [s(de), s(de + 1.0)], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: (t) => 1 - (1 - t) ** 3 });
+  const gap = useMola(s(5.6), 150);
   return (
     <Palco gap={30}>
       <div style={{ ...titulo, fontSize: 70 }}><Palavras texto="Antes da última rodada" desde={s(0.1)} /></div>
@@ -227,12 +230,13 @@ function UltimaRodada() {
         {ids.map((id, i) => {
           const p = pts(37, id);
           const fora = i >= 2;
+          const cresce = crescer([2.2, 4.7, 5.1, 5.3][i]);
           return (
             <div key={id} style={{ display: "flex", alignItems: "center", gap: 18, opacity: fora ? 0.45 : 1 }}>
               <Img src={escudo(id)} style={{ width: 80, height: 80, objectFit: "contain" }} />
               <div style={{ flex: 1, height: 84, borderRadius: 18, background: "rgba(255,255,255,0.06)", position: "relative", overflow: "hidden" }}>
                 <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${(p / 90) * 100 * cresce}%`, background: i === 0 ? "#f2f2f2" : i === 1 ? COR.dourado : "rgba(255,255,255,0.3)", borderRadius: 18 }} />
-                <span style={{ position: "absolute", left: 24, top: 14, fontFamily: FONTE, fontWeight: 800, fontSize: 40, color: i < 2 ? "#10221a" : "white" }}>{NOME[id]}</span>
+                <span style={{ position: "absolute", left: 24, top: 14, fontFamily: FONTE, fontWeight: 800, fontSize: 40, color: i < 2 && cresce > 0.3 ? "#10221a" : "white" }}>{NOME[id]}</span>
               </div>
               <span style={{ width: 110, textAlign: "right", fontFamily: FONTE, fontWeight: 900, fontSize: 60, color: i < 2 ? COR.dourado : COR.fraco, fontVariantNumeric: "tabular-nums" }}>{Math.round(p * cresce)}</span>
             </div>
@@ -249,14 +253,14 @@ function UltimaRodada() {
 // "Se o Atlético empatasse e o Flamengo vencesse, o título era do Flamengo, no saldo de gols."
 function Detalhe() {
   const jogos = [jogo(38, "bahia", "atletico-mg"), jogo(38, "flamengo", "botafogo")];
-  const regra = useMola(s(2.4), 140);
+  const regra = useMola(s(1.2), 140);
   const f = useCurrentFrame();
   const pulsa = 1 + Math.sin(f / 6) * 0.06;
   return (
     <Palco gap={34}>
       <div style={{ ...titulo, fontSize: 76 }}><Palavras texto="38ª rodada" desde={s(0.1)} /></div>
       {jogos.map((j, i) => {
-        const m = useMolaLocal(0.4 + i * 0.4);
+        const m = useMolaLocal(0.2 + i * 0.3);
         return (
           <div key={j.mandante} style={{ width: 960, opacity: m, transform: `translateX(${(1 - m) * 100}px)`, display: "grid", gridTemplateColumns: "1fr auto 1fr", alignItems: "center", gap: 16, padding: "24px 28px", borderRadius: 30, background: COR.cartao, border: "2px solid rgba(255,255,255,0.12)" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
@@ -287,7 +291,7 @@ function useMolaLocal(de: number) {
 function Final() {
   const f = useCurrentFrame();
   const taca = useMola(s(0.3), 120);
-  const proximo = useMola(s(2.2));
+  const proximo = useMola(s(2.9));
   const toque = f - s(3.6);
   const aperta = toque >= 0 && toque < 8 ? 0.92 : 1;
   return (
