@@ -1,0 +1,3639 @@
+{
+ "semente": 4,
+ "final": [
+  {
+   "id": "botafogo",
+   "nome": "Botafogo",
+   "sigla": "BOT",
+   "pos": 1,
+   "j": 38,
+   "v": 24,
+   "e": 9,
+   "d": 5,
+   "gp": 68,
+   "gc": 18,
+   "sg": 50,
+   "pts": 81
+  },
+  {
+   "id": "flamengo",
+   "nome": "Flamengo",
+   "sigla": "FLA",
+   "pos": 2,
+   "j": 38,
+   "v": 25,
+   "e": 4,
+   "d": 9,
+   "gp": 68,
+   "gc": 30,
+   "sg": 38,
+   "pts": 79
+  },
+  {
+   "id": "sao-paulo",
+   "nome": "São Paulo",
+   "sigla": "SAO",
+   "pos": 3,
+   "j": 38,
+   "v": 25,
+   "e": 1,
+   "d": 12,
+   "gp": 72,
+   "gc": 47,
+   "sg": 25,
+   "pts": 76
+  },
+  {
+   "id": "gremio",
+   "nome": "Grêmio",
+   "sigla": "GRE",
+   "pos": 4,
+   "j": 38,
+   "v": 22,
+   "e": 7,
+   "d": 9,
+   "gp": 57,
+   "gc": 29,
+   "sg": 28,
+   "pts": 73
+  },
+  {
+   "id": "fluminense",
+   "nome": "Fluminense",
+   "sigla": "FLU",
+   "pos": 5,
+   "j": 38,
+   "v": 19,
+   "e": 16,
+   "d": 3,
+   "gp": 58,
+   "gc": 26,
+   "sg": 32,
+   "pts": 73
+  },
+  {
+   "id": "atletico-mg",
+   "nome": "Atlético-MG",
+   "sigla": "CAM",
+   "pos": 6,
+   "j": 38,
+   "v": 20,
+   "e": 12,
+   "d": 6,
+   "gp": 67,
+   "gc": 26,
+   "sg": 41,
+   "pts": 72
+  },
+  {
+   "id": "corinthians",
+   "nome": "Corinthians",
+   "sigla": "COR",
+   "pos": 7,
+   "j": 38,
+   "v": 21,
+   "e": 8,
+   "d": 9,
+   "gp": 60,
+   "gc": 28,
+   "sg": 32,
+   "pts": 71
+  },
+  {
+   "id": "palmeiras",
+   "nome": "Palmeiras",
+   "sigla": "PAL",
+   "pos": 8,
+   "j": 38,
+   "v": 21,
+   "e": 5,
+   "d": 12,
+   "gp": 59,
+   "gc": 33,
+   "sg": 26,
+   "pts": 68
+  },
+  {
+   "id": "vasco",
+   "nome": "Vasco",
+   "sigla": "VAS",
+   "pos": 9,
+   "j": 38,
+   "v": 15,
+   "e": 10,
+   "d": 13,
+   "gp": 35,
+   "gc": 32,
+   "sg": 3,
+   "pts": 55
+  },
+  {
+   "id": "bahia",
+   "nome": "Bahia",
+   "sigla": "BAH",
+   "pos": 10,
+   "j": 38,
+   "v": 14,
+   "e": 13,
+   "d": 11,
+   "gp": 43,
+   "gc": 37,
+   "sg": 6,
+   "pts": 55
+  },
+  {
+   "id": "santos",
+   "nome": "Santos",
+   "sigla": "SAN",
+   "pos": 11,
+   "j": 38,
+   "v": 14,
+   "e": 13,
+   "d": 11,
+   "gp": 29,
+   "gc": 24,
+   "sg": 5,
+   "pts": 55
+  },
+  {
+   "id": "athletico-pr",
+   "nome": "Athletico-PR",
+   "sigla": "CAP",
+   "pos": 12,
+   "j": 38,
+   "v": 12,
+   "e": 13,
+   "d": 13,
+   "gp": 46,
+   "gc": 43,
+   "sg": 3,
+   "pts": 49
+  },
+  {
+   "id": "internacional",
+   "nome": "Internacional",
+   "sigla": "INT",
+   "pos": 13,
+   "j": 38,
+   "v": 14,
+   "e": 3,
+   "d": 21,
+   "gp": 42,
+   "gc": 61,
+   "sg": -19,
+   "pts": 45
+  },
+  {
+   "id": "chapecoense",
+   "nome": "Chapecoense",
+   "sigla": "CHA",
+   "pos": 14,
+   "j": 38,
+   "v": 11,
+   "e": 12,
+   "d": 15,
+   "gp": 32,
+   "gc": 48,
+   "sg": -16,
+   "pts": 45
+  },
+  {
+   "id": "cruzeiro",
+   "nome": "Cruzeiro",
+   "sigla": "CRU",
+   "pos": 15,
+   "j": 38,
+   "v": 12,
+   "e": 6,
+   "d": 20,
+   "gp": 28,
+   "gc": 44,
+   "sg": -16,
+   "pts": 42
+  },
+  {
+   "id": "remo",
+   "nome": "Remo",
+   "sigla": "REM",
+   "pos": 16,
+   "j": 38,
+   "v": 9,
+   "e": 11,
+   "d": 18,
+   "gp": 39,
+   "gc": 48,
+   "sg": -9,
+   "pts": 38
+  },
+  {
+   "id": "mirassol",
+   "nome": "Mirassol",
+   "sigla": "MIR",
+   "pos": 17,
+   "j": 38,
+   "v": 8,
+   "e": 14,
+   "d": 16,
+   "gp": 25,
+   "gc": 51,
+   "sg": -26,
+   "pts": 38
+  },
+  {
+   "id": "red-bull-bragantino",
+   "nome": "Red Bull Bragantino",
+   "sigla": "RBB",
+   "pos": 18,
+   "j": 38,
+   "v": 4,
+   "e": 4,
+   "d": 30,
+   "gp": 26,
+   "gc": 95,
+   "sg": -69,
+   "pts": 16
+  },
+  {
+   "id": "coritiba",
+   "nome": "Coritiba",
+   "sigla": "CFC",
+   "pos": 19,
+   "j": 38,
+   "v": 4,
+   "e": 3,
+   "d": 31,
+   "gp": 19,
+   "gc": 95,
+   "sg": -76,
+   "pts": 15
+  },
+  {
+   "id": "vitoria",
+   "nome": "Vitória",
+   "sigla": "VIT",
+   "pos": 20,
+   "j": 38,
+   "v": 1,
+   "e": 6,
+   "d": 31,
+   "gp": 13,
+   "gc": 71,
+   "sg": -58,
+   "pts": 9
+  }
+ ],
+ "rebaixados": [
+  {
+   "id": "vitoria",
+   "nome": "Vitória",
+   "sigla": "VIT",
+   "pos": 20,
+   "j": 38,
+   "v": 1,
+   "e": 6,
+   "d": 31,
+   "gp": 13,
+   "gc": 71,
+   "sg": -58,
+   "pts": 9,
+   "caiuNaRodada": 31,
+   "caiuEm": "2026-10-31",
+   "ordem": 1
+  },
+  {
+   "id": "coritiba",
+   "nome": "Coritiba",
+   "sigla": "CFC",
+   "pos": 19,
+   "j": 38,
+   "v": 4,
+   "e": 3,
+   "d": 31,
+   "gp": 19,
+   "gc": 95,
+   "sg": -76,
+   "pts": 15,
+   "caiuNaRodada": 32,
+   "caiuEm": "2026-11-07",
+   "ordem": 2
+  },
+  {
+   "id": "red-bull-bragantino",
+   "nome": "Red Bull Bragantino",
+   "sigla": "RBB",
+   "pos": 18,
+   "j": 38,
+   "v": 4,
+   "e": 4,
+   "d": 30,
+   "gp": 26,
+   "gc": 95,
+   "sg": -69,
+   "pts": 16,
+   "caiuNaRodada": 33,
+   "caiuEm": "2026-11-11",
+   "ordem": 3
+  },
+  {
+   "id": "mirassol",
+   "nome": "Mirassol",
+   "sigla": "MIR",
+   "pos": 17,
+   "j": 38,
+   "v": 8,
+   "e": 14,
+   "d": 16,
+   "gp": 25,
+   "gc": 51,
+   "sg": -26,
+   "pts": 38,
+   "caiuNaRodada": 38,
+   "caiuEm": "2026-12-05",
+   "ordem": 99
+  }
+ ],
+ "campeao": {
+  "id": "botafogo",
+  "nome": "Botafogo",
+  "sigla": "BOT",
+  "pos": 1,
+  "j": 38,
+  "v": 24,
+  "e": 9,
+  "d": 5,
+  "gp": 68,
+  "gc": 18,
+  "sg": 50,
+  "pts": 81
+ },
+ "rodadas": [
+  {
+   "rodada": 1,
+   "data": "2026-04-04",
+   "pos": {
+    "botafogo": [
+     1,
+     3
+    ],
+    "corinthians": [
+     2,
+     3
+    ],
+    "fluminense": [
+     3,
+     3
+    ],
+    "flamengo": [
+     4,
+     3
+    ],
+    "bahia": [
+     5,
+     3
+    ],
+    "atletico-mg": [
+     6,
+     3
+    ],
+    "sao-paulo": [
+     7,
+     3
+    ],
+    "chapecoense": [
+     8,
+     3
+    ],
+    "red-bull-bragantino": [
+     9,
+     3
+    ],
+    "gremio": [
+     10,
+     1
+    ],
+    "internacional": [
+     11,
+     1
+    ],
+    "athletico-pr": [
+     12,
+     0
+    ],
+    "coritiba": [
+     13,
+     0
+    ],
+    "santos": [
+     14,
+     0
+    ],
+    "vasco": [
+     15,
+     0
+    ],
+    "mirassol": [
+     16,
+     0
+    ],
+    "cruzeiro": [
+     17,
+     0
+    ],
+    "vitoria": [
+     18,
+     0
+    ],
+    "palmeiras": [
+     19,
+     0
+    ],
+    "remo": [
+     20,
+     0
+    ]
+   }
+  },
+  {
+   "rodada": 2,
+   "data": "2026-04-11",
+   "pos": {
+    "fluminense": [
+     1,
+     6
+    ],
+    "botafogo": [
+     2,
+     6
+    ],
+    "chapecoense": [
+     3,
+     6
+    ],
+    "corinthians": [
+     4,
+     4
+    ],
+    "flamengo": [
+     5,
+     4
+    ],
+    "bahia": [
+     6,
+     4
+    ],
+    "atletico-mg": [
+     7,
+     4
+    ],
+    "internacional": [
+     8,
+     4
+    ],
+    "sao-paulo": [
+     9,
+     3
+    ],
+    "palmeiras": [
+     10,
+     3
+    ],
+    "cruzeiro": [
+     11,
+     3
+    ],
+    "remo": [
+     12,
+     3
+    ],
+    "red-bull-bragantino": [
+     13,
+     3
+    ],
+    "gremio": [
+     14,
+     1
+    ],
+    "athletico-pr": [
+     15,
+     1
+    ],
+    "santos": [
+     16,
+     1
+    ],
+    "vasco": [
+     17,
+     0
+    ],
+    "vitoria": [
+     18,
+     0
+    ],
+    "mirassol": [
+     19,
+     0
+    ],
+    "coritiba": [
+     20,
+     0
+    ]
+   }
+  },
+  {
+   "rodada": 3,
+   "data": "2026-04-18",
+   "pos": {
+    "botafogo": [
+     1,
+     9
+    ],
+    "fluminense": [
+     2,
+     7
+    ],
+    "corinthians": [
+     3,
+     7
+    ],
+    "flamengo": [
+     4,
+     7
+    ],
+    "chapecoense": [
+     5,
+     7
+    ],
+    "bahia": [
+     6,
+     7
+    ],
+    "sao-paulo": [
+     7,
+     6
+    ],
+    "atletico-mg": [
+     8,
+     5
+    ],
+    "internacional": [
+     9,
+     4
+    ],
+    "remo": [
+     10,
+     4
+    ],
+    "red-bull-bragantino": [
+     11,
+     4
+    ],
+    "cruzeiro": [
+     12,
+     3
+    ],
+    "vasco": [
+     13,
+     3
+    ],
+    "coritiba": [
+     14,
+     3
+    ],
+    "palmeiras": [
+     15,
+     3
+    ],
+    "athletico-pr": [
+     16,
+     2
+    ],
+    "santos": [
+     17,
+     1
+    ],
+    "gremio": [
+     18,
+     1
+    ],
+    "vitoria": [
+     19,
+     0
+    ],
+    "mirassol": [
+     20,
+     0
+    ]
+   }
+  },
+  {
+   "rodada": 4,
+   "data": "2026-04-25",
+   "pos": {
+    "botafogo": [
+     1,
+     10
+    ],
+    "bahia": [
+     2,
+     10
+    ],
+    "fluminense": [
+     3,
+     8
+    ],
+    "chapecoense": [
+     4,
+     8
+    ],
+    "atletico-mg": [
+     5,
+     8
+    ],
+    "corinthians": [
+     6,
+     7
+    ],
+    "internacional": [
+     7,
+     7
+    ],
+    "flamengo": [
+     8,
+     7
+    ],
+    "remo": [
+     9,
+     7
+    ],
+    "sao-paulo": [
+     10,
+     6
+    ],
+    "coritiba": [
+     11,
+     6
+    ],
+    "palmeiras": [
+     12,
+     6
+    ],
+    "santos": [
+     13,
+     4
+    ],
+    "red-bull-bragantino": [
+     14,
+     4
+    ],
+    "vasco": [
+     15,
+     3
+    ],
+    "cruzeiro": [
+     16,
+     3
+    ],
+    "mirassol": [
+     17,
+     3
+    ],
+    "athletico-pr": [
+     18,
+     3
+    ],
+    "gremio": [
+     19,
+     1
+    ],
+    "vitoria": [
+     20,
+     0
+    ]
+   }
+  },
+  {
+   "rodada": 5,
+   "data": "2026-05-02",
+   "pos": {
+    "botafogo": [
+     1,
+     13
+    ],
+    "bahia": [
+     2,
+     13
+    ],
+    "atletico-mg": [
+     3,
+     11
+    ],
+    "flamengo": [
+     4,
+     10
+    ],
+    "corinthians": [
+     5,
+     10
+    ],
+    "internacional": [
+     6,
+     10
+    ],
+    "sao-paulo": [
+     7,
+     9
+    ],
+    "palmeiras": [
+     8,
+     9
+    ],
+    "fluminense": [
+     9,
+     8
+    ],
+    "chapecoense": [
+     10,
+     8
+    ],
+    "remo": [
+     11,
+     8
+    ],
+    "cruzeiro": [
+     12,
+     6
+    ],
+    "coritiba": [
+     13,
+     6
+    ],
+    "vasco": [
+     14,
+     4
+    ],
+    "santos": [
+     15,
+     4
+    ],
+    "red-bull-bragantino": [
+     16,
+     4
+    ],
+    "mirassol": [
+     17,
+     3
+    ],
+    "athletico-pr": [
+     18,
+     3
+    ],
+    "gremio": [
+     19,
+     1
+    ],
+    "vitoria": [
+     20,
+     0
+    ]
+   }
+  },
+  {
+   "rodada": 6,
+   "data": "2026-05-09",
+   "pos": {
+    "botafogo": [
+     1,
+     16
+    ],
+    "bahia": [
+     2,
+     16
+    ],
+    "flamengo": [
+     3,
+     13
+    ],
+    "sao-paulo": [
+     4,
+     12
+    ],
+    "palmeiras": [
+     5,
+     12
+    ],
+    "atletico-mg": [
+     6,
+     12
+    ],
+    "corinthians": [
+     7,
+     11
+    ],
+    "remo": [
+     8,
+     11
+    ],
+    "internacional": [
+     9,
+     10
+    ],
+    "fluminense": [
+     10,
+     8
+    ],
+    "chapecoense": [
+     11,
+     8
+    ],
+    "santos": [
+     12,
+     7
+    ],
+    "cruzeiro": [
+     13,
+     7
+    ],
+    "coritiba": [
+     14,
+     6
+    ],
+    "vasco": [
+     15,
+     4
+    ],
+    "red-bull-bragantino": [
+     16,
+     4
+    ],
+    "mirassol": [
+     17,
+     4
+    ],
+    "athletico-pr": [
+     18,
+     4
+    ],
+    "gremio": [
+     19,
+     2
+    ],
+    "vitoria": [
+     20,
+     0
+    ]
+   }
+  },
+  {
+   "rodada": 7,
+   "data": "2026-05-13",
+   "pos": {
+    "botafogo": [
+     1,
+     19
+    ],
+    "flamengo": [
+     2,
+     16
+    ],
+    "bahia": [
+     3,
+     16
+    ],
+    "sao-paulo": [
+     4,
+     15
+    ],
+    "palmeiras": [
+     5,
+     15
+    ],
+    "atletico-mg": [
+     6,
+     15
+    ],
+    "remo": [
+     7,
+     14
+    ],
+    "corinthians": [
+     8,
+     12
+    ],
+    "fluminense": [
+     9,
+     11
+    ],
+    "internacional": [
+     10,
+     10
+    ],
+    "chapecoense": [
+     11,
+     8
+    ],
+    "santos": [
+     12,
+     7
+    ],
+    "cruzeiro": [
+     13,
+     7
+    ],
+    "vasco": [
+     14,
+     7
+    ],
+    "athletico-pr": [
+     15,
+     7
+    ],
+    "coritiba": [
+     16,
+     6
+    ],
+    "red-bull-bragantino": [
+     17,
+     4
+    ],
+    "mirassol": [
+     18,
+     4
+    ],
+    "gremio": [
+     19,
+     3
+    ],
+    "vitoria": [
+     20,
+     0
+    ]
+   }
+  },
+  {
+   "rodada": 8,
+   "data": "2026-05-16",
+   "pos": {
+    "botafogo": [
+     1,
+     20
+    ],
+    "flamengo": [
+     2,
+     19
+    ],
+    "atletico-mg": [
+     3,
+     18
+    ],
+    "bahia": [
+     4,
+     17
+    ],
+    "sao-paulo": [
+     5,
+     15
+    ],
+    "palmeiras": [
+     6,
+     15
+    ],
+    "remo": [
+     7,
+     15
+    ],
+    "corinthians": [
+     8,
+     13
+    ],
+    "fluminense": [
+     9,
+     12
+    ],
+    "internacional": [
+     10,
+     10
+    ],
+    "santos": [
+     11,
+     10
+    ],
+    "cruzeiro": [
+     12,
+     10
+    ],
+    "chapecoense": [
+     13,
+     9
+    ],
+    "vasco": [
+     14,
+     8
+    ],
+    "athletico-pr": [
+     15,
+     8
+    ],
+    "mirassol": [
+     16,
+     7
+    ],
+    "coritiba": [
+     17,
+     6
+    ],
+    "gremio": [
+     18,
+     6
+    ],
+    "red-bull-bragantino": [
+     19,
+     4
+    ],
+    "vitoria": [
+     20,
+     0
+    ]
+   }
+  },
+  {
+   "rodada": 9,
+   "data": "2026-05-23",
+   "pos": {
+    "botafogo": [
+     1,
+     23
+    ],
+    "flamengo": [
+     2,
+     20
+    ],
+    "sao-paulo": [
+     3,
+     18
+    ],
+    "atletico-mg": [
+     4,
+     18
+    ],
+    "bahia": [
+     5,
+     17
+    ],
+    "corinthians": [
+     6,
+     16
+    ],
+    "palmeiras": [
+     7,
+     15
+    ],
+    "remo": [
+     8,
+     15
+    ],
+    "fluminense": [
+     9,
+     15
+    ],
+    "santos": [
+     10,
+     13
+    ],
+    "chapecoense": [
+     11,
+     12
+    ],
+    "internacional": [
+     12,
+     10
+    ],
+    "cruzeiro": [
+     13,
+     10
+    ],
+    "mirassol": [
+     14,
+     10
+    ],
+    "vasco": [
+     15,
+     9
+    ],
+    "gremio": [
+     16,
+     9
+    ],
+    "athletico-pr": [
+     17,
+     9
+    ],
+    "coritiba": [
+     18,
+     6
+    ],
+    "red-bull-bragantino": [
+     19,
+     4
+    ],
+    "vitoria": [
+     20,
+     1
+    ]
+   }
+  },
+  {
+   "rodada": 10,
+   "data": "2026-05-30",
+   "pos": {
+    "flamengo": [
+     1,
+     23
+    ],
+    "botafogo": [
+     2,
+     23
+    ],
+    "sao-paulo": [
+     3,
+     21
+    ],
+    "atletico-mg": [
+     4,
+     19
+    ],
+    "corinthians": [
+     5,
+     19
+    ],
+    "palmeiras": [
+     6,
+     18
+    ],
+    "bahia": [
+     7,
+     18
+    ],
+    "fluminense": [
+     8,
+     15
+    ],
+    "remo": [
+     9,
+     15
+    ],
+    "santos": [
+     10,
+     14
+    ],
+    "internacional": [
+     11,
+     13
+    ],
+    "chapecoense": [
+     12,
+     13
+    ],
+    "cruzeiro": [
+     13,
+     11
+    ],
+    "mirassol": [
+     14,
+     11
+    ],
+    "vasco": [
+     15,
+     10
+    ],
+    "athletico-pr": [
+     16,
+     10
+    ],
+    "coritiba": [
+     17,
+     9
+    ],
+    "gremio": [
+     18,
+     9
+    ],
+    "red-bull-bragantino": [
+     19,
+     4
+    ],
+    "vitoria": [
+     20,
+     1
+    ]
+   }
+  },
+  {
+   "rodada": 11,
+   "data": "2026-06-06",
+   "pos": {
+    "flamengo": [
+     1,
+     26
+    ],
+    "botafogo": [
+     2,
+     24
+    ],
+    "atletico-mg": [
+     3,
+     22
+    ],
+    "sao-paulo": [
+     4,
+     21
+    ],
+    "palmeiras": [
+     5,
+     21
+    ],
+    "corinthians": [
+     6,
+     20
+    ],
+    "bahia": [
+     7,
+     19
+    ],
+    "fluminense": [
+     8,
+     18
+    ],
+    "remo": [
+     9,
+     16
+    ],
+    "santos": [
+     10,
+     15
+    ],
+    "chapecoense": [
+     11,
+     14
+    ],
+    "internacional": [
+     12,
+     13
+    ],
+    "gremio": [
+     13,
+     12
+    ],
+    "mirassol": [
+     14,
+     12
+    ],
+    "cruzeiro": [
+     15,
+     11
+    ],
+    "athletico-pr": [
+     16,
+     11
+    ],
+    "vasco": [
+     17,
+     10
+    ],
+    "coritiba": [
+     18,
+     9
+    ],
+    "red-bull-bragantino": [
+     19,
+     7
+    ],
+    "vitoria": [
+     20,
+     1
+    ]
+   }
+  },
+  {
+   "rodada": 12,
+   "data": "2026-07-22",
+   "pos": {
+    "flamengo": [
+     1,
+     27
+    ],
+    "atletico-mg": [
+     2,
+     25
+    ],
+    "botafogo": [
+     3,
+     25
+    ],
+    "sao-paulo": [
+     4,
+     24
+    ],
+    "palmeiras": [
+     5,
+     22
+    ],
+    "corinthians": [
+     6,
+     21
+    ],
+    "bahia": [
+     7,
+     20
+    ],
+    "fluminense": [
+     8,
+     19
+    ],
+    "chapecoense": [
+     9,
+     17
+    ],
+    "remo": [
+     10,
+     16
+    ],
+    "santos": [
+     11,
+     16
+    ],
+    "gremio": [
+     12,
+     15
+    ],
+    "cruzeiro": [
+     13,
+     14
+    ],
+    "athletico-pr": [
+     14,
+     14
+    ],
+    "internacional": [
+     15,
+     13
+    ],
+    "mirassol": [
+     16,
+     12
+    ],
+    "vasco": [
+     17,
+     11
+    ],
+    "coritiba": [
+     18,
+     9
+    ],
+    "red-bull-bragantino": [
+     19,
+     7
+    ],
+    "vitoria": [
+     20,
+     1
+    ]
+   }
+  },
+  {
+   "rodada": 13,
+   "data": "2026-07-25",
+   "pos": {
+    "flamengo": [
+     1,
+     30
+    ],
+    "atletico-mg": [
+     2,
+     28
+    ],
+    "botafogo": [
+     3,
+     28
+    ],
+    "palmeiras": [
+     4,
+     25
+    ],
+    "sao-paulo": [
+     5,
+     24
+    ],
+    "corinthians": [
+     6,
+     24
+    ],
+    "bahia": [
+     7,
+     23
+    ],
+    "fluminense": [
+     8,
+     20
+    ],
+    "gremio": [
+     9,
+     18
+    ],
+    "remo": [
+     10,
+     17
+    ],
+    "santos": [
+     11,
+     17
+    ],
+    "chapecoense": [
+     12,
+     17
+    ],
+    "cruzeiro": [
+     13,
+     14
+    ],
+    "vasco": [
+     14,
+     14
+    ],
+    "athletico-pr": [
+     15,
+     14
+    ],
+    "internacional": [
+     16,
+     13
+    ],
+    "mirassol": [
+     17,
+     13
+    ],
+    "coritiba": [
+     18,
+     9
+    ],
+    "red-bull-bragantino": [
+     19,
+     7
+    ],
+    "vitoria": [
+     20,
+     1
+    ]
+   }
+  },
+  {
+   "rodada": 14,
+   "data": "2026-08-01",
+   "pos": {
+    "atletico-mg": [
+     1,
+     31
+    ],
+    "flamengo": [
+     2,
+     30
+    ],
+    "palmeiras": [
+     3,
+     28
+    ],
+    "botafogo": [
+     4,
+     28
+    ],
+    "sao-paulo": [
+     5,
+     27
+    ],
+    "corinthians": [
+     6,
+     27
+    ],
+    "bahia": [
+     7,
+     24
+    ],
+    "fluminense": [
+     8,
+     23
+    ],
+    "gremio": [
+     9,
+     21
+    ],
+    "remo": [
+     10,
+     20
+    ],
+    "santos": [
+     11,
+     17
+    ],
+    "vasco": [
+     12,
+     17
+    ],
+    "chapecoense": [
+     13,
+     17
+    ],
+    "mirassol": [
+     14,
+     16
+    ],
+    "cruzeiro": [
+     15,
+     15
+    ],
+    "athletico-pr": [
+     16,
+     14
+    ],
+    "internacional": [
+     17,
+     13
+    ],
+    "coritiba": [
+     18,
+     9
+    ],
+    "red-bull-bragantino": [
+     19,
+     7
+    ],
+    "vitoria": [
+     20,
+     1
+    ]
+   }
+  },
+  {
+   "rodada": 15,
+   "data": "2026-08-08",
+   "pos": {
+    "atletico-mg": [
+     1,
+     34
+    ],
+    "flamengo": [
+     2,
+     33
+    ],
+    "botafogo": [
+     3,
+     31
+    ],
+    "palmeiras": [
+     4,
+     28
+    ],
+    "corinthians": [
+     5,
+     28
+    ],
+    "sao-paulo": [
+     6,
+     27
+    ],
+    "bahia": [
+     7,
+     27
+    ],
+    "fluminense": [
+     8,
+     26
+    ],
+    "gremio": [
+     9,
+     21
+    ],
+    "remo": [
+     10,
+     20
+    ],
+    "vasco": [
+     11,
+     20
+    ],
+    "cruzeiro": [
+     12,
+     18
+    ],
+    "santos": [
+     13,
+     18
+    ],
+    "chapecoense": [
+     14,
+     18
+    ],
+    "mirassol": [
+     15,
+     16
+    ],
+    "athletico-pr": [
+     16,
+     14
+    ],
+    "internacional": [
+     17,
+     13
+    ],
+    "red-bull-bragantino": [
+     18,
+     10
+    ],
+    "coritiba": [
+     19,
+     9
+    ],
+    "vitoria": [
+     20,
+     2
+    ]
+   }
+  },
+  {
+   "rodada": 16,
+   "data": "2026-08-15",
+   "pos": {
+    "atletico-mg": [
+     1,
+     37
+    ],
+    "flamengo": [
+     2,
+     36
+    ],
+    "palmeiras": [
+     3,
+     31
+    ],
+    "botafogo": [
+     4,
+     31
+    ],
+    "sao-paulo": [
+     5,
+     30
+    ],
+    "corinthians": [
+     6,
+     29
+    ],
+    "bahia": [
+     7,
+     28
+    ],
+    "fluminense": [
+     8,
+     27
+    ],
+    "vasco": [
+     9,
+     23
+    ],
+    "gremio": [
+     10,
+     21
+    ],
+    "remo": [
+     11,
+     21
+    ],
+    "chapecoense": [
+     12,
+     21
+    ],
+    "cruzeiro": [
+     13,
+     18
+    ],
+    "santos": [
+     14,
+     18
+    ],
+    "mirassol": [
+     15,
+     17
+    ],
+    "athletico-pr": [
+     16,
+     17
+    ],
+    "internacional": [
+     17,
+     14
+    ],
+    "red-bull-bragantino": [
+     18,
+     10
+    ],
+    "coritiba": [
+     19,
+     9
+    ],
+    "vitoria": [
+     20,
+     2
+    ]
+   }
+  },
+  {
+   "rodada": 17,
+   "data": "2026-08-22",
+   "pos": {
+    "flamengo": [
+     1,
+     39
+    ],
+    "atletico-mg": [
+     2,
+     38
+    ],
+    "botafogo": [
+     3,
+     34
+    ],
+    "sao-paulo": [
+     4,
+     33
+    ],
+    "corinthians": [
+     5,
+     32
+    ],
+    "palmeiras": [
+     6,
+     31
+    ],
+    "fluminense": [
+     7,
+     28
+    ],
+    "bahia": [
+     8,
+     28
+    ],
+    "remo": [
+     9,
+     24
+    ],
+    "vasco": [
+     10,
+     23
+    ],
+    "gremio": [
+     11,
+     22
+    ],
+    "chapecoense": [
+     12,
+     22
+    ],
+    "mirassol": [
+     13,
+     20
+    ],
+    "athletico-pr": [
+     14,
+     20
+    ],
+    "santos": [
+     15,
+     19
+    ],
+    "cruzeiro": [
+     16,
+     18
+    ],
+    "internacional": [
+     17,
+     14
+    ],
+    "red-bull-bragantino": [
+     18,
+     10
+    ],
+    "coritiba": [
+     19,
+     9
+    ],
+    "vitoria": [
+     20,
+     3
+    ]
+   }
+  },
+  {
+   "rodada": 18,
+   "data": "2026-08-26",
+   "pos": {
+    "flamengo": [
+     1,
+     42
+    ],
+    "atletico-mg": [
+     2,
+     39
+    ],
+    "botafogo": [
+     3,
+     37
+    ],
+    "sao-paulo": [
+     4,
+     36
+    ],
+    "palmeiras": [
+     5,
+     32
+    ],
+    "corinthians": [
+     6,
+     32
+    ],
+    "fluminense": [
+     7,
+     29
+    ],
+    "bahia": [
+     8,
+     29
+    ],
+    "vasco": [
+     9,
+     26
+    ],
+    "gremio": [
+     10,
+     25
+    ],
+    "remo": [
+     11,
+     24
+    ],
+    "chapecoense": [
+     12,
+     22
+    ],
+    "cruzeiro": [
+     13,
+     21
+    ],
+    "mirassol": [
+     14,
+     21
+    ],
+    "athletico-pr": [
+     15,
+     21
+    ],
+    "santos": [
+     16,
+     19
+    ],
+    "internacional": [
+     17,
+     17
+    ],
+    "red-bull-bragantino": [
+     18,
+     10
+    ],
+    "coritiba": [
+     19,
+     9
+    ],
+    "vitoria": [
+     20,
+     3
+    ]
+   }
+  },
+  {
+   "rodada": 19,
+   "data": "2026-08-29",
+   "pos": {
+    "flamengo": [
+     1,
+     43
+    ],
+    "botafogo": [
+     2,
+     40
+    ],
+    "sao-paulo": [
+     3,
+     39
+    ],
+    "atletico-mg": [
+     4,
+     39
+    ],
+    "corinthians": [
+     5,
+     35
+    ],
+    "palmeiras": [
+     6,
+     33
+    ],
+    "fluminense": [
+     7,
+     30
+    ],
+    "bahia": [
+     8,
+     29
+    ],
+    "vasco": [
+     9,
+     27
+    ],
+    "gremio": [
+     10,
+     26
+    ],
+    "remo": [
+     11,
+     25
+    ],
+    "cruzeiro": [
+     12,
+     24
+    ],
+    "chapecoense": [
+     13,
+     23
+    ],
+    "santos": [
+     14,
+     22
+    ],
+    "mirassol": [
+     15,
+     22
+    ],
+    "athletico-pr": [
+     16,
+     21
+    ],
+    "internacional": [
+     17,
+     20
+    ],
+    "red-bull-bragantino": [
+     18,
+     10
+    ],
+    "coritiba": [
+     19,
+     9
+    ],
+    "vitoria": [
+     20,
+     3
+    ]
+   }
+  },
+  {
+   "rodada": 20,
+   "data": "2026-09-05",
+   "pos": {
+    "flamengo": [
+     1,
+     46
+    ],
+    "botafogo": [
+     2,
+     43
+    ],
+    "sao-paulo": [
+     3,
+     42
+    ],
+    "atletico-mg": [
+     4,
+     42
+    ],
+    "corinthians": [
+     5,
+     38
+    ],
+    "palmeiras": [
+     6,
+     33
+    ],
+    "fluminense": [
+     7,
+     33
+    ],
+    "bahia": [
+     8,
+     32
+    ],
+    "gremio": [
+     9,
+     29
+    ],
+    "vasco": [
+     10,
+     27
+    ],
+    "chapecoense": [
+     11,
+     26
+    ],
+    "remo": [
+     12,
+     25
+    ],
+    "santos": [
+     13,
+     25
+    ],
+    "cruzeiro": [
+     14,
+     24
+    ],
+    "mirassol": [
+     15,
+     22
+    ],
+    "athletico-pr": [
+     16,
+     21
+    ],
+    "internacional": [
+     17,
+     20
+    ],
+    "red-bull-bragantino": [
+     18,
+     10
+    ],
+    "coritiba": [
+     19,
+     9
+    ],
+    "vitoria": [
+     20,
+     3
+    ]
+   }
+  },
+  {
+   "rodada": 21,
+   "data": "2026-09-09",
+   "pos": {
+    "botafogo": [
+     1,
+     46
+    ],
+    "flamengo": [
+     2,
+     46
+    ],
+    "atletico-mg": [
+     3,
+     45
+    ],
+    "sao-paulo": [
+     4,
+     42
+    ],
+    "corinthians": [
+     5,
+     41
+    ],
+    "palmeiras": [
+     6,
+     36
+    ],
+    "fluminense": [
+     7,
+     36
+    ],
+    "gremio": [
+     8,
+     32
+    ],
+    "bahia": [
+     9,
+     32
+    ],
+    "vasco": [
+     10,
+     30
+    ],
+    "chapecoense": [
+     11,
+     27
+    ],
+    "remo": [
+     12,
+     25
+    ],
+    "santos": [
+     13,
+     25
+    ],
+    "cruzeiro": [
+     14,
+     24
+    ],
+    "athletico-pr": [
+     15,
+     24
+    ],
+    "mirassol": [
+     16,
+     22
+    ],
+    "internacional": [
+     17,
+     20
+    ],
+    "red-bull-bragantino": [
+     18,
+     11
+    ],
+    "coritiba": [
+     19,
+     9
+    ],
+    "vitoria": [
+     20,
+     6
+    ]
+   }
+  },
+  {
+   "rodada": 22,
+   "data": "2026-09-12",
+   "pos": {
+    "botafogo": [
+     1,
+     49
+    ],
+    "flamengo": [
+     2,
+     49
+    ],
+    "atletico-mg": [
+     3,
+     46
+    ],
+    "sao-paulo": [
+     4,
+     45
+    ],
+    "corinthians": [
+     5,
+     44
+    ],
+    "fluminense": [
+     6,
+     39
+    ],
+    "palmeiras": [
+     7,
+     36
+    ],
+    "gremio": [
+     8,
+     35
+    ],
+    "bahia": [
+     9,
+     32
+    ],
+    "vasco": [
+     10,
+     31
+    ],
+    "chapecoense": [
+     11,
+     30
+    ],
+    "remo": [
+     12,
+     26
+    ],
+    "cruzeiro": [
+     13,
+     25
+    ],
+    "santos": [
+     14,
+     25
+    ],
+    "athletico-pr": [
+     15,
+     24
+    ],
+    "internacional": [
+     16,
+     23
+    ],
+    "mirassol": [
+     17,
+     22
+    ],
+    "red-bull-bragantino": [
+     18,
+     11
+    ],
+    "coritiba": [
+     19,
+     9
+    ],
+    "vitoria": [
+     20,
+     6
+    ]
+   }
+  },
+  {
+   "rodada": 23,
+   "data": "2026-09-19",
+   "pos": {
+    "flamengo": [
+     1,
+     52
+    ],
+    "botafogo": [
+     2,
+     50
+    ],
+    "atletico-mg": [
+     3,
+     46
+    ],
+    "sao-paulo": [
+     4,
+     45
+    ],
+    "corinthians": [
+     5,
+     44
+    ],
+    "fluminense": [
+     6,
+     40
+    ],
+    "palmeiras": [
+     7,
+     39
+    ],
+    "gremio": [
+     8,
+     38
+    ],
+    "bahia": [
+     9,
+     35
+    ],
+    "vasco": [
+     10,
+     31
+    ],
+    "chapecoense": [
+     11,
+     31
+    ],
+    "cruzeiro": [
+     12,
+     28
+    ],
+    "santos": [
+     13,
+     28
+    ],
+    "internacional": [
+     14,
+     26
+    ],
+    "remo": [
+     15,
+     26
+    ],
+    "athletico-pr": [
+     16,
+     25
+    ],
+    "mirassol": [
+     17,
+     23
+    ],
+    "red-bull-bragantino": [
+     18,
+     11
+    ],
+    "coritiba": [
+     19,
+     9
+    ],
+    "vitoria": [
+     20,
+     7
+    ]
+   }
+  },
+  {
+   "rodada": 24,
+   "data": "2026-09-26",
+   "pos": {
+    "flamengo": [
+     1,
+     52
+    ],
+    "botafogo": [
+     2,
+     51
+    ],
+    "atletico-mg": [
+     3,
+     47
+    ],
+    "corinthians": [
+     4,
+     47
+    ],
+    "sao-paulo": [
+     5,
+     45
+    ],
+    "palmeiras": [
+     6,
+     42
+    ],
+    "gremio": [
+     7,
+     41
+    ],
+    "fluminense": [
+     8,
+     41
+    ],
+    "bahia": [
+     9,
+     36
+    ],
+    "vasco": [
+     10,
+     34
+    ],
+    "chapecoense": [
+     11,
+     34
+    ],
+    "cruzeiro": [
+     12,
+     31
+    ],
+    "santos": [
+     13,
+     28
+    ],
+    "athletico-pr": [
+     14,
+     28
+    ],
+    "internacional": [
+     15,
+     26
+    ],
+    "remo": [
+     16,
+     26
+    ],
+    "mirassol": [
+     17,
+     24
+    ],
+    "red-bull-bragantino": [
+     18,
+     11
+    ],
+    "coritiba": [
+     19,
+     10
+    ],
+    "vitoria": [
+     20,
+     7
+    ]
+   }
+  },
+  {
+   "rodada": 25,
+   "data": "2026-09-30",
+   "pos": {
+    "botafogo": [
+     1,
+     54
+    ],
+    "flamengo": [
+     2,
+     52
+    ],
+    "corinthians": [
+     3,
+     50
+    ],
+    "atletico-mg": [
+     4,
+     47
+    ],
+    "sao-paulo": [
+     5,
+     46
+    ],
+    "palmeiras": [
+     6,
+     45
+    ],
+    "gremio": [
+     7,
+     44
+    ],
+    "fluminense": [
+     8,
+     42
+    ],
+    "vasco": [
+     9,
+     37
+    ],
+    "bahia": [
+     10,
+     37
+    ],
+    "chapecoense": [
+     11,
+     35
+    ],
+    "cruzeiro": [
+     12,
+     31
+    ],
+    "athletico-pr": [
+     13,
+     31
+    ],
+    "santos": [
+     14,
+     29
+    ],
+    "remo": [
+     15,
+     27
+    ],
+    "internacional": [
+     16,
+     26
+    ],
+    "mirassol": [
+     17,
+     24
+    ],
+    "red-bull-bragantino": [
+     18,
+     12
+    ],
+    "coritiba": [
+     19,
+     11
+    ],
+    "vitoria": [
+     20,
+     7
+    ]
+   }
+  },
+  {
+   "rodada": 26,
+   "data": "2026-10-03",
+   "pos": {
+    "flamengo": [
+     1,
+     55
+    ],
+    "botafogo": [
+     2,
+     55
+    ],
+    "atletico-mg": [
+     3,
+     50
+    ],
+    "corinthians": [
+     4,
+     50
+    ],
+    "palmeiras": [
+     5,
+     48
+    ],
+    "gremio": [
+     6,
+     47
+    ],
+    "sao-paulo": [
+     7,
+     46
+    ],
+    "fluminense": [
+     8,
+     43
+    ],
+    "vasco": [
+     9,
+     38
+    ],
+    "bahia": [
+     10,
+     38
+    ],
+    "chapecoense": [
+     11,
+     35
+    ],
+    "cruzeiro": [
+     12,
+     32
+    ],
+    "athletico-pr": [
+     13,
+     32
+    ],
+    "remo": [
+     14,
+     30
+    ],
+    "santos": [
+     15,
+     30
+    ],
+    "internacional": [
+     16,
+     29
+    ],
+    "mirassol": [
+     17,
+     25
+    ],
+    "red-bull-bragantino": [
+     18,
+     12
+    ],
+    "coritiba": [
+     19,
+     11
+    ],
+    "vitoria": [
+     20,
+     7
+    ]
+   }
+  },
+  {
+   "rodada": 27,
+   "data": "2026-10-10",
+   "pos": {
+    "flamengo": [
+     1,
+     58
+    ],
+    "botafogo": [
+     2,
+     56
+    ],
+    "atletico-mg": [
+     3,
+     51
+    ],
+    "gremio": [
+     4,
+     50
+    ],
+    "corinthians": [
+     5,
+     50
+    ],
+    "sao-paulo": [
+     6,
+     49
+    ],
+    "palmeiras": [
+     7,
+     49
+    ],
+    "fluminense": [
+     8,
+     46
+    ],
+    "vasco": [
+     9,
+     41
+    ],
+    "bahia": [
+     10,
+     39
+    ],
+    "athletico-pr": [
+     11,
+     35
+    ],
+    "chapecoense": [
+     12,
+     35
+    ],
+    "cruzeiro": [
+     13,
+     32
+    ],
+    "santos": [
+     14,
+     31
+    ],
+    "internacional": [
+     15,
+     30
+    ],
+    "remo": [
+     16,
+     30
+    ],
+    "mirassol": [
+     17,
+     28
+    ],
+    "red-bull-bragantino": [
+     18,
+     12
+    ],
+    "coritiba": [
+     19,
+     11
+    ],
+    "vitoria": [
+     20,
+     7
+    ]
+   }
+  },
+  {
+   "rodada": 28,
+   "data": "2026-10-14",
+   "pos": {
+    "flamengo": [
+     1,
+     61
+    ],
+    "botafogo": [
+     2,
+     57
+    ],
+    "corinthians": [
+     3,
+     53
+    ],
+    "sao-paulo": [
+     4,
+     52
+    ],
+    "atletico-mg": [
+     5,
+     52
+    ],
+    "gremio": [
+     6,
+     51
+    ],
+    "palmeiras": [
+     7,
+     49
+    ],
+    "fluminense": [
+     8,
+     49
+    ],
+    "vasco": [
+     9,
+     44
+    ],
+    "bahia": [
+     10,
+     39
+    ],
+    "athletico-pr": [
+     11,
+     35
+    ],
+    "chapecoense": [
+     12,
+     35
+    ],
+    "santos": [
+     13,
+     34
+    ],
+    "internacional": [
+     14,
+     33
+    ],
+    "cruzeiro": [
+     15,
+     32
+    ],
+    "remo": [
+     16,
+     31
+    ],
+    "mirassol": [
+     17,
+     29
+    ],
+    "red-bull-bragantino": [
+     18,
+     13
+    ],
+    "coritiba": [
+     19,
+     11
+    ],
+    "vitoria": [
+     20,
+     7
+    ]
+   }
+  },
+  {
+   "rodada": 29,
+   "data": "2026-10-17",
+   "pos": {
+    "flamengo": [
+     1,
+     61
+    ],
+    "botafogo": [
+     2,
+     60
+    ],
+    "corinthians": [
+     3,
+     56
+    ],
+    "sao-paulo": [
+     4,
+     55
+    ],
+    "gremio": [
+     5,
+     54
+    ],
+    "atletico-mg": [
+     6,
+     53
+    ],
+    "fluminense": [
+     7,
+     52
+    ],
+    "palmeiras": [
+     8,
+     49
+    ],
+    "vasco": [
+     9,
+     45
+    ],
+    "bahia": [
+     10,
+     40
+    ],
+    "chapecoense": [
+     11,
+     38
+    ],
+    "athletico-pr": [
+     12,
+     36
+    ],
+    "santos": [
+     13,
+     35
+    ],
+    "internacional": [
+     14,
+     33
+    ],
+    "cruzeiro": [
+     15,
+     32
+    ],
+    "remo": [
+     16,
+     31
+    ],
+    "mirassol": [
+     17,
+     30
+    ],
+    "red-bull-bragantino": [
+     18,
+     13
+    ],
+    "coritiba": [
+     19,
+     12
+    ],
+    "vitoria": [
+     20,
+     8
+    ]
+   }
+  },
+  {
+   "rodada": 30,
+   "data": "2026-10-24",
+   "pos": {
+    "flamengo": [
+     1,
+     64
+    ],
+    "botafogo": [
+     2,
+     63
+    ],
+    "corinthians": [
+     3,
+     59
+    ],
+    "gremio": [
+     4,
+     57
+    ],
+    "atletico-mg": [
+     5,
+     56
+    ],
+    "sao-paulo": [
+     6,
+     55
+    ],
+    "fluminense": [
+     7,
+     53
+    ],
+    "palmeiras": [
+     8,
+     52
+    ],
+    "vasco": [
+     9,
+     45
+    ],
+    "bahia": [
+     10,
+     43
+    ],
+    "santos": [
+     11,
+     38
+    ],
+    "chapecoense": [
+     12,
+     38
+    ],
+    "athletico-pr": [
+     13,
+     36
+    ],
+    "internacional": [
+     14,
+     33
+    ],
+    "cruzeiro": [
+     15,
+     33
+    ],
+    "remo": [
+     16,
+     31
+    ],
+    "mirassol": [
+     17,
+     30
+    ],
+    "red-bull-bragantino": [
+     18,
+     16
+    ],
+    "coritiba": [
+     19,
+     12
+    ],
+    "vitoria": [
+     20,
+     8
+    ]
+   }
+  },
+  {
+   "rodada": 31,
+   "data": "2026-10-31",
+   "pos": {
+    "flamengo": [
+     1,
+     67
+    ],
+    "botafogo": [
+     2,
+     66
+    ],
+    "gremio": [
+     3,
+     60
+    ],
+    "corinthians": [
+     4,
+     59
+    ],
+    "atletico-mg": [
+     5,
+     59
+    ],
+    "sao-paulo": [
+     6,
+     58
+    ],
+    "fluminense": [
+     7,
+     56
+    ],
+    "palmeiras": [
+     8,
+     55
+    ],
+    "vasco": [
+     9,
+     45
+    ],
+    "bahia": [
+     10,
+     43
+    ],
+    "chapecoense": [
+     11,
+     41
+    ],
+    "athletico-pr": [
+     12,
+     39
+    ],
+    "santos": [
+     13,
+     38
+    ],
+    "internacional": [
+     14,
+     36
+    ],
+    "cruzeiro": [
+     15,
+     33
+    ],
+    "remo": [
+     16,
+     31
+    ],
+    "mirassol": [
+     17,
+     30
+    ],
+    "red-bull-bragantino": [
+     18,
+     16
+    ],
+    "coritiba": [
+     19,
+     12
+    ],
+    "vitoria": [
+     20,
+     8
+    ]
+   }
+  },
+  {
+   "rodada": 32,
+   "data": "2026-11-07",
+   "pos": {
+    "flamengo": [
+     1,
+     70
+    ],
+    "botafogo": [
+     2,
+     69
+    ],
+    "gremio": [
+     3,
+     63
+    ],
+    "atletico-mg": [
+     4,
+     62
+    ],
+    "sao-paulo": [
+     5,
+     61
+    ],
+    "corinthians": [
+     6,
+     59
+    ],
+    "fluminense": [
+     7,
+     59
+    ],
+    "palmeiras": [
+     8,
+     58
+    ],
+    "vasco": [
+     9,
+     48
+    ],
+    "bahia": [
+     10,
+     46
+    ],
+    "santos": [
+     11,
+     41
+    ],
+    "chapecoense": [
+     12,
+     41
+    ],
+    "athletico-pr": [
+     13,
+     39
+    ],
+    "internacional": [
+     14,
+     36
+    ],
+    "cruzeiro": [
+     15,
+     33
+    ],
+    "remo": [
+     16,
+     31
+    ],
+    "mirassol": [
+     17,
+     30
+    ],
+    "red-bull-bragantino": [
+     18,
+     16
+    ],
+    "coritiba": [
+     19,
+     12
+    ],
+    "vitoria": [
+     20,
+     8
+    ]
+   }
+  },
+  {
+   "rodada": 33,
+   "data": "2026-11-11",
+   "pos": {
+    "botafogo": [
+     1,
+     72
+    ],
+    "flamengo": [
+     2,
+     70
+    ],
+    "gremio": [
+     3,
+     66
+    ],
+    "sao-paulo": [
+     4,
+     64
+    ],
+    "atletico-mg": [
+     5,
+     62
+    ],
+    "fluminense": [
+     6,
+     62
+    ],
+    "palmeiras": [
+     7,
+     61
+    ],
+    "corinthians": [
+     8,
+     59
+    ],
+    "vasco": [
+     9,
+     51
+    ],
+    "bahia": [
+     10,
+     46
+    ],
+    "santos": [
+     11,
+     44
+    ],
+    "chapecoense": [
+     12,
+     42
+    ],
+    "athletico-pr": [
+     13,
+     39
+    ],
+    "internacional": [
+     14,
+     36
+    ],
+    "cruzeiro": [
+     15,
+     36
+    ],
+    "remo": [
+     16,
+     34
+    ],
+    "mirassol": [
+     17,
+     31
+    ],
+    "red-bull-bragantino": [
+     18,
+     16
+    ],
+    "coritiba": [
+     19,
+     12
+    ],
+    "vitoria": [
+     20,
+     8
+    ]
+   }
+  },
+  {
+   "rodada": 34,
+   "data": "2026-11-14",
+   "pos": {
+    "botafogo": [
+     1,
+     72
+    ],
+    "flamengo": [
+     2,
+     70
+    ],
+    "gremio": [
+     3,
+     69
+    ],
+    "atletico-mg": [
+     4,
+     65
+    ],
+    "sao-paulo": [
+     5,
+     64
+    ],
+    "fluminense": [
+     6,
+     63
+    ],
+    "corinthians": [
+     7,
+     62
+    ],
+    "palmeiras": [
+     8,
+     61
+    ],
+    "vasco": [
+     9,
+     52
+    ],
+    "bahia": [
+     10,
+     49
+    ],
+    "santos": [
+     11,
+     47
+    ],
+    "chapecoense": [
+     12,
+     42
+    ],
+    "athletico-pr": [
+     13,
+     40
+    ],
+    "internacional": [
+     14,
+     39
+    ],
+    "cruzeiro": [
+     15,
+     39
+    ],
+    "remo": [
+     16,
+     34
+    ],
+    "mirassol": [
+     17,
+     32
+    ],
+    "red-bull-bragantino": [
+     18,
+     16
+    ],
+    "coritiba": [
+     19,
+     15
+    ],
+    "vitoria": [
+     20,
+     8
+    ]
+   }
+  },
+  {
+   "rodada": 35,
+   "data": "2026-11-18",
+   "pos": {
+    "botafogo": [
+     1,
+     75
+    ],
+    "flamengo": [
+     2,
+     73
+    ],
+    "gremio": [
+     3,
+     69
+    ],
+    "sao-paulo": [
+     4,
+     67
+    ],
+    "atletico-mg": [
+     5,
+     66
+    ],
+    "fluminense": [
+     6,
+     66
+    ],
+    "palmeiras": [
+     7,
+     64
+    ],
+    "corinthians": [
+     8,
+     62
+    ],
+    "vasco": [
+     9,
+     52
+    ],
+    "bahia": [
+     10,
+     52
+    ],
+    "santos": [
+     11,
+     48
+    ],
+    "chapecoense": [
+     12,
+     45
+    ],
+    "athletico-pr": [
+     13,
+     43
+    ],
+    "internacional": [
+     14,
+     42
+    ],
+    "cruzeiro": [
+     15,
+     39
+    ],
+    "remo": [
+     16,
+     34
+    ],
+    "mirassol": [
+     17,
+     32
+    ],
+    "red-bull-bragantino": [
+     18,
+     16
+    ],
+    "coritiba": [
+     19,
+     15
+    ],
+    "vitoria": [
+     20,
+     8
+    ]
+   }
+  },
+  {
+   "rodada": 36,
+   "data": "2026-11-21",
+   "pos": {
+    "botafogo": [
+     1,
+     78
+    ],
+    "flamengo": [
+     2,
+     76
+    ],
+    "sao-paulo": [
+     3,
+     70
+    ],
+    "gremio": [
+     4,
+     70
+    ],
+    "atletico-mg": [
+     5,
+     69
+    ],
+    "fluminense": [
+     6,
+     67
+    ],
+    "palmeiras": [
+     7,
+     65
+    ],
+    "corinthians": [
+     8,
+     65
+    ],
+    "vasco": [
+     9,
+     52
+    ],
+    "bahia": [
+     10,
+     52
+    ],
+    "santos": [
+     11,
+     49
+    ],
+    "athletico-pr": [
+     12,
+     46
+    ],
+    "chapecoense": [
+     13,
+     45
+    ],
+    "internacional": [
+     14,
+     42
+    ],
+    "cruzeiro": [
+     15,
+     39
+    ],
+    "remo": [
+     16,
+     35
+    ],
+    "mirassol": [
+     17,
+     35
+    ],
+    "red-bull-bragantino": [
+     18,
+     16
+    ],
+    "coritiba": [
+     19,
+     15
+    ],
+    "vitoria": [
+     20,
+     9
+    ]
+   }
+  },
+  {
+   "rodada": 37,
+   "data": "2026-11-28",
+   "pos": {
+    "botafogo": [
+     1,
+     81
+    ],
+    "flamengo": [
+     2,
+     76
+    ],
+    "sao-paulo": [
+     3,
+     73
+    ],
+    "gremio": [
+     4,
+     73
+    ],
+    "fluminense": [
+     5,
+     70
+    ],
+    "atletico-mg": [
+     6,
+     69
+    ],
+    "palmeiras": [
+     7,
+     68
+    ],
+    "corinthians": [
+     8,
+     68
+    ],
+    "bahia": [
+     9,
+     55
+    ],
+    "vasco": [
+     10,
+     52
+    ],
+    "santos": [
+     11,
+     52
+    ],
+    "athletico-pr": [
+     12,
+     46
+    ],
+    "internacional": [
+     13,
+     45
+    ],
+    "chapecoense": [
+     14,
+     45
+    ],
+    "cruzeiro": [
+     15,
+     39
+    ],
+    "remo": [
+     16,
+     38
+    ],
+    "mirassol": [
+     17,
+     35
+    ],
+    "red-bull-bragantino": [
+     18,
+     16
+    ],
+    "coritiba": [
+     19,
+     15
+    ],
+    "vitoria": [
+     20,
+     9
+    ]
+   }
+  },
+  {
+   "rodada": 38,
+   "data": "2026-12-05",
+   "pos": {
+    "botafogo": [
+     1,
+     81
+    ],
+    "flamengo": [
+     2,
+     79
+    ],
+    "sao-paulo": [
+     3,
+     76
+    ],
+    "gremio": [
+     4,
+     73
+    ],
+    "fluminense": [
+     5,
+     73
+    ],
+    "atletico-mg": [
+     6,
+     72
+    ],
+    "corinthians": [
+     7,
+     71
+    ],
+    "palmeiras": [
+     8,
+     68
+    ],
+    "vasco": [
+     9,
+     55
+    ],
+    "bahia": [
+     10,
+     55
+    ],
+    "santos": [
+     11,
+     55
+    ],
+    "athletico-pr": [
+     12,
+     49
+    ],
+    "internacional": [
+     13,
+     45
+    ],
+    "chapecoense": [
+     14,
+     45
+    ],
+    "cruzeiro": [
+     15,
+     42
+    ],
+    "remo": [
+     16,
+     38
+    ],
+    "mirassol": [
+     17,
+     38
+    ],
+    "red-bull-bragantino": [
+     18,
+     16
+    ],
+    "coritiba": [
+     19,
+     15
+    ],
+    "vitoria": [
+     20,
+     9
+    ]
+   }
+  }
+ ]
+}
