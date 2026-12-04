@@ -9,14 +9,14 @@ import { COR, FONTE, Fundo, Palavras, SERIFADA, Selo, titulo, useFontes, useMola
 import { Icone } from "./pecas";
 import { Flashes, Sons, Troca, s } from "./padrao";
 
-type Final = { id: string; nome: string; pos: number; j: number; v: number; e: number; d: number; sg: number; pts: number };
-type Jogo = { rodada: number; mandante: string; visitante: string; gm: number; gv: number };
-const FINAL = dados.final as unknown as Final[];
+export type Final = { id: string; nome: string; pos: number; j: number; v: number; e: number; d: number; sg: number; pts: number };
+export type Jogo = { rodada: number; mandante: string; visitante: string; gm: number; gv: number; gols?: { min: string; lado: number; nome: string }[] };
+export const FINAL = dados.final as unknown as Final[];
 const JOGOS = dados.jogos as unknown as Jogo[];
-const RODADAS = dados.rodadas as unknown as { rodada: number; data: string; pos: Record<string, [number, number]> }[];
+export const RODADAS = dados.rodadas as unknown as { rodada: number; data: string; pos: Record<string, [number, number]> }[];
 const REBAIXADOS = dados.rebaixados as unknown as (Final & { caiuNaRodada: number })[];
-const NOME = Object.fromEntries(FINAL.map((l) => [l.id, l.nome])) as Record<string, string>;
-const jogo = (rodada: number, mandante: string, visitante: string) => JOGOS.find((j) => j.rodada === rodada && j.mandante === mandante && j.visitante === visitante)!;
+export const NOME = Object.fromEntries(FINAL.map((l) => [l.id, l.nome])) as Record<string, string>;
+export const jogo = (rodada: number, mandante: string, visitante: string) => JOGOS.find((j) => j.rodada === rodada && j.mandante === mandante && j.visitante === visitante)!;
 
 // Duração de cada cena (segundos): os cortes seguem a voz gravada pelo usuário (public/voz-brasileirao01.mp3, que começa a falar
 // em 6,6 s; o vídeo corta os primeiros 6,1 s para a voz entrar em 0,5 s).
@@ -67,10 +67,10 @@ export function Brasileirao01() {
 }
 
 // A parte de baixo da tela fica livre para a legenda automática do CapCut.
-const Palco = ({ children, gap = 50 }: { children: ReactNode; gap?: number }) => (
+export const Palco = ({ children, gap = 50 }: { children: ReactNode; gap?: number }) => (
   <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", gap, paddingBottom: 300 }}>{children}</AbsoluteFill>
 );
-const escudo = (id: string) => staticFile(`escudos/${id}.png`);
+export const escudo = (id: string) => staticFile(`escudos/${id}.png`);
 const suave = (t: number) => t * t * (3 - 2 * t);
 
 // "Eu simulei o Brasileirão inteiro no Profut: trinta e oito rodadas, trezentos e oitenta jogos."
@@ -173,7 +173,7 @@ function Goleadas() {
   );
 }
 
-function CartaoDoJogo({ j, de }: { j: Jogo; de: number }) {
+export function CartaoDoJogo({ j, de }: { j: Jogo; de: number }) {
   const m = useMola(s(de), 130);
   const ladoMandante = (cor: boolean) => ({ fontFamily: FONTE, fontWeight: 800, fontSize: 38, color: cor ? "white" : COR.fraco });
   return (
