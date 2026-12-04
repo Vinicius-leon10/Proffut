@@ -37,12 +37,25 @@ for (let dia = 0; dia < 800; dia++) {
 
 const final = rodadas[rodadas.length - 1].tabela;
 const rebaixados = final.slice(16).map((l) => ({ ...l, caiuNaRodada: caiu[l.id]?.rodada ?? 38, caiuEm: caiu[l.id]?.data ?? estado.data, ordem: caiu[l.id]?.ordem ?? 99 })).sort((a, b) => a.ordem - b.ordem || b.pos - a.pos);
+// Os jogos da fase de liga (placar, quem fez os gols), para o vídeo achar as goleadas.
+const jogos = estado.partidas.filter((p) => p.serie === "A" && p.fase === "liga" && p.jogada).map((p) => ({
+  rodada: p.rodada, data: p.data, mandante: p.mandante, visitante: p.visitante, gm: p.gm, gv: p.gv, publico: p.publico,
+  gols: p.eventos.filter((e) => (e.tipo === "gol" || e.tipo === "gol-penalti") && e.jogador).map((e) => ({ min: e.min, lado: e.lado, nome: estado.jogadores[e.jogador!]?.nome })),
+}));
+// A história do campeonato: quem estava no alto (e embaixo) na 8ª rodada e onde terminou.
+const r8 = rodadas.find((r) => r.rodada === 8)!.tabela;
+const posFinal = (id: string) => final.findIndex((l) => l.id === id) + 1;
+console.log("início (8ª rodada): alto", r8.slice(0, 4).map((l) => `${l.nome}→${posFinal(l.id)}º`).join(", "), "| fundo", r8.slice(-4).map((l) => `${l.nome}→${posFinal(l.id)}º`).join(", "));
+for (const n of [3, 5, 8, 10]) {
+  const t = rodadas.find((r) => r.rodada === n)!.tabela;
+  console.log(`R${n}: alto ${t.slice(0, 4).map((l) => `${l.nome}→${posFinal(l.id)}º`).join(", ")} | fundo ${t.slice(-4).map((l) => `${l.nome}→${posFinal(l.id)}º`).join(", ")}`);
+}
 const dif = (a: Linha, b: Linha) => a.pts - b.pts;
 console.log(`semente ${SEMENTE}: ${rodadas.length} rodadas`);
 console.log("campeão:", final[0].nome, final[0].pts, "pts; vice:", final[1].nome, final[1].pts, `(diferença ${dif(final[0], final[1])})`);
 console.log("rebaixados (rodada em que caíram):", rebaixados.map((r) => `${r.nome} ${r.caiuNaRodada}ª em ${r.caiuEm} (${r.pts} pts, ${r.pos}º)`).join(" | "));
 console.log("16º:", final[15].nome, final[15].pts, "pts");
 if (GRAVAR) {
-  writeFileSync(new URL("./dados/brasileirao.json", import.meta.url), JSON.stringify({ semente: SEMENTE, final, rebaixados, campeao: final[0], rodadas: rodadas.map((r) => ({ rodada: r.rodada, data: r.data, pos: Object.fromEntries(r.tabela.map((l) => [l.id, [l.pos, l.pts]])) })) }, null, 1));
+  writeFileSync(new URL("./dados/brasileirao.json", import.meta.url), JSON.stringify({ semente: SEMENTE, final, rebaixados, campeao: final[0], jogos, rodadas: rodadas.map((r) => ({ rodada: r.rodada, data: r.data, pos: Object.fromEntries(r.tabela.map((l) => [l.id, [l.pos, l.pts]])) })) }, null, 1));
   console.log("gravado.");
 }

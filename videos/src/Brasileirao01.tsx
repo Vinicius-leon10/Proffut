@@ -1,6 +1,7 @@
-// Série "Profut: quem é campeão e quem cai", episódio 1: "Quem cai?". Os números saem da simulação do Brasileirão da Série A
-// feita no motor do jogo (videos/brasileirao/simular.ts, semente 4; dados em videos/brasileirao/dados/brasileirao.json).
-// Padrão dos vídeos (padrao.tsx), sem legenda e sem voz: o usuário grava a fala (FALAS) e põe no CapCut.
+// Série "Profut: quem é campeão e quem cai", episódio 1: "Quem cai?" (versão longa, ~1 min). Os números saem da simulação do
+// Brasileirão da Série A feita no motor do jogo (videos/brasileirao/simular.ts, semente 23; dados em
+// videos/brasileirao/dados/brasileirao.json): o começo (quem liderava), as goleadas, o meio, a reta final e quem caiu.
+// Padrão dos vídeos (padrao.tsx), sem legenda e sem voz (o usuário grava a fala FALAS e põe no CapCut), com os sons bem baixos.
 import { AbsoluteFill, Img, interpolate, Sequence, staticFile, useCurrentFrame } from "remotion";
 import type { ReactNode } from "react";
 import dados from "../brasileirao/dados/brasileirao.json";
@@ -8,36 +9,42 @@ import { COR, FONTE, Fundo, Palavras, SERIFADA, Selo, titulo, useFontes, useMola
 import { Icone } from "./pecas";
 import { Flashes, Sons, Troca, s } from "./padrao";
 
-type Linha = { id: string; nome: string; pos: number; j: number; v: number; e: number; d: number; sg: number; pts: number };
-const FINAL = dados.final as Linha[];
-const [primeiro, , , ultimo] = dados.rebaixados as (Linha & { caiuNaRodada: number })[];
-const REMO = FINAL[15];
+type Final = { id: string; nome: string; pos: number; j: number; v: number; e: number; d: number; sg: number; pts: number };
+type Jogo = { rodada: number; mandante: string; visitante: string; gm: number; gv: number };
+const FINAL = dados.final as unknown as Final[];
+const JOGOS = dados.jogos as unknown as Jogo[];
+const RODADAS = dados.rodadas as unknown as { rodada: number; data: string; pos: Record<string, [number, number]> }[];
+const REBAIXADOS = dados.rebaixados as unknown as (Final & { caiuNaRodada: number })[];
+const NOME = Object.fromEntries(FINAL.map((l) => [l.id, l.nome])) as Record<string, string>;
+const jogo = (rodada: number, mandante: string, visitante: string) => JOGOS.find((j) => j.rodada === rodada && j.mandante === mandante && j.visitante === visitante)!;
 
-const CENAS = [0, 4, 6.5, 10.8, 16.5, 24, 29.5];
+// Duração de cada cena (segundos).
+const DURACOES = [5.5, 12.5, 10.5, 11, 8.5, 13.5, 5.5];
+export const CENAS = DURACOES.reduce<number[]>((a, d) => [...a, a[a.length - 1] + d], [0]);
 export const DURACAO_BR01 = s(CENAS[CENAS.length - 1]);
 
-/** Texto da fala de cada cena (a mesma de voz-brasileirao01.txt). */
+/** Texto da fala de cada cena (o mesmo de voz-brasileirao01.txt). */
 export const FALAS = [
-  "Eu simulei o Brasileirão inteiro no Profut.",
-  "Trinta e oito rodadas.",
-  "E quatro times caíram.",
-  "O primeiro rebaixado foi... o Vitória.",
-  "E o último a cair, na última rodada, foi... o Mirassol.",
+  "Eu simulei o Brasileirão inteiro no Profut: trinta e oito rodadas, trezentos e oitenta jogos.",
+  "Na terceira rodada, o Athletico-PR liderava. O Vitória era o terceiro, e o Flamengo, o décimo oitavo. Na oitava, o Athletico-PR abriu quatro pontos de vantagem. Mas na décima, quem assumiu a ponta foi o Fluminense.",
+  "Aí vieram as goleadas. O Mirassol tomou cinco do Palmeiras. O Flamengo fez seis no Bahia e cinco no Vitória. E na rodada dezenove, o Fluminense fez seis no Mirassol.",
+  "No meio do campeonato, o Flamengo foi para a ponta na rodada dezoito, e o Atlético-MG passou na vinte e duas. Lá embaixo, o Vitória ficou preso no décimo sétimo lugar por mais de vinte rodadas.",
+  "Na reta final, o Flamengo, que era o décimo oitavo, chegou brigando pelo título. Lá embaixo, a queda já tinha começado.",
+  "E quem caiu? O Mirassol, na rodada trinta e três. O Remo, na trinta e seis, com duas vitórias e catorze empates. E na trinta e sete, o Coritiba e o Vitória, que já foi terceiro.",
   "Seu time escapou? Comenta que eu respondo.",
 ];
 
+// Efeitos sonoros bem baixos (o volume final é o da escala em Sons): só marcam as trocas e as revelações.
 const EFEITOS: [number, string, number][] = [
-  [0.15, "riser", 0.35], [2.6, "boom", 0.6], [3.0, "apito", 0.3],
-  ...[0, 1, 2, 3, 4, 5].map((i) => [4 + 0.3 + i * 0.35, "tique", 0.35] as [number, string, number]),
-  [6.5 + 1.0, "boom", 0.5], [6.5 + 2.6, "drone", 0.35],
-  [10.8 + 0.4, "coracao", 0.5], [10.8 + 2.5, "boom", 0.8], [10.8 + 2.6, "vaia", 0.28],
-  [16.5 + 0.4, "coracao", 0.5], [16.5 + 3.8, "boom", 0.8], [16.5 + 3.9, "vaia", 0.28], [16.5 + 3.2, "apito", 0.3],
-  [24 + 0.5, "boom", 0.5], [24 + 3.2, "tecla", 0.6],
+  [0.2, "riser", 0.3], [2.5, "boom", 0.4],
+  [CENAS[2] + 1.2, "tecla", 0.4], [CENAS[2] + 3.5, "tecla", 0.4], [CENAS[2] + 5.4, "tecla", 0.4], [CENAS[2] + 7.4, "tecla", 0.4],
+  [CENAS[5] + 1.2, "boom", 0.4], [CENAS[5] + 4.6, "boom", 0.4], [CENAS[5] + 8.8, "boom", 0.5], [CENAS[5] + 9.1, "vaia", 0.2],
+  [CENAS[6] + 0.5, "boom", 0.4],
 ];
 
 export function Brasileirao01() {
   useFontes();
-  const partes = [Abertura, Rodadas, Tabela, Primeiro, Ultimo, Final];
+  const partes = [Abertura, Inicio, Goleadas, Meio, RetaFinal, Rebaixados, Final];
   return (
     <AbsoluteFill style={{ fontFamily: FONTE }}>
       <Fundo />
@@ -51,7 +58,7 @@ export function Brasileirao01() {
         );
       })}
       <Flashes cenas={CENAS} />
-      <Sons cenas={CENAS} efeitos={EFEITOS} />
+      <Sons cenas={CENAS} efeitos={EFEITOS} escala={0.3} />
     </AbsoluteFill>
   );
 }
@@ -61,121 +68,180 @@ const Palco = ({ children, gap = 50 }: { children: ReactNode; gap?: number }) =>
   <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", gap, paddingBottom: 300 }}>{children}</AbsoluteFill>
 );
 const escudo = (id: string) => staticFile(`escudos/${id}.png`);
+const suave = (t: number) => t * t * (3 - 2 * t);
 
-// "Eu simulei o Brasileirão inteiro no Profut."
+// "Eu simulei o Brasileirão inteiro no Profut: trinta e oito rodadas, trezentos e oitenta jogos."
 function Abertura() {
+  const f = useCurrentFrame();
+  const n = Math.round(interpolate(f, [s(1.6), s(3.4)], [0, 380], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: (t) => 1 - (1 - t) ** 3 }));
   return (
-    <Palco gap={56}>
-      <Icone tamanho={240} desde={2} />
-      <div style={{ ...titulo, fontSize: 96 }}>
+    <Palco gap={44}>
+      <Icone tamanho={220} desde={2} />
+      <div style={{ ...titulo, fontSize: 92 }}>
         <Palavras texto="Simulei o Brasileirão" desde={s(0.2)} />
         <Palavras texto="inteiro" desde={s(1.0)} cor={COR.dourado} estilo={{ marginTop: 6 }} />
       </div>
-      <Selo desde={s(1.8)} estilo={{ fontSize: 66 }}>Quem cai?</Selo>
+      <div style={{ display: "flex", gap: 30, alignItems: "baseline" }}>
+        <span style={{ fontFamily: FONTE, fontWeight: 900, fontSize: 180, color: COR.dourado, fontVariantNumeric: "tabular-nums", letterSpacing: -6 }}>{n}</span>
+        <span style={{ fontFamily: FONTE, fontWeight: 800, fontSize: 60, color: "white" }}>jogos · 38 rodadas</span>
+      </div>
     </Palco>
   );
 }
 
-// "Trinta e oito rodadas."
-function Rodadas() {
-  const f = useCurrentFrame();
-  const n = Math.round(interpolate(f, [s(0.2), s(1.9)], [0, 38], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: (t) => 1 - (1 - t) ** 3 }));
-  return (
-    <Palco gap={20}>
-      <div style={{ fontFamily: FONTE, fontWeight: 900, fontSize: 420, color: COR.dourado, letterSpacing: -14, lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>{n}</div>
-      <div style={{ ...titulo, fontSize: 92 }}><Palavras texto="rodadas" desde={s(0.2)} /></div>
-      <Palavras texto="380 jogos na Série A" desde={s(1.5)} cor={COR.fraco} estilo={{ ...titulo, fontSize: 52, fontWeight: 600 }} />
-    </Palco>
-  );
+// ---- A corrida da tabela: os 20 clubes deslizam de posição a cada rodada. ----
+const POS: Record<string, number[]> = {};
+const PTS: Record<string, number[]> = {};
+for (const l of FINAL) {
+  POS[l.id] = RODADAS.map((r) => r.pos[l.id][0]);
+  PTS[l.id] = RODADAS.map((r) => r.pos[l.id][1]);
+}
+const ALTURA_LINHA = 62;
+const DESTAQUE: Record<string, string> = { flamengo: COR.dourado, vitoria: COR.vermelho };
+
+/** [segundo da cena, rodada]: a rodada anda entre os pontos e fica parada nos que repetem a rodada. */
+type Roteiro = [number, number][];
+function rodadaNoTempo(roteiro: Roteiro, seg: number): number {
+  return interpolate(seg, roteiro.map((p) => p[0]), roteiro.map((p) => p[1]), { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: suave });
 }
 
-// "E quatro times caíram." A tabela final inteira e o zoom nos quatro últimos.
-function Tabela() {
+function Corrida({ rotulo, roteiro, legendas }: { rotulo: string; roteiro: Roteiro; legendas: [number, string][] }) {
   const f = useCurrentFrame();
-  const zoom = interpolate(f, [s(1.5), s(2.6)], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: (t) => t * t * (3 - 2 * t) });
-  const entra = (i: number) => interpolate(f, [i * 1.2, i * 1.2 + 8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const r = rodadaNoTempo(roteiro, f / 30);
+  const lo = Math.min(38, Math.max(1, Math.floor(r)));
+  const hi = Math.min(38, lo + 1);
+  const frac = r - lo;
+  const e = suave(Math.min(1, Math.max(0, frac)));
+  const legenda = [...legendas].reverse().find(([desde]) => r + 0.001 >= desde)?.[1];
   return (
-    <Palco gap={34}>
-      <div style={{ ...titulo, fontSize: 84 }}><Palavras texto="Quatro times caíram" desde={s(0.1)} /></div>
-      <div style={{ width: 960, display: "flex", flexDirection: "column", alignItems: "stretch", gap: 4 }}>
-        {FINAL.map((l, i) => {
-          const cai = i >= 16;
-          const altura = cai ? 64 + zoom * 66 : (1 - zoom) * 62;
-          const grande = cai ? 1 + zoom * 0.5 : 1;
+    <AbsoluteFill style={{ alignItems: "center" }}>
+      <div style={{ position: "absolute", top: 70, width: 960, textAlign: "center" }}>
+        <div style={{ fontFamily: FONTE, fontWeight: 800, fontSize: 40, color: COR.fraco, letterSpacing: 3, textTransform: "uppercase" }}>{rotulo}</div>
+        <div style={{ fontFamily: FONTE, fontWeight: 900, fontSize: 150, color: COR.dourado, lineHeight: 1.05, fontVariantNumeric: "tabular-nums" }}>
+          {lo}<span style={{ fontSize: 56, color: COR.fraco }}>ª rodada</span>
+        </div>
+        <div style={{ height: 70, display: "flex", justifyContent: "center", alignItems: "center" }}>
+          {legenda && <span key={legenda} style={{ display: "inline-block", background: "rgba(255,255,255,0.1)", border: "2px solid rgba(255,255,255,0.18)", borderRadius: 999, padding: "8px 28px", fontFamily: FONTE, fontWeight: 800, fontSize: 38, color: "white" }}>{legenda}</span>}
+        </div>
+      </div>
+      <div style={{ position: "absolute", top: 380, width: 960, height: 20 * ALTURA_LINHA }}>
+        {FINAL.map((l) => {
+          const y = POS[l.id][lo - 1] * (1 - e) + POS[l.id][hi - 1] * e;
+          const pts = Math.round(PTS[l.id][lo - 1] + (PTS[l.id][hi - 1] - PTS[l.id][lo - 1]) * e);
+          const queda = y > 16.5;
+          const cor = DESTAQUE[l.id];
           return (
-            <div key={l.id} style={{ height: altura, overflow: "hidden", opacity: cai ? entra(i) : entra(i) * (1 - zoom), transform: `translateX(${(1 - entra(i)) * 60}px)` }}>
-              <Linha l={l} cai={cai} k={grande} altura={altura} />
+            <div key={l.id} style={{ position: "absolute", left: 0, right: 0, top: (y - 1) * ALTURA_LINHA, height: ALTURA_LINHA - 6, display: "flex", alignItems: "center", gap: 18, padding: "0 22px", borderRadius: 16, background: queda ? "rgba(229,72,77,0.2)" : cor ? "rgba(255,255,255,0.12)" : COR.cartao, border: `2px solid ${cor ?? (queda ? COR.vermelho : "rgba(255,255,255,0.07)")}` }}>
+              <span style={{ width: 64, fontFamily: FONTE, fontWeight: 900, fontSize: 34, color: queda ? COR.vermelho : COR.fraco, fontVariantNumeric: "tabular-nums" }}>{Math.round(y)}º</span>
+              <Img src={escudo(l.id)} style={{ width: 42, height: 42, objectFit: "contain" }} />
+              <span style={{ flex: 1, fontFamily: FONTE, fontWeight: 800, fontSize: 34, color: cor ?? "white", whiteSpace: "nowrap" }}>{l.nome}</span>
+              <span style={{ fontFamily: FONTE, fontWeight: 900, fontSize: 36, color: COR.dourado, fontVariantNumeric: "tabular-nums" }}>{pts}</span>
             </div>
           );
         })}
       </div>
+    </AbsoluteFill>
+  );
+}
+
+// "Na terceira rodada, o Athletico-PR liderava. O Vitória era o terceiro, e o Flamengo, o décimo oitavo. Na oitava, ... Mas na décima, ... Fluminense."
+function Inicio() {
+  return (
+    <Corrida rotulo="Começo do campeonato"
+      roteiro={[[0, 1], [0.6, 1], [2.2, 3], [5.8, 3], [6.8, 8], [8.8, 8], [9.6, 10], [12.5, 10]]}
+      legendas={[[3, "Vitória 3º · Flamengo 18º"], [8, "Athletico-PR: 4 pontos à frente"], [10, "Fluminense assume a ponta"]]} />
+  );
+}
+
+// "Aí vieram as goleadas..."
+function Goleadas() {
+  const itens: { j: Jogo; de: number }[] = [
+    { j: jogo(6, "mirassol", "palmeiras"), de: 1.2 }, { j: jogo(7, "flamengo", "bahia"), de: 3.5 },
+    { j: jogo(8, "flamengo", "vitoria"), de: 5.4 }, { j: jogo(19, "fluminense", "mirassol"), de: 7.4 },
+  ];
+  return (
+    <Palco gap={30}>
+      <div style={{ ...titulo, fontSize: 84 }}><Palavras texto="E vieram as goleadas" desde={s(0.1)} /></div>
+      <div style={{ display: "flex", flexDirection: "column", gap: 24, width: 960 }}>
+        {itens.map(({ j, de }) => <CartaoDoJogo key={`${j.rodada}${j.mandante}`} j={j} de={de} />)}
+      </div>
     </Palco>
   );
 }
 
-function Linha({ l, cai, k, altura }: { l: Linha; cai: boolean; k: number; altura: number }) {
+function CartaoDoJogo({ j, de }: { j: Jogo; de: number }) {
+  const m = useMola(s(de), 130);
+  const ladoMandante = (cor: boolean) => ({ fontFamily: FONTE, fontWeight: 800, fontSize: 38, color: cor ? "white" : COR.fraco });
   return (
-    <div style={{ height: altura, display: "flex", alignItems: "center", gap: 22 * k, padding: `0 ${26 * k}px`, borderRadius: 20, background: cai ? "rgba(229,72,77,0.22)" : COR.cartao, border: `2px solid ${cai ? COR.vermelho : "rgba(255,255,255,0.08)"}` }}>
-      <span style={{ width: 70 * k, fontFamily: FONTE, fontWeight: 900, fontSize: 38 * k, color: cai ? COR.vermelho : COR.fraco, fontVariantNumeric: "tabular-nums" }}>{l.pos}º</span>
-      <Img src={escudo(l.id)} style={{ width: 46 * k, height: 46 * k, objectFit: "contain" }} />
-      <span style={{ flex: 1, fontFamily: FONTE, fontWeight: 800, fontSize: 38 * k, color: "white", whiteSpace: "nowrap" }}>{l.nome}</span>
-      <span style={{ fontFamily: FONTE, fontWeight: 900, fontSize: 40 * k, color: cai ? "white" : COR.dourado, fontVariantNumeric: "tabular-nums" }}>{l.pts}</span>
+    <div style={{ opacity: m, transform: `translateX(${(1 - m) * 120}px) scale(${0.92 + m * 0.08})`, borderRadius: 30, background: COR.cartao, border: "2px solid rgba(255,255,255,0.12)", padding: "22px 28px" }}>
+      <div style={{ fontFamily: FONTE, fontWeight: 800, fontSize: 32, color: COR.dourado, textAlign: "center", marginBottom: 10 }}>{j.rodada}ª rodada</div>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr auto 1fr", alignItems: "center", gap: 18 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+          <Img src={escudo(j.mandante)} style={{ width: 84, height: 84, objectFit: "contain" }} />
+          <span style={ladoMandante(j.gm > j.gv)}>{NOME[j.mandante]}</span>
+        </div>
+        <div style={{ fontFamily: FONTE, fontWeight: 900, fontSize: 96, color: "white", fontVariantNumeric: "tabular-nums", letterSpacing: -2 }}>
+          <span style={{ color: j.gm > j.gv ? COR.dourado : "white" }}>{j.gm}</span><span style={{ color: COR.fraco, fontSize: 56 }}> x </span><span style={{ color: j.gv > j.gm ? COR.dourado : "white" }}>{j.gv}</span>
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 16, justifyContent: "flex-end", flexDirection: "row-reverse" }}>
+          <Img src={escudo(j.visitante)} style={{ width: 84, height: 84, objectFit: "contain" }} />
+          <span style={{ ...ladoMandante(j.gv > j.gm), textAlign: "right" }}>{NOME[j.visitante]}</span>
+        </div>
+      </div>
     </div>
   );
 }
 
-/** Cena de revelação de um time: o escudo cai, o selo e os números do time. */
-function Revelacao({ l, selo, fundoSelo, linhas, pergunta, revela }: { l: Linha; selo: string; fundoSelo: string; linhas: [string, string][]; pergunta: string; revela: number }) {
-  const f = useCurrentFrame();
-  const m = useMola(s(revela), 110);
-  const brilho = interpolate(f, [s(revela), s(revela) + 6, s(revela) + 20], [0, 0.6, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+// "No meio do campeonato, o Flamengo foi para a ponta na rodada dezoito, e o Atlético-MG passou na vinte e duas. ..."
+function Meio() {
   return (
-    <Palco gap={40}>
-      <div style={{ ...titulo, fontSize: 70, minHeight: 90 }}><Palavras texto={pergunta} desde={s(0.1)} /></div>
-      <div style={{ position: "relative", width: 460, height: 460, display: "flex", alignItems: "center", justifyContent: "center" }}>
-        <div style={{ position: "absolute", inset: -40, borderRadius: "50%", background: COR.vermelho, opacity: brilho, filter: "blur(60px)" }} />
-        <div style={{ fontFamily: FONTE, fontWeight: 900, fontSize: 280, color: COR.fraco, opacity: 1 - m }}>?</div>
-        <Img src={escudo(l.id)} style={{ position: "absolute", width: 440, height: 440, objectFit: "contain", opacity: m, transform: `scale(${0.4 + m * 0.6}) translateY(${(1 - m) * -300}px)`, filter: `saturate(${1 - brilho})` }} />
-      </div>
-      <div style={{ opacity: m, transform: `scale(${0.8 + m * 0.2})`, textAlign: "center" }}>
-        <div style={{ fontFamily: SERIFADA, fontSize: 118, color: "white", lineHeight: 1 }}>{l.nome}</div>
-        <Selo desde={s(revela + 0.5)} fundo={fundoSelo} cor="white" estilo={{ fontSize: 56, marginTop: 24 }}>{selo}</Selo>
-      </div>
-      <div style={{ display: "flex", gap: 22, opacity: m }}>
-        {linhas.map(([n, t], i) => (
-          <div key={t} style={{ width: 290, borderRadius: 28, background: COR.cartao, border: "2px solid rgba(255,255,255,0.1)", padding: "22px 10px", textAlign: "center", transform: `translateY(${(1 - interpolate(f, [s(revela + 0.8 + i * 0.25), s(revela + 1.1 + i * 0.25)], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })) * 40}px)` }}>
-            <div style={{ fontFamily: FONTE, fontWeight: 900, fontSize: 84, color: COR.dourado, lineHeight: 1 }}>{n}</div>
-            <div style={{ fontFamily: FONTE, fontWeight: 600, fontSize: 32, color: COR.fraco, marginTop: 8 }}>{t}</div>
-          </div>
-        ))}
+    <Corrida rotulo="Meio do campeonato"
+      roteiro={[[0, 10], [0.4, 10], [3.0, 18], [4.4, 18], [6.0, 22], [7.0, 22], [10.6, 28]]}
+      legendas={[[10, "Vitória: 17º desde a 11ª rodada"], [18, "Flamengo na ponta"], [22, "Atlético-MG assume a ponta"]]} />
+  );
+}
+
+// "Na reta final, o Flamengo, que era o décimo oitavo, chegou brigando pelo título. Lá embaixo, a queda já tinha começado."
+function RetaFinal() {
+  return (
+    <Corrida rotulo="Reta final"
+      roteiro={[[0, 28], [0.4, 28], [5.8, 34], [8.2, 36]]}
+      legendas={[[28, "Flamengo: do 18º para o 2º"], [33, "Mirassol já caiu"]]} />
+  );
+}
+
+// "E quem caiu? O Mirassol... O Remo... E o Coritiba e o Vitória, que já foi terceiro."
+function Rebaixados() {
+  const linhas: { l: Final & { caiuNaRodada: number }; de: number; nota: string }[] = [
+    { l: REBAIXADOS[0], de: 1.2, nota: `${REBAIXADOS[0].v} vitórias em 38 jogos` },
+    { l: REBAIXADOS[1], de: 4.4, nota: `${REBAIXADOS[1].v} vitórias e ${REBAIXADOS[1].e} empates` },
+    { l: REBAIXADOS[2], de: 8.6, nota: `${REBAIXADOS[2].d} derrotas, saldo ${REBAIXADOS[2].sg}` },
+    { l: REBAIXADOS[3], de: 9.4, nota: "foi o 3º na 3ª rodada" },
+  ];
+  return (
+    <Palco gap={34}>
+      <div style={{ ...titulo, fontSize: 92 }}><Palavras texto="Quem caiu?" desde={s(0.1)} /></div>
+      <div style={{ display: "flex", flexDirection: "column", gap: 22, width: 960 }}>
+        {linhas.map(({ l, de, nota }) => <CartaoRebaixado key={l.id} l={l} de={de} nota={nota} />)}
       </div>
     </Palco>
   );
 }
 
-// "O primeiro rebaixado foi... o Vitória."
-function Primeiro() {
+function CartaoRebaixado({ l, de, nota }: { l: Final & { caiuNaRodada: number }; de: number; nota: string }) {
+  const m = useMola(s(de), 120);
   return (
-    <Revelacao l={primeiro} revela={2.5} pergunta="O primeiro rebaixado foi…" selo="1º rebaixado" fundoSelo={COR.vermelho}
-      linhas={[[String(primeiro.pts), "pontos"], [String(primeiro.v), primeiro.v === 1 ? "vitória" : "vitórias"], [`${primeiro.caiuNaRodada}ª`, "rodada"]]} />
-  );
-}
-
-// "E o último a cair, na última rodada, foi... o Mirassol."
-function Ultimo() {
-  const f = useCurrentFrame();
-  const duelo = interpolate(f, [s(4.6), s(5.1)], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  return (
-    <AbsoluteFill>
-      <Revelacao l={ultimo} revela={3.8} pergunta="E o último, na última rodada…" selo="Caiu na rodada 38" fundoSelo={COR.vermelho}
-        linhas={[[String(ultimo.pts), "pontos"], [`${ultimo.sg}`, "saldo de gols"], ["38ª", "rodada"]]} />
-      <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 340, pointerEvents: "none" }}>
-        <div style={{ opacity: duelo, transform: `translateY(${(1 - duelo) * 50}px)`, width: 900, borderRadius: 30, background: "rgba(0,0,0,0.5)", border: "2px solid rgba(255,255,255,0.14)", padding: "18px 30px", display: "flex", alignItems: "center", gap: 20 }}>
-          <Img src={escudo(REMO.id)} style={{ width: 62, height: 62, objectFit: "contain" }} />
-          <span style={{ flex: 1, fontFamily: FONTE, fontWeight: 800, fontSize: 40, color: "white" }}>{REMO.nome} <span style={{ color: COR.esmeralda }}>16º</span> · {REMO.pts} pts · saldo {REMO.sg}</span>
-        </div>
-      </AbsoluteFill>
-    </AbsoluteFill>
+    <div style={{ opacity: m, transform: `translateY(${(1 - m) * 90}px) scale(${0.9 + m * 0.1})`, display: "flex", alignItems: "center", gap: 28, padding: "26px 32px", borderRadius: 34, background: "rgba(229,72,77,0.2)", border: `3px solid ${COR.vermelho}` }}>
+      <Img src={escudo(l.id)} style={{ width: 150, height: 150, objectFit: "contain" }} />
+      <div style={{ flex: 1 }}>
+        <div style={{ fontFamily: SERIFADA, fontSize: 74, color: "white", lineHeight: 1 }}>{l.nome}</div>
+        <div style={{ fontFamily: FONTE, fontWeight: 600, fontSize: 36, color: COR.fraco, marginTop: 10 }}>{nota}</div>
+      </div>
+      <div style={{ textAlign: "center" }}>
+        <Selo desde={s(de + 0.4)} fundo={COR.vermelho} cor="white" estilo={{ fontSize: 34, padding: "6px 18px" }}>{l.caiuNaRodada}ª rodada</Selo>
+        <div style={{ fontFamily: FONTE, fontWeight: 900, fontSize: 58, color: COR.dourado, marginTop: 8 }}>{l.pts} <span style={{ fontSize: 30, color: COR.fraco }}>pts</span></div>
+      </div>
+    </div>
   );
 }
 
@@ -188,9 +254,7 @@ function Final() {
   const aperta = toque >= 0 && toque < 8 ? 0.92 : 1;
   return (
     <Palco gap={44}>
-      <div style={{ ...titulo, fontSize: 96 }}>
-        <Palavras texto="Seu time escapou?" desde={s(0.1)} />
-      </div>
+      <div style={{ ...titulo, fontSize: 96 }}><Palavras texto="Seu time escapou?" desde={s(0.1)} /></div>
       <div style={{ fontSize: 210, transform: `scale(${balao}) rotate(${(1 - balao) * -10}deg)` }}>💬</div>
       <div style={{ opacity: proximo, transform: `translateY(${(1 - proximo) * 50}px)`, textAlign: "center" }}>
         <div style={{ fontFamily: FONTE, fontWeight: 600, fontSize: 44, color: COR.fraco }}>Próximo episódio</div>

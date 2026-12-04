@@ -1,11 +1,12 @@
-SÉRIE PROFUT, EP. 1: QUEM CAI? (29,5 segundos; simulação do Brasileirão, semente 4)
+SÉRIE PROFUT, EP. 1: QUEM CAI? (67 segundos; simulação do Brasileirão, semente 23)
 
-[0s] Eu simulei o Brasileirão inteiro no Profut.
-[4s] Trinta e oito rodadas.
-[6,5s] E quatro times caíram.
-[10,8s] O primeiro rebaixado foi... o Vitória.
-[16,5s] E o último a cair, na última rodada, foi... o Mirassol.
-[24s] Seu time escapou? Comenta que eu respondo.
+[0s] Eu simulei o Brasileirão inteiro no Profut: trinta e oito rodadas, trezentos e oitenta jogos.
+[5,5s] Na terceira rodada, o Athletico-PR liderava. O Vitória era o terceiro, e o Flamengo, o décimo oitavo. Na oitava, o Athletico-PR abriu quatro pontos de vantagem. Mas na décima, quem assumiu a ponta foi o Fluminense.
+[18s] Aí vieram as goleadas. O Mirassol tomou cinco do Palmeiras. O Flamengo fez seis no Bahia e cinco no Vitória. E na rodada dezenove, o Fluminense fez seis no Mirassol.
+[28,5s] No meio do campeonato, o Flamengo foi para a ponta na rodada dezoito, e o Atlético-MG passou na vinte e duas. Lá embaixo, o Vitória ficou preso no décimo sétimo lugar por mais de vinte rodadas.
+[39,5s] Na reta final, o Flamengo, que era o décimo oitavo, chegou brigando pelo título. Lá embaixo, a queda já tinha começado.
+[48s] E quem caiu? O Mirassol, na rodada trinta e três. O Remo, na trinta e seis, com duas vitórias e catorze empates. E na trinta e sete, o Coritiba e o Vitória, que já foi terceiro.
+[61,5s] Seu time escapou? Comenta que eu respondo.
 
 FALA PURA (para a voz):
-Eu simulei o Brasileirão inteiro no Profut. Trinta e oito rodadas. E quatro times caíram. O primeiro rebaixado foi... o Vitória. E o último a cair, na última rodada, foi... o Mirassol. Seu time escapou? Comenta que eu respondo.
+Eu simulei o Brasileirão inteiro no Profut: trinta e oito rodadas, trezentos e oitenta jogos. Na terceira rodada, o Athletico-PR liderava. O Vitória era o terceiro, e o Flamengo, o décimo oitavo. Na oitava, o Athletico-PR abriu quatro pontos de vantagem. Mas na décima, quem assumiu a ponta foi o Fluminense. Aí vieram as goleadas. O Mirassol tomou cinco do Palmeiras. O Flamengo fez seis no Bahia e cinco no Vitória. E na rodada dezenove, o Fluminense fez seis no Mirassol. No meio do campeonato, o Flamengo foi para a ponta na rodada dezoito, e o Atlético-MG passou na vinte e duas. Lá embaixo, o Vitória ficou preso no décimo sétimo lugar por mais de vinte rodadas. Na reta final, o Flamengo, que era o décimo oitavo, chegou brigando pelo título. Lá embaixo, a queda já tinha começado. E quem caiu? O Mirassol, na rodada trinta e três. O Remo, na trinta e seis, com duas vitórias e catorze empates. E na trinta e sete, o Coritiba e o Vitória, que já foi terceiro. Seu time escapou? Comenta que eu respondo.
