@@ -39,7 +39,7 @@ import { anotarLesao, elencoReal, gerarElenco, type JogadorReal } from "./gerado
 import { completarLivres, elencoDe, gerarPropostas, reescalar, transferenciasDaIa } from "./mercado";
 import { enviarMensagem } from "./mensagens";
 import {
-  disputarPenaltis, eventosParaGuardar, iniciarPartida, montarLado, simularAteOFim, type LadoVivo, type PartidaViva,
+  cobrancasDaDisputa, disputarPenaltis, eventosParaGuardar, iniciarPartida, montarLado, simularAteOFim, type DisputaDePenaltis, type LadoVivo, type PartidaViva,
 } from "./partida";
 import { criarRng, rngPara } from "./rng";
 import { avancarCopa, criarCopa } from "./copa";
@@ -702,7 +702,7 @@ function aplicarResultado(estado: EstadoJogo, pv: PartidaViva, elencos: Map<stri
       const [a, b] = chave ? agregado(chave) : [0, 1];
       empate = a === b;
     }
-    if (empate) p.penaltis = disputarPenaltis(rngPara(estado.semente, `penaltis/${p.id}`), pv, estado.jogadores);
+    if (empate) p.penaltis = pv.disputa?.placar ?? disputarPenaltis(rngPara(estado.semente, `penaltis/${p.id}`), pv, estado.jogadores);
   }
 
   // Dinheiro: bilheteria do mandante (campo neutro não tem) e cota de TV da rodada para os dois (fase de liga).
@@ -798,6 +798,35 @@ function empatadoNoConfronto(estado: EstadoJogo, p: Partida): boolean {
   const chave = chaveDaPartida(estado, p);
   const [a, b] = chave ? agregado(chave) : [0, 1];
   return a === b;
+}
+
+/**
+ * A partida ao vivo terminou empatada num jogo que vai para os pênaltis (no placar, se é jogo único, ou no agregado com a
+ * ida, se é a volta)? Ainda sem registrar a partida. R165.
+ */
+export function vaiParaOsPenaltis(estado: EstadoJogo, pv: PartidaViva): boolean {
+  const p = estado.partidas.find((x) => x.id === pv.partidaId);
+  if (!p || !pv.terminada || !decidePorPenaltis(p)) return false;
+  const [gm, gv] = [pv.lados[0].gols, pv.lados[1].gols];
+  if (p.perna !== 2) return gm === gv;
+  const chave = chaveDaPartida(estado, p);
+  if (!chave) return false;
+  const [a, b] = agregado({ ...chave, volta: { ...p, gm, gv, jogada: true } });
+  return a === b;
+}
+
+/**
+ * A disputa por pênaltis da partida do usuário, com a ordem de cobrança que ele escolheu para o time dele (os ids de quem
+ * está em campo). Usa o mesmo sorteio da disputa de sempre (`penaltis/<partida>`): sem mudar a ordem, o mesmo resultado.
+ * Fica em `pv.disputa` e é o que `concluirJogos` registra. R165.
+ */
+export function disputaDoUsuario(estado: EstadoJogo, pv: PartidaViva, meuLado: 0 | 1, ordem: number[]): DisputaDePenaltis {
+  const ordens: (number[] | undefined)[] = [undefined, undefined];
+  ordens[meuLado] = ordem;
+  pv.disputa = cobrancasDaDisputa(
+    rngPara(estado.semente, `penaltis/${pv.partidaId}`), pv, estado.jogadores, ordens, rngPara(estado.semente, `penaltis-tela/${pv.partidaId}`),
+  );
+  return pv.disputa;
 }
 
 /** Termina (se preciso) e registra todas as partidas do dia, depois avança as fases. */

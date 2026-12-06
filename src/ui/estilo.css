@@ -998,3 +998,26 @@ div.linha-do-painel { cursor: pointer; }
 .tema-copa .segmentado { background: var(--cartao-2); border-color: var(--borda); }
 .tema-copa .segmentado button { color: var(--texto-2); }
 .tema-copa .segmentado button.ativo { background: var(--copa-destaque); color: var(--copa-tinta); }
+
+/* ---- disputa de pênaltis do usuário (R165) -------------------------------------------------- */
+.ordem-dos-batedores, .lista-de-cobrancas { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.batedor {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 8px; border-radius: 12px;
+  background: var(--cartao); border: 1px solid var(--borda);
+}
+.batedor.dos-cinco { border-color: var(--esmeralda); }
+.batedor .numero-da-ordem { width: 26px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--texto-2); }
+.batedor .forca-do-batedor { font-weight: 700; font-variant-numeric: tabular-nums; }
+.batedor .seta { width: 34px; height: 34px; font-size: 0.8rem; }
+.batedor .seta:disabled { opacity: 0.3; }
+.placar-dos-penaltis { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 14px; background: var(--cartao); border: 1px solid var(--borda); }
+.linha-dos-penaltis { display: flex; align-items: center; gap: 8px; }
+.linha-dos-penaltis .marcas { display: inline-flex; gap: 4px; font-size: 0.95rem; }
+.linha-dos-penaltis .marca.gol { color: var(--verde); }
+.linha-dos-penaltis .marca.perdeu { color: var(--vermelho); font-weight: 700; }
+.linha-dos-penaltis .marca.falta { color: var(--texto-3); }
+.linha-dos-penaltis .gols-dos-penaltis { width: 22px; text-align: right; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.cobranca-atual { margin: 0; font-weight: 700; text-align: center; }
+.cobranca { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; }
+.cobranca.perdeu { color: var(--texto-2); }

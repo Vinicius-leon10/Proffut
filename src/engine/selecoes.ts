@@ -1759,7 +1759,7 @@ export function aplicarJogoDeSelecoes(estado: EstadoJogo, pv: PartidaViva, p: Pa
   p.gv = lv.gols;
   p.jogada = true;
   p.eventos = eventosParaGuardar(pv);
-  if (selecoesDecidePorPenaltis(p) && empatado()) p.penaltis = disputarPenaltis(rngPara(estado.semente, `penaltis/${p.id}`), pv, estado.jogadores);
+  if (selecoesDecidePorPenaltis(p) && empatado()) p.penaltis = pv.disputa?.placar ?? disputarPenaltis(rngPara(estado.semente, `penaltis/${p.id}`), pv, estado.jogadores);
   p.publico = publicoDoJogoDeSelecoes(rng, estado, p);
   for (const lado of pv.lados) {
     for (const id of lado.jogaram) {

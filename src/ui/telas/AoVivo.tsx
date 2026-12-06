@@ -3,7 +3,7 @@ import { comArtigo } from "../../engine/artigos";
 import { MAX_SUBSTITUICOES, ESTILOS } from "../../engine/constantes";
 import { FORMACOES, corForca, forcaEfetiva } from "../../engine/forca";
 import { desfechoDoConfronto } from "../../engine/copa";
-import { concluirJogos, elencoDoTime } from "../../engine/jogo";
+import { concluirJogos, elencoDoTime, vaiParaOsPenaltis } from "../../engine/jogo";
 import {
   avancarMinuto, cartoes, formatarMinuto, montarLado, mudarTatica, posseDeBola, simularAteOFim, sobPressao, substituir, trocarQuemEntrou,
   type EstatisticasLado, type LadoVivo, type PartidaViva,
@@ -18,6 +18,7 @@ import { rotuloPartida } from "../formatos";
 import { apito, liberarSom, pararSons, tocarLances } from "../sons";
 import { useJogo, useLoja } from "../store";
 import { CampoDaPartida } from "./CampoDaPartida";
+import { DisputaDePenaltisNaTela } from "./Penaltis";
 import { CampoDaEscalacao, FolhaDoTime, FolhaDosReservas, forcaMediaDoTime, mudarTaticaDoClube } from "./Tatica";
 
 /** Um minuto de jogo, em ms. Mais devagar desde nov/2026 (R128, "Deixar as partidas mais lentas"): eram 700 e 340. */
@@ -75,6 +76,8 @@ export function AoVivo({ vivas }: { vivas: PartidaViva[] }) {
   const [painel, setPainel] = useState<"trocas" | "tatica" | "adversario" | null>(null);
   // Lesão no meu time (R129): a partida para e o usuário escolhe quem entra (o auxiliar já pôs alguém).
   const [lesao, setLesao] = useState(false);
+  // Disputa de pênaltis do usuário (R165): "ordem" enquanto ele escolhe e as cobranças passam; "fim" depois.
+  const [penaltis, setPenaltis] = useState<"nao" | "disputa" | "fim">("nao");
   const [, setTick] = useState(0);
   const avisosVistos = useRef(0);
   const concluido = useRef(false);
@@ -88,6 +91,9 @@ export function AoVivo({ vivas }: { vivas: PartidaViva[] }) {
   const noIntervalo = useRef(false);
 
   const todasTerminadas = vivas.every((v) => v.terminada);
+  // Mata-mata empatado no fim: antes do Continuar, a disputa de pênaltis do usuário (R165).
+  const temDisputa = todasTerminadas && !soAssistir && vaiParaOsPenaltis(estado, meu);
+  const emDisputa = temDisputa && penaltis !== "fim";
 
   useEffect(() => () => pararSons(), []);
 
@@ -153,6 +159,9 @@ export function AoVivo({ vivas }: { vivas: PartidaViva[] }) {
     setTick((t) => t + 1);
   };
 
+  const terminarDisputa = useCallback(() => setPenaltis("fim"), []);
+  const redesenhar = useCallback(() => setTick((t) => t + 1), []);
+
   const continuar = () => {
     if (concluido.current) return;
     concluido.current = true;
@@ -203,7 +212,7 @@ export function AoVivo({ vivas }: { vivas: PartidaViva[] }) {
     <div className={`tela-cheia${daCopa ? " tema-copa" : ""}`} data-copa={daCopa?.chave} style={daCopa ? estiloDoTema(daCopa.tema) : undefined}>
       {iniciado ? (
         <div className="placar ao-vivo" style={{ "--cor-m": corDoLado(0), "--cor-v": corDoLado(1) } as CSSProperties}>
-          <CampoDaPartida pv={meu} meuLado={meuLado} duracao={Math.round(INTERVALO_MS[velocidade] * 0.8)} relogio={relogio(meu)} rotulo={rotuloPartida(partida)} />
+          <CampoDaPartida pv={meu} meuLado={meuLado} duracao={Math.round(INTERVALO_MS[velocidade] * 0.8)} relogio={temDisputa ? "Pênaltis" : relogio(meu)} rotulo={rotuloPartida(partida)} />
           <div className="times">
             {timeNoPlacar(0, lm, clubeM)}
             <div className="gols">{lm.gols} <span className="muito-fraco">x</span> {lv.gols}</div>
@@ -250,7 +259,7 @@ export function AoVivo({ vivas }: { vivas: PartidaViva[] }) {
               </div>
             )}
             {!todasTerminadas && <button className="botao pequeno" onClick={irAoFim}>Fim ⏭</button>}
-            {todasTerminadas && <button className="botao primario cheio" onClick={continuar}>Continuar</button>}
+            {todasTerminadas && !emDisputa && <button className="botao primario cheio" onClick={continuar}>Continuar</button>}
           </div>
           {/* Numa linha só: Substituir e Tática durante o jogo, Notas no fim (R45) e a caixa da Rodada no lugar das abas
               (R56). Com o campo 2D no alto (R60), sobra mais espaço para os lances. */}
@@ -280,6 +289,9 @@ export function AoVivo({ vivas }: { vivas: PartidaViva[] }) {
             </div>
           )}
           {/* As estatísticas ficam fixas na tela do jogo (R56), travadas em cima: só os lances rolam embaixo (R59). */}
+          {temDisputa ? (
+            <DisputaDePenaltisNaTela pv={meu} meuLado={meuLado} som={somLigado} aoTerminar={terminarDisputa} aoMudarOCampo={redesenhar} />
+          ) : <>
           {meu.estatisticas && (
             <div style={{ padding: "8px 16px 0", flexShrink: 0 }}>
               <EstatisticasDaPartida pv={meu} meuLado={meuLado} />
@@ -297,6 +309,7 @@ export function AoVivo({ vivas }: { vivas: PartidaViva[] }) {
               </div>
             )) : <p className="vazio">A bola vai rolar...</p>}
           </div>
+          </>}
         </>
       )}
 

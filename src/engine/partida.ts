@@ -120,6 +120,11 @@ export interface PartidaViva {
    * o jogo para o usuário confirmar ou escolher outro do banco (`trocarQuemEntrou`). Só na memória.
    */
   lesaoNoMeuTime?: { lado: 0 | 1; machucado: number; entrou: number; minuto: number };
+  /**
+   * A disputa por pênaltis que o usuário viu, com a ordem dele (`disputaDoUsuario` em jogo.ts): o resultado registrado
+   * é este. Só na memória.
+   */
+  disputa?: DisputaDePenaltis;
   rng: Rng;
 }
 
@@ -792,11 +797,35 @@ export function simularAteOFim(pv: PartidaViva, jogadores: Jogadores) {
 
 // ---- pênaltis ----------------------------------------------------------------------
 
-/** Disputa por pênaltis entre os jogadores que terminaram em campo. */
-export function disputarPenaltis(rng: Rng, pv: PartidaViva, jogadores: Jogadores): [number, number] {
-  const ordem = pv.lados.map((l) => cobradores(l, jogadores));
+/** Uma cobrança da disputa por pênaltis (para a tela mostrar uma a uma). */
+export interface CobrancaDePenalti {
+  lado: 0 | 1;
+  jogadorId: number;
+  gol: boolean;
+  /** Perdeu porque o goleiro pegou (senão, para fora ou na trave). Só da tela: não muda o placar. */
+  defendeu: boolean;
+}
+
+export interface DisputaDePenaltis {
+  placar: [number, number];
+  cobrancas: CobrancaDePenalti[];
+}
+
+/**
+ * A disputa por pênaltis, cobrança a cobrança. `ordens`: a ordem escolhida pelo usuário para um dos lados (os ids de
+ * quem está em campo); sem ela, `cobradores`. `rngDaTela` sorteia só se o goleiro pegou ou a bola foi para fora (não
+ * mexe no placar). Mesmos sorteios de sempre: sem ordem escolhida, o mesmo resultado de antes.
+ */
+export function cobrancasDaDisputa(
+  rng: Rng, pv: PartidaViva, jogadores: Jogadores, ordens: (number[] | undefined)[] = [], rngDaTela?: Rng,
+): DisputaDePenaltis {
+  const ordem = pv.lados.map((l, i) => {
+    const escolhida = ordens[i]?.map((id) => jogadores[id]).filter((j): j is Jogador => !!j && l.emCampo.some((a) => a.jogadorId === j.id));
+    return escolhida?.length ? escolhida : cobradores(l, jogadores);
+  });
   const goleiros = pv.lados.map((l) => goleiroDe(l, jogadores));
   const placar: [number, number] = [0, 0];
+  const cobrancas: CobrancaDePenalti[] = [];
   const cobrar = (i: 0 | 1, n: number) => {
     const lista = ordem[i];
     if (!lista.length) return;
@@ -804,7 +833,9 @@ export function disputarPenaltis(rng: Rng, pv: PartidaViva, jogadores: Jogadores
     const g = goleiros[i === 0 ? 1 : 0];
     let p = CONVERSAO_PENALTI + (c.caracteristicas.includes("FIN") ? 0.05 : 0) - (g?.caracteristicas.includes("PEN") ? 0.12 : 0);
     p += (c.forca - 60) / 400;
-    if (rng.chance(p)) placar[i]++;
+    const gol = rng.chance(p);
+    if (gol) placar[i]++;
+    cobrancas.push({ lado: i, jogadorId: c.id, gol, defendeu: !gol && !!g && (rngDaTela?.chance(0.6) ?? false) });
   };
   for (let n = 0; n < 5; n++) {
     cobrar(0, n);
@@ -817,7 +848,12 @@ export function disputarPenaltis(rng: Rng, pv: PartidaViva, jogadores: Jogadores
     n++;
   }
   if (placar[0] === placar[1]) placar[rng.chance(0.5) ? 0 : 1]++;
-  return placar;
+  return { placar, cobrancas };
+}
+
+/** Disputa por pênaltis entre os jogadores que terminaram em campo. */
+export function disputarPenaltis(rng: Rng, pv: PartidaViva, jogadores: Jogadores): [number, number] {
+  return cobrancasDaDisputa(rng, pv, jogadores).placar;
 }
 
 /** Eventos que vão para o save (o resto da narração é descartado). */
