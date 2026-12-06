@@ -4,14 +4,14 @@
 // legenda do CapCut. Telas e gravações do jogo rodando (iPhone 13, 3x) em public/novidades, feitas por
 // videos/novidades/capturar.mjs com os saves de tests/saves. Os tempos das cenas seguem a fala estimada até chegar a voz.
 import type { ReactNode } from "react";
-import { AbsoluteFill, Easing, Img, interpolate, interpolateColors, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, Easing, Img, interpolate, interpolateColors, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { COR, FONTE, SERIFADA, useFontes, useMola } from "./estilo";
 import { Icone } from "./pecas";
 import { Cartao3D, Flutua, Pilula } from "./variantes/VersaoFlutuante";
 import { Flashes, Sons, Troca, s } from "./padrao";
 
 const TINTA = "#10221a";
-const DURACOES = [3.6, 5.2, 7.0, 4.6, 8.0, 4.2, 10.0, 11.0, 5.4];
+const DURACOES = [3.0, 4.5, 5.88, 3.95, 6.59, 4.99, 8.08, 9.7, 4.8];
 const CENAS = DURACOES.reduce<number[]>((l, d) => [...l, l[l.length - 1] + d], [0]);
 export const DURACAO_NOVIDADES = s(CENAS[CENAS.length - 1]);
 
@@ -41,13 +41,13 @@ const PALETAS = [VERDE, VERDE, VERDE, VERDE, LIB, LIB, UCL, VERDE, VERDE];
 // Disputa gravada (marcas.json): cada cobrança no tempo da gravação; a primeira (Moisés, do Confiança) foi para fora.
 const COBRANCAS = [15.12, 16.94, 18.75, 20.5, 22.29, 24.06, 25.99, 27.76, 29.55, 31.3];
 const ERROU = [0];
-const DISPUTA_DESDE = 14.6;
-const DISPUTA_RITMO = 2.4;
+const DISPUTA_DESDE = 14.8;
+const DISPUTA_RITMO = 3.0;
 const cobrancaNaCena = (t: number) => (t - DISPUTA_DESDE) / DISPUTA_RITMO;
 
 // Animações gravadas: do botão (10,4 s) ao voo do escudo (até 25 s).
-const ANIM_DESDE = 10.3;
-const ANIM_RITMO = 1.34;
+const ANIM_DESDE = 9.5;
+const ANIM_RITMO = 1.68;
 const animNaCena = (t: number) => (t - ANIM_DESDE) / ANIM_RITMO;
 const PARTES_ANIM: [number, string][] = [
   [animNaCena(10.4), "Botão que afunda com mola"],
@@ -61,10 +61,10 @@ const EFEITOS: [number, string, number][] = [
   [0.1, "drone", 0.5], [1.5, "boom", 0.8],
   ...Array.from({ length: 5 }, (_, i) => [C[1] + 0.25 + i * 0.68, "tecla", 0.6] as [number, string, number]),
   ...COBRANCAS.map((t, i) => [C[2] + cobrancaNaCena(t), ERROU.includes(i) ? "vaia" : "torcida", ERROU.includes(i) ? 0.7 : 0.22] as [number, string, number]),
-  [C[3] + 0.4, "boom", 0.6], [C[3] + 2.4, "vaia", 0.6],
+  [C[3] + 0.4, "boom", 0.6], [C[3] + 3.1, "vaia", 0.6],
   [C[4] + 0.3, "riser", 0.4], [C[4] + 1.0, "boom", 0.7], [C[4] + 0.9, "torcida", 0.3],
   ...Array.from({ length: 10 }, (_, i) => [C[5] + 0.1 + i * 0.12, "tecla", 0.4] as [number, string, number]),
-  [C[6] + 0.3, "boom", 0.6], [C[6] + 4.4, "riser", 0.35], [C[6] + 5.0, "boom", 0.6],
+  [C[6] + 0.3, "boom", 0.6], [C[6] + 4.2, "riser", 0.35], [C[6] + 4.8, "boom", 0.6],
   ...PARTES_ANIM.map(([t]) => [C[7] + Math.max(0.1, t), "tecla", 0.6] as [number, string, number]),
   [C[8] + 0.4, "boom", 0.6], [C[8] + 1.2, "torcida", 0.4], [C[8] + 3.0, "tecla", 0.6],
 ];
@@ -84,6 +84,7 @@ export function Novidades() {
           </Sequence>
         );
       })}
+      <Audio src={staticFile("voz-novidades.mp3")} volume={1} />
       <Flashes cenas={CENAS} />
       <Sons cenas={CENAS} efeitos={EFEITOS} escala={0.35} />
     </AbsoluteFill>
@@ -230,7 +231,7 @@ function FimDaDisputa() {
       <div style={{ position: "relative" }}>
         <Flutua><Tela nome="pen-fim" desde={s(0.1)} girar={-10} largura={520} /></Flutua>
         <div style={{ position: "absolute", right: -150, top: 90 }}><Flutua fase={1.2}><Pilula desde={s(0.5)} fundo="#c0392b" cor="white" tamanho={58}>Sergipe 5 x 4</Pilula></Flutua></div>
-        <div style={{ position: "absolute", left: -60, right: -60, top: 640 }}><Frase texto="Doeu." desde={s(2.3)} tamanho={150} /></div>
+        <div style={{ position: "absolute", left: -60, right: -60, top: 640 }}><Frase texto="Doeu." desde={s(3.1)} tamanho={150} /></div>
       </div>
     </Palco>
   );
@@ -286,11 +287,11 @@ function Miniatura({ chave, desde }: { chave: string; desde: number }) {
 /** As prévias com os 54 países e a tabela única da fase de liga, que desce do 1º ao 36º. */
 function Uefa() {
   const f = useCurrentFrame();
-  const troca = s(4.6);
+  const troca = s(4.8);
   const largura = 540;
   const alturaJanela = 860;
   const alturaTabela = (largura * 3867) / 996;
-  const desce = interpolate(f, [troca + s(0.8), s(9.6)], [0, alturaTabela - alturaJanela], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.quad) });
+  const desce = interpolate(f, [troca + s(0.5), s(7.7)], [0, alturaTabela - alturaJanela], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.quad) });
   if (f < troca) {
     return (
       <Palco gap={36}>
