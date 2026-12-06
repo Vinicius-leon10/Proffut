@@ -621,6 +621,13 @@ Itália, Alemanha, França e Portugal, Mundial, Liga dos Campeões da Ásia e da
 `Principal`: no dia do jogo de copa (`meuJogoHoje`) e na aba Clube, `.app.tema-copa` com `data-copa`; `Painel` troca o "Jogo de hoje"
 pela `.faixa-da-copa` (símbolo, nome e o h3 "Jogo de hoje", que os testes procuram); `AoVivo`: `.tela-cheia.tema-copa` e o símbolo
 no alto antes do jogo. CSS `.tema-copa` em estilo.css (tokens escuros, como o Modo Copa; o campinho continua verde). Próximo teste: **R163**.
+**Checagem do site (6/dez/2026, R163):** falhava desde 12/nov porque cada teste abria o site do zero e o app baixava os ~3.000
+escudos: o GitHub Pages respondia 429 ("Rate limit exceeded") e 128 de 148 testes caíam. Agora (`checagem-diaria.yml`, nome
+"Checagem do site") a branch gh-pages vai para `site-publicado/` e `IMAGENS_LOCAIS` faz a fixture `imagensLocais` (`tests/ajuda.ts`)
+servir dela os escudos, camisas, símbolos e imagens do estádio e da abertura (também os pedidos do service worker); o app, os dados
+e o service worker vêm do site publicado. Roda depois de cada "Publicar site" verde (espera o Pages servir o `index.html` da
+gh-pages) e aos domingos, não mais todo dia (decisão: o site só muda quando há publicação, e a publicação já testa tudo antes).
+O "Preparando o mundo…" no iPhone está ok (resposta do usuário, 6/dez): saiu das pendências.
 **Onde parou (1º/dez/2026; branch `claude/focused-wright-8ynop9`, publicado na `main`, commit 869eceb):** símbolos dos
 campeonatos (R161, 233 de 253) e visual de cada copa no dia do jogo (R162) no site oficial. Próximo teste: **R163**.
 Esperando o usuário: escolher os estilos de animação na página de exemplos (artifact claude.ai/artifact/84pFECGNPJYtZ3o2aL83HH).
@@ -1182,11 +1189,11 @@ npm run capturas    # captura cada tela jogando (tools/e2e/capturas/, fora do gi
 ```
 
 Testar o site publicado: `BASE_URL=https://vinicius-leon10.github.io/Proffut/ npm run test:e2e` (daqui não dá: a rede
-bloqueia `*.github.io`; o workflow "Checagem diária do site" faz isso todo dia e pode ser disparado à mão).
+bloqueia `*.github.io`; o workflow "Checagem do site" faz isso depois de cada publicação e aos domingos, e pode ser disparado à mão).
 Resultado dos testes em `tests/resultado/` (fora do git): `resumo.md`, relatório HTML e, quando falha, captura e gravação.
 
 **Workflows:** `ci.yml` "Testes" (todo push e PR), `pages.yml` (main: testa e publica na `gh-pages`),
-`checagem-diaria.yml` (6h17 de Brasília, no site publicado). Use as ferramentas MCP do GitHub para ver execuções e
+`checagem-diaria.yml` "Checagem do site" (depois de cada publicação e domingo 6h17 de Brasília, no site publicado; imagens da gh-pages, R163). Use as ferramentas MCP do GitHub para ver execuções e
 logs (não há `gh` neste ambiente).
 
 **Limites do ambiente:** a rede bloqueia `pt.wikipedia.org`, `en.wikipedia.org`, Wikidata, Cartola e `*.github.io`;

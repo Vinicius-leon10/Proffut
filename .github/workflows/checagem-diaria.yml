@@ -1,26 +1,49 @@
-name: Checagem diária do site
+name: Checagem do site
 
-# Todo dia os testes de ponta a ponta rodam no site publicado (inclusive sem internet).
-# Se falhar, o GitHub avisa por e-mail.
+# Os testes de ponta a ponta rodam no site publicado (inclusive sem internet). Se falhar, o GitHub avisa por e-mail.
+# Quando: logo depois de cada publicação (o "Publicar site" já testou os mesmos arquivos antes; aqui confere que o
+# GitHub Pages está servindo a versão nova direito) e uma vez por semana (domingo, 6h17 em Brasília), para pegar
+# mudança de fora (navegador, GitHub Pages). Todo dia era demais: o site só muda quando há publicação.
+# As imagens pesadas (escudos, camisas, símbolos) saem da branch gh-pages (os mesmos arquivos publicados): cada teste
+# abre o site do zero e o app baixa os ~3.000 escudos; com 148 testes o GitHub Pages respondia "Rate limit exceeded"
+# (429) e a checagem falhava inteira desde 12/nov/2026 (R163).
 on:
+  workflow_run:
+    workflows: ["Publicar site"]
+    types: [completed]
   schedule:
-    - cron: "17 9 * * *" # 6h17 em Brasília
+    - cron: "17 9 * * 0"
   workflow_dispatch:
 
 jobs:
   checar:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: site-publicado
       - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      - name: Esperar o GitHub Pages servir a versão da gh-pages
+        env:
+          BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: |
+          for i in $(seq 1 40); do
+            if curl -fsS "${BASE_URL}index.html" | cmp -s - site-publicado/index.html; then echo "Versão nova no ar."; exit 0; fi
+            sleep 15
+          done
+          echo "O GitHub Pages ainda não serve a versão da gh-pages depois de 10 minutos."; exit 1
       - name: Testes no site publicado
         env:
           BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+          IMAGENS_LOCAIS: ${{ github.workspace }}/site-publicado
         run: npm run test:e2e
       - name: Mostrar o que a página tinha nos primeiros testes que falharam
         if: failure()
@@ -29,5 +52,5 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: checagem-diaria
+          name: checagem-do-site
           path: tests/resultado/

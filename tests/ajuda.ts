@@ -12,8 +12,42 @@ import { test as base, expect, type Locator, type Page } from "@playwright/test"
  */
 const CAMADAS_DO_SAFARI = ".conteudo { position: relative; z-index: 0; } .abas { position: relative; z-index: 1; }";
 
+/**
+ * Checagem do site publicado (`checagem-diaria.yml`): cada teste abre o site do zero e o app baixa os ~3.000 escudos,
+ * as camisas e os símbolos; com 148 testes o GitHub Pages respondia "Rate limit exceeded" (429) e quase tudo falhava
+ * (desde 12/nov/2026). Com `IMAGENS_LOCAIS` (a pasta com a branch gh-pages, os mesmos arquivos publicados), essas
+ * imagens saem dela; o app, os dados e o service worker continuam vindo do site publicado. R163.
+ */
+const PASTAS_DE_IMAGENS = /\/(escudos|camisas|ligas|estadios|abertura)\/[^/?#]+$/;
+export function arquivoLocalDaImagem(url: string, pasta: string): string | undefined {
+  const caminho = new URL(url).pathname;
+  const achado = PASTAS_DE_IMAGENS.exec(caminho);
+  if (!achado) return undefined;
+  const arquivo = join(pasta, achado[0]);
+  return existsSync(arquivo) ? arquivo : undefined;
+}
+
 /** R14: todo teste também falha se o navegador mostrar um erro. */
-export const test = base.extend<{ camadasDoSafari: void; semErrosNoNavegador: void }>({
+export const test = base.extend<{
+  pastaDeImagensLocais: string;
+  imagensLocais: void;
+  camadasDoSafari: void;
+  semErrosNoNavegador: void;
+}>({
+  pastaDeImagensLocais: [process.env.IMAGENS_LOCAIS ?? "", { option: true }],
+  imagensLocais: [
+    async ({ context, pastaDeImagensLocais: pasta }, use) => {
+      if (pasta) {
+        await context.route(PASTAS_DE_IMAGENS, async (rota) => {
+          const arquivo = arquivoLocalDaImagem(rota.request().url(), pasta);
+          if (arquivo) await rota.fulfill({ path: arquivo });
+          else await rota.fallback();
+        });
+      }
+      await use();
+    },
+    { auto: true },
+  ],
   camadasDoSafari: [
     async ({ page }, use) => {
       await page.addInitScript((css) => {
