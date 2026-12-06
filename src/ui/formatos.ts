@@ -13,10 +13,11 @@ export function rotuloPartida(p: Partida): string {
   if (ehCompeticaoDeSelecoes(p.serie)) return rotuloDeSelecoes(undefined, p);
   const serie = nomeDaCompeticao(p.serie);
   if (ehCopaDeClubes(p.serie)) {
-    const tipo = definicaoDaCopa(p.serie)?.fases.find((f) => f.id === p.fase)?.tipo;
+    const def = definicaoDaCopa(p.serie);
+    const tipo = (def?.fases.find((f) => f.id === p.fase) ?? def?.fasesAntigas?.find((f) => f.id === p.fase))?.tipo;
     const fase = nomeDaFaseDaCopa(p.serie, p.fase);
     if (tipo === "grupos") return `${serie} · Grupo ${letraDoGrupo(p.grupo ?? 1)} · ${p.rodada}ª rodada`;
-    if (tipo === "cruzado") return `${serie} · ${fase} · ${p.rodada}ª rodada`;
+    if (tipo === "cruzado" || tipo === "liga") return `${serie} · ${fase} · ${p.rodada}ª rodada`;
     return `${serie} · ${fase}${p.perna ? ` (${p.perna === 1 ? "ida" : "volta"})` : ""}`;
   }
   if (ehTorneio(p.serie)) {

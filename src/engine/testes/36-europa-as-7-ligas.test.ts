@@ -1,6 +1,6 @@
 // Testes do motor (antes num arquivo só, src/engine/motor.test.ts; separados para rodarem em paralelo).
 import { describe, expect, it } from "vitest";
-import { DEFINICOES, VAGAS_UEFA, nomeDaCopa, vagasDasCopas } from "../copas";
+import { DEFINICOES, nomeDaCopa, vagasDasCopas } from "../copas";
 import { acertarParticipantes, juntarQuemJogavaFora, avancar, novoJogo, simularDia } from "../jogo";
 import { checarEstado } from "../checagem";
 import { PAISES, inicioDoAno, tabelaDoTorneio } from "../torneios";
@@ -203,32 +203,36 @@ describe("Europa (nov/2026): as 7 ligas principais, só a primeira divisão", ()
     expect(Object.values(e.jogadores).filter((j) => j.nome === brasileiro.nome)).toHaveLength(1);
   });
 
-  it("as copas da UEFA de 2026 saem da tabela de 2025/26 das 23 ligas: 26 direto nos grupos da Liga dos Campeões, 12 campeões no playoff, 16 na Liga Europa e 16 na Conference; a Rússia fica de fora", () => {
+  it("as copas da UEFA de 2026 saem da tabela de 2025/26 das ligas (formato de 2026/27 desde o R167): 29 direto na fase de liga da Liga dos Campeões, os campeões dos países mais fracos nas prévias; a Rússia fica de fora", () => {
     const tabelas = europaCopasJson.tabelas as Record<string, string[]>;
     const ucl = estado.copas?.["K-UCL"];
-    expect(ucl?.entram.grupos).toHaveLength(26);
-    expect(ucl?.entram.playoff).toHaveLength(12);
-    expect(ucl?.fase).toBe("playoff");
-    expect(estado.copas?.["K-UEL"]?.clubes).toHaveLength(16);
-    expect(estado.copas?.["K-UECL"]?.clubes).toHaveLength(16);
-    // Os campeões de 2025/26 das 7 ligas e da Bélgica, da Turquia e da Áustria vão direto aos grupos.
-    for (const liga of ["EN", "ES", "IT", "DE", "FR", "PT", "NL", "BE", "TR", "AT"]) expect(ucl?.entram.grupos, liga).toContain(tabelas[liga][0]);
-    // Os campeões dos outros 12 jogam o playoff; os vices de vários deles, a Liga Europa ou a Conference.
-    for (const liga of ["CH", "DK", "GR", "HR", "NO", "PL", "RO", "XS", "SE", "RS", "CZ", "UA"]) expect(ucl?.entram.playoff, liga).toContain(tabelas[liga][0]);
-    expect(estado.copas?.["K-UEL"]?.clubes).toContain(tabelas.TR[1]);
-    expect(estado.copas?.["K-UECL"]?.clubes).toContain(tabelas.UA[1]);
+    expect(ucl?.entram.liga).toHaveLength(29);
+    expect(ucl?.entram.q1).toHaveLength(28);
+    expect(ucl?.fase).toBe("q1");
+    // Os campeões de 2025/26 dos 10 primeiros países do ranking vão direto à fase de liga; os 4 primeiros de Inglaterra,
+    // Itália, Espanha e Alemanha também, e o 5º da Inglaterra e da Espanha (a vaga extra).
+    for (const liga of ["EN", "IT", "ES", "DE", "FR", "NL", "PT", "BE", "CZ", "TR"]) expect(ucl?.entram.liga, liga).toContain(tabelas[liga][0]);
+    for (const liga of ["EN", "ES"]) expect(ucl?.entram.liga, liga).toEqual(expect.arrayContaining(tabelas[liga].slice(0, 5)));
+    // Os campeões da Noruega, Grécia, Áustria e Escócia (11º a 14º) esperam no playoff; os de 15º a 22º, na 2ª prévia.
+    for (const liga of ["NO", "GR", "AT", "XS"]) expect(ucl?.entram.playoff, liga).toContain(tabelas[liga][0]);
+    for (const liga of ["PL", "DK", "CH", "SE", "HR", "RS"]) expect(ucl?.entram.q2, liga).toContain(tabelas[liga][0]);
+    // O vice da Turquia (10º) vai à 2ª prévia da Liga dos Campeões. Sem a copa turca no jogo, a vaga do campeão da copa
+    // (playoff da Liga Europa) fica com o 3º, e o 4º vai à 2ª prévia da Liga Europa.
+    expect(ucl?.entram.q2).toContain(tabelas.TR[1]);
+    expect(estado.copas?.["K-UEL"]?.entram.playoff).toContain(tabelas.TR[2]);
+    expect(estado.copas?.["K-UEL"]?.entram.q2).toContain(tabelas.TR[3]);
     const todos = [...ucl!.clubes, ...estado.copas!["K-UEL"]!.clubes, ...estado.copas!["K-UECL"]!.clubes];
-    expect(new Set(todos).size).toBe(70);
+    expect(new Set(todos).size).toBe(todos.length);
     expect(todos.filter((c) => estado.clubes[c].pais === "RU")).toEqual([]);
-    // O playoff: 6 confrontos de ida e volta entre os campeões, antes dos grupos.
-    const playoff = estado.partidas.filter((p) => p.serie === "K-UCL" && p.fase === "playoff");
-    expect(playoff).toHaveLength(12);
-    expect(playoff.every((p) => p.data >= inicioDoAno(2026))).toBe(true);
+    // A 1ª prévia: 14 confrontos de ida e volta entre os campeões dos países mais fracos.
+    const q1 = estado.partidas.filter((p) => p.serie === "K-UCL" && p.fase === "q1");
+    expect(q1).toHaveLength(28);
+    expect(q1.every((p) => p.data >= inicioDoAno(2026))).toBe(true);
     // Sem a lista de 2026, a Supercopa da UEFA não se joga.
     expect(estado.copas?.["K-USC"]).toBeUndefined();
   });
 
-  it("as copas da UEFA vão até a final (a Liga dos Campeões com o playoff); na virada, as vagas saem das tabelas do jogo e a Supercopa da UEFA junta os campeões", () => {
+  it("as copas da UEFA vão até a final (a Liga dos Campeões com as prévias e a fase de liga); na virada, as vagas saem das tabelas do jogo e a Supercopa da UEFA junta os campeões", () => {
     const e = novoJogo({ nomeTecnico: "T", clubeId: "flamengo", semente: 11 });
     e.config.escalacaoAutomatica = true;
     // As copas da UEFA vão de agosto a maio (R145): a edição 2026/27 acaba em maio de 2027, com a liga inglesa já encerrada.
@@ -239,17 +243,19 @@ describe("Europa (nov/2026): as 7 ligas principais, só a primeira divisão", ()
       expect(e.partidas.filter((p) => p.serie === id && !p.jogada), id).toHaveLength(0);
       expect(e.partidas.find((p) => p.serie === id && p.fase === "final")?.neutro, id).toBe(true);
     }
-    expect(e.partidas.filter((p) => p.serie === "K-UCL")).toHaveLength(12 + 96 + 16 + 8 + 4 + 1);
-    expect(e.copas!["K-UCL"]!.grupos!.grupos.flat()).toHaveLength(32);
+    // Fase de liga (144 jogos), playoff (16), oitavas (16), quartas (8), semi (4) e final (1), depois das prévias.
+    const depoisDasPrevias = e.partidas.filter((p) => p.serie === "K-UCL" && !["q1", "q2", "q3", "playoff"].includes(p.fase));
+    expect(depoisDasPrevias).toHaveLength(144 + 16 + 16 + 8 + 4 + 1);
+    expect(e.copas!["K-UCL"]!.grupos!.liga.flat()).toHaveLength(36);
     const vagas = vagasDasCopas(e);
-    expect(vagas["K-UCL"]?.grupos).toHaveLength(26);
-    expect(vagas["K-UCL"]?.playoff).toHaveLength(12);
+    expect(vagas["K-UCL"]?.liga).toHaveLength(29);
+    expect(vagas["K-UCL"]?.q1).toHaveLength(28);
     const tabelaEN = tabelaDoTorneio(e, e.torneios!["L-EN" as IdTorneio]!).map((l) => l.clubeId);
-    expect(vagas["K-UCL"]?.grupos.slice(0, VAGAS_UEFA.EN.ucl![1])).toEqual(tabelaEN.slice(0, VAGAS_UEFA.EN.ucl![1]));
+    expect(vagas["K-UCL"]?.liga.slice(0, 5)).toEqual(tabelaEN.slice(0, 5));
     expect(vagas["K-USC"]?.final).toEqual([e.copas!["K-UCL"]!.campeao, e.copas!["K-UEL"]!.campeao]);
     // A copa nacional: o campeão da FA Cup sem vaga na Liga dos Campeões fica com a da Liga Europa.
     const faCup = e.copas!["K-EN"]!.campeao!;
-    if (!tabelaEN.slice(0, 4).includes(faCup)) expect(vagas["K-UEL"]?.grupos).toContain(faCup);
+    if (!tabelaEN.slice(0, 5).includes(faCup)) expect(vagas["K-UEL"]?.liga).toContain(faCup);
     // Supercopa da Inglaterra: o campeão inglês contra o da FA Cup (ou o vice, se for o mesmo).
     expect(vagas["K-SEN"]?.final).toEqual([tabelaEN[0], faCup === tabelaEN[0] ? tabelaEN[1] : faCup]);
   }, 400_000);

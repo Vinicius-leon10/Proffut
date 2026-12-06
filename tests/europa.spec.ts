@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { aba, abrirSite, botao, cartaoDoProximoJogo, expect, pularTutorial, test } from "./ajuda";
+import { aba, abrirSite, botao, cartaoDoProximoJogo, expect, montarSave, pularTutorial, test } from "./ajuda";
 
 // Europa (pedido, nov/2026: "Vamos fazer primeiro as 7 ligas principais da Europa e apenas a primeira divisão dessas
 // ligas. Mas já introduza os principais campeonatos da Europa").
@@ -103,12 +103,35 @@ test("R107 copas nacionais da Europa e os países novos nas copas da UEFA: com o
   await expect(page.locator("main")).toContainText("16 avos de final");
   await expect(page.locator("main .jogo-rodada")).toHaveCount(16);
   await expect(page.locator("main .jogo-rodada.meu")).toHaveCount(1);
+  // Desde o R167, a Liga dos Campeões começa na 1ª prévia (os campeões dos países mais fracos, 14 confrontos de ida e volta);
+  // o Real Madrid, campeão de um dos 10 primeiros países, entra direto na fase de liga.
   await copa.selectOption("K-UCL");
-  await expect(page.locator("main")).toContainText("Os campeões de 12 países em ida e volta");
-  await expect(page.locator("main .jogo-rodada")).toHaveCount(12);
-  for (const liga of ["CH", "DK", "GR", "HR", "NO", "PL", "RO", "XS", "SE", "RS", "CZ", "UA"]) {
-    await expect(page.locator("main"), liga).toContainText(nomes.get(tabelas2025[liga][0])!);
-  }
+  await expect(page.getByRole("button", { name: "1ª fase prévia", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("main .jogo-rodada")).toHaveCount(28);
+  await expect(page.locator("main")).toContainText("entra na Liga dos Campeões na fase de liga");
+  void nomes;
+  void tabelas2025;
+});
+
+test("R167 copas da UEFA no formato real: a fase de liga da Liga dos Campeões numa tabela só com os 36, os 8 primeiros marcados para as oitavas e do 9º ao 24º para o playoff, rodada a rodada com 18 jogos", async ({ page }) => {
+  test.setTimeout(150_000);
+  const save = montarSave("fase-de-liga", "arsenal");
+  await abrirSite(page);
+  await page.locator('input[type="file"]').setInputFiles({ name: "save.json", mimeType: "application/json", buffer: Buffer.from(save) });
+  await expect(cartaoDoProximoJogo(page)).toBeVisible({ timeout: 20_000 });
+  await aba(page, "Tabelas");
+  await page.getByRole("tab", { name: "Copas" }).click();
+  await page.getByRole("combobox", { name: "Copa" }).selectOption("K-UCL");
+  await expect(page.getByRole("button", { name: "Fase de liga", exact: true })).toHaveAttribute("aria-pressed", "true");
+  // As prévias continuam para ver.
+  for (const f of ["1ª fase prévia", "2ª fase prévia", "3ª fase prévia", "Playoff"]) await expect(page.getByRole("button", { name: f, exact: true })).toBeVisible();
+  await expect(page.locator("main")).toContainText("Os 8 primeiros vão direto às oitavas");
+  const linhas = page.locator("main table.tabela tbody tr");
+  await expect(linhas).toHaveCount(36);
+  await expect(page.locator("main table.tabela tr.meu")).toContainText("Arsenal");
+  await expect(page.getByRole("combobox", { name: "Grupo" })).toHaveCount(0);
+  await expect(page.locator("main .jogo-rodada")).toHaveCount(18);
+  await expect(page.locator("main")).toContainText("O Arsenal está na fase de liga da Liga dos Campeões.");
 });
 
 // 2ª divisão das 7 ligas (pedido "Vamos começar a europa" → "Tudo, nessa ordem" e "todas as ligas, A e B, e das

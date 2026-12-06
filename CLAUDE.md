@@ -621,6 +621,42 @@ Itália, Alemanha, França e Portugal, Mundial, Liga dos Campeões da Ásia e da
 `Principal`: no dia do jogo de copa (`meuJogoHoje`) e na aba Clube, `.app.tema-copa` com `data-copa`; `Painel` troca o "Jogo de hoje"
 pela `.faixa-da-copa` (símbolo, nome e o h3 "Jogo de hoje", que os testes procuram); `AoVivo`: `.tela-cheia.tema-copa` e o símbolo
 no alto antes do jogo. CSS `.tema-copa` em estilo.css (tokens escuros, como o Modo Copa; o campinho continua verde). Próximo teste: **R163**.
+**Animações (6/dez/2026, R164; "Botão B, tela C, folha C, escudo B" na página de exemplos):** `src/ui/movimento.ts` e o bloco
+`@media (prefers-reduced-motion: no-preference)` do estilo.css: botão, ícone e aba afundam a 0,92 e voltam com mola (0,45 s,
+`cubic-bezier(0.34, 1.8, 0.5, 1)`); troca de aba por View Transition (`irParaAba` → `trocarComTransicao`; `.app > .conteudo` com
+`view-transition-name: tela`, a nova entra de 0,94 e a velha sai a 1,04, 260 ms); folhas sobem em 340 ms (`subir-folha`), véu
+`rgb(0 0 0 / 50%)` e, com folha aberta, `body.com-folha #root` desfoca 2 px e recua para 0,93 (`marcarFolhas` na `Folha`); o escudo do
+adversário no Painel voa num arco até o topo da folha do time titular (`voarEscudo`, FLIP de 480 ms; `FolhaDoTime` com
+`origemDoEscudo` e o escudo no título). Com "Reduzir movimento" (e em todos os testes, menos o R164), nada disso.
+**Disputa de pênaltis do usuário (6/dez/2026, R165):** `cobrancasDaDisputa` (partida.ts; os mesmos sorteios de `disputarPenaltis`,
+com a ordem escolhida de um lado e um sorteio só da tela para "o goleiro pega" ou "para fora"), `vaiParaOsPenaltis` e
+`disputaDoUsuario` (jogo.ts; guarda em `PartidaViva.disputa`, que `aplicarResultado` e as seleções registram). Tela
+`src/ui/telas/Penaltis.tsx` (`DisputaDePenaltisNaTela`), no lugar dos lances em `AoVivo` quando o mata-mata do usuário termina
+empatado: ordem dos batedores (▲ ▼, os 5 primeiros marcados), "Começar a disputa", cobranças a cada 1,8 s no campo 2D (relógio
+"Pênaltis") com o placar da disputa, a torcida e a vaia, "Pular a disputa" e o vencedor; aí volta o Continuar. Sem mudar a ordem,
+o mesmo resultado de antes; os jogos do computador não mudam. Save de teste: `tests/saves/disputa-de-penaltis.ts` (final do
+Sergipano do Confiança).
+**Fundos pintados das copas (6/dez/2026, R166):** o usuário manda os fundos (estádio de cada copa, 1080 × 1920) em lotes
+(`fundos-das-copas-lote-1.zip`: CB, K-LIB, K-SUL, K-NE, K-SUP, K-MUN, K-UCL, K-UEL, K-UECL, S-copa-america; "mando mais 10").
+Preparar: 720 × 1280, WebP qualidade 72, em `public/fundos-copas/<chave>.webp` (a chave do símbolo; ~45 KB cada, vão na fila do
+service worker); a lista sai sozinha da pasta (`__FUNDOS_COPAS__` no vite.config.ts). `classesDoTema` põe `com-fundo` e
+`estiloDoTema(tema, chave)` a variável `--copa-imagem` com o endereço completo (um `url()` relativo numa variável é lido a partir de
+`assets/` e a imagem sumia). CSS: imagem atrás do `.app`/`.tela-cheia` com a camada da copa por cima, área que rola transparente,
+topo, placar e cartões semitransparentes. Copa sem fundo: o degradê do R162.
+**Copas da UEFA no formato real (6/dez/2026, R167, `copas.ts`):** plano aprovado ("Faça parte 4"). `RANKING_UEFA` (os 55 da
+UEFA de 2026/27, com `null` na Rússia e no Liechtenstein), `vagasDoPais` (as vagas de cada posição do ranking, como em
+docs/UEFA_2026_27.md), `vagasDaUefa` (por país, na ordem; quem já tem vaga melhor passa a dele ao próximo da tabela; o campeão da
+copa nacional nos 7 países com copa; nos outros, o próximo da tabela), `VAGA_EXTRA_UEFA` (EN e ES). Fases (`copaDaUefa`): q1, q2,
+q3 e playoff (ida e volta, potes; caminho dos campeões e da liga numa chave só), "liga" (tipo novo: `FaseCopa.liga` = { jogos,
+clubes }; as primeiras rodadas de um `turnoUnico` sorteado entre os 36; `completarFaseDeLiga` deixa sempre 36), "playoff-liga"
+(pares "playoff-da-liga": 9º x 24º...), "oitavas" (pares "oitavas-da-liga": o 1º contra quem passou de 16º x 17º), quartas, semi,
+final neutra. Semanas de 2026/27 em `SEMANAS_UEFA` (em ano de Copa do Mundo as prévias vão para depois dela). `DESCEM`: os
+eliminados das prévias vão à copa de baixo (os 4 de mais reputação da 3ª prévia da Liga dos Campeões direto à fase de liga da Liga
+Europa); `depois` aceita uma lista. Save com a copa da UEFA antiga em andamento: `EstadoCopaClubes.formato` (2 nas novas);
+`fasesDe(def, copa)` devolve `fasesAntigas` (grupos de 4) para a copa sem formato, que termina assim. Tela: Tabelas → Copas com
+"Fase de liga" numa tabela de 36 (8 primeiros em verde, 9º a 24º na cor do playoff). Simplificações: ranking fixo; caminhos
+juntos; adversários da fase de liga sem potes; vaga de copa só nos 7 países com copa; a fase de liga sempre com 36.
+**Próximo teste: R168.** Fundos das copas: o usuário vai mandar mais 10 (lote 2).
 **Checagem do site (6/dez/2026, R163):** falhava desde 12/nov porque cada teste abria o site do zero e o app baixava os ~3.000
 escudos: o GitHub Pages respondia 429 ("Rate limit exceeded") e 128 de 148 testes caíam. Agora (`checagem-diaria.yml`, nome
 "Checagem do site") a branch gh-pages vai para `site-publicado/` e `IMAGENS_LOCAIS` faz a fixture `imagensLocais` (`tests/ajuda.ts`)
