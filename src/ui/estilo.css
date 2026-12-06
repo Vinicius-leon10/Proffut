@@ -222,6 +222,27 @@ p { margin: 0; }
 .botao.cheio { width: 100%; }
 .botao.pequeno { min-height: 36px; padding: 0 12px; font-size: 0.85rem; border-radius: 10px; }
 .botao:active:not(:disabled) { transform: scale(0.98); }
+/* Animações escolhidas pelo usuário ("Botão B, tela C, folha C, escudo B", dez/2026, R164); com "Reduzir movimento", nada. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Botão B: afunda rápido e volta com mola. */
+  .botao, .icone-botao, .aba { transition: transform 0.45s cubic-bezier(0.34, 1.8, 0.5, 1); }
+  .botao:active:not(:disabled), .icone-botao:active, .aba:active {
+    transform: scale(0.92);
+    transition-duration: 80ms;
+    transition-timing-function: ease-out;
+  }
+  /* Tela C: na troca de aba (View Transition), a tela nova cresce de 0,94 e a velha cresce a 1,04 sumindo. */
+  .app > .conteudo { view-transition-name: tela; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  ::view-transition-group(tela) { animation-duration: 260ms; }
+  ::view-transition-old(tela) { animation: tela-sai 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  ::view-transition-new(tela) { animation: tela-entra 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  /* Folha C: a tela de trás desfoca e recua enquanto a folha está aberta. */
+  #root { transition: transform 340ms cubic-bezier(0.2, 0.8, 0.2, 1), filter 340ms cubic-bezier(0.2, 0.8, 0.2, 1); transform-origin: 50% 40%; }
+  body.com-folha #root { transform: scale(0.93); filter: blur(2px); }
+}
+@keyframes tela-sai { to { opacity: 0; transform: scale(1.04); } }
+@keyframes tela-entra { from { opacity: 0; transform: scale(0.94); } }
 .botao svg { width: 18px; height: 18px; flex-shrink: 0; }
 
 .icone-botao {
@@ -358,7 +379,7 @@ p { margin: 0; }
 .veu {
   position: fixed; top: 0; left: 0; right: 0;
   height: 100%; height: var(--altura);
-  background: rgb(12 26 18 / 45%);
+  background: rgb(0 0 0 / 50%);
   z-index: 40;
   display: flex;
   align-items: flex-end;
@@ -379,9 +400,11 @@ p { margin: 0; }
   display: flex;
   flex-direction: column;
   gap: 12px;
-  animation: subir 0.2s ease-out;
+  animation: subir-folha 340ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .folha .alca { width: 40px; height: 5px; border-radius: 9px; background: #d3d8cd; margin: 0 auto 4px; flex-shrink: 0; }
+.titulo-com-escudo { display: inline-flex; align-items: center; gap: 10px; }
+.escudo-da-folha { display: inline-flex; flex-shrink: 0; }
 .folha .cabeca-folha { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 
 .tela-cheia {
@@ -420,6 +443,7 @@ p { margin: 0; }
 @keyframes descer { from { transform: translateY(-24px); opacity: 0; } }
 @keyframes aparecer { from { opacity: 0; } }
 @keyframes subir { from { transform: translateY(24px); opacity: 0; } }
+@keyframes subir-folha { from { transform: translateY(100%); } }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }

@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type PointerEvent } from "react";
+import { useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from "react";
 import { comArtigo } from "../../engine/artigos";
 import { ESTILOS } from "../../engine/constantes";
 import { FORMACOES, NOMES_POSICAO, calcularSetores, capitaoDoTime, corForca, disponivel, escalarAutomatico, forcaEfetiva, type Vaga } from "../../engine/forca";
@@ -6,7 +6,8 @@ import { elencoDoTime } from "../../engine/jogo";
 import { elencoDe } from "../../engine/mercado";
 import { notaCobrador, redistribuir, type LadoVivo } from "../../engine/partida";
 import type { Clube, EstadoJogo, Estilo, Formacao, Jogador, Posicao, Tatica as TaticaTipo } from "../../engine/tipos";
-import { Barra, Cartao, Folha, Opcoes, Pos } from "../componentes";
+import { Barra, Cartao, Escudo, Folha, Opcoes, Pos } from "../componentes";
+import { voarEscudo } from "../movimento";
 import { useJogo, useLoja } from "../store";
 import { Situacao } from "./Elenco";
 
@@ -166,15 +167,28 @@ function vagaNoPonto(x: number, y: number, fora: number): number | null {
 }
 
 /** O time titular de um clube no campinho, numa folha: "Time titular do Londrina" (ou "Provável time titular..."). */
-export function FolhaDoTime({ lado, provavel, aoFechar }: { lado: LadoVivo; provavel?: boolean; aoFechar: () => void }) {
+export function FolhaDoTime({ lado, provavel, aoFechar, origemDoEscudo }: {
+  lado: LadoVivo;
+  provavel?: boolean;
+  aoFechar: () => void;
+  /** Onde estava o escudo tocado: ele voa de lá até o topo da folha (escudo B, R164). */
+  origemDoEscudo?: DOMRect;
+}) {
   const estado = useJogo();
   const clube = estado.clubes[lado.clubeId];
+  const lugarDoEscudo = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    if (origemDoEscudo && lugarDoEscudo.current) voarEscudo(origemDoEscudo, lugarDoEscudo.current);
+  }, [origemDoEscudo]);
   const atuacoes = lado.emCampo.map((a) => {
     const jogador = estado.jogadores[a.jogadorId];
     return { jogador, vaga: a.vaga, energia: lado.energia[a.jogadorId] ?? jogador.energia };
   });
   return (
-    <Folha titulo={`${provavel ? "Provável time titular" : "Time titular"} ${comArtigo("do", clube)}`} aoFechar={aoFechar}>
+    <Folha
+      titulo={<span className="titulo-com-escudo"><span ref={lugarDoEscudo} className="escudo-da-folha" aria-hidden="true"><Escudo clube={clube} tamanho={32} /></span>{`${provavel ? "Provável time titular" : "Time titular"} ${comArtigo("do", clube)}`}</span>}
+      aoFechar={aoFechar}
+    >
       <p className="pequeno" style={{ marginBottom: 8 }}><ResumoDoTime lado={lado} /></p>
       <CampoDoTime clube={clube} atuacoes={atuacoes} jogadas={lado.tatica.jogadas} capitao={capitaoDoTime(estado, lado.clubeId, lado.emCampo.map((a) => a.jogadorId))} />
       <p className="mini muito-fraco" style={{ marginTop: 6 }}>

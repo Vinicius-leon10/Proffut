@@ -6,6 +6,7 @@ import type { EstadoJogo, Partida } from "../engine/tipos";
 import { checarEstado, repararEstado } from "../engine/checagem";
 import type { Escudos } from "../save/escudos";
 import { salvar, type Espaco } from "../save/salvamento";
+import { trocarComTransicao } from "./movimento";
 
 export type Tela = "inicio" | "novo" | "jogo";
 export type Aba = "clube" | "elenco" | "tatica" | "tabelas" | "mercado";
@@ -105,7 +106,7 @@ export const useLoja = create<Loja>((set, getLoja, api) => ({
     return gravacaoAoSair;
   },
   irParaTela: (tela) => set({ tela }),
-  irParaAba: (aba) => set({ aba }),
+  irParaAba: (aba) => (getLoja().aba === aba ? undefined : trocarComTransicao(() => set({ aba }))),
   // Uma tela nova aberta por cima não herda o aviso da anterior (ele cobriria os botões do alto).
   abrir: (sobreposta) => set({ sobreposta, aviso: null }),
   fechar: () => {
