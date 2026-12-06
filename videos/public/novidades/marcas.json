@@ -1,0 +1,67 @@
+{
+  "ordem": 10.047,
+  "comecaDisputa": 14.369,
+  "fimDisputa": 33.928,
+  "cobrancas": [
+    {
+      "t": 15.121,
+      "primeira": "cobranca perdeu",
+      "ultima": "cobranca perdeu"
+    },
+    {
+      "t": 16.939,
+      "primeira": "cobranca gol",
+      "ultima": "cobranca perdeu"
+    },
+    {
+      "t": 18.747,
+      "primeira": "cobranca gol",
+      "ultima": "cobranca perdeu"
+    },
+    {
+      "t": 20.503,
+      "primeira": "cobranca gol",
+      "ultima": "cobranca perdeu"
+    },
+    {
+      "t": 22.29,
+      "primeira": "cobranca gol",
+      "ultima": "cobranca perdeu"
+    },
+    {
+      "t": 24.059,
+      "primeira": "cobranca gol",
+      "ultima": "cobranca perdeu"
+    },
+    {
+      "t": 25.988,
+      "primeira": "cobranca gol",
+      "ultima": "cobranca perdeu"
+    },
+    {
+      "t": 27.763,
+      "primeira": "cobranca gol",
+      "ultima": "cobranca perdeu"
+    },
+    {
+      "t": 29.546,
+      "primeira": "cobranca gol",
+      "ultima": "cobranca perdeu"
+    },
+    {
+      "t": 31.297,
+      "primeira": "cobranca gol",
+      "ultima": "cobranca perdeu"
+    }
+  ],
+  "statusFim": "O Sergipe vence nos pênaltis por 5 x 4!",
+  "placarPen": [
+    "4",
+    "5"
+  ],
+  "animBotao": 10.421,
+  "animAbas": 13.185,
+  "animFicha": 18.672,
+  "animEscudo": 22.857,
+  "animFim": 24.961
+}
