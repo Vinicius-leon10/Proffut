@@ -983,6 +983,21 @@ div.linha-do-painel { cursor: pointer; }
     radial-gradient(110% 45% at 100% 0%, color-mix(in srgb, var(--copa-segunda) 38%, transparent), transparent 62%),
     linear-gradient(170deg, var(--copa-1), var(--copa-2));
 }
+/* Copa com o fundo pintado (R166): o estádio da copa atrás de tudo, com uma camada escura nas cores dela por cima para o
+   texto continuar legível; a área que rola fica transparente. */
+.app.tema-copa.com-fundo, .tela-cheia.tema-copa.com-fundo {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--copa-2) 10%, transparent), color-mix(in srgb, var(--copa-2) 45%, transparent) 55%, color-mix(in srgb, var(--copa-2) 80%, transparent)),
+    var(--copa-imagem) center bottom / cover no-repeat,
+    var(--copa-2);
+}
+.tema-copa.com-fundo .conteudo { background: none; }
+.tema-copa.com-fundo .topo, .tema-copa.com-fundo .placar { background: color-mix(in srgb, var(--copa-2) 35%, transparent); }
+.tema-copa.com-fundo .cartao {
+  background: color-mix(in srgb, var(--cartao) 62%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
 .tema-copa .topo, .tema-copa .placar { background-color: var(--copa-1); background-image: linear-gradient(160deg, var(--copa-1), var(--copa-2)); }
 .tema-copa .abas { background: var(--copa-2); border-top: 1px solid var(--borda); }
 .tema-copa .aba.ativa { color: var(--copa-destaque); }

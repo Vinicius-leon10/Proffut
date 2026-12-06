@@ -13,7 +13,7 @@ import { nomeDaCompeticao } from "../../engine/competicoes";
 import { competicoesDoUsuario } from "../../engine/torneios";
 import { formatarNota, melhorEmCampo, notasDaPartida, type NotaDoJogador } from "../../engine/notas";
 import { Barra, Escudo, Folha, Icone, Opcoes, Pos, Segmentado, SimboloDaLiga } from "../componentes";
-import { estiloDoTema, temaDaCompeticao, useFaixaDoTopo } from "../temasDasCopas";
+import { classesDoTema, estiloDoTema, temaDaCompeticao, useFaixaDoTopo } from "../temasDasCopas";
 import { rotuloPartida } from "../formatos";
 import { apito, liberarSom, pararSons, tocarLances } from "../sons";
 import { useJogo, useLoja } from "../store";
@@ -209,7 +209,7 @@ export function AoVivo({ vivas }: { vivas: PartidaViva[] }) {
     );
 
   return (
-    <div className={`tela-cheia${daCopa ? " tema-copa" : ""}`} data-copa={daCopa?.chave} style={daCopa ? estiloDoTema(daCopa.tema) : undefined}>
+    <div className={`tela-cheia${daCopa ? classesDoTema(daCopa.chave) : ""}`} data-copa={daCopa?.chave} style={daCopa ? estiloDoTema(daCopa.tema, daCopa.chave) : undefined}>
       {iniciado ? (
         <div className="placar ao-vivo" style={{ "--cor-m": corDoLado(0), "--cor-v": corDoLado(1) } as CSSProperties}>
           <CampoDaPartida pv={meu} meuLado={meuLado} duracao={Math.round(INTERVALO_MS[velocidade] * 0.8)} relogio={temDisputa ? "Pênaltis" : relogio(meu)} rotulo={rotuloPartida(partida)} />

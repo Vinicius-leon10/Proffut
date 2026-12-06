@@ -69,9 +69,17 @@ export function temaDaCompeticao(estado: EstadoJogo | undefined, competicao: str
   return chave && tema ? { chave, tema } : undefined;
 }
 
+/** Copas com o fundo pintado (estádio da copa, `public/fundos-copas/<chave>.webp`, R166); as outras ficam com o degradê. */
+const FUNDOS_PINTADOS = new Set(__FUNDOS_COPAS__);
+
+/** As classes do elemento com o tema: `tema-copa` e, se a copa tem o fundo pintado, `com-fundo`. */
+export const classesDoTema = (chave: string) => (FUNDOS_PINTADOS.has(chave) ? " tema-copa com-fundo" : " tema-copa");
+
 /** As variáveis de cor do tema, para o `style` do elemento com a classe `tema-copa`. */
-export function estiloDoTema(tema: TemaDaCopa): CSSProperties {
+export function estiloDoTema(tema: TemaDaCopa, chave?: string): CSSProperties {
   return {
+    // Endereço completo: um url() relativo dentro de variável seria lido a partir da pasta do CSS (assets/), e o fundo sumia.
+    ...(chave && FUNDOS_PINTADOS.has(chave) ? { "--copa-imagem": `url("${new URL(`fundos-copas/${chave}.webp`, document.baseURI).href}")` } : {}),
     "--copa-1": tema.fundo[0],
     "--copa-2": tema.fundo[1],
     "--copa-destaque": tema.destaque,

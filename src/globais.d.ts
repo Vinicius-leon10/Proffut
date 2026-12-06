@@ -8,3 +8,4 @@ declare const __CACHE_ESCUDOS__: string;
 declare const __CAMISAS__: string[];
 /** As chaves dos campeonatos com o símbolo em public/ligas ("A", "E-SP", "L-EN", "K-LIB", "S-copa-ouro"; R161). */
 declare const __LIGAS__: string[];
+declare const __FUNDOS_COPAS__: string[];
