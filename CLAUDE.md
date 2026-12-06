@@ -603,7 +603,8 @@ pela `.faixa-da-copa` (símbolo, nome e o h3 "Jogo de hoje", que os testes procu
 no alto antes do jogo. CSS `.tema-copa` em estilo.css (tokens escuros, como o Modo Copa; o campinho continua verde). Próximo teste: **R163**.
 **Onde parou (30/nov/2026; branch `claude/focused-wright-8ynop9`, publicado na `main`, commit 542f98e):** abertura nova com o
 estádio (R159) e o selo "Abaixo" do painel (R160) no site oficial; skill `tela-de-entrada` no git. Próximo teste: **R161**.
-**Pedido em aberto:** "Como colocamos transição, animação quando clica nos botões" → ele quer **uma página de exemplos** (artifact,
+**Animações escolhidas (6/dez/2026, a fazer na conversa do jogo):** na página de exemplos (artifact claude.ai/artifact/DkUJmFMrvN18fwsYeSU3Yg) ele respondeu "Botao b, tela c, folha c, escudo b": botão afunda (scale .92) e volta com mola (cubic-bezier(.34,1.8,.5,1), .45 s); troca de abas com leve zoom (a nova entra de scale .94 + opacidade, a velha sai a scale 1.04, 260 ms); folha sobe e o fundo escurece (rgba 0,0,0,.5), desfoca (2 px) e recua (scale .93); escudo do adversário no Painel voa até o topo da tela do time titular dele (FLIP, 480 ms). Tudo desligado com "Reduzir movimento". Teste antes (R163...), verificar e publicar.
+**Pedido anterior:** "Como colocamos transição, animação quando clica nos botões" → ele quer **uma página de exemplos** (artifact,
 sem mexer no jogo) com 3 ou 4 estilos de microinterações para tocar e escolher: feedback de toque nos botões, transição entre telas
 (deslizar/View Transitions do Safari), entrada das folhas (com e sem "mola") e, talvez, elemento que viaja entre telas (escudo do
 Painel virando o topo). Hoje o jogo tem: botão encolhe 2% (`.botao:active`), folhas sobem (`subir`), avisos descem, fade de 0,15–0,2 s,
