@@ -369,6 +369,8 @@ export interface EstadoCopaClubes {
   ranking: string[];
   /** A temporada (o ano do ciclo "ano" ou o ano em que ela começou) em que a copa foi montada: as semanas das fases saem dele. */
   inicio?: number;
+  /** Formato das fases (2: copas da UEFA com prévias e fase de liga, R167); sem ele, uma copa da UEFA de antes termina no formato antigo. */
+  formato?: number;
   campeao?: string;
   vice?: string;
 }

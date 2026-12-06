@@ -59,13 +59,17 @@ type Pares =
   | "vindos-x-entram"
   /** Primeiros contra segundos de outros grupos, por sorteio (oitavas da Libertadores). */
   | "primeiros-x-segundos"
+  /** Da fase de liga da UEFA: 9º x 24º, 10º x 23º... (R167). */
+  | "playoff-da-liga"
+  /** Os 8 primeiros da fase de liga contra os vencedores do playoff: o 1º pega quem passou de 16º x 17º (R167). */
+  | "oitavas-da-liga"
   /** Cruzamento fixo dos grupos da fase anterior: [[grupo, posição], [grupo, posição]] por confronto (grupo 1 = A). */
   | { cruzamentos: [[number, number], [number, number]][] };
 
 export interface FaseCopa {
   id: string;
   nome: string;
-  tipo: "mata" | "grupos" | "cruzado";
+  tipo: "mata" | "grupos" | "cruzado" | "liga";
   /** Mata-mata: a semana do jogo único ou as da ida e da volta. Grupos: a semana de cada rodada. */
   semanas: number[];
   dia: Dia;
@@ -79,8 +83,10 @@ export interface FaseCopa {
    */
   grupos?: { quantos: number; passam: number; turnos?: 1 | 2; rodadas?: number; fixos?: string[]; evitarMesmoEstado?: boolean };
   pares?: Pares;
-  /** A fase só começa quando esta fase de outra copa acaba (os transferidos chegam de lá). */
-  depois?: { copa: IdCopa; fase: string };
+  /** Fase de liga (UEFA, R167): uma tabela só com `clubes` clubes, cada um com `jogos` adversários diferentes. */
+  liga?: { jogos: number; clubes: number };
+  /** A fase só começa quando esta fase de outra copa (ou estas) acaba (os transferidos chegam de lá). */
+  depois?: { copa: IdCopa; fase: string } | { copa: IdCopa; fase: string }[];
   /** O que a regra da tela diz a mais (quem vai para outra copa...). */
   nota?: string;
 }
@@ -104,6 +110,8 @@ export interface DefinicaoCopa {
   /** País da copa nacional. */
   pais?: string;
   fases: FaseCopa[];
+  /** As fases de antes de uma mudança de formato: a copa que já estava em andamento num save termina com elas (R167). */
+  fasesAntigas?: FaseCopa[];
   /** Quem entra em cada fase nesta temporada; undefined ou vazio: a copa não se joga. */
   participantes(estado: EstadoJogo, vagas?: VagasDasCopas): Record<string, string[]> | undefined;
   /** Depois de cada fase: quem segue (padrão: quem passou) e quem vai para outra copa. */
@@ -427,49 +435,90 @@ function vagasDasSupercopasDaEuropa(estado: EstadoJogo): VagasDasCopas {
 // final em campo neutro). As ligas da Europa vão de janeiro a setembro aos domingos; as copas, às terças e quintas de
 // janeiro a maio, fora das datas FIFA de março.
 
-/**
- * Vagas de cada liga da Europa nas copas da UEFA (posições na tabela, contando de 1; desde nov/2026 com os 16 países
- * novos, menos a Rússia, suspensa pela UEFA). Liga dos Campeões: 26 direto nos grupos e 6 que saem do playoff, ida e
- * volta entre os campeões de 12 países. O campeão da copa nacional (FA Cup, Copa do Rei...) fica com a vaga da Liga
- * Europa do país se ainda não tem vaga melhor.
- */
-export const VAGAS_UEFA: Record<string, { ucl?: [number, number]; playoff?: [number, number]; uel?: [number, number]; uecl?: [number, number] }> = {
-  EN: { ucl: [1, 4], uel: [5, 5], uecl: [6, 6] }, ES: { ucl: [1, 4], uel: [5, 5], uecl: [6, 6] },
-  IT: { ucl: [1, 4], uel: [5, 5], uecl: [6, 6] }, DE: { ucl: [1, 4], uel: [5, 5], uecl: [6, 6] },
-  FR: { ucl: [1, 3], uel: [4, 4], uecl: [5, 5] }, PT: { ucl: [1, 2], uel: [3, 3], uecl: [4, 4] },
-  NL: { ucl: [1, 2], uel: [3, 3], uecl: [4, 4] },
-  BE: { ucl: [1, 1], uel: [2, 2], uecl: [3, 3] }, TR: { ucl: [1, 1], uel: [2, 2], uecl: [3, 3] },
-  AT: { ucl: [1, 1], uel: [2, 2], uecl: [3, 3] },
-  CH: { playoff: [1, 1], uel: [2, 2] }, DK: { playoff: [1, 1], uel: [2, 2] }, GR: { playoff: [1, 1], uel: [2, 2] },
-  HR: { playoff: [1, 1], uel: [2, 2] }, NO: { playoff: [1, 1], uel: [2, 2] }, PL: { playoff: [1, 1], uel: [2, 2] },
-  RO: { playoff: [1, 1], uecl: [2, 2] }, XS: { playoff: [1, 1], uecl: [2, 2] }, SE: { playoff: [1, 1], uecl: [2, 2] },
-  RS: { playoff: [1, 1], uecl: [2, 2] }, CZ: { playoff: [1, 1], uecl: [2, 2] }, UA: { playoff: [1, 1], uecl: [2, 2] },
-};
 /** Tabela de 2025/26 de cada liga da Europa do jogo (tools/europa/tabelas.ts): as vagas das copas da UEFA de 2026. */
 const TABELAS_2025 = europaCopasJson.tabelas as Record<string, string[]>;
+/**
+ * Copas da UEFA no formato de 2026/27 (dez/2026, R167; regras em docs/UEFA_2026_27.md): prévias em julho e agosto com os
+ * 54 países da Europa no jogo, pelo ranking de países da UEFA, fase de liga de 36 numa tabela só (8 jogos na Liga dos
+ * Campeões e na Liga Europa, 6 na Conference), playoff do 9º ao 24º, oitavas com os 8 primeiros, quartas, semifinal e
+ * final em campo neutro. Quem cai numa prévia desce para a copa de baixo, como na regra de verdade.
+ * Simplificações (combinadas com o usuário): ranking dos países fixo (o de 2026/27); o caminho dos campeões e o da liga
+ * numa chave só em cada prévia; adversários da fase de liga sorteados entre os 36 (sem potes); vaga de campeão de copa só
+ * nos 7 países com copa nacional no jogo (nos outros, vai ao próximo da tabela); Rússia (suspensa) e Liechtenstein (sem
+ * liga) fora; a fase de liga sempre com 36 (falta: entram os de mais reputação das ligas da Europa; sobra: saem os de menos).
+ */
+export const RANKING_UEFA: (string | null)[] = [
+  "EN", "IT", "ES", "DE", "FR", "NL", "PT", "BE", "CZ", "TR", "NO", "GR", "AT", "XS", "PL", "DK", "CH", "IL", "CY", "SE",
+  "HR", "RS", "UA", "HU", "RO", null /* Rússia */, "SK", "SI", "BG", "AZ", "IE", "MD", "IS", "BA", "AM", "LV", "XK", "FI",
+  "KZ", "FO", "MT", "XN", "LT", null /* Liechtenstein */, "EE", "AL", "ME", "LU", "XW", "GE", "MK", "BY", "AD", "GI", "SM",
+];
+/** Os 2 países com a vaga extra na Liga dos Campeões (melhor desempenho da temporada; em 2026/27, Inglaterra e Espanha). */
+const VAGA_EXTRA_UEFA = ["EN", "ES"];
+
+type IdUefa = "K-UCL" | "K-UEL" | "K-UECL";
+/** Uma vaga: copa, fase em que entra e de onde sai ("copa": o campeão da copa nacional; senão, o próximo da tabela). */
+type VagaUefa = [IdUefa, string, "liga" | "copa"];
+
+/** As vagas de um país pelo lugar dele no ranking (1 = o melhor), na ordem em que são preenchidas. */
+function vagasDoPais(rank: number, pais: string): VagaUefa[] {
+  const v: VagaUefa[] = [];
+  const entre = (a: number, b: number) => rank >= a && rank <= b;
+  const ucl = (fase: string, n = 1) => { for (let i = 0; i < n; i++) v.push(["K-UCL", fase, "liga"]); };
+  // Liga dos Campeões: campeão, vice, 3º, 4º (e o 5º da vaga extra), cada um na fase do regulamento.
+  if (entre(1, 10) || rank === 23) ucl("liga"); else if (entre(11, 14)) ucl("playoff"); else if (entre(15, 22) || entre(27, 28)) ucl("q2"); else ucl("q1");
+  if (entre(1, 7)) ucl("liga"); else if (entre(8, 9) || entre(11, 12)) ucl("q3"); else if (rank === 10 || entre(13, 15)) ucl("q2");
+  if (entre(1, 5)) ucl("liga"); else if (rank === 6) ucl("q3");
+  if (entre(1, 4)) ucl("liga"); else if (rank === 5) ucl("q3");
+  if (VAGA_EXTRA_UEFA.includes(pais)) ucl("liga");
+  // Liga Europa: a do campeão da copa e as de posição.
+  const uel = (fase: string, de: "liga" | "copa" = "liga") => v.push(["K-UEL", fase, de]);
+  if (entre(1, 7)) uel("liga", "copa"); else if (entre(8, 12)) uel("playoff", "copa"); else if (entre(13, 15)) uel("q3", "copa");
+  else if (entre(16, 20)) uel("q2", "copa"); else if (entre(21, 33)) uel("q1", "copa");
+  if (entre(1, 5)) uel("liga"); else if (rank === 6) uel("q2"); else if (entre(7, 12)) uel("q2");
+  // Conference.
+  const uecl = (fase: string, de: "liga" | "copa" = "liga") => v.push(["K-UECL", fase, de]);
+  if (entre(34, 44)) uecl("q2", "copa"); else if (entre(45, 55)) uecl("q1", "copa");
+  if (entre(1, 5)) uecl("playoff"); else if (rank === 6 || entre(7, 15)) uecl("q2");
+  else if (entre(16, 33)) uecl("q2"); else if (entre(34, 55)) uecl("q1");
+  if (entre(13, 29)) uecl("q2"); else if (entre(30, 50)) uecl("q1");
+  return v;
+}
+
 /** Copa nacional de cada liga da Europa (o campeão ganha a vaga da Liga Europa). */
 const COPA_DA_LIGA_EUROPA: Record<string, IdCopa> = { EN: "K-EN", ES: "K-ES", IT: "K-IT", DE: "K-DE", FR: "K-FR", PT: "K-PT", NL: "K-NL" };
 
 /**
- * Classificados das copas da UEFA: pelas tabelas das ligas do jogo (na virada), pela tabela de 2025/26 (temporada
- * 2026) ou pela reputação (save que ganhou a Europa no meio do caminho).
+ * Classificados das copas da UEFA: pelas tabelas das ligas do jogo (na virada), pela tabela de 2025/26 (temporada 2026)
+ * ou pela reputação. Em cada país as vagas são preenchidas na ordem: quem já tem vaga melhor passa a dele ao próximo da
+ * tabela (como de verdade).
  */
 function vagasDaUefa(estado: EstadoJogo, pelaTabela: boolean): VagasDasCopas {
-  const ucl: string[] = [], playoff: string[] = [], uel: string[] = [], uecl: string[] = [];
+  const r: Record<IdUefa, Record<string, string[]>> = { "K-UCL": {}, "K-UEL": {}, "K-UECL": {} };
   const de2025 = !pelaTabela && estado.temporada === 2026;
-  for (const [liga, v] of Object.entries(VAGAS_UEFA)) {
-    const tabela = de2025 && TABELAS_2025[liga] ? TABELAS_2025[liga].filter((c) => estado.clubes[c]) : ordemDaLiga(estado, liga, pelaTabela);
-    if (!tabela.length) continue;
-    // O campeão da copa nacional entra no lugar da última vaga da Liga Europa, se não tem vaga melhor.
-    const copa = pelaTabela && COPA_DA_LIGA_EUROPA[liga] ? estado.copas?.[COPA_DA_LIGA_EUROPA[liga]]?.campeao : undefined;
-    const t = v.uel && copa ? unicos([...tabela.slice(0, v.uel[1] - 1), copa, ...tabela]) : tabela;
-    const fatia = (r?: [number, number]) => (r ? t.slice(r[0] - 1, r[1]) : []);
-    ucl.push(...fatia(v.ucl));
-    playoff.push(...fatia(v.playoff));
-    uel.push(...fatia(v.uel));
-    uecl.push(...fatia(v.uecl));
-  }
-  return { "K-UCL": { playoff, grupos: ucl }, "K-UEL": { grupos: uel }, "K-UECL": { grupos: uecl } };
+  RANKING_UEFA.forEach((pais, i) => {
+    if (!pais) return;
+    const tabela = de2025 && TABELAS_2025[pais] ? TABELAS_2025[pais].filter((c) => estado.clubes[c]) : ordemDaLiga(estado, pais, pelaTabela);
+    if (!tabela.length) return;
+    const usados = new Set<string>();
+    const proximo = () => tabela.find((c) => !usados.has(c));
+    const copa = pelaTabela && COPA_DA_LIGA_EUROPA[pais] ? estado.copas?.[COPA_DA_LIGA_EUROPA[pais]]?.campeao : undefined;
+    // A vaga da copa vai antes das de posição da mesma copa; as da Liga dos Campeões vêm primeiro.
+    const vagas = vagasDoPais(i + 1, pais);
+    const ordem = [...vagas.filter((v) => v[0] === "K-UCL"), ...vagas.filter((v) => v[0] !== "K-UCL")];
+    // O campeão da copa que já ganhou vaga na Liga dos Campeões pela tabela deixa a da copa para o próximo.
+    const vaiAUcl = new Set(tabela.slice(0, ordem.filter((v) => v[0] === "K-UCL").length));
+    for (const [id, fase, de] of ordem) {
+      const quem = de === "copa" && copa && !usados.has(copa) && !vaiAUcl.has(copa) && estado.clubes[copa] ? copa : proximo();
+      if (!quem) break;
+      usados.add(quem);
+      (r[id][fase] ??= []).push(quem);
+    }
+  });
+  // A Liga Europa guarda uma vaga na fase de liga para o último campeão da Conference (se ainda não tem vaga).
+  const holder = campeaoDaCopa(estado, "K-UECL");
+  const todos = new Set(Object.values(r).flatMap((f) => Object.values(f).flat()));
+  if (holder && estado.clubes[holder] && !todos.has(holder)) (r["K-UEL"].liga ??= []).push(holder);
+  return r;
 }
 
 /** Os classificados (só com as ligas da Europa no jogo: save de antes da Europa começa as copas quando elas existem). */
@@ -479,36 +528,97 @@ function daUefa(estado: EstadoJogo, id: IdCopa, vagas?: VagasDasCopas): Record<s
   return vagasDaUefa(estado, false)[id];
 }
 
-/** Copa da UEFA com 8 ou 4 grupos de 4 (turno e returno) e mata-mata em ida e volta até a final em campo neutro. */
-function copaDaUefa(id: IdCopa, nome: string, grupos: 8 | 4, dia: Dia, premios: Record<string, number>): DefinicaoCopa {
-  const mata: FaseCopa[] = grupos === 8
-    ? [
-      { id: "oitavas", nome: "Oitavas de final", tipo: "mata", semanas: [45, 47], dia, pares: "primeiros-x-segundos" },
-      { id: "quartas", nome: "Quartas de final", tipo: "mata", semanas: [53, 54], dia, pares: "chave" },
-    ]
-    : [{ id: "quartas", nome: "Quartas de final", tipo: "mata", semanas: [46, 48], dia, pares: "primeiros-x-segundos" }];
+/** Semanas de 2026/27 (contadas do primeiro sábado de abril do ano em que a copa começa; docs/UEFA_2026_27.md). */
+const SEMANAS_UEFA = {
+  q1: [13, 14], q2: [15, 16], q3: [17, 18], playoff: [19, 20],
+  ligaUcl: [22, 27, 28, 30, 33, 35, 41, 42], ligaUel: [23, 27, 28, 30, 33, 35, 41, 42], ligaUecl: [27, 28, 30, 33, 35, 36],
+  playoffLiga: [45, 46], oitavas: [48, 49], quartas: [52, 53], semi: [55, 56],
+};
+
+/** Quem perde numa fase vai para esta fase de outra copa (as prévias descem: Liga dos Campeões → Liga Europa → Conference). */
+const DESCEM: Record<string, [IdUefa, string] | undefined> = {
+  "K-UCL/q1": ["K-UECL", "q2"], "K-UCL/q2": ["K-UEL", "q3"], "K-UCL/q3": ["K-UEL", "playoff"], "K-UCL/playoff": ["K-UEL", "liga"],
+  "K-UEL/q1": ["K-UECL", "q2"], "K-UEL/q2": ["K-UECL", "q3"], "K-UEL/q3": ["K-UECL", "playoff"], "K-UEL/playoff": ["K-UECL", "liga"],
+};
+/** Dos que caem na 3ª prévia da Liga dos Campeões, os 4 de mais reputação vão direto à fase de liga da Liga Europa. */
+const DIRETO_DA_Q3 = 4;
+
+/** Copa da UEFA no formato de 2026/27. */
+function copaDaUefa(id: IdUefa, nome: string, dia: Dia, jogosNaLiga: number, semanasDaLiga: number[], final: { semana: number; dia: Dia }, premios: Record<string, number>): DefinicaoCopa {
+  const previa = (fase: string, nomeFase: string, semanas: number[], depois?: FaseCopa["depois"]): FaseCopa =>
+    ({ id: fase, nome: nomeFase, tipo: "mata", semanas, dia, pares: "potes", ...(depois ? { depois } : {}) });
+  const vemDe = (fase: string): FaseCopa["depois"] => {
+    const origens = Object.entries(DESCEM).filter(([, d]) => d?.[0] === id && d[1] === fase).map(([k]) => k.split("/"));
+    return origens.length ? origens.map(([copa, f]) => ({ copa: copa as IdCopa, fase: f })) : undefined;
+  };
   return {
     id, nome, grupo: "uefa",
     fases: [
-      ...(id === "K-UCL"
-        ? [{ id: "playoff", nome: "Playoff", tipo: "mata", semanas: [19, 20], dia, pares: "potes", nota: "Os campeões de 12 países em ida e volta; os 6 vencedores vão à fase de grupos." } satisfies FaseCopa]
-        : []),
-      { id: "grupos", nome: "Fase de grupos", tipo: "grupos", semanas: [23, 25, 28, 30, 33, 35], dia, grupos: { quantos: grupos, passam: 2, turnos: 2 } },
-      ...mata,
-      { id: "semi", nome: "Semifinal", tipo: "mata", semanas: id === "K-UCL" ? [57, 58] : [55, 56], dia, pares: "chave" },
-      { id: "final", nome: "Final", tipo: "mata", semanas: id === "K-UCL" ? [60] : [59], dia: id === "K-UCL" ? "sab" : dia, neutro: true, pares: "chave" },
+      ...(id === "K-UECL" || id === "K-UEL" || id === "K-UCL" ? [previa("q1", "1ª fase prévia", SEMANAS_UEFA.q1, vemDe("q1"))] : []),
+      previa("q2", "2ª fase prévia", SEMANAS_UEFA.q2, vemDe("q2")),
+      previa("q3", "3ª fase prévia", SEMANAS_UEFA.q3, vemDe("q3")),
+      previa("playoff", "Playoff", SEMANAS_UEFA.playoff, vemDe("playoff")),
+      {
+        id: "liga", nome: "Fase de liga", tipo: "liga", semanas: semanasDaLiga, dia, liga: { jogos: jogosNaLiga, clubes: 36 }, depois: vemDe("liga"),
+        nota: "Os 8 primeiros vão direto às oitavas; do 9º ao 24º jogam o playoff; do 25º para baixo estão fora.",
+      },
+      { id: "playoff-liga", nome: "Playoff das oitavas", tipo: "mata", semanas: SEMANAS_UEFA.playoffLiga, dia, pares: "playoff-da-liga", nota: "9º x 24º, 10º x 23º... (ida e volta)." },
+      { id: "oitavas", nome: "Oitavas de final", tipo: "mata", semanas: SEMANAS_UEFA.oitavas, dia, pares: "oitavas-da-liga", nota: "Os 8 primeiros da fase de liga contra os vencedores do playoff." },
+      { id: "quartas", nome: "Quartas de final", tipo: "mata", semanas: SEMANAS_UEFA.quartas, dia, pares: "chave" },
+      { id: "semi", nome: "Semifinal", tipo: "mata", semanas: SEMANAS_UEFA.semi, dia, pares: "chave" },
+      { id: "final", nome: "Final", tipo: "mata", semanas: [final.semana], dia: final.dia, neutro: true, pares: "chave" },
     ],
+    fasesAntigas: fasesAntigasDaUefa(id, dia),
     participantes: (estado, vagas) => daUefa(estado, id, vagas),
+    aoTerminar: (estado, copa, fase, r) => {
+      // Copa no formato antigo (save de antes do R167): os de sempre seguem, ninguém desce de copa.
+      if (copa.formato !== FORMATO_ATUAL) return;
+      // Fase de liga: os 8 primeiros esperam nas oitavas; do 9º ao 24º seguem para o playoff.
+      if (fase.tipo === "liga") {
+        transferir(copa, "oitavas", r.passaram.slice(0, 8));
+        return r.passaram.slice(8, 24);
+      }
+      const destino = DESCEM[`${id}/${fase.id}`];
+      const outra = destino && estado.copas?.[destino[0]];
+      if (destino && outra && outra.fase !== "encerrada") {
+        let caem = r.eliminados;
+        if (id === "K-UCL" && fase.id === "q3") {
+          const direto = rankingDosClubes(estado, caem).slice(0, DIRETO_DA_Q3);
+          transferir(outra, "liga", direto);
+          caem = caem.filter((c) => !direto.includes(c));
+        }
+        transferir(outra, destino[1], caem);
+      }
+    },
     premios,
   };
 }
 
-const championsLeague = copaDaUefa("K-UCL", "Liga dos Campeões", 8, "ter",
-  { playoff: 3 * MILHAO, grupos: 30 * MILHAO, oitavas: 15 * MILHAO, quartas: 20 * MILHAO, semi: 25 * MILHAO, campeao: 120 * MILHAO, vice: 50 * MILHAO });
-const ligaEuropa = copaDaUefa("K-UEL", "Liga Europa", 4, "qui",
-  { grupos: 8 * MILHAO, quartas: 6 * MILHAO, semi: 8 * MILHAO, campeao: 30 * MILHAO, vice: 12 * MILHAO });
-const conference = copaDaUefa("K-UECL", "Conference League", 4, "qui",
-  { grupos: 4 * MILHAO, quartas: 3 * MILHAO, semi: 4 * MILHAO, campeao: 15 * MILHAO, vice: 6 * MILHAO });
+/** As fases das copas da UEFA de antes do R167 (grupos de 4): as copas que já estavam em andamento num save terminam assim. */
+function fasesAntigasDaUefa(id: IdUefa, dia: Dia): FaseCopa[] {
+  const ucl = id === "K-UCL";
+  return [
+    ...(ucl ? [{ id: "playoff", nome: "Playoff", tipo: "mata", semanas: [19, 20], dia, pares: "potes" } satisfies FaseCopa] : []),
+    { id: "grupos", nome: "Fase de grupos", tipo: "grupos", semanas: [23, 25, 28, 30, 33, 35], dia, grupos: { quantos: ucl ? 8 : 4, passam: 2, turnos: 2 } },
+    ...(ucl
+      ? [
+        { id: "oitavas", nome: "Oitavas de final", tipo: "mata", semanas: [45, 47], dia, pares: "primeiros-x-segundos" } satisfies FaseCopa,
+        { id: "quartas", nome: "Quartas de final", tipo: "mata", semanas: [53, 54], dia, pares: "chave" } satisfies FaseCopa,
+      ]
+      : [{ id: "quartas", nome: "Quartas de final", tipo: "mata", semanas: [46, 48], dia, pares: "primeiros-x-segundos" } satisfies FaseCopa]),
+    { id: "semi", nome: "Semifinal", tipo: "mata", semanas: ucl ? [57, 58] : [55, 56], dia, pares: "chave" },
+    { id: "final", nome: "Final", tipo: "mata", semanas: ucl ? [60] : [59], dia: ucl ? "sab" : dia, neutro: true, pares: "chave" },
+  ];
+}
+
+const M = MILHAO;
+const championsLeague = copaDaUefa("K-UCL", "Liga dos Campeões", "ter", 8, SEMANAS_UEFA.ligaUcl, { semana: 61, dia: "sab" },
+  { q1: 0.5 * M, q2: 1 * M, q3: 1.5 * M, playoff: 3 * M, liga: 30 * M, "playoff-liga": 5 * M, oitavas: 15 * M, quartas: 20 * M, semi: 25 * M, campeao: 120 * M, vice: 50 * M });
+const ligaEuropa = copaDaUefa("K-UEL", "Liga Europa", "qui", 8, SEMANAS_UEFA.ligaUel, { semana: 59, dia: "qua" },
+  { q1: 0.3 * M, q2: 0.5 * M, q3: 0.8 * M, playoff: 1.5 * M, liga: 8 * M, "playoff-liga": 2 * M, oitavas: 4 * M, quartas: 6 * M, semi: 8 * M, campeao: 30 * M, vice: 12 * M });
+const conference = copaDaUefa("K-UECL", "Conference League", "qui", 6, SEMANAS_UEFA.ligaUecl, { semana: 60, dia: "qua" },
+  { q1: 0.2 * M, q2: 0.3 * M, q3: 0.5 * M, playoff: 1 * M, liga: 4 * M, "playoff-liga": 1 * M, oitavas: 2 * M, quartas: 3 * M, semi: 4 * M, campeao: 15 * M, vice: 6 * M });
+
 const supercopaUefa: DefinicaoCopa = {
   id: "K-USC", nome: "Supercopa da UEFA", grupo: "uefa",
   // O campeão da Liga dos Campeões contra o da Liga Europa, em campo neutro, no começo do ano (sem lista em 2026: a base
@@ -600,6 +710,20 @@ export const DEFINICOES: DefinicaoCopa[] = [
 const POR_ID = new Map<string, DefinicaoCopa>(DEFINICOES.map((d) => [d.id, d]));
 export const definicaoDaCopa = (id: string) => POR_ID.get(id);
 
+/** Formato das copas montadas desde o R167 (copas da UEFA com prévias e fase de liga). */
+const FORMATO_ATUAL = 2;
+/**
+ * As fases da copa: as do formato de agora ou, numa copa que já estava em andamento num save de antes da mudança de
+ * formato (sem `formato`), as antigas.
+ */
+export function fasesDe(def: DefinicaoCopa, copa?: EstadoCopaClubes): FaseCopa[] {
+  return def.fasesAntigas && copa && copa.formato !== FORMATO_ATUAL ? def.fasesAntigas : def.fases;
+}
+/** A fase pelo id, nas fases de agora e nas antigas. */
+function acharFase(def: DefinicaoCopa | undefined, faseId: string): FaseCopa | undefined {
+  return def?.fases.find((f) => f.id === faseId) ?? def?.fasesAntigas?.find((f) => f.id === faseId);
+}
+
 /**
  * Ciclo da copa (R145): a Europa (copas da UEFA, copas nacionais e supercopas), a Liga dos Campeões da Ásia e a da África
  * vão de agosto a maio e viram em 1º de julho; o resto das copas (as da América, o Mundial de Clubes) segue o ano civil.
@@ -621,15 +745,17 @@ export function nomeDaCopa(id: string): string {
 
 /** "Fase de grupos", "Oitavas de final"... */
 export function nomeDaFaseDaCopa(id: string, fase: string): string {
-  return POR_ID.get(id)?.fases.find((f) => f.id === fase)?.nome ?? (fase === "encerrada" ? "Encerrada" : fase);
+  return acharFase(POR_ID.get(id), fase)?.nome ?? (fase === "encerrada" ? "Encerrada" : fase);
 }
 
 /** A regra da fase, para a tela. */
 export function regraDaFaseDaCopa(id: string, faseId: string): string {
-  const f = POR_ID.get(id)?.fases.find((x) => x.id === faseId);
+  const f = acharFase(POR_ID.get(id), faseId);
   if (!f) return "";
   let regra: string;
-  if (f.tipo === "grupos") {
+  if (f.tipo === "liga") {
+    regra = `Uma tabela só com os ${f.liga!.clubes} clubes; cada um faz ${f.liga!.jogos} jogos, contra adversários diferentes sorteados.`;
+  } else if (f.tipo === "grupos") {
     const g = f.grupos!;
     regra = `${g.quantos} grupos em ${g.turnos === 2 ? "turno e returno" : "turno único"}; ${g.passam === 1 ? "passa o primeiro" : `passam os ${g.passam} primeiros`} de cada.`;
   } else if (f.tipo === "cruzado") {
@@ -808,7 +934,10 @@ export function criarCopasDeClubes(estado: EstadoJogo, vagas?: VagasDasCopas, pa
     for (const [fase, ids] of Object.entries(lista)) entram[fase] = unicos(ids).filter((id) => estado.clubes[id]);
     const clubes = unicos(Object.values(entram).flat());
     if (clubes.length < 2) continue;
-    const copa: EstadoCopaClubes = { id: def.id, nome: def.nome, fase: def.fases[0].id, clubes, entram, ranking: rankingDosClubes(estado, clubes), inicio: estado.temporada };
+    const copa: EstadoCopaClubes = {
+      id: def.id, nome: def.nome, fase: def.fases[0].id, clubes, entram, ranking: rankingDosClubes(estado, clubes), inicio: estado.temporada,
+      ...(def.fasesAntigas ? { formato: FORMATO_ATUAL } : {}),
+    };
     copas[def.id] = copa;
   }
   // As primeiras fases depois de todas as copas criadas (os transferidos de uma vão para a outra).
@@ -821,7 +950,7 @@ export function criarCopasDeClubes(estado: EstadoJogo, vagas?: VagasDasCopas, pa
 
 /** A primeira fase com alguém entrando (a copa nacional menor começa mais adiante). */
 function primeiraFase(def: DefinicaoCopa, copa: EstadoCopaClubes): FaseCopa {
-  return def.fases.find((f) => (copa.entram[f.id]?.length ?? 0) > 0 || f.grupos?.fixos?.some((g) => copa.entram[g]?.length)) ?? def.fases[0];
+  return fasesDe(def, copa).find((f) => (copa.entram[f.id]?.length ?? 0) > 0 || f.grupos?.fixos?.some((g) => copa.entram[g]?.length)) ?? def.fases[0];
 }
 
 // ---- datas --------------------------------------------------------------------------------------------
@@ -991,7 +1120,24 @@ function iniciarFase(estado: EstadoJogo, def: DefinicaoCopa, copa: EstadoCopaClu
   const novas: Partida[] = [];
   copa.fase = fase.id;
 
-  if (fase.tipo === "grupos" || fase.tipo === "cruzado") {
+  if (fase.tipo === "liga") {
+    const lista = completarFaseDeLiga(estado, clubes, fase.liga!.clubes);
+    (copa.grupos ??= {})[fase.id] = [lista];
+    for (const id of lista) if (!copa.clubes.includes(id)) copa.clubes.push(id);
+    pagarCota(estado, def, fase, lista);
+    // Adversários: as primeiras rodadas de um turno único sorteado entre os 36 (cada clube pega `jogos` adversários
+    // diferentes, uma vez por rodada; o mando alterna).
+    const rodadas = turnoUnico(lista, rng).slice(0, fase.liga!.jogos);
+    rodadas.forEach((jogos, r) => {
+      const semana = semanas[Math.min(r, semanas.length - 1)];
+      jogos.forEach(([mandante, visitante], i) => {
+        novas.push({
+          ...base, id: `${ano}-${def.id}-${fase.id}-${r + 1}-${i}`, rodada: r + 1,
+          data: escolherData(ano, ocupacao, mandante, visitante, semana, fase.dia, amanha), mandante, visitante,
+        });
+      });
+    });
+  } else if (fase.tipo === "grupos" || fase.tipo === "cruzado") {
     const g = fase.grupos!;
     const grupos = g.fixos
       ? g.fixos.map((nome) => rankingDosClubes(estado, copa.entram[nome] ?? []))
@@ -1051,6 +1197,26 @@ function iniciarFase(estado: EstadoJogo, def: DefinicaoCopa, copa: EstadoCopaClu
   if (!novas.length) copa.classificados = clubes;
 }
 
+/**
+ * A fase de liga sempre com `alvo` clubes (R167): sobrando (prévias com folga), saem os de menos reputação; faltando
+ * (países sem clubes suficientes), entram os de mais reputação das primeiras divisões da Europa que não estão em nenhuma
+ * copa da UEFA.
+ */
+function completarFaseDeLiga(estado: EstadoJogo, clubes: string[], alvo: number): string[] {
+  let lista = unicos(clubes).filter((c) => estado.clubes[c]);
+  if (lista.length > alvo) lista = rankingDosClubes(estado, lista).slice(0, alvo);
+  if (lista.length < alvo) {
+    const nasCopas = new Set((["K-UCL", "K-UEL", "K-UECL"] as IdCopa[]).flatMap((id) => estado.copas?.[id]?.clubes ?? []));
+    const europa = new Set(RANKING_UEFA.filter(Boolean));
+    const candidatos = Object.values(estado.clubes)
+      .filter((c) => c.serie === "exterior" && c.liga && europa.has(c.liga) && !nasCopas.has(c.id) && !lista.includes(c.id))
+      .sort((a, b) => b.reputacao - a.reputacao || a.id.localeCompare(b.id));
+    lista = [...lista, ...candidatos.slice(0, alvo - lista.length).map((c) => c.id)];
+  }
+  if (lista.length % 2) lista = lista.slice(0, -1);
+  return rankingDosClubes(estado, lista);
+}
+
 /** Os confrontos de uma fase do mata-mata ([x, y]; quem manda sai da campanha). */
 function montarPares(
   estado: EstadoJogo, def: DefinicaoCopa, copa: EstadoCopaClubes, fase: FaseCopa, vindos: string[], entram: string[], rng: Rng, separar: (id: string) => string,
@@ -1058,9 +1224,10 @@ function montarPares(
   // A primeira fase de uma copa que começa mais adiante (copa nacional menor) é por potes, não pelo chaveamento.
   const pares = fase.pares === "chave" && !vindos.length && entram.length > 2 ? "potes" : fase.pares ?? "potes";
   const todos = unicos([...vindos, ...entram]);
+  const fases = fasesDe(def, copa);
   if (typeof pares === "object") {
     // Cruzamento fixo dos grupos da fase anterior.
-    const anterior = def.fases[def.fases.indexOf(fase) - 1];
+    const anterior = fases[fases.indexOf(fase) - 1];
     const tabelas = tabelasDosGrupos(estado, def, copa, anterior);
     const quem = ([g, pos]: [number, number]) => tabelas[g - 1]?.[pos - 1]?.clubeId;
     return pares.cruzamentos.map(([a, b]) => [quem(a), quem(b)]).filter((p): p is [string, string] => !!p[0] && !!p[1]);
@@ -1082,12 +1249,26 @@ function montarPares(
   }
   if (pares === "primeiros-x-segundos") {
     // Grupos da fase anterior: os primeiros contra os segundos de outros grupos.
-    const anterior = def.fases[def.fases.indexOf(fase) - 1];
+    const anterior = fases[fases.indexOf(fase) - 1];
     const tabelas = tabelasDosGrupos(estado, def, copa, anterior);
     const primeiros = tabelas.map((t) => t[0]?.clubeId).filter(Boolean) as string[];
     const segundos = tabelas.map((t) => t[1]?.clubeId).filter(Boolean) as string[];
     const grupoDe = (id: string) => String(tabelas.findIndex((t) => t.some((l) => l.clubeId === id)));
     return sortearPares(rng, primeiros, grupoDe, segundos);
+  }
+  if (pares === "playoff-da-liga") {
+    // `vindos`: do 9º ao 24º da fase de liga, na ordem da tabela.
+    const r: [string, string][] = [];
+    for (let i = 0; i < Math.floor(vindos.length / 2); i++) r.push([vindos[i], vindos[vindos.length - 1 - i]]);
+    return r;
+  }
+  if (pares === "oitavas-da-liga") {
+    // Os 8 primeiros (`entram`, na ordem da tabela) contra os vencedores do playoff (`vindos`, o 1º confronto era 9º x 24º):
+    // o 1º pega o vencedor de 16º x 17º, o 2º o de 15º x 18º... Na ordem da chave, o 1º e o 2º só se cruzam na final.
+    const ordem = [0, 7, 3, 4, 1, 6, 2, 5];
+    return ordem
+      .map((s) => [entram[s], vindos[7 - s]] as [string, string])
+      .filter((p) => p[0] && p[1]);
   }
   if (pares === "sorteio") return sortearPares(rng, todos, separar);
   // Potes: a melhor metade do ranking contra a pior, por sorteio.
@@ -1099,7 +1280,7 @@ function montarPares(
 /** Tabelas finais (ou de agora) dos grupos de uma fase de grupos. */
 function tabelasDosGrupos(estado: EstadoJogo, def: DefinicaoCopa, copa: EstadoCopaClubes, fase: FaseCopa): LinhaTabela[][] {
   const grupos = copa.grupos?.[fase.id] ?? [];
-  if (fase.tipo === "cruzado") return grupos.map((g) => tabelaCruzada(estado, def.id, fase.id, g));
+  if (fase.tipo === "cruzado" || fase.tipo === "liga") return grupos.map((g) => tabelaCruzada(estado, def.id, fase.id, g));
   return grupos.map((g, k) => classificacao(estado, def.id, fase.id, g, k + 1));
 }
 
@@ -1125,7 +1306,7 @@ function tabelaCruzada(estado: EstadoJogo, copaId: IdCopa, fase: string, clubes:
 export function tabelasDaCopa(estado: EstadoJogo, copaId: IdCopa, faseId: string): LinhaTabela[][] {
   const def = POR_ID.get(copaId);
   const copa = estado.copas?.[copaId];
-  const fase = def?.fases.find((f) => f.id === faseId);
+  const fase = def && fasesDe(def, copa).find((f) => f.id === faseId);
   if (!def || !copa || !fase || fase.tipo === "mata") return [];
   return tabelasDosGrupos(estado, def, copa, fase);
 }
@@ -1154,7 +1335,7 @@ function vencedorDoConfronto(estado: EstadoJogo, copaId: IdCopa, fase: string, c
 
 /** Mata-mata das copas de clubes: empate no jogo único ou no agregado da volta vai para os pênaltis. */
 export function copaDecidePorPenaltis(p: Partida): boolean {
-  const fase = POR_ID.get(p.serie)?.fases.find((f) => f.id === p.fase);
+  const fase = acharFase(POR_ID.get(p.serie), p.fase);
   return fase?.tipo === "mata" && p.perna !== 1;
 }
 
@@ -1164,8 +1345,10 @@ function faseTerminada(estado: EstadoJogo, copaId: IdCopa, faseId: string): bool
   const def = POR_ID.get(copaId);
   if (!copa || !def) return true;
   if (copa.fase === "encerrada") return true;
-  const atual = def.fases.findIndex((f) => f.id === copa.fase);
-  const alvo = def.fases.findIndex((f) => f.id === faseId);
+  const fases = fasesDe(def, copa);
+  const atual = fases.findIndex((f) => f.id === copa.fase);
+  const alvo = fases.findIndex((f) => f.id === faseId);
+  if (alvo < 0) return true;
   return atual > alvo || (atual === alvo && copa.classificados != null);
 }
 
@@ -1187,6 +1370,11 @@ function resultadoDaFase(estado: EstadoJogo, def: DefinicaoCopa, copa: EstadoCop
     return { passaram, eliminados };
   }
   const tabelas = tabelasDosGrupos(estado, def, copa, fase);
+  if (fase.tipo === "liga") {
+    // Fase de liga: a tabela inteira, na ordem (os 24 primeiros seguem; `aoTerminar` separa os 8 das oitavas).
+    const ordem = (tabelas[0] ?? []).map((l) => l.clubeId);
+    return { passaram: ordem.slice(0, 24), eliminados: ordem.slice(24), tabelas };
+  }
   const passam = fase.grupos!.passam;
   const passaram: string[] = [];
   for (let pos = 0; pos < passam; pos++) for (const t of tabelas) if (t[pos]) passaram.push(t[pos].clubeId);
@@ -1218,23 +1406,24 @@ export function avancarCopasDeClubes(estado: EstadoJogo): string[] {
     for (const def of DEFINICOES) {
       const copa = estado.copas[def.id];
       if (!copa || copa.fase === "encerrada") continue;
-      const i = def.fases.findIndex((f) => f.id === copa.fase);
-      const fase = def.fases[i];
+      const fases = fasesDe(def, copa);
+      const i = fases.findIndex((f) => f.id === copa.fase);
+      const fase = fases[i];
       if (copa.classificados == null) {
         const r = resultadoDaFase(estado, def, copa, fase, porFase);
         if (!r) continue;
         const seguem = def.aoTerminar?.(estado, copa, fase, r) ?? r.passaram;
-        if (i === def.fases.length - 1) {
+        if (i === fases.length - 1) {
           encerrar(estado, def, copa, noticias);
           continue;
         }
         copa.classificados = seguem;
         const clube = estado.clubes[meu];
         if (clube && r.eliminados.includes(meu)) {
-          noticias.push(`${comArtigo("O", clube)} foi ${concorda(clube, "eliminado", "eliminada")} da ${def.nome} ${fase.tipo === "mata" ? `${["oitavas", "quartas"].some((x) => fase.id.startsWith(x)) ? "nas" : "na"} ${fase.nome.toLowerCase()}` : "na fase de grupos"}.`);
+          noticias.push(`${comArtigo("O", clube)} foi ${concorda(clube, "eliminado", "eliminada")} da ${def.nome} ${fase.tipo === "mata" || fase.tipo === "liga" ? `${["oitavas", "quartas"].some((x) => fase.id.startsWith(x)) ? "nas" : "na"} ${fase.nome.toLowerCase()}` : "na fase de grupos"}.`);
         }
       }
-      const proxima = def.fases[i + 1];
+      const proxima = fases[i + 1];
       if (!proxima) {
         // Última fase sem jogo (sobrou um clube só): ele é o campeão.
         copa.campeao = copa.classificados?.[0];
@@ -1242,7 +1431,7 @@ export function avancarCopasDeClubes(estado: EstadoJogo): string[] {
         delete copa.classificados;
         continue;
       }
-      if (proxima.depois && !faseTerminada(estado, proxima.depois.copa, proxima.depois.fase)) continue;
+      if (proxima.depois && [proxima.depois].flat().some((d) => !faseTerminada(estado, d.copa, d.fase))) continue;
       const vindos = copa.classificados ?? [];
       delete copa.classificados;
       iniciarFase(estado, def, copa, proxima, vindos);
@@ -1337,16 +1526,16 @@ export function situacaoNaCopaDeClubes(estado: EstadoJogo, copaId: IdCopa, clube
   const jogos = estado.partidas.filter((p) => p.serie === copaId && (p.mandante === clubeId || p.visitante === clubeId));
   const ultima = jogos.at(-1);
   if (!ultima) {
-    const entrada = def.fases.find((f) => copa.entram[f.id]?.includes(clubeId) || f.grupos?.fixos?.some((g) => copa.entram[g]?.includes(clubeId)));
+    const entrada = fasesDe(def, copa).find((f) => copa.entram[f.id]?.includes(clubeId) || f.grupos?.fixos?.some((g) => copa.entram[g]?.includes(clubeId)));
     return `${nome} entra na ${def.nome} ${entrada ? naFase(entrada) : "mais adiante"}.`;
   }
-  const fase = def.fases.find((f) => f.id === ultima.fase)!;
+  const fase = fasesDe(def, copa).find((f) => f.id === ultima.fase)!;
   // Eliminado: perdeu na última fase que jogou (os que vão para a fase seguinte por outro caminho, como o 1º dos grupos
   // da Sul-Americana, não estão entre os eliminados).
   const r = resultadoDaFase(estado, def, copa, fase);
   if (r?.eliminados.includes(clubeId)) return `${nome} foi ${concorda(clube, "eliminado", "eliminada")} da ${def.nome} ${naFase(fase)}.`;
   const proximo = jogos.find((p) => !p.jogada);
-  const faseDoProximo = proximo ? def.fases.find((f) => f.id === proximo.fase)! : undefined;
+  const faseDoProximo = proximo ? fasesDe(def, copa).find((f) => f.id === proximo.fase)! : undefined;
   return faseDoProximo ? `${nome} está ${naFase(faseDoProximo)} da ${def.nome}.` : `${nome} passou de fase na ${def.nome} e espera o sorteio da próxima.`;
 }
 
@@ -1363,14 +1552,14 @@ export function situacaoCurtaNaCopa(estado: EstadoJogo, copaId: IdCopa, clubeId:
   const jogos = estado.partidas.filter((p) => p.serie === copaId && (p.mandante === clubeId || p.visitante === clubeId));
   const ultima = jogos.at(-1);
   if (!ultima) {
-    const entrada = def.fases.find((f) => copa.entram[f.id]?.includes(clubeId) || f.grupos?.fixos?.some((g) => copa.entram[g]?.includes(clubeId)));
+    const entrada = fasesDe(def, copa).find((f) => copa.entram[f.id]?.includes(clubeId) || f.grupos?.fixos?.some((g) => copa.entram[g]?.includes(clubeId)));
     return { copa: nome, situacao: entrada ? `Entra ${naFase(entrada)}` : "Entra mais adiante" };
   }
-  const fase = def.fases.find((f) => f.id === ultima.fase)!;
+  const fase = fasesDe(def, copa).find((f) => f.id === ultima.fase)!;
   const r = resultadoDaFase(estado, def, copa, fase);
   if (r?.eliminados.includes(clubeId)) return { copa: nome, situacao: `Eliminado ${naFase(fase)}` };
   const proximo = jogos.find((p) => !p.jogada);
-  const faseDoProximo = proximo ? def.fases.find((f) => f.id === proximo.fase) : undefined;
+  const faseDoProximo = proximo ? fasesDe(def, copa).find((f) => f.id === proximo.fase) : undefined;
   return { copa: nome, situacao: faseDoProximo ? faseDoProximo.nome : "Espera o sorteio" };
 }
 

@@ -222,6 +222,27 @@ p { margin: 0; }
 .botao.cheio { width: 100%; }
 .botao.pequeno { min-height: 36px; padding: 0 12px; font-size: 0.85rem; border-radius: 10px; }
 .botao:active:not(:disabled) { transform: scale(0.98); }
+/* Animações escolhidas pelo usuário ("Botão B, tela C, folha C, escudo B", dez/2026, R164); com "Reduzir movimento", nada. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Botão B: afunda rápido e volta com mola. */
+  .botao, .icone-botao, .aba { transition: transform 0.45s cubic-bezier(0.34, 1.8, 0.5, 1); }
+  .botao:active:not(:disabled), .icone-botao:active, .aba:active {
+    transform: scale(0.92);
+    transition-duration: 80ms;
+    transition-timing-function: ease-out;
+  }
+  /* Tela C: na troca de aba (View Transition), a tela nova cresce de 0,94 e a velha cresce a 1,04 sumindo. */
+  .app > .conteudo { view-transition-name: tela; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  ::view-transition-group(tela) { animation-duration: 260ms; }
+  ::view-transition-old(tela) { animation: tela-sai 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  ::view-transition-new(tela) { animation: tela-entra 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  /* Folha C: a tela de trás desfoca e recua enquanto a folha está aberta. */
+  #root { transition: transform 340ms cubic-bezier(0.2, 0.8, 0.2, 1), filter 340ms cubic-bezier(0.2, 0.8, 0.2, 1); transform-origin: 50% 40%; }
+  body.com-folha #root { transform: scale(0.93); filter: blur(2px); }
+}
+@keyframes tela-sai { to { opacity: 0; transform: scale(1.04); } }
+@keyframes tela-entra { from { opacity: 0; transform: scale(0.94); } }
 .botao svg { width: 18px; height: 18px; flex-shrink: 0; }
 
 .icone-botao {
@@ -358,7 +379,7 @@ p { margin: 0; }
 .veu {
   position: fixed; top: 0; left: 0; right: 0;
   height: 100%; height: var(--altura);
-  background: rgb(12 26 18 / 45%);
+  background: rgb(0 0 0 / 50%);
   z-index: 40;
   display: flex;
   align-items: flex-end;
@@ -379,9 +400,11 @@ p { margin: 0; }
   display: flex;
   flex-direction: column;
   gap: 12px;
-  animation: subir 0.2s ease-out;
+  animation: subir-folha 340ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .folha .alca { width: 40px; height: 5px; border-radius: 9px; background: #d3d8cd; margin: 0 auto 4px; flex-shrink: 0; }
+.titulo-com-escudo { display: inline-flex; align-items: center; gap: 10px; }
+.escudo-da-folha { display: inline-flex; flex-shrink: 0; }
 .folha .cabeca-folha { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 
 .tela-cheia {
@@ -420,6 +443,7 @@ p { margin: 0; }
 @keyframes descer { from { transform: translateY(-24px); opacity: 0; } }
 @keyframes aparecer { from { opacity: 0; } }
 @keyframes subir { from { transform: translateY(24px); opacity: 0; } }
+@keyframes subir-folha { from { transform: translateY(100%); } }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
@@ -959,6 +983,21 @@ div.linha-do-painel { cursor: pointer; }
     radial-gradient(110% 45% at 100% 0%, color-mix(in srgb, var(--copa-segunda) 38%, transparent), transparent 62%),
     linear-gradient(170deg, var(--copa-1), var(--copa-2));
 }
+/* Copa com o fundo pintado (R166): o estádio da copa atrás de tudo, com uma camada escura nas cores dela por cima para o
+   texto continuar legível; a área que rola fica transparente. */
+.app.tema-copa.com-fundo, .tela-cheia.tema-copa.com-fundo {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--copa-2) 10%, transparent), color-mix(in srgb, var(--copa-2) 45%, transparent) 55%, color-mix(in srgb, var(--copa-2) 80%, transparent)),
+    var(--copa-imagem) center bottom / cover no-repeat,
+    var(--copa-2);
+}
+.tema-copa.com-fundo .conteudo { background: none; }
+.tema-copa.com-fundo .topo, .tema-copa.com-fundo .placar { background: color-mix(in srgb, var(--copa-2) 35%, transparent); }
+.tema-copa.com-fundo .cartao {
+  background: color-mix(in srgb, var(--cartao) 62%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
 .tema-copa .topo, .tema-copa .placar { background-color: var(--copa-1); background-image: linear-gradient(160deg, var(--copa-1), var(--copa-2)); }
 .tema-copa .abas { background: var(--copa-2); border-top: 1px solid var(--borda); }
 .tema-copa .aba.ativa { color: var(--copa-destaque); }
@@ -974,3 +1013,26 @@ div.linha-do-painel { cursor: pointer; }
 .tema-copa .segmentado { background: var(--cartao-2); border-color: var(--borda); }
 .tema-copa .segmentado button { color: var(--texto-2); }
 .tema-copa .segmentado button.ativo { background: var(--copa-destaque); color: var(--copa-tinta); }
+
+/* ---- disputa de pênaltis do usuário (R165) -------------------------------------------------- */
+.ordem-dos-batedores, .lista-de-cobrancas { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.batedor {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 8px; border-radius: 12px;
+  background: var(--cartao); border: 1px solid var(--borda);
+}
+.batedor.dos-cinco { border-color: var(--esmeralda); }
+.batedor .numero-da-ordem { width: 26px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--texto-2); }
+.batedor .forca-do-batedor { font-weight: 700; font-variant-numeric: tabular-nums; }
+.batedor .seta { width: 34px; height: 34px; font-size: 0.8rem; }
+.batedor .seta:disabled { opacity: 0.3; }
+.placar-dos-penaltis { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 14px; background: var(--cartao); border: 1px solid var(--borda); }
+.linha-dos-penaltis { display: flex; align-items: center; gap: 8px; }
+.linha-dos-penaltis .marcas { display: inline-flex; gap: 4px; font-size: 0.95rem; }
+.linha-dos-penaltis .marca.gol { color: var(--verde); }
+.linha-dos-penaltis .marca.perdeu { color: var(--vermelho); font-weight: 700; }
+.linha-dos-penaltis .marca.falta { color: var(--texto-3); }
+.linha-dos-penaltis .gols-dos-penaltis { width: 22px; text-align: right; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.cobranca-atual { margin: 0; font-weight: 700; text-align: center; }
+.cobranca { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; }
+.cobranca.perdeu { color: var(--texto-2); }

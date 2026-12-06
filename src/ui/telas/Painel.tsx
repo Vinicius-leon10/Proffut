@@ -28,7 +28,7 @@ const SITUACAO = {
 export function Painel() {
   const estado = useJogo();
   const { abrir } = useLoja();
-  const [verAdversario, setVerAdversario] = useState(false);
+  const [verAdversario, setVerAdversario] = useState<DOMRect | false>(false);
   const meuId = estado.tecnico.clubeId;
   const clube = estado.clubes[meuId];
   const serie = clube.serie;
@@ -109,7 +109,7 @@ export function Painel() {
               <div className="time"><Escudo clube={estado.clubes[meuNoJogo]} tamanho={56} /><b>{estado.clubes[meuNoJogo].nome}</b></div>
               <div className="versus">x</div>
               <div className="time">
-                <button className="escudo-botao" onClick={() => setVerAdversario(true)} aria-label={`Ver o provável time titular ${comArtigo("do", adversario)}`}>
+                <button className="escudo-botao" onClick={(e) => setVerAdversario(e.currentTarget.querySelector(".escudo")?.getBoundingClientRect() ?? e.currentTarget.getBoundingClientRect())} aria-label={`Ver o provável time titular ${comArtigo("do", adversario)}`}>
                   <Escudo clube={adversario} tamanho={56} />
                 </button>
                 <b>{adversario.nome}{posAdversario ? <span className="fraco"> ({posAdversario}º)</span> : null}</b>
@@ -123,7 +123,7 @@ export function Painel() {
         <button className="botao primario grande cheio" aria-label={rotuloBotao} onClick={avancarJogo}>{encerrada ? `Encerrar ${estado.temporada} ▶` : hoje ? "Jogar ▶" : preTemporada ? "Pular para o início da temporada ▶" : "Avançar ▶"}</button>
       </section>
 
-      {verAdversario && adversario && <FolhaDoTime lado={provavelTime(estado, adversario.id)} provavel aoFechar={() => setVerAdversario(false)} />}
+      {verAdversario && adversario && <FolhaDoTime lado={provavelTime(estado, adversario.id)} provavel origemDoEscudo={verAdversario} aoFechar={() => setVerAdversario(false)} />}
 
       {minhaSerieAcabou && !encerrada && (
         <button className="botao cheio" onClick={simularFimDaTemporada}>Simular até o fim da temporada</button>

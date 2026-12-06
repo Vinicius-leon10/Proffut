@@ -107,8 +107,9 @@ describe("carreira do técnico", () => {
     expect(novo.convite!.resolvido).toBe("expirado");
   });
 
-  // Duas temporadas inteiras, com os estaduais, a Série D e as ligas de fora: mais tempo.
-  it("na virada: abaixo do objetivo e sem a confiança da diretoria, demitido; quem sobe ganha reputação e convites", { timeout: 90_000 }, () => {
+  // Uma temporada inteira em cada teste, com os estaduais, a Série D e as ligas de fora: mais tempo. Eram as duas num teste só
+  // (84 a 90 s no GitHub, no limite de 90 s; com as prévias da UEFA, R167, estourava): separadas, as mesmas conferências.
+  it("na virada: abaixo do objetivo e sem a confiança da diretoria, demitido", { timeout: 90_000 }, () => {
     // Clube do meio da Série A que termina abaixo de um objetivo impossível, com a diretoria por um fio.
     const ruim = novoJogo({ nomeTecnico: "T", clubeId: "bahia", semente: 24 });
     simularRestoDaTemporada(ruim);
@@ -121,7 +122,9 @@ describe("carreira do técnico", () => {
     expect(demissaoDe(ruim)?.propostas).toHaveLength(3);
     expect(reputacaoDoTecnico(ruim)).toBe(reputacao - 4 - 6);
     expect(mensagens(ruim, "Objetivo para 2027"), "sem objetivo novo para quem saiu").toBe(0);
+  });
 
+  it("na virada: quem sobe ganha reputação e convites", { timeout: 90_000 }, () => {
     // Série B com um elenco muito forte: sobe, cumpre o objetivo e recebe convites da Série A.
     const bom = novoJogo({ nomeTecnico: "T", clubeId: "ponte-preta", semente: 25 });
     for (const j of elencoDe(bom, "ponte-preta")) j.forca = 90;

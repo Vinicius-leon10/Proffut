@@ -6,7 +6,8 @@ import { competicoesDoUsuario } from "../torneios";
 
 
 describe("rebaixado para a Série D", () => {
-  it("o técnico treina qualquer clube: rebaixado para a D, continua no clube, com objetivo do grupo; sem a confiança da diretoria, é demitido como em qualquer série", () => {
+  // Uma temporada inteira: o mesmo tempo dos outros testes de temporada inteira (com os 60 s de sempre ficava no limite no GitHub).
+  it("o técnico treina qualquer clube: rebaixado para a D, continua no clube, com objetivo do grupo; sem a confiança da diretoria, é demitido como em qualquer série", { timeout: 90_000 }, () => {
     const estado = novoJogo({ nomeTecnico: "T", clubeId: "itabaiana", semente: 11 });
     estado.config.escalacaoAutomatica = true;
     simularRestoDaTemporada(estado);

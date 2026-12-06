@@ -11,7 +11,7 @@ import { Painel } from "./Painel";
 import { ModoCopa } from "./ModoCopa";
 import { emModoCopa } from "../../engine/modoCopa";
 import { meuJogoHoje } from "../../engine/jogo";
-import { estiloDoTema, temaDaCompeticao, useFaixaDoTopo } from "../temasDasCopas";
+import { classesDoTema, estiloDoTema, temaDaCompeticao, useFaixaDoTopo } from "../temasDasCopas";
 import { Tabelas } from "./Tabelas";
 import { Tatica } from "./Tatica";
 import { Tutorial } from "./Tutorial";
@@ -42,7 +42,7 @@ export function Principal() {
   if (estado.tecnico.demissao) return <Demissao />;
 
   return (
-    <div className={`app${diaDeCopa ? " tema-copa" : ""}`} data-copa={diaDeCopa?.chave} style={diaDeCopa ? estiloDoTema(diaDeCopa.tema) : undefined}>
+    <div className={`app${diaDeCopa ? classesDoTema(diaDeCopa.chave) : ""}`} data-copa={diaDeCopa?.chave} style={diaDeCopa ? estiloDoTema(diaDeCopa.tema, diaDeCopa.chave) : undefined}>
       <header className="topo">
         <Escudo clube={clube} tamanho={44} />
         <div className="cresce">

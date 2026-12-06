@@ -24,17 +24,17 @@ describe("copas de agosto a maio (R145)", () => {
     for (const id of ["K-UCL", "K-UEL", "K-UECL", "K-AFC", "K-CAF", "K-EN", "K-ES", "K-IT", "K-DE", "K-FR", "K-PT", "K-NL"] as IdCopa[]) {
       expect(estado.copas![id]?.inicio, id).toBe(2026);
       const d = datas(estado, id);
-      // O primeiro jogo da fase em que a copa começa (a Liga dos Campeões, no playoff de meados de agosto) e o último, em maio.
-      expect(d[0] >= "2026-08-10", `${id} começa ${d[0]}`).toBe(true);
+      // O primeiro jogo da fase em que a copa começa (as da UEFA, nas prévias de julho, R167; em 2026, ano de Copa do
+      // Mundo, depois dela) e o último, em maio.
+      const uefa = ["K-UCL", "K-UEL", "K-UECL"].includes(id);
+      expect(d[0] >= (uefa ? "2026-07-20" : "2026-08-10"), `${id} começa ${d[0]}`).toBe(true);
       expect(d.at(-1)! <= "2027-06-05", `${id} termina ${d.at(-1)}`).toBe(true);
     }
-    // A Liga dos Campeões começa no playoff de agosto; a Liga Europa, nos grupos de setembro a dezembro.
-    const playoff = datas(estado, "K-UCL");
-    expect(playoff[0] >= "2026-08-10" && playoff.at(-1)! <= "2026-09-01").toBe(true);
-    const grupos = datas(estado, "K-UEL");
-    expect(grupos[0] >= "2026-09-01" && grupos.at(-1)! <= "2026-12-31").toBe(true);
+    // A Liga dos Campeões começa na 1ª prévia, depois da Copa do Mundo (R167): ida e volta entre o fim de julho e agosto.
+    const q1 = datas(estado, "K-UCL");
+    expect(q1[0] >= "2026-07-20" && q1.at(-1)! <= "2026-08-31").toBe(true);
     // As copas da UEFA de janeiro a maio de 2026 saíram (a temporada 2025/26 ficou para trás).
-    expect(estado.partidas.some((p) => ["K-UCL", "K-UEL", "K-UECL", "K-USC"].includes(p.serie) && p.data < "2026-08-01")).toBe(false);
+    expect(estado.partidas.some((p) => ["K-UCL", "K-UEL", "K-UECL", "K-USC"].includes(p.serie) && p.data < "2026-07-01")).toBe(false);
     // A Libertadores de 2026 segue de fevereiro a novembro.
     expect(datas(estado, "K-LIB")[0] < "2026-05-01").toBe(true);
     expect(estado.copas!["K-LIB"]!.inicio).toBe(2026);
@@ -64,7 +64,7 @@ describe("copas de agosto a maio (R145)", () => {
       expect(c.vice, id).toBeTruthy();
       expect(e.partidas.filter((p) => p.serie === id).every((p) => p.jogada), id).toBe(true);
       expect(e.partidas.find((p) => p.serie === id && p.fase === "final")?.neutro, id).toBe(true);
-      for (const p of e.partidas.filter((x) => x.serie === id && x.perna === undefined && x.fase !== "grupos")) {
+      for (const p of e.partidas.filter((x) => x.serie === id && x.perna === undefined && x.fase !== "grupos" && x.fase !== "liga")) {
         if (p.gm === p.gv) expect(p.penaltis, p.id).toBeTruthy();
       }
     }
@@ -79,8 +79,8 @@ describe("copas de agosto a maio (R145)", () => {
     expect(e.ultimosCampeoes?.["K-UCL"]).toBe(campeaoUcl);
     expect(e.historico.find((h) => h.temporada === 2026)?.copas?.["K-UCL"]?.campeao).toBe(campeaoUcl);
     expect(e.copas!["K-USC"]?.entram.final).toEqual([campeaoUcl, campeaoUel]);
-    // (A fase de grupos nova só é marcada depois do playoff de agosto: o primeiro jogo da edição 2027/28 é o do playoff.)
-    expect(datas(e, "K-UCL")[0] >= "2027-08-10").toBe(true);
+    // (A fase de liga nova só é marcada depois das prévias: o primeiro jogo da edição 2027/28 é o da 1ª prévia, em julho.)
+    expect(datas(e, "K-UCL")[0] >= "2027-07-01").toBe(true);
     // O Mundial de Clubes de janeiro conta o campeão da Liga dos Campeões que terminou em maio.
     expect(vagasDasCopas(e, "ano")["K-MUN"]?.semi).toContain(campeaoUcl);
   }, 900_000);

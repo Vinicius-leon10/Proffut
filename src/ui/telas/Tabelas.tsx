@@ -3,7 +3,7 @@ import { comArtigo } from "../../engine/artigos";
 import { formatarData } from "../../engine/calendario";
 import { FASE_LIGA, SERIES, ZONAS, agregado, chavesDaFase, classificacao, tabelaDaLiga, type LinhaTabela } from "../../engine/competicoes";
 import { FASES_COPA, NOME_FASE_COPA, agregadoDoConfronto, faseDeEntrada, jogosDaCopa, situacaoNaCopa } from "../../engine/copa";
-import { DEFINICOES, definicaoDaCopa, regraDaFaseDaCopa, situacaoNaCopaDeClubes, tabelasDaCopa, type DefinicaoCopa } from "../../engine/copas";
+import { DEFINICOES, definicaoDaCopa, fasesDe, regraDaFaseDaCopa, situacaoNaCopaDeClubes, tabelasDaCopa, type DefinicaoCopa } from "../../engine/copas";
 import { NOME_ESTADUAL, NOME_FASE_TORNEIO, NOME_REGIAO, PAISES, divisaoDaLiga, tabelaDoTorneio, tabelaDoTurno, vagasEntreDivisoes, type Regiao } from "../../engine/torneios";
 import { AMISTOSOS, NOME_FASE_SELECOES, confederacao, nomeDoGrupoDeSelecoes, nomeDoPais, paisDaSelecao, rankingDasSelecoes, tabelasDeSelecoes } from "../../engine/selecoes";
 import type { Competicao, EstadoCompeticaoSelecoes, EstadoTorneio, FaseCopa, IdCopa, Partida, SerieId } from "../../engine/tipos";
@@ -329,18 +329,19 @@ function CopaDeClubes({ id }: { id: IdCopa }) {
   const meuId = estado.tecnico.clubeId;
   const def = definicaoDaCopa(id)!;
   const copa = estado.copas![id]!;
-  const fases = def.fases.filter((f) => estado.partidas.some((p) => p.serie === id && p.fase === f.id));
-  const atual = fases.find((f) => f.id === copa.fase)?.id ?? fases.at(-1)?.id ?? def.fases[0].id;
+  const todasAsFases = fasesDe(def, copa);
+  const fases = todasAsFases.filter((f) => estado.partidas.some((p) => p.serie === id && p.fase === f.id));
+  const atual = fases.find((f) => f.id === copa.fase)?.id ?? fases.at(-1)?.id ?? todasAsFases[0].id;
   const [faseId, setFase] = useState(atual);
   const [vista, setVista] = useState<"jogos" | "artilharia">("jogos");
-  const fase = def.fases.find((f) => f.id === faseId) ?? def.fases[0];
+  const fase = todasAsFases.find((f) => f.id === faseId) ?? todasAsFases[0];
   const tabelas = fase.tipo === "mata" ? [] : tabelasDaCopa(estado, id, fase.id);
   const meuGrupo = Math.max(0, tabelas.findIndex((t) => t.some((l) => l.clubeId === meuId)));
   const [grupo, setGrupo] = useState(meuGrupo);
   const passam = fase.grupos?.passam ?? 0;
   // A cor dos que passam; nos grupos da Libertadores, o 3º vai para a Sul-Americana; nos da Sul-Americana, o 2º para a repescagem.
-  const zona = (pos: number) => (pos === 1 && id === "K-SUL" && fase.id === "grupos" ? "titulo" : pos <= passam ? "classifica" : pos === 3 && id === "K-LIB" && fase.id === "grupos" ? "playoff" : "");
-  const nomesDosGrupos = fase.grupos?.fixos?.length === 2 && id === "K-LEAG" ? ["MLS", "Liga MX"] : tabelas.map((_, i) => `Grupo ${letraDoGrupo(i + 1)}`);
+  const zona = (pos: number) => fase.tipo === "liga" ? (pos <= 8 ? "classifica" : pos <= 24 ? "playoff" : "") : pos === 1 && id === "K-SUL" && fase.id === "grupos" ? "titulo" : pos <= passam ? "classifica" : pos === 3 && id === "K-LIB" && fase.id === "grupos" ? "playoff" : "";
+  const nomesDosGrupos = fase.tipo === "liga" ? ["Fase de liga"] : fase.grupos?.fixos?.length === 2 && id === "K-LEAG" ? ["MLS", "Liga MX"] : tabelas.map((_, i) => `Grupo ${letraDoGrupo(i + 1)}`);
   const muitos = tabelas.length > 2;
   const visiveis = muitos ? [grupo] : tabelas.map((_, i) => i);
   return (

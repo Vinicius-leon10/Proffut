@@ -55,7 +55,8 @@ test("R162 dia de copa: no dia do jogo da Libertadores o painel e a partida fica
   const faixa = page.locator("main .faixa-da-copa");
   await expect(faixa).toContainText("Libertadores");
   await expect(faixa.locator('img.simbolo-liga[data-liga="K-LIB"]')).toBeVisible();
-  const fundo = await page.locator("main.conteudo").evaluate((el) => getComputedStyle(el).backgroundImage);
+  // O degradê da copa (desde o R166, por cima do fundo pintado dela, no .app).
+  const fundo = await page.locator(".app.tema-copa").evaluate((el) => getComputedStyle(el).backgroundImage);
   expect(fundo, "o fundo do painel vira o degradê da copa").toContain("gradient");
 
   // A tela do jogo também.
@@ -68,4 +69,35 @@ test("R162 dia de copa: no dia do jogo da Libertadores o painel e a partida fica
   await jogarPartida(page);
   await expect(app).not.toHaveAttribute("data-copa", /.+/);
   await expect(page.locator("main .faixa-da-copa")).toHaveCount(0);
+});
+
+test("R166 dia de copa com o fundo pintado da copa: no dia do jogo da Libertadores o painel e a tela do jogo têm o estádio da Libertadores no fundo (a imagem carrega), com o degradê da copa por cima", async ({ page }) => {
+  test.setTimeout(150_000);
+  const save = montarSave("libertadores-grupos");
+  await abrirSite(page);
+  await page.locator('input[type="file"]').setInputFiles({ name: "save.json", mimeType: "application/json", buffer: Buffer.from(save) });
+  await expect(cartaoDoProximoJogo(page)).toBeVisible({ timeout: 20_000 });
+
+  const fundoDe = (seletor: string) => page.locator(seletor).first().evaluate((el) => getComputedStyle(el).backgroundImage);
+  const app = page.locator(".app");
+  await expect(app).toHaveAttribute("data-copa", "K-LIB");
+  const fundo = await fundoDe(".app.tema-copa");
+  expect(fundo).toContain("fundos-copas/K-LIB.webp");
+  expect(fundo, "uma camada escura por cima, para o texto continuar legível").toContain("gradient");
+  // A área que rola fica transparente para o fundo aparecer.
+  expect(await page.locator("main.conteudo").evaluate((el) => getComputedStyle(el).backgroundImage)).toBe("none");
+  // A imagem do endereço que o navegador calculou para o fundo existe e carrega (url() numa variável do CSS é lida a partir
+  // da pasta do CSS: o fundo ficava apontando para assets/fundos-copas e não aparecia).
+  const carregou = await page.evaluate((fundo) => new Promise<number>((ok) => {
+    const img = new Image();
+    img.onload = () => ok(img.naturalWidth);
+    img.onerror = () => ok(0);
+    img.src = /url\("?([^")]+)"?\)/.exec(fundo)![1];
+  }), fundo);
+  expect(carregou).toBeGreaterThan(300);
+
+  // A tela do jogo também.
+  await botao(page, /Avançar|Ir para o jogo/).click();
+  await expect(botao(page, "Começar o jogo")).toBeVisible({ timeout: 15_000 });
+  expect(await fundoDe(".tela-cheia.tema-copa")).toContain("fundos-copas/K-LIB.webp");
 });

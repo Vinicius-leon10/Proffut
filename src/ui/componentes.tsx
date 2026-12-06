@@ -5,6 +5,7 @@ import { bandeira, ehSelecao, paisDaSelecao } from "../engine/selecoes";
 import type { Clube, EstadoJogo, Posicao } from "../engine/tipos";
 import FOLHA_BANDEIRAS from "./bandeiras.json";
 import { bandeiraDaNacionalidade } from "./formatos";
+import { marcarFolhas } from "./movimento";
 import { useLoja } from "./store";
 import { chaveDaCompeticao } from "./temasDasCopas";
 
@@ -164,7 +165,11 @@ export function Folha({ titulo, aoFechar, children }: { titulo?: ReactNode; aoFe
   // Com a folha aberta, o aviso que chegou sozinho sai da frente e os próximos esperam ela fechar (R44).
   useEffect(() => {
     useLoja.setState((s) => ({ folhasAbertas: s.folhasAbertas + 1, aviso: s.aviso?.sozinho ? null : s.aviso }));
-    return () => useLoja.setState((s) => ({ folhasAbertas: s.folhasAbertas - 1 }));
+    marcarFolhas(useLoja.getState().folhasAbertas);
+    return () => {
+      useLoja.setState((s) => ({ folhasAbertas: s.folhasAbertas - 1 }));
+      marcarFolhas(useLoja.getState().folhasAbertas);
+    };
   }, []);
   useEffect(() => {
     const tecla = (e: KeyboardEvent) => { if (e.key === "Escape") aoFechar(); };
