@@ -904,6 +904,18 @@ guardado no aparelho" da primeira visita ainda aparece por cima do "Proffut" (er
 Na mesma publicação, o R136 falhou 1 vez em 6: o selo "Abaixo da meta" do painel quebrava em duas linhas; agora diz "Abaixo"
 e não quebra (R160).
 
+**Ideia para o futuro: vender o jogo (8/dez/2026, só anotado; "Caso fosse deixar online pra vender" e "Sim" para guardar):**
+não começar sem ele pedir. Hoje o jogo é de uso pessoal e usa material de terceiros que não pode ir para uma versão vendida sem
+licença. **Ordem combinada:** (1) conversa com advogado de propriedade intelectual e decisão sobre marcas e nomes; (2) trocar o
+que não for liberado: escudos, camisas e símbolos dos campeonatos (marcas dos clubes e das ligas; o escudo desenhado com cores e
+sigla já existe) e os nomes dos jogadores reais (sem licença: nomes gerados e um editor para o usuário); conferir as fontes dos
+dados (Wikipédia é CC BY-SA: uso comercial permitido com crédito e a mesma licença nos dados; transfermarkt-datasets é CC0;
+Cartola e súmulas da CBF têm regras próprias); nome, visual e telas continuam próprios (Brasfoot só referência); (3) como vender:
+App Store/Google Play ou site com pagamento (Stripe, Mercado Pago), nunca recebendo cartão direto; (4) login para liberar o jogo
+e repositório privado (hoje o site e o código são públicos); save na nuvem ou liga online trazem servidor, contas e LGPD;
+(5) auditoria de segurança antes do lançamento (a skill `security-audit` da Cloudflare, github.com/cloudflare/security-audit-skill,
+MIT, foi avaliada em 8/dez/2026: oficial, mas pesada e cara; não vale para o jogo de hoje, sem servidor nem login; com servidor,
+login e pagamento, passa a valer; instalar só revisando antes, porque `npx skills add` roda código da internet); (6) lançamento.
 **Ideia para o futuro: liga online privada (15/nov/2026, só anotado):** pedido "pensei em a gente futuramente criar um modo
 que seja online privado... eu crio uma liga com 20 jogadores, pegando times da série C, e eles vão jogando online junto com o
 campeonato brasileiro... todas quartas e domingo... se dois jogadores fossem se enfrentar, como é que ia funcionar essa
