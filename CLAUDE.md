@@ -642,7 +642,7 @@ Preparar: 720 × 1280, WebP qualidade 72, em `public/fundos-copas/<chave>.webp` 
 service worker); a lista sai sozinha da pasta (`__FUNDOS_COPAS__` no vite.config.ts). `classesDoTema` põe `com-fundo` e
 `estiloDoTema(tema, chave)` a variável `--copa-imagem` com o endereço completo (um `url()` relativo numa variável é lido a partir de
 `assets/` e a imagem sumia). CSS: imagem atrás do `.app`/`.tela-cheia` com a camada da copa por cima, área que rola transparente,
-topo, placar e cartões semitransparentes. Copa sem fundo: o degradê do R162.
+topo, placar e cartões semitransparentes. Copa sem fundo: o degradê do R162. Lote 2 (dez/2026): mais 10. Lote 3 (10/dez/2026, `fundos_3_copas_restantes.zip`, gerados pelo usuário a partir dos pedidos em `/mnt/project-files/fundos-copas/prompts-3-copas.md`): Liga dos Campeões da África, Copa Africana e Copa da Ásia; as 23 copas com tema têm fundo.
 **Copas da UEFA no formato real (6/dez/2026, R167, `copas.ts`):** plano aprovado ("Faça parte 4"). `RANKING_UEFA` (os 55 da
 UEFA de 2026/27, com `null` na Rússia e no Liechtenstein), `vagasDoPais` (as vagas de cada posição do ranking, como em
 docs/UEFA_2026_27.md), `vagasDaUefa` (por país, na ordem; quem já tem vaga melhor passa a dele ao próximo da tabela; o campeão da
@@ -656,7 +656,7 @@ Europa); `depois` aceita uma lista. Save com a copa da UEFA antiga em andamento:
 `fasesDe(def, copa)` devolve `fasesAntigas` (grupos de 4) para a copa sem formato, que termina assim. Tela: Tabelas → Copas com
 "Fase de liga" numa tabela de 36 (8 primeiros em verde, 9º a 24º na cor do playoff). Simplificações: ranking fixo; caminhos
 juntos; adversários da fase de liga sem potes; vaga de copa só nos 7 países com copa; a fase de liga sempre com 36.
-**Próximo teste: R168.** Fundos das copas: o usuário vai mandar mais 10 (lote 2).
+**Próximo teste: R168.** Fundos das copas: todos os 23 no jogo.
 **Checagem do site (6/dez/2026, R163):** falhava desde 12/nov porque cada teste abria o site do zero e o app baixava os ~3.000
 escudos: o GitHub Pages respondia 429 ("Rate limit exceeded") e 128 de 148 testes caíam. Agora (`checagem-diaria.yml`, nome
 "Checagem do site") a branch gh-pages vai para `site-publicado/` e `IMAGENS_LOCAIS` faz a fixture `imagensLocais` (`tests/ajuda.ts`)
