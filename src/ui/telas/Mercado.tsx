@@ -10,7 +10,7 @@ import { motivoParaNaoPegar, pegarEmprestado, taxaDeEmprestimo } from "../../eng
 import { elencoDe, fazerOferta, leiloar, livres, luvasDoLivre, podeSair, precoPedido, propostasPendentes, salarioDoLivre, salarioDoReforco } from "../../engine/mercado";
 import { estrangeirosNoElenco, fimDaJanela, limiteDeEstrangeiros, motivoDaJanela, motivoDosEstrangeiros, proximaAbertura } from "../../engine/regras";
 import type { Jogador, Posicao } from "../../engine/tipos";
-import { BandeiraJogador, Escudo, Folha, Opcoes, Pos, Segmentado } from "../componentes";
+import { BandeiraJogador, ComFichaAoLado, Escudo, Folha, Opcoes, Pos, Segmentado } from "../componentes";
 import { NOMES_NACIONALIDADE } from "../formatos";
 import { useJogo, useLoja } from "../store";
 import { NOME_REGIAO, PAISES, type Regiao } from "../../engine/torneios";
@@ -151,6 +151,7 @@ export function Mercado() {
   const [aberto, setAberto] = useState<Jogador | null>(null);
   // A ficha de um jogador meu (a mesma do Elenco), aberta de Meus à venda (R65).
   const [ficha, setFicha] = useState<number | null>(null);
+  const abrirFicha = (id: number) => { setAberto(null); setFicha(id); };
 
   // A proposta que está valendo por cada jogador meu (R62).
   const propostaPor = useMemo(() => new Map(propostasPendentes(estado).map((m) => [m.proposta!.jogadorId, m])), [estado, versao]);
@@ -218,7 +219,10 @@ export function Mercado() {
   const limparFiltros = () => { setForcaMin(0); setSerie("todas"); setIdadeMax(40); setCrescente(false); };
 
   return (
-    <>
+    <ComFichaAoLado
+      vazio="Toque num jogador para ver a ficha dele aqui."
+      ficha={aberto ? <FolhaOferta j={aberto} aoFechar={() => setAberto(null)} /> : ficha != null ? <FolhaJogador jogadorId={ficha} aoFechar={() => setFicha(null)} /> : null}
+    >
       <div className="linha entre">
         <h2>Mercado</h2>
         <span className="pequeno fraco">Caixa <b className={meu.caixa < 0 ? "vermelho" : "verde"}>{formatarDinheiro(meu.caixa)}</b></span>
@@ -304,7 +308,7 @@ export function Mercado() {
           const comprador = m ? estado.clubes[m.proposta!.clubeId] : undefined;
           return (
             <div key={j.id} className="a-venda">
-              <LinhaJogador j={j} semAVenda aoTocar={() => setFicha(j.id)} direita={<span className="mini fraco num">{formatarDinheiro(valorMercado(j))}</span>} />
+              <LinhaJogador j={j} semAVenda aoTocar={() => abrirFicha(j.id)} direita={<span className="mini fraco num">{formatarDinheiro(valorMercado(j))}</span>} />
               {m && comprador ? (
                 <div className="proposta-a-venda">
                   <div className="linha pequeno" style={{ gap: 6 }}>
@@ -328,7 +332,7 @@ export function Mercado() {
             {terminando.map((j) => (
               <div key={j.id} className="item">
                 {/* Tocar no jogador abre a ficha; o botão do lado põe à venda direto. */}
-                <button className="abrir-ficha cresce" onClick={() => setFicha(j.id)}>
+                <button className="abrir-ficha cresce" onClick={() => abrirFicha(j.id)}>
                   <Pos pos={j.posicao} />
                   <div className="cresce">
                     <div className="linha" style={{ gap: 6 }}><BandeiraJogador nacionalidade={j.nacionalidade} /><span className="negrito corta pequeno">{j.nome}</span></div>
@@ -346,7 +350,8 @@ export function Mercado() {
             <LinhaJogador
               key={j.id}
               j={j}
-              aoTocar={() => setAberto(j)}
+              escolhido={aberto?.id === j.id}
+              aoTocar={() => { setFicha(null); setAberto(j); }}
               direita={
                 <div className="coluna" style={{ alignItems: "flex-end", gap: 2 }}>
                   {c ? <Escudo clube={c} tamanho={20} /> : null}
@@ -358,8 +363,6 @@ export function Mercado() {
         })}
       </div>
       {paginas}
-      {aberto && <FolhaOferta j={aberto} aoFechar={() => setAberto(null)} />}
-      {ficha != null && <FolhaJogador jogadorId={ficha} aoFechar={() => setFicha(null)} />}
-    </>
+    </ComFichaAoLado>
   );
 }

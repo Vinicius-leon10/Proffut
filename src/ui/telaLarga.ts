@@ -63,3 +63,18 @@ export async function instalarOApp() {
   avisarOuvintes();
   await p.prompt();
 }
+
+// ---- colunas ------------------------------------------------------------------------------------------------
+
+/** Tela larga e alta o bastante para a lista com a ficha ao lado (notebook, tablet deitado; R176). */
+const COLUNAS = "(min-width: 1000px) and (min-height: 600px)";
+
+const ouvirColunas = (mudou: () => void) => {
+  const m = window.matchMedia(COLUNAS);
+  m.addEventListener("change", mudou);
+  return () => m.removeEventListener("change", mudou);
+};
+
+export function useColunas(): boolean {
+  return useSyncExternalStore(ouvirColunas, () => window.matchMedia(COLUNAS).matches, () => false);
+}

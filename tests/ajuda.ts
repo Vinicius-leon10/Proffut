@@ -197,6 +197,22 @@ export async function dataNoTopo(page: Page) {
   return (await page.locator(".topo .sub").first().textContent())?.split("·")[0].trim();
 }
 
+/**
+ * Depois do fim da partida, o Continuar. Num mata-mata que termina empatado (o mundo do jogo novo é sorteado: um jogo do
+ * estadual pode dar nisso), antes vem a disputa de pênaltis do usuário (R165): começa, pula e então continua. Sem isso o
+ * R21 esperava o Continuar até estourar o tempo (dez/2026).
+ */
+export async function continuarDepoisDoJogo(page: Page) {
+  const continuar = page.getByRole("button", { name: "Continuar", exact: true });
+  const disputa = page.getByRole("button", { name: "Começar a disputa" });
+  await expect(continuar.or(disputa)).toBeVisible({ timeout: 15_000 });
+  if (await disputa.isVisible()) {
+    await disputa.click();
+    await page.getByRole("button", { name: /^Pular a disputa/ }).click();
+  }
+  await continuar.click();
+}
+
 /** Vai para o próximo jogo e o joga até o fim. Devolve o placar ("1 x 0"). */
 export async function jogarPartida(page: Page) {
   await botao(page, /Avançar|Ir para o jogo/).click();
@@ -208,8 +224,8 @@ export async function jogarPartida(page: Page) {
     await comecar.click();
     await botao(page, "Fim ⏭").click();
     placar = ((await page.locator(".placar .gols").textContent()) ?? "").replace(/\s+/g, " ").trim();
-  }
-  await continuar.click();
+    await continuarDepoisDoJogo(page);
+  } else await continuar.click();
   await expect(cartaoDoProximoJogo(page)).toBeVisible({ timeout: 15_000 });
   return placar;
 }

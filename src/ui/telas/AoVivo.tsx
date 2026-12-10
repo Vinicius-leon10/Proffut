@@ -209,15 +209,25 @@ export function AoVivo({ vivas }: { vivas: PartidaViva[] }) {
     );
 
   return (
-    <div className={`tela-cheia partida${daCopa ? classesDoTema(daCopa.chave) : ""}`} data-copa={daCopa?.chave} style={daCopa ? estiloDoTema(daCopa.tema, daCopa.chave) : undefined}>
+    <div className={`tela-cheia partida ${iniciado ? "iniciada" : "antes"}${daCopa ? classesDoTema(daCopa.chave) : ""}`} data-copa={daCopa?.chave} style={daCopa ? estiloDoTema(daCopa.tema, daCopa.chave) : undefined}>
+      {/* Na partida, duas colunas (R174, R175): o campo 2D, o placar e as estatísticas numa; os controles e os lances na
+          outra. Com a tela deitada elas ficam lado a lado; em pé (CSS: display contents), tudo numa coluna só, na ordem de
+          sempre. As mesmas peças nos dois jeitos: virar a tela não recomeça nada (nem a disputa de pênaltis). */}
       {iniciado ? (
-        <div className="placar ao-vivo" style={{ "--cor-m": corDoLado(0), "--cor-v": corDoLado(1) } as CSSProperties}>
-          <CampoDaPartida pv={meu} meuLado={meuLado} duracao={Math.round(INTERVALO_MS[velocidade] * 0.8)} relogio={temDisputa ? "Pênaltis" : relogio(meu)} rotulo={rotuloPartida(partida)} />
-          <div className="times">
-            {timeNoPlacar(0, lm, clubeM)}
-            <div className="gols">{lm.gols} <span className="muito-fraco">x</span> {lv.gols}</div>
-            {timeNoPlacar(1, lv, clubeV)}
+        <div className="coluna-do-campo">
+          <div className="placar ao-vivo" style={{ "--cor-m": corDoLado(0), "--cor-v": corDoLado(1) } as CSSProperties}>
+            <CampoDaPartida pv={meu} meuLado={meuLado} duracao={Math.round(INTERVALO_MS[velocidade] * 0.8)} relogio={temDisputa ? "Pênaltis" : relogio(meu)} rotulo={rotuloPartida(partida)} />
+            <div className="times">
+              {timeNoPlacar(0, lm, clubeM)}
+              <div className="gols">{lm.gols} <span className="muito-fraco">x</span> {lv.gols}</div>
+              {timeNoPlacar(1, lv, clubeV)}
+            </div>
           </div>
+          {!temDisputa && meu.estatisticas && (
+            <div className="estatisticas-da-partida" style={{ padding: "8px 16px 0", flexShrink: 0 }}>
+              <EstatisticasDaPartida pv={meu} meuLado={meuLado} />
+            </div>
+          )}
         </div>
       ) : (
         <div className="placar">
@@ -243,7 +253,7 @@ export function AoVivo({ vivas }: { vivas: PartidaViva[] }) {
           </div>
         ) : <PreJogo meu={meu} meuLado={meuLado} aoComecar={comecar} aoVoltar={fechar} />
       ) : (
-        <>
+        <div className="coluna-dos-lances">
           <div className="linha" style={{ padding: "10px 16px", gap: 8, borderBottom: "1px solid var(--borda)" }}>
             {!todasTerminadas && (
               <button className="icone-botao" style={{ background: "var(--cartao-2)", color: "var(--texto)" }} onClick={pausarOuSeguir} aria-label={pausado ? "Continuar" : "Pausar"}>
@@ -291,12 +301,7 @@ export function AoVivo({ vivas }: { vivas: PartidaViva[] }) {
           {/* As estatísticas ficam fixas na tela do jogo (R56), travadas em cima: só os lances rolam embaixo (R59). */}
           {temDisputa ? (
             <DisputaDePenaltisNaTela pv={meu} meuLado={meuLado} som={somLigado} aoTerminar={terminarDisputa} aoMudarOCampo={redesenhar} />
-          ) : <>
-          {meu.estatisticas && (
-            <div style={{ padding: "8px 16px 0", flexShrink: 0 }}>
-              <EstatisticasDaPartida pv={meu} meuLado={meuLado} />
-            </div>
-          )}
+          ) : (
           <div className="conteudo" style={{ paddingTop: 8 }}>
             <h3 className="pequeno fraco" style={{ margin: 0 }}>Lances</h3>
             {lances.length ? lances.map((e, i) => (
@@ -309,8 +314,8 @@ export function AoVivo({ vivas }: { vivas: PartidaViva[] }) {
               </div>
             )) : <p className="vazio">A bola vai rolar...</p>}
           </div>
-          </>}
-        </>
+          )}
+        </div>
       )}
 
       {folha === "rodada" && <Folha titulo="Rodada" aoFechar={() => setFolha(null)}><OutrosJogos vivas={vivas} meuId={meuId} /></Folha>}
@@ -347,7 +352,7 @@ function PreJogo({ meu, meuLado, aoComecar, aoVoltar }: { meu: PartidaViva; meuL
     atualizar();
   };
   return (
-    <div className="conteudo">
+    <div className="conteudo pre-jogo">
       {/* No alto, a tática (R50) e os reservas (R54); a força média de cada time fica no placar (R46). */}
       <div className="linha" style={{ gap: 8 }}>
         <button className="botao cresce" onClick={() => setTatica(true)}>Mudar a tática</button>

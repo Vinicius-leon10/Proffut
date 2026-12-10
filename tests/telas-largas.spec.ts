@@ -1,5 +1,5 @@
 import { devices, type Page } from "@playwright/test";
-import { abrirSite, aba, botao, cartaoDoProximoJogo, esperarInteiroNaTela, expect, novoJogo, test } from "./ajuda";
+import { abrirFiltros, abrirSite, aba, botao, cartaoDoProximoJogo, esperarInteiroNaTela, expect, novoJogo, test } from "./ajuda";
 
 // Jogo em qualquer tela (dez/2026): pedido "dá para fazer uma atualização do jogo em que ele funcione no notebook e aí ele
 // vai funcionar com a tela cheia e que também atualize para ver se no celular, se eu virar a tela, ele também consegue
@@ -98,9 +98,9 @@ test.describe("no notebook (1366 × 768)", () => {
     await expect(page.locator(".resumo-elenco")).toBeVisible();
     await conferirMenuAoLado(page);
 
-    // A ficha do jogador (uma folha) abre como janela no meio da tela.
-    await page.locator("main.conteudo .item").first().click();
-    await expect(page.getByRole("dialog")).toBeVisible();
+    // As folhas abrem como janela no meio da tela (os filtros do Mercado; a ficha do jogador fica ao lado da lista, R176).
+    await aba(page, "Mercado");
+    await abrirFiltros(page);
     await conferirJanelaNoMeio(page);
     await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -162,16 +162,22 @@ test.describe("no tablet", () => {
   test("R170 tablet em pé e deitado: o menu ao lado nos dois jeitos, girar o tablet ajusta a tela na hora, as folhas abrem no meio; num aparelho dobrável aberto também", async ({ page }) => {
     await novoJogo(page);
     await expect(cartaoDoProximoJogo(page)).toBeVisible();
-    // Em pé (810 × 1080).
-    await conferirMenuAoLado(page);
-    await esperarInteiroNaTela(page, botao(page, /Avançar|Ir para o jogo|Pular para/));
-    // Deitado (1080 × 810): girar o tablet.
-    await page.setViewportSize({ width: 1080, height: 810 });
+    // Em pé (810 × 1080): a ficha do jogador abre como janela no meio.
     await conferirMenuAoLado(page);
     await esperarInteiroNaTela(page, botao(page, /Avançar|Ir para o jogo|Pular para/));
     await aba(page, "Elenco");
     await page.locator("main.conteudo .item").first().click();
     await expect(page.getByRole("dialog")).toBeVisible();
+    await conferirJanelaNoMeio(page);
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    // Deitado (1080 × 810): girar o tablet.
+    await page.setViewportSize({ width: 1080, height: 810 });
+    await conferirMenuAoLado(page);
+    await aba(page, "Clube");
+    await esperarInteiroNaTela(page, botao(page, /Avançar|Ir para o jogo|Pular para/));
+    await aba(page, "Mercado");
+    await abrirFiltros(page);
     await conferirJanelaNoMeio(page);
     await page.keyboard.press("Escape");
     // Celular dobrável aberto ou de tela grande (perto de um quadrado, 780 × 900): o mesmo menu ao lado.
@@ -201,3 +207,55 @@ test.describe("no celular deitado", () => {
     await esperarInteiroNaTela(page, botao(page, /Avançar|Ir para o jogo|Pular para/));
   });
 });
+
+/** A ficha fica numa coluna à direita da lista, sem janela por cima, e a lista continua à mão. */
+async function conferirFichaAoLado(page: Page, nome: string) {
+  const lado = page.getByRole("complementary", { name: "Ficha do jogador" });
+  await expect(lado.getByRole("heading", { name: nome, exact: true })).toBeVisible();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  const lista = await page.locator(".coluna-principal").boundingBox();
+  const ficha = await lado.boundingBox();
+  expect(ficha!.x, "a ficha à direita da lista").toBeGreaterThanOrEqual(lista!.x + lista!.width - 1);
+  expect(lista!.width, "a lista continua larga").toBeGreaterThan(400);
+  expect(ficha!.y + Math.min(ficha!.height, 200), "a ficha começa na tela").toBeLessThanOrEqual(page.viewportSize()!.height);
+  await conferirSemRolarDeLado(page);
+}
+
+for (const [nome, opcoes] of [["notebook", NOTEBOOK], ["tablet deitado", aparelho("iPad (gen 7) landscape")]] as const) {
+  test.describe(`no ${nome}`, () => {
+    test.use(opcoes);
+
+    test(`R176 ${nome}: no Elenco e no Mercado a ficha do jogador fica ao lado da lista (tocar em outro troca a ficha, Fechar volta ao aviso); girando para em pé, a ficha volta a abrir por cima`, async ({ page }) => {
+      await novoJogo(page);
+      await aba(page, "Elenco");
+      const lado = page.getByRole("complementary", { name: "Ficha do jogador" });
+      await expect(lado).toContainText("Toque num jogador");
+      const itens = page.locator(".coluna-principal .item");
+      const nomeDe = async (i: number) => (await itens.nth(i).locator(".negrito").first().textContent())!.trim();
+      const primeiro = await nomeDe(0);
+      await itens.nth(0).click();
+      await conferirFichaAoLado(page, primeiro);
+      await expect(itens.nth(0)).toHaveAttribute("aria-current", "true");
+      // Outro jogador: a ficha troca, sem fechar.
+      const segundo = await nomeDe(1);
+      await itens.nth(1).click();
+      await conferirFichaAoLado(page, segundo);
+      await expect(lado.getByRole("heading", { name: primeiro, exact: true })).toHaveCount(0);
+      // Fechar: volta o aviso.
+      await lado.getByRole("button", { name: "Fechar" }).click();
+      await expect(lado).toContainText("Toque num jogador");
+
+      // Mercado: a ficha de quem está à venda (com o Oferecer) também ao lado.
+      await aba(page, "Mercado");
+      const doMercado = page.locator(".coluna-principal .item").first();
+      const nomeMercado = (await doMercado.locator(".negrito").first().textContent())!.trim();
+      await doMercado.click();
+      await conferirFichaAoLado(page, nomeMercado);
+
+      // Em pé (tablet em pé, 810 × 1080): sem a coluna, a ficha abre por cima.
+      await page.setViewportSize({ width: 810, height: 1080 });
+      await expect(page.getByRole("complementary", { name: "Ficha do jogador" })).toHaveCount(0);
+      await expect(page.getByRole("dialog").getByRole("heading", { name: nomeMercado, exact: true })).toBeVisible();
+    });
+  });
+}

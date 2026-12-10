@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { hashTexto } from "../engine/rng";
 import { bandeira, ehSelecao, paisDaSelecao } from "../engine/selecoes";
@@ -8,6 +8,7 @@ import { bandeiraDaNacionalidade } from "./formatos";
 import { marcarFolhas } from "./movimento";
 import { useLoja } from "./store";
 import { chaveDaCompeticao } from "./temasDasCopas";
+import { useColunas } from "./telaLarga";
 
 // ---- bandeiras ----------------------------------------------------------------------
 
@@ -164,34 +165,68 @@ export function Cartao({ titulo, acao, children, compacto }: { titulo?: string; 
  * iPhone a desenharia por baixo da barra de abas (teste R16).
  */
 export function Folha({ titulo, aoFechar, children }: { titulo?: ReactNode; aoFechar: () => void; children: ReactNode }) {
+  // Na tela larga, a ficha do jogador fica ao lado da lista, na própria página (R176): sem véu nem janela.
+  const naPagina = useContext(FolhaNaPagina);
   // Com a folha aberta, o aviso que chegou sozinho sai da frente e os próximos esperam ela fechar (R44).
   useEffect(() => {
+    if (naPagina) return;
     useLoja.setState((s) => ({ folhasAbertas: s.folhasAbertas + 1, aviso: s.aviso?.sozinho ? null : s.aviso }));
     marcarFolhas(useLoja.getState().folhasAbertas);
     return () => {
       useLoja.setState((s) => ({ folhasAbertas: s.folhasAbertas - 1 }));
       marcarFolhas(useLoja.getState().folhasAbertas);
     };
-  }, []);
+  }, [naPagina]);
   useEffect(() => {
     const tecla = (e: KeyboardEvent) => { if (e.key === "Escape") aoFechar(); };
     window.addEventListener("keydown", tecla);
     return () => window.removeEventListener("keydown", tecla);
   }, [aoFechar]);
+  const cabeca = titulo && (
+    <div className="cabeca-folha">
+      <h2 className="cresce">{titulo}</h2>
+      <button className="icone-botao" onClick={aoFechar} aria-label="Fechar"><Icone nome="fechar" /></button>
+    </div>
+  );
+  if (naPagina) {
+    return (
+      <section className="folha folha-na-pagina" aria-label={typeof titulo === "string" ? titulo : undefined}>
+        {cabeca}
+        {children}
+      </section>
+    );
+  }
   return createPortal(
     <div className="veu" onClick={aoFechar} role="presentation">
       <div className="folha" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
         <div className="alca" />
-        {titulo && (
-          <div className="cabeca-folha">
-            <h2 className="cresce">{titulo}</h2>
-            <button className="icone-botao" onClick={aoFechar} aria-label="Fechar"><Icone nome="fechar" /></button>
-          </div>
-        )}
+        {cabeca}
         {children}
       </div>
     </div>,
     document.body,
+  );
+}
+
+/** Dentro dele, a `Folha` vira um painel na própria página (a ficha ao lado da lista, R176). */
+const FolhaNaPagina = createContext(false);
+
+/**
+ * A lista com a ficha ao lado (R176): no notebook e no tablet deitado, a ficha do jogador (uma `Folha`) fica numa coluna à
+ * direita da lista, sem cobrir nada; no celular e no tablet em pé, ela abre por cima, como sempre.
+ */
+export function ComFichaAoLado({ ficha, vazio, children }: { ficha: ReactNode; vazio: string; children: ReactNode }) {
+  const colunas = useColunas();
+  if (!colunas) return <>{children}{ficha}</>;
+  return (
+    <div className="em-colunas">
+      <div className="coluna-principal">{children}</div>
+      <aside className="ao-lado" aria-label="Ficha do jogador">
+        <FolhaNaPagina.Provider value={true}>
+          {ficha || <p className="vazio ficha-vazia">{vazio}</p>}
+        </FolhaNaPagina.Provider>
+      </aside>
+    </div>
   );
 }
 

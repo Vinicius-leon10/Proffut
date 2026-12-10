@@ -1,5 +1,5 @@
 import type { Locator } from "@playwright/test";
-import { aba, abrirDepoisDoEstadual, botao, esperarInteiroNaTela, expect, novoJogo, test } from "./ajuda";
+import { continuarDepoisDoJogo, aba, abrirDepoisDoEstadual, botao, esperarInteiroNaTela, expect, novoJogo, test } from "./ajuda";
 
 test("R08 no mercado, a ficha do jogador aparece inteira e o botão de oferta pode ser tocado", async ({ page }) => {
   await novoJogo(page);
@@ -88,7 +88,7 @@ test("R21 nos resultados do dia, o Continuar fica no alto da tela, sem precisar 
     if (await resultados.isVisible()) break;
     await comecar.click();
     await botao(page, "Fim ⏭").click();
-    await page.getByRole("button", { name: "Continuar", exact: true }).click();
+    await continuarDepoisDoJogo(page);
     await expect(page.getByRole("heading", { name: /^(Próximo jogo|Jogo de hoje)$/ })).toBeVisible({ timeout: 15_000 });
   }
   await expect(resultados).toBeVisible();

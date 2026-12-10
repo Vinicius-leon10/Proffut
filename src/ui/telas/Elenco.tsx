@@ -10,7 +10,7 @@ import { formatarNota, notaMedia } from "../../engine/notas";
 import { valorMercado } from "../../engine/gerador";
 import { dispensar, elencoDe, leiloar, podeSair, precoPedido, tirarDaVenda } from "../../engine/mercado";
 import type { Jogador, Posicao } from "../../engine/tipos";
-import { BandeiraJogador, Barra, Cartao, Escudo, Folha, Opcoes, Pos } from "../componentes";
+import { BandeiraJogador, Barra, Cartao, ComFichaAoLado, Escudo, Folha, Opcoes, Pos } from "../componentes";
 import { NOMES_NACIONALIDADE } from "../formatos";
 import { useJogo, useLoja } from "../store";
 
@@ -37,11 +37,11 @@ export function Situacao({ j, semAVenda }: { j: Jogador; semAVenda?: boolean }) 
   );
 }
 
-export function LinhaJogador({ j, aoTocar, direita, semAVenda, anel }: { j: Jogador; aoTocar?: () => void; direita?: React.ReactNode; semAVenda?: boolean; anel?: boolean }) {
+export function LinhaJogador({ j, aoTocar, direita, semAVenda, anel, escolhido }: { j: Jogador; aoTocar?: () => void; direita?: React.ReactNode; semAVenda?: boolean; anel?: boolean; escolhido?: boolean }) {
   // No Elenco (R157), a força vai num anel como no campinho: verde, amarelo cansado e vermelho fora de combate.
   const corDoAnel = j.lesaoDias > 0 || j.suspensaoJogos > 0 ? "vermelho" : j.energia < 70 ? "amarelo" : "verde";
   return (
-    <button className="item" onClick={aoTocar}>
+    <button className={`item${escolhido ? " escolhido" : ""}`} onClick={aoTocar} aria-current={escolhido || undefined}>
       <Pos pos={j.posicao} />
       <div className="cresce">
         <div className="linha" style={{ gap: 6 }}>
@@ -255,7 +255,7 @@ export function Elenco() {
   const mostrados = filtro === "todos" ? setores : setores.filter((s) => s.p === filtro);
 
   return (
-    <>
+    <ComFichaAoLado vazio="Toque num jogador para ver a ficha dele aqui." ficha={aberto !== null && <FolhaJogador jogadorId={aberto} aoFechar={() => setAberto(null)} />}>
       <div className="linha entre">
         <h2>Elenco</h2>
         <span className="pequeno fraco">{elenco.length} jogadores</span>
@@ -285,7 +285,7 @@ export function Elenco() {
               <span>{NOMES_POSICAO[s.p]}s · média {mediaDe(s.js)}</span>
               {s.p === maisFraco && <span className="vermelho">setor mais fraco</span>}
             </div>
-            {s.js.map((j) => <LinhaJogador key={j.id} j={j} anel aoTocar={() => setAberto(j.id)} />)}
+            {s.js.map((j) => <LinhaJogador key={j.id} j={j} anel escolhido={j.id === aberto} aoTocar={() => setAberto(j.id)} />)}
           </Fragment>
         ))}
       </div>
@@ -305,7 +305,6 @@ export function Elenco() {
           </div>
         </Cartao>
       )}
-      {aberto !== null && <FolhaJogador jogadorId={aberto} aoFechar={() => setAberto(null)} />}
-    </>
+    </ComFichaAoLado>
   );
 }

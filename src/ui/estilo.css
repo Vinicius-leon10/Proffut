@@ -1111,3 +1111,85 @@ div.linha-do-painel { cursor: pointer; }
   .inicio { padding-top: calc(var(--topo) + 24px); }
   .acoes-abertura { padding-top: 20px; }
 }
+
+/* ---- partida com a tela deitada (dez/2026, R174–R175) ------------------------------------------------------------
+   Em pé, as duas colunas da partida (AoVivo) somem (display: contents) e as peças ficam numa coluna só, na ordem de
+   sempre: o campo e o placar, os controles, as estatísticas e os lances. Deitada (notebook, tablet deitado, celular
+   deitado): o campo 2D, o placar e as estatísticas à esquerda; os controles e os lances à direita. Antes do jogo, o placar
+   e os botões à esquerda e o campinho da escalação à direita, da altura da tela. */
+.partida .coluna-do-campo, .partida .coluna-dos-lances { display: contents; }
+.coluna-do-campo > .placar { order: 1; }
+.coluna-dos-lances > * { order: 2; }
+.coluna-do-campo > .estatisticas-da-partida { order: 3; }
+.coluna-dos-lances > .conteudo { order: 4; }
+
+@media (orientation: landscape) and (min-width: 560px) {
+  .tela-cheia.partida { max-width: none; box-shadow: none; }
+
+  .tela-cheia.partida.iniciada { flex-direction: row; }
+  .partida .coluna-do-campo {
+    display: flex; flex-direction: column; flex: 1.25 1 0; min-width: 0;
+    overflow-y: auto; padding-left: env(safe-area-inset-left, 0px);
+    background: var(--floresta);
+  }
+  .partida .coluna-do-campo > .placar { padding-top: calc(var(--topo) + var(--folga)); }
+  .partida .coluna-do-campo .campo-2d { width: min(100%, calc((var(--altura) - 64px) * 1.75)); margin-inline: auto; }
+  .partida .coluna-do-campo > .estatisticas-da-partida { flex: 1 0 auto; background: var(--fundo); padding-bottom: 16px !important; }
+  .tema-copa.com-fundo .partida .coluna-do-campo > .estatisticas-da-partida, .tema-copa.com-fundo .coluna-do-campo > .estatisticas-da-partida { background: none; }
+  .partida .coluna-dos-lances {
+    display: flex; flex-direction: column; flex: 1 1 0; min-width: 340px;
+    padding-right: env(safe-area-inset-right, 0px);
+    border-left: 1px solid var(--borda);
+  }
+  .partida .coluna-dos-lances > .linha { padding-top: max(10px, calc(var(--topo) + var(--folga))) !important; }
+  .partida .coluna-dos-lances > .linha ~ .linha { padding-top: 8px !important; }
+  .partida .coluna-dos-lances > .conteudo { padding-left: 16px; padding-right: 16px; }
+
+  /* Antes do jogo. */
+  .tela-cheia.partida.antes {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto auto auto 1fr;
+    align-content: start; overflow-y: auto;
+  }
+  .partida.antes > .placar { grid-column: 1; grid-row: 1; padding-left: calc(16px + env(safe-area-inset-left, 0px)); }
+  .partida.antes > .conteudo:not(.pre-jogo) { grid-column: 1; grid-row: 2 / 6; }
+  .partida.antes > .pre-jogo { display: contents; }
+  .partida.antes > .pre-jogo > * { grid-column: 1; width: auto; margin-inline: calc(16px + env(safe-area-inset-left, 0px)) 16px; }
+  .partida.antes > .pre-jogo > .linha { grid-row: 2; margin-top: 14px; }
+  .partida.antes > .pre-jogo > .botao.primario { grid-row: 3; margin-top: 14px; }
+  .partida.antes > .pre-jogo > .botao:not(.primario) { grid-row: 4; margin-top: 10px; margin-bottom: 16px; }
+  .partida.antes > .pre-jogo > .campo {
+    grid-column: 2; grid-row: 1 / 6; align-self: start;
+    height: min(calc(var(--altura) - 24px), 680px); width: auto; max-width: none; aspect-ratio: 0.7;
+    margin: 12px calc(16px + env(safe-area-inset-right, 0px)) 12px 0;
+  }
+}
+
+/* Celular deitado: o placar de antes do jogo mais baixo. */
+@media (orientation: landscape) and (min-width: 560px) and (max-height: 520px) {
+  .partida.antes > .placar { padding-top: calc(var(--topo) + 8px); padding-bottom: 8px; }
+  .partida.antes > .placar .gols { font-size: 2rem; }
+  .partida .coluna-dos-lances > .linha { padding-bottom: 6px !important; }
+}
+
+/* ---- a lista com a ficha ao lado (dez/2026, R176) -----------------------------------------------------------------
+   Notebook e tablet deitado (useColunas: 1000 px de largura e 600 de altura): Elenco e Mercado em duas colunas, a lista
+   e a ficha do jogador (a Folha, aqui um painel da página, preso no alto enquanto a lista rola). */
+.item.escolhido { background: var(--destaque); border-radius: 10px; }
+@media (min-width: 1000px) and (min-height: 600px) {
+  .app.com-menu > .conteudo:has(> .em-colunas) {
+    --largura-conteudo: 1180px;
+    --margem-e: max(16px, calc((100% - var(--largura-conteudo)) / 2));
+    --margem-d: max(calc(16px + var(--lado-d)), calc((100% - var(--largura-conteudo)) / 2));
+  }
+  .em-colunas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, 440px); gap: 20px; align-items: start; }
+  .coluna-principal { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .coluna-principal > * { flex-shrink: 0; }
+  .ao-lado { position: sticky; top: 0; min-width: 0; }
+  .folha.folha-na-pagina {
+    max-width: none; max-height: calc(var(--altura) - 120px);
+    border: 1px solid var(--borda); border-radius: var(--raio);
+    padding: 14px 16px 16px; box-shadow: var(--sombra-cartao);
+    animation: none;
+  }
+  .ficha-vazia { padding: 40px 16px; text-align: center; border: 1px dashed var(--borda); border-radius: var(--raio); }
+}
