@@ -679,7 +679,21 @@ em pé e deitado, dobrável 780 × 900, "iPhone 13 landscape"; `aparelho()` tira
 `tools/e2e/capturas/telas-largas.mjs` e `partida-deitada.mjs` (fora do git, com o `vite preview` na 4173). `continuarDepoisDoJogo`
 (`tests/ajuda.ts`) passa pela disputa de pênaltis quando o jogo do usuário vai aos pênaltis (o R21 travava). Ideias que ficaram:
 o Painel e as Tabelas em duas colunas no notebook; o Modo Copa e a tela da seleção na tela larga não foram revistos um a um.
-**Próximo teste: R177.**
+**A tela toda (10/dez/2026, R177–R178; exemplos aprovados com "Ok"):** pedidos "a tela quando virar ele vai modificar para
+ficar outra coisa... fique tudo visível sem precisar arrastar", "Não ficar com espaços" e "Coloque pra ocupar o canto esquerdo
+todo tbm". Sem a coluna de 760 px: na tela larga o conteúdo vai de ponta a ponta (`--margem-e`/`--margem-d` = `--respiro` +
+o lado; ao lado do menu a margem é só o `--respiro`, senão sobrava a margem da câmera entre o menu e o conteúdo) e a partida no
+tablet em pé ocupa a largura toda. Margens seguras em `--seguro-e`/`--seguro-d` (no `:root`); deitado, o iPhone dá 59 px dos
+dois lados, e `marcarRecorte` (telaLarga.ts) põe `data-recorte="esquerda"|"direita"` no `<html>` pelo giro da tela
+(`screen.orientation.angle` 90 = câmera à esquerda): do outro lado fica só a folga do canto (12 px). **Painel**
+(`.painel` > `.painel-jogo` e `.painel-resto`, `display: contents` em pé, com Troféus e Histórico no fim por `order`):
+deitado, duas colunas da altura da tela; no celular deitado tudo compacto e sem rolar; nas telas altas (768 × 600 ou mais) o
+jogo do dia vira um cartaz com escudos grandes e a `.mini-tabela` (`so-tela-alta`: a classificação a partir de 2 linhas acima
+do clube, com as linhas que não cabem sumindo num degradê) ocupa o resto. **Partida no celular deitado:** estatísticas numa
+faixa baixa (anéis de 28 px, sem os nomes) e o gramado e o placar até a borda esquerda (o `.campo-2d` tem `padding-left` da
+câmera com a cor do gramado). Antes do jogo, as camisas do campinho a 80% e o goleiro 16 px acima. Os testes simulam a câmera
+com `:root { --seguro-e: 59px; --seguro-d: 12px }` (`comCameraAEsquerda` em `tela-toda.spec.ts`). Capturas:
+`tools/e2e/capturas/tela-toda.mjs` (fora do git). **Próximo teste: R179.**
 **Checagem do site (6/dez/2026, R163):** falhava desde 12/nov porque cada teste abria o site do zero e o app baixava os ~3.000
 escudos: o GitHub Pages respondia 429 ("Rate limit exceeded") e 128 de 148 testes caíam. Agora (`checagem-diaria.yml`, nome
 "Checagem do site") a branch gh-pages vai para `site-publicado/` e `IMAGENS_LOCAIS` faz a fixture `imagensLocais` (`tests/ajuda.ts`)
