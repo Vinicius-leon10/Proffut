@@ -656,7 +656,30 @@ Europa); `depois` aceita uma lista. Save com a copa da UEFA antiga em andamento:
 `fasesDe(def, copa)` devolve `fasesAntigas` (grupos de 4) para a copa sem formato, que termina assim. Tela: Tabelas → Copas com
 "Fase de liga" numa tabela de 36 (8 primeiros em verde, 9º a 24º na cor do playoff). Simplificações: ranking fixo; caminhos
 juntos; adversários da fase de liga sem potes; vaga de copa só nos 7 países com copa; a fase de liga sempre com 36.
-**Próximo teste: R168.** Fundos das copas: todos os 23 no jogo.
+Fundos das copas: todos os 23 no jogo.
+**Jogo em qualquer tela (10/dez/2026, R168–R176; pedido "funcione no notebook... com a tela cheia... no celular, se eu virar a
+tela... tablets, tanto o modo retrato como paisagem" e "Pode fazer"):** o manifesto ficou com `orientation: "any"`. Tudo pela
+largura e pela altura (não por modelo de aparelho). Até 767 px (celular em pé) nada muda. **Tela larga** (`@media (min-width:
+768px), (min-width: 560px) and (max-height: 520px)`, no fim do estilo.css): `.app` e `.tela-cheia` sem o limite de 560 px; topo,
+conteúdo e `.rodape` (NovoJogo) com as margens `--margem-e`/`--margem-d` (coluna de até 760 px no meio, com o recorte da câmera
+do celular deitado); `.app.com-menu` (Principal) vira grade com o menu (`nav.abas`) numa coluna de 88 px à esquerda; as folhas
+viram janela no meio (`.veu` centrado, sem a alça); a abertura numa coluna de 440 px com o estádio centrado; o campinho até
+440 px. Celular deitado (`max-height: 520px`): topo e menu mais baixos. **Tela cheia e instalar** (`src/ui/telaLarga.ts`): botão
+"Tela cheia" no topo do Principal (`.so-tela-larga`, só na tela larga e só com `document.fullscreenEnabled`) e o cartão
+"Instalar" nas Configurações quando o Chrome ou o Edge manda o `beforeinstallprompt` (`ouvirInstalacao` no main.tsx). **Partida
+deitada** (`@media (orientation: landscape) and (min-width: 560px)`): `AoVivo` sempre tem `.coluna-do-campo` (placar com o
+campo 2D e as estatísticas) e `.coluna-dos-lances` (controles e lances ou a disputa); em pé elas são `display: contents` com
+`order` (a ordem de sempre), deitada ficam lado a lado; as mesmas peças nos dois jeitos para virar a tela não recomeçar nada.
+Antes do jogo deitado (`.partida.antes`, `.pre-jogo` com `display: contents`): placar e botões à esquerda, campinho da altura da
+tela à direita. Tablet em pé: a partida numa coluna de 620 px no meio. **Ficha ao lado** (`ComFichaAoLado` em componentes.tsx,
+`useColunas`: 1000 px de largura e 600 de altura): Elenco e Mercado em duas colunas, e a `Folha` da ficha, dentro do contexto
+`FolhaNaPagina`, vira um painel da página (`.folha-na-pagina`, preso no alto); o jogador escolhido fica marcado
+(`LinhaJogador escolhido`). Testes: `tests/telas-largas.spec.ts` e `partida-deitada.spec.ts` (notebook 1366 × 768, "iPad (gen 7)"
+em pé e deitado, dobrável 780 × 900, "iPhone 13 landscape"; `aparelho()` tira o `defaultBrowserType`). Capturas de conferência:
+`tools/e2e/capturas/telas-largas.mjs` e `partida-deitada.mjs` (fora do git, com o `vite preview` na 4173). `continuarDepoisDoJogo`
+(`tests/ajuda.ts`) passa pela disputa de pênaltis quando o jogo do usuário vai aos pênaltis (o R21 travava). Ideias que ficaram:
+o Painel e as Tabelas em duas colunas no notebook; o Modo Copa e a tela da seleção na tela larga não foram revistos um a um.
+**Próximo teste: R177.**
 **Checagem do site (6/dez/2026, R163):** falhava desde 12/nov porque cada teste abria o site do zero e o app baixava os ~3.000
 escudos: o GitHub Pages respondia 429 ("Rate limit exceeded") e 128 de 148 testes caíam. Agora (`checagem-diaria.yml`, nome
 "Checagem do site") a branch gh-pages vai para `site-publicado/` e `IMAGENS_LOCAIS` faz a fixture `imagensLocais` (`tests/ajuda.ts`)
