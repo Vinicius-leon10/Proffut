@@ -1135,11 +1135,18 @@ div.linha-do-painel { cursor: pointer; }
   .tela-cheia.partida.iniciada { flex-direction: row; }
   .partida .coluna-do-campo {
     display: flex; flex-direction: column; flex: 1.25 1 0; min-width: 0;
-    overflow-y: auto; padding-left: var(--seguro-e);
+    overflow-y: auto;
     background: var(--floresta);
   }
   .partida .coluna-do-campo > .placar { padding-top: calc(var(--topo) + var(--folga)); }
-  .partida .coluna-do-campo .campo-2d { width: min(100%, calc((var(--altura) - 64px) * 1.75)); margin-inline: auto; }
+  /* O campo, o placar e as estatísticas vão até a borda esquerda (R178): do lado da câmera o gramado continua (só grama,
+     sem linhas nem bola) e o placar estica a faixa dele; o desenho do campo começa depois da câmera. */
+  .partida .coluna-do-campo .campo-2d {
+    width: min(100%, calc((var(--altura) - 64px) * 1.75 + var(--seguro-e))); margin-inline: auto;
+    padding-left: var(--seguro-e); background: #5b9140;
+  }
+  .partida .coluna-do-campo .placar.ao-vivo .times { padding-left: calc(14px + var(--seguro-e)); }
+  .partida .coluna-do-campo > .estatisticas-da-partida { padding-left: calc(16px + var(--seguro-e)) !important; }
   .partida .coluna-do-campo > .estatisticas-da-partida { flex: 1 0 auto; background: var(--fundo); padding-bottom: 16px !important; }
   .tema-copa.com-fundo .partida .coluna-do-campo > .estatisticas-da-partida, .tema-copa.com-fundo .coluna-do-campo > .estatisticas-da-partida { background: none; }
   .partida .coluna-dos-lances {
@@ -1272,7 +1279,7 @@ div.linha-do-painel { cursor: pointer; }
 
   /* Partida no celular deitado (R178): as estatísticas numa faixa baixa embaixo do placar (anéis pequenos, sem os nomes
      dos times, que já estão no placar), para o campo, o placar e os números caberem na altura da tela sem rolar. */
-  .partida .coluna-do-campo > .estatisticas-da-partida { padding: 6px 10px 0 !important; }
+  .partida .coluna-do-campo > .estatisticas-da-partida { padding: 6px 10px 0 calc(10px + var(--seguro-e)) !important; }
   .partida .estatisticas { padding: 6px 10px; gap: 4px; }
   .partida .estatisticas .estat-times { display: none; }
   .partida .estatisticas .rosca { gap: 0; }
