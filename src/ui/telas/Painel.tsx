@@ -25,6 +25,14 @@ const SITUACAO = {
   abaixo: { texto: "Abaixo", cor: "vermelho" },
 } as const;
 
+/** As linhas da tabela a partir de pouco antes do clube (ele entre as 5 primeiras linhas, que sempre aparecem; as de
+ *  baixo somem quando falta altura). */
+function pertoDoClube<T extends { clubeId: string }>(tabela: T[], clubeId: string, quantas: number): T[] {
+  const i = Math.max(0, tabela.findIndex((l) => l.clubeId === clubeId));
+  const inicio = Math.max(0, Math.min(i - 2, tabela.length - 5));
+  return tabela.slice(inicio, inicio + quantas);
+}
+
 export function Painel() {
   const estado = useJogo();
   const { abrir } = useLoja();
@@ -85,8 +93,11 @@ export function Painel() {
   const irParaTabelas = () => useLoja.getState().irParaAba("tabelas");
   const ondeJoga = proximo ? (proximo.neutro ? "campo neutro" : proximo.mandante === meuNoJogo ? "em casa" : "fora de casa") : "";
 
+  // Celular em pé: uma coluna, como sempre (as duas divs somem, display: contents). Deitado (R177): o jogo do dia e os
+  // botões de troféus e histórico à esquerda, a situação, as competições e as mensagens à direita, sem rolar.
   return (
-    <>
+    <div className="painel">
+      <div className="painel-jogo">
       <section className="cartao placar-do-dia">
         {diaDeCopa && hoje ? (
           <div className="faixa-da-copa">
@@ -123,11 +134,19 @@ export function Painel() {
         <button className="botao primario grande cheio" aria-label={rotuloBotao} onClick={avancarJogo}>{encerrada ? `Encerrar ${estado.temporada} ▶` : hoje ? "Jogar ▶" : preTemporada ? "Pular para o início da temporada ▶" : "Avançar ▶"}</button>
       </section>
 
-      {verAdversario && adversario && <FolhaDoTime lado={provavelTime(estado, adversario.id)} provavel origemDoEscudo={verAdversario} aoFechar={() => setVerAdversario(false)} />}
-
       {minhaSerieAcabou && !encerrada && (
         <button className="botao cheio" onClick={simularFimDaTemporada}>Simular até o fim da temporada</button>
       )}
+
+      <div className="botoes-duplos">
+        <button className="botao" aria-label="Sala de troféus e recordes" onClick={() => abrir({ tipo: "trofeus" })}>🏆 Troféus</button>
+        <button className="botao" aria-label="Histórico e campeões" onClick={() => abrir({ tipo: "historico" })}>📜 Histórico</button>
+      </div>
+      </div>
+
+      <div className="painel-resto">
+
+      {verAdversario && adversario && <FolhaDoTime lado={provavelTime(estado, adversario.id)} provavel origemDoEscudo={verAdversario} aoFechar={() => setVerAdversario(false)} />}
 
       <CartaoDaSelecao />
 
@@ -179,10 +198,27 @@ export function Painel() {
         </button>
       </section>
 
-      <div className="botoes-duplos">
-        <button className="botao" aria-label="Sala de troféus e recordes" onClick={() => abrir({ tipo: "trofeus" })}>🏆 Troféus</button>
-        <button className="botao" aria-label="Histórico e campeões" onClick={() => abrir({ tipo: "historico" })}>📜 Histórico</button>
+      {/* Telas altas (notebook, tablet): a classificação em volta do clube ocupa o resto da coluna (no celular não aparece). */}
+      {tabela.length > 0 && (
+        <section className="cartao mini-tabela so-tela-alta" aria-label="Classificação">
+          <button className="linha-do-painel" onClick={irParaTabelas}>
+            <h3 className="com-simbolo">Classificação · {nomeDaLiga}</h3><span className="seta">›</span>
+          </button>
+          <table>
+            <thead><tr><th>#</th><th className="esq">Clube</th><th>J</th><th>SG</th><th>Pts</th></tr></thead>
+            <tbody>
+              {pertoDoClube(tabela, meuId, 12).map((l) => (
+                <tr key={l.clubeId} className={l.clubeId === meuId ? "meu" : undefined}>
+                  <td>{l.pos}</td>
+                  <td className="esq"><span className="com-simbolo"><Escudo clube={estado.clubes[l.clubeId]} tamanho={20} /><span className="corta">{estado.clubes[l.clubeId].nome}</span></span></td>
+                  <td>{l.j}</td><td>{l.sg}</td><td><b>{l.pts}</b></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )}
       </div>
-    </>
+    </div>
   );
 }

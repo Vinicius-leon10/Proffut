@@ -78,3 +78,26 @@ const ouvirColunas = (mudou: () => void) => {
 export function useColunas(): boolean {
   return useSyncExternalStore(ouvirColunas, () => window.matchMedia(COLUNAS).matches, () => false);
 }
+
+// ---- o lado da câmera no celular deitado (R178) ---------------------------------------------------------------------
+// Deitado, o iPhone dá a mesma margem segura (o recorte da câmera) dos dois lados, e o jogo ficava com uma faixa vazia
+// do lado sem câmera. O giro da tela diz onde ela está: 90° (girado para a esquerda) = câmera à esquerda; 270° (ou −90°)
+// = à direita. O CSS usa data-recorte no <html> para tirar a margem do outro lado.
+export function ladoDoRecorte(angulo: number): "esquerda" | "direita" | "" {
+  const a = ((angulo % 360) + 360) % 360;
+  return a === 90 ? "esquerda" : a === 270 ? "direita" : "";
+}
+
+export function marcarRecorte() {
+  if (typeof window === "undefined") return;
+  const marcar = () => {
+    const angulo = screen.orientation?.angle ?? (window as Window & { orientation?: number }).orientation ?? 0;
+    const lado = ladoDoRecorte(Number(angulo));
+    if (lado) document.documentElement.dataset.recorte = lado;
+    else delete document.documentElement.dataset.recorte;
+  };
+  marcar();
+  screen.orientation?.addEventListener?.("change", marcar);
+  window.addEventListener("orientationchange", marcar);
+  window.addEventListener("resize", marcar);
+}

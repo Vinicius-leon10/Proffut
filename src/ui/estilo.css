@@ -29,6 +29,11 @@
   --serifa: "DM Serif Display", Georgia, "Times New Roman", serif;
   --topo: env(safe-area-inset-top, 0px);
   --base: env(safe-area-inset-bottom, 0px);
+  /* Celular deitado: o iPhone diz que o recorte da câmera pode estar dos dois lados (59 px em cada um). O lado em que ele
+     está de verdade sai do giro da tela (data-recorte, telaLarga.ts); do outro lado basta uma folga para o canto
+     arredondado. Assim não sobra uma faixa vazia do lado sem câmera. */
+  --seguro-e: env(safe-area-inset-left, 0px);
+  --seguro-d: env(safe-area-inset-right, 0px);
   /* No app do iPhone (a hora e a bateria ficam por cima da página), o topo e o placar descem mais 16 px:
      colados na barra, o iPhone cobria o começo deles (R33). No navegador (--topo = 0) nada muda. */
   --folga: min(var(--topo), 16px);
@@ -1048,24 +1053,25 @@ div.linha-do-painel { cursor: pointer; }
 
 @media (min-width: 768px), (min-width: 560px) and (max-height: 520px) {
   :root {
-    --largura-conteudo: 760px;
-    /* No celular deitado o recorte da câmera fica de um dos lados. */
-    --lado-e: env(safe-area-inset-left, 0px);
-    --lado-d: env(safe-area-inset-right, 0px);
-    --margem-e: max(calc(16px + var(--lado-e)), calc((100% - var(--largura-conteudo)) / 2));
-    --margem-d: max(calc(16px + var(--lado-d)), calc((100% - var(--largura-conteudo)) / 2));
+    /* O conteúdo ocupa a tela toda, de ponta a ponta (R178; antes ficava numa coluna de 760 px no meio, com faixas
+       vazias dos lados). No celular deitado o recorte da câmera fica de um dos lados. */
+    --lado-e: var(--seguro-e);
+    --lado-d: var(--seguro-d);
+    --respiro: clamp(16px, 2vw, 28px);
+    --margem-e: calc(var(--respiro) + var(--lado-e));
+    --margem-d: calc(var(--respiro) + var(--lado-d));
   }
   .icone-botao.so-tela-larga { display: inline-flex; }
   .app, .tela-cheia { max-width: none; }
   .topo, .conteudo, .rodape { padding-left: var(--margem-e); padding-right: var(--margem-d); }
-  /* A partida continua numa coluna no meio (a tela deitada da partida vem na parte 2). */
-  .tela-cheia.partida { max-width: 620px; box-shadow: 0 0 0 100vmax var(--floresta); }
 
   /* O menu numa coluna à esquerda, de cima a baixo; o topo e o conteúdo ao lado. */
   .app.com-menu { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
   .app.com-menu > .topo { grid-column: 2; grid-row: 1; }
   .app.com-menu > .conteudo { grid-column: 2; grid-row: 2; }
-  .app.com-menu > .topo, .app.com-menu > .conteudo { --lado-e: 0px; }
+  /* Ao lado do menu, o recorte da câmera já fica atrás do menu: só o respiro. (A margem é calculada aqui, não herdada do
+     :root, onde ela já vem somada com o recorte; com ela sobrava uma faixa vazia entre o menu e o conteúdo.) */
+  .app.com-menu > .topo, .app.com-menu > .conteudo { --lado-e: 0px; --margem-e: var(--respiro); }
   .app.com-menu > .abas {
     grid-column: 1; grid-row: 1 / 3;
     display: flex; flex-direction: column; gap: 4px;
@@ -1074,7 +1080,7 @@ div.linha-do-painel { cursor: pointer; }
     overflow-y: auto;
   }
   .app.com-menu .aba { flex-shrink: 0; justify-content: center; min-height: 62px; padding: 8px 4px; font-size: 0.72rem; }
-  .app.com-menu .aba.ativa::after { bottom: auto; top: 50%; left: var(--lado-e); transform: translateY(-50%); width: 4px; height: 28px; border-radius: 0 4px 4px 0; }
+  .app.com-menu .aba.ativa::after { bottom: auto; top: 50%; left: 0; transform: translateY(-50%); width: 4px; height: 28px; border-radius: 0 4px 4px 0; }
   .tema-copa .abas { border-top: 0; border-right: 1px solid var(--borda); }
 
   /* O campinho da escalação não estica com a tela. */
@@ -1129,7 +1135,7 @@ div.linha-do-painel { cursor: pointer; }
   .tela-cheia.partida.iniciada { flex-direction: row; }
   .partida .coluna-do-campo {
     display: flex; flex-direction: column; flex: 1.25 1 0; min-width: 0;
-    overflow-y: auto; padding-left: env(safe-area-inset-left, 0px);
+    overflow-y: auto; padding-left: var(--seguro-e);
     background: var(--floresta);
   }
   .partida .coluna-do-campo > .placar { padding-top: calc(var(--topo) + var(--folga)); }
@@ -1138,7 +1144,7 @@ div.linha-do-painel { cursor: pointer; }
   .tema-copa.com-fundo .partida .coluna-do-campo > .estatisticas-da-partida, .tema-copa.com-fundo .coluna-do-campo > .estatisticas-da-partida { background: none; }
   .partida .coluna-dos-lances {
     display: flex; flex-direction: column; flex: 1 1 0; min-width: 340px;
-    padding-right: env(safe-area-inset-right, 0px);
+    padding-right: var(--seguro-d);
     border-left: 1px solid var(--borda);
   }
   .partida .coluna-dos-lances > .linha { padding-top: max(10px, calc(var(--topo) + var(--folga))) !important; }
@@ -1150,17 +1156,17 @@ div.linha-do-painel { cursor: pointer; }
     display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto auto auto 1fr;
     align-content: start; overflow-y: auto;
   }
-  .partida.antes > .placar { grid-column: 1; grid-row: 1; padding-left: calc(16px + env(safe-area-inset-left, 0px)); }
+  .partida.antes > .placar { grid-column: 1; grid-row: 1; padding-left: calc(16px + var(--seguro-e)); }
   .partida.antes > .conteudo:not(.pre-jogo) { grid-column: 1; grid-row: 2 / 6; }
   .partida.antes > .pre-jogo { display: contents; }
-  .partida.antes > .pre-jogo > * { grid-column: 1; width: auto; margin-inline: calc(16px + env(safe-area-inset-left, 0px)) 16px; }
+  .partida.antes > .pre-jogo > * { grid-column: 1; width: auto; margin-inline: calc(16px + var(--seguro-e)) 16px; }
   .partida.antes > .pre-jogo > .linha { grid-row: 2; margin-top: 14px; }
   .partida.antes > .pre-jogo > .botao.primario { grid-row: 3; margin-top: 14px; }
   .partida.antes > .pre-jogo > .botao:not(.primario) { grid-row: 4; margin-top: 10px; margin-bottom: 16px; }
   .partida.antes > .pre-jogo > .campo {
     grid-column: 2; grid-row: 1 / 6; align-self: start;
     height: min(calc(var(--altura) - 24px), 680px); width: auto; max-width: none; aspect-ratio: 0.7;
-    margin: 12px calc(16px + env(safe-area-inset-right, 0px)) 12px 0;
+    margin: 12px calc(16px + var(--seguro-d)) 12px 0;
   }
 }
 
@@ -1176,12 +1182,7 @@ div.linha-do-painel { cursor: pointer; }
    e a ficha do jogador (a Folha, aqui um painel da página, preso no alto enquanto a lista rola). */
 .item.escolhido { background: var(--destaque); border-radius: 10px; }
 @media (min-width: 1000px) and (min-height: 600px) {
-  .app.com-menu > .conteudo:has(> .em-colunas) {
-    --largura-conteudo: 1180px;
-    --margem-e: max(16px, calc((100% - var(--largura-conteudo)) / 2));
-    --margem-d: max(calc(16px + var(--lado-d)), calc((100% - var(--largura-conteudo)) / 2));
-  }
-  .em-colunas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, 440px); gap: 20px; align-items: start; }
+  .em-colunas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(380px, 36%); gap: 20px; align-items: start; }
   .coluna-principal { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
   .coluna-principal > * { flex-shrink: 0; }
   .ao-lado { position: sticky; top: 0; min-width: 0; }
@@ -1193,3 +1194,99 @@ div.linha-do-painel { cursor: pointer; }
   }
   .ficha-vazia { padding: 40px 16px; text-align: center; border: 1px dashed var(--borda); border-radius: var(--raio); }
 }
+
+/* ---- tela inicial com a tela deitada (dez/2026, R177) -------------------------------------------------------------
+   Em pé, as divs do Painel somem (display: contents) e tudo fica numa coluna, na ordem de sempre (Troféus e Histórico
+   no fim). Deitada: o jogo do dia, Troféus e Histórico à esquerda; a situação (campeonato, caixa, confiança), as
+   competições e as mensagens à direita. No celular deitado tudo cabe na tela, sem rolar. */
+.painel, .painel-jogo, .painel-resto { display: contents; }
+.painel-jogo > .botoes-duplos { order: 1; }
+@media (orientation: landscape) and (min-width: 560px) {
+  /* As duas colunas ocupam a altura toda da tela: o cartão do jogo e a lista crescem até embaixo (sem sobra vazia). */
+  .conteudo:has(> .painel) { overflow-y: auto; }
+  .painel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: stretch; flex: 1 0 auto; }
+  .painel-jogo, .painel-resto { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .painel-jogo > *, .painel-resto > * { flex-shrink: 0; }
+  .painel .placar-do-dia { flex: 1 0 auto; justify-content: space-between; }
+  .painel .lista-do-painel { flex: 1 0 auto; }
+}
+/* A classificação em volta do clube: só nas telas altas. */
+.so-tela-alta { display: none; }
+.mini-tabela { padding: 4px 14px 10px; }
+.mini-tabela > .linha-do-painel { width: 100%; }
+.mini-tabela h3 { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.09em; font-weight: 800; margin: 0; color: var(--texto); }
+.mini-tabela table { width: 100%; border-collapse: collapse; font-size: 0.9rem; font-variant-numeric: tabular-nums; table-layout: fixed; }
+.mini-tabela th { font-size: 0.72rem; color: var(--texto-3); font-weight: 700; padding: 4px 4px 6px; text-align: center; width: 3em; }
+.mini-tabela th.esq { width: auto; }
+.mini-tabela td { padding: 7px 4px; text-align: center; border-top: 1px solid var(--divisor); }
+.mini-tabela .esq { text-align: left; }
+.mini-tabela td .corta { min-width: 0; }
+.mini-tabela tr.meu td { background: var(--destaque); font-weight: 700; }
+.mini-tabela tr.meu td:first-child { border-radius: 8px 0 0 8px; }
+.mini-tabela tr.meu td:last-child { border-radius: 0 8px 8px 0; }
+/* Telas altas (notebook, tablet em pé ou deitado): o jogo do dia vira um cartaz, com os escudos grandes no meio (o título
+   em cima e o botão embaixo), e a classificação ocupa o resto da coluna da direita. Nada de faixa vazia. */
+@media (min-width: 768px) and (min-height: 600px) {
+  .so-tela-alta { display: block; }
+  .painel .placar-do-dia { flex: 1 0 auto; justify-content: flex-start; gap: 14px; padding: 18px 20px; }
+  .painel .placar-do-dia > .frente-a-frente { margin-top: auto; }
+  .painel .placar-do-dia > .botao.primario { margin-top: auto; }
+  .painel .frente-a-frente .escudo { width: 120px; height: 120px; }
+  .painel .frente-a-frente .time { font-size: 1.25rem; gap: 12px; }
+  .painel .frente-a-frente .versus { font-size: 2rem; padding-top: 44px; }
+  .painel .placar-do-dia > .mini { font-size: 0.85rem; }
+  .painel .lista-do-painel { flex: 0 0 auto; }
+  /* A classificação fica com a altura que sobra: as linhas que não cabem somem embaixo, num degradê. */
+  .conteudo .painel .mini-tabela {
+    flex: 1 1 0; min-height: 180px; overflow: hidden;
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+  }
+}
+/* Tablet em pé: o cartaz do jogo com a altura dele e a classificação embaixo, até o fim da tela. */
+@media (min-width: 768px) and (min-height: 600px) and (orientation: portrait) {
+  .painel .frente-a-frente .escudo { width: 104px; height: 104px; }
+  .painel .placar-do-dia { flex: 0 0 auto; min-height: 330px; }
+}
+@media (orientation: landscape) and (min-width: 560px) and (max-height: 520px) {
+  .conteudo:has(> .painel) { padding-top: 10px; padding-bottom: calc(var(--base) + 10px); }
+  .painel { gap: 10px; }
+  .painel-jogo, .painel-resto { gap: 8px; }
+  .painel .placar-do-dia { padding: 10px 12px; gap: 6px; justify-content: space-between; }
+  .painel .lista-do-painel { justify-content: space-around; }
+  /* Os dois times como em pé (escudo e nome embaixo), um pouco menores. */
+  .painel .frente-a-frente .escudo { width: 50px; height: 50px; }
+  .painel .frente-a-frente .time { font-size: 0.95rem; }
+  .painel .frente-a-frente .versus { padding-top: 14px; font-size: 1.15rem; }
+  .painel .placar-do-dia .botao.grande { min-height: 46px; font-size: 0.98rem; }
+  .painel .faixa-status { padding: 8px 2px; }
+  .painel .faixa-status > * { gap: 2px; padding: 0 8px; }
+  .painel .faixa-status h3 { font-size: 0.62rem; line-height: 1.5; letter-spacing: 0.04em; overflow-wrap: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .painel .faixa-status .numero { font-size: 1.1rem; }
+  .painel .faixa-status .chip { font-size: 0.7rem; padding: 2px 8px; }
+  .painel .faixa-status .mini { font-size: 0.7rem; line-height: 1.25; }
+  .painel .lista-do-painel { padding: 0 12px; }
+  .painel .linha-do-painel { padding: 7px 0; font-size: 0.84rem; }
+  .painel .linha-do-painel h4 { font-size: 0.84rem; }
+  .painel .botoes-duplos { gap: 8px; }
+  .painel .botoes-duplos .botao { min-height: 40px; }
+
+  /* Partida no celular deitado (R178): as estatísticas numa faixa baixa embaixo do placar (anéis pequenos, sem os nomes
+     dos times, que já estão no placar), para o campo, o placar e os números caberem na altura da tela sem rolar. */
+  .partida .coluna-do-campo > .estatisticas-da-partida { padding: 6px 10px 0 !important; }
+  .partida .estatisticas { padding: 6px 10px; gap: 4px; }
+  .partida .estatisticas .estat-times { display: none; }
+  .partida .estatisticas .rosca { gap: 0; }
+  .partida .estatisticas .rosca .rotulo { min-height: 0; font-size: 0.62rem; white-space: nowrap; }
+  .partida .estatisticas .rosca svg { width: 28px; height: 28px; }
+  .partida .estatisticas .rosca .numero { font-size: 0.78rem; }
+  .partida .estatisticas .contagens { padding-top: 4px; }
+  .partida .estatisticas .contagem .numero { font-size: 0.78rem; }
+
+  /* Antes do jogo: o campinho tem só a altura da tela; as camisas um pouco menores para o goleiro caber. */
+  .partida.antes .campo .vaga { scale: 0.8; }
+  .partida.antes .campo .vaga[data-pos="G"] { translate: 0 -16px; }
+}
+
+/* O lado do recorte da câmera no celular deitado (R178, telaLarga.ts): o outro lado só com a folga do canto. */
+html[data-recorte="esquerda"] { --seguro-d: min(env(safe-area-inset-right, 0px), 12px); }
+html[data-recorte="direita"] { --seguro-e: min(env(safe-area-inset-left, 0px), 12px); }
