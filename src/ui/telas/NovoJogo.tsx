@@ -114,7 +114,7 @@ export function NovoJogo() {
   };
 
   const rodape = (conteudo: ReactNode) => (
-    <div style={{ padding: "12px 16px calc(var(--base) + 12px)", borderTop: "1px solid var(--borda)", background: "var(--fundo-2)" }}>{conteudo}</div>
+    <div className="rodape">{conteudo}</div>
   );
 
   if (preparando) {

@@ -130,6 +130,8 @@ const CAMINHOS: Record<string, ReactNode> = {
   troca: <path d="M7 4v13l-3-3M17 20V7l3 3" />,
   busca: <><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4 4" /></>,
   som: <><path d="M4 9v6h4l5 4V5L8 9H4z" /><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" /></>,
+  "tela-cheia": <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" />,
+  "sair-tela-cheia": <path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" />,
   mudo: <><path d="M4 9v6h4l5 4V5L8 9H4z" /><path d="M17 9l5 6M22 9l-5 6" /></>,
 };
 

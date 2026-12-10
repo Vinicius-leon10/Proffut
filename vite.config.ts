@@ -57,7 +57,8 @@ export default defineConfig({
         start_url: "./",
         scope: "./",
         display: "standalone",
-        orientation: "portrait",
+        // A tela gira com o aparelho: celular e tablet em pé ou deitados, notebook (R168).
+        orientation: "any",
         background_color: "#f3f3ec",
         theme_color: "#143826",
         icons: [

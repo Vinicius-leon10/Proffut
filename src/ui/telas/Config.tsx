@@ -3,6 +3,7 @@ import { apagarEscudos, importarEscudos } from "../../save/escudos";
 import { armazenamentoPersistente, espacoLivre, exportarArquivo, importarTexto, ligarOContinuar, pedirArmazenamentoPersistente, resumoDe, type Espaco } from "../../save/salvamento";
 import { Cartao, Opcoes, Topo } from "../componentes";
 import { useJogo, useLoja } from "../store";
+import { instalarOApp, usePodeInstalar } from "../telaLarga";
 
 export function Config() {
   const estado = useJogo();
@@ -11,6 +12,7 @@ export function Config() {
   const arquivo = useRef<HTMLInputElement>(null);
   const arquivoEscudos = useRef<HTMLInputElement>(null);
   const escudos = Object.keys(useLoja((s) => s.escudos)).length;
+  const podeInstalar = usePodeInstalar();
 
   useEffect(() => { armazenamentoPersistente().then(setPersistente); }, []);
 
@@ -81,6 +83,15 @@ export function Config() {
     <div className="tela-cheia">
       <Topo titulo="Configurações" aoVoltar={fechar} />
       <div className="conteudo">
+        {/* Chrome e Edge (notebook, Android): o jogo vira um app com janela própria, sem as barras do navegador (R173). */}
+        {podeInstalar && (
+          <Cartao titulo="Instalar">
+            <p className="pequeno fraco" style={{ marginBottom: 8 }}>
+              Instale o jogo neste aparelho: ele abre na janela dele, sem as barras do navegador, e funciona sem internet.
+            </p>
+            <button className="botao primario cheio" onClick={() => void instalarOApp()}>Instalar o Proffut</button>
+          </Cartao>
+        )}
         <Cartao titulo="Partida ao vivo">
           <p className="pequeno fraco" style={{ marginBottom: 8 }}>Velocidade inicial do relógio</p>
           <Opcoes

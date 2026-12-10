@@ -209,7 +209,7 @@ export function AoVivo({ vivas }: { vivas: PartidaViva[] }) {
     );
 
   return (
-    <div className={`tela-cheia${daCopa ? classesDoTema(daCopa.chave) : ""}`} data-copa={daCopa?.chave} style={daCopa ? estiloDoTema(daCopa.tema, daCopa.chave) : undefined}>
+    <div className={`tela-cheia partida${daCopa ? classesDoTema(daCopa.chave) : ""}`} data-copa={daCopa?.chave} style={daCopa ? estiloDoTema(daCopa.tema, daCopa.chave) : undefined}>
       {iniciado ? (
         <div className="placar ao-vivo" style={{ "--cor-m": corDoLado(0), "--cor-v": corDoLado(1) } as CSSProperties}>
           <CampoDaPartida pv={meu} meuLado={meuLado} duracao={Math.round(INTERVALO_MS[velocidade] * 0.8)} relogio={temDisputa ? "Pênaltis" : relogio(meu)} rotulo={rotuloPartida(partida)} />

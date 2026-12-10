@@ -1036,3 +1036,78 @@ div.linha-do-painel { cursor: pointer; }
 .cobranca-atual { margin: 0; font-weight: 700; text-align: center; }
 .cobranca { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; }
 .cobranca.perdeu { color: var(--texto-2); }
+
+/* ---- jogo em qualquer tela (dez/2026, R168–R173) ---------------------------------------------------------------
+   Pedido: "funcione no notebook... com a tela cheia... no celular, se eu virar a tela... tablets, tanto o modo retrato
+   como paisagem". Até 767 px de largura (celular em pé) nada muda. Tela larga (notebook, tablet em pé ou deitado,
+   celular dobrável aberto) e celular deitado (baixo e largo): o jogo ocupa a tela toda, o menu vai para uma coluna à
+   esquerda, o conteúdo fica numa coluna de até 760 px no meio e as folhas viram janelas no meio da tela. */
+.rodape { padding: 12px 16px calc(var(--base) + 12px); border-top: 1px solid var(--borda); background: var(--fundo-2); flex-shrink: 0; }
+.icone-botao.so-tela-larga { display: none; }
+@keyframes abrir-janela { from { transform: translateY(16px) scale(0.96); opacity: 0; } }
+
+@media (min-width: 768px), (min-width: 560px) and (max-height: 520px) {
+  :root {
+    --largura-conteudo: 760px;
+    /* No celular deitado o recorte da câmera fica de um dos lados. */
+    --lado-e: env(safe-area-inset-left, 0px);
+    --lado-d: env(safe-area-inset-right, 0px);
+    --margem-e: max(calc(16px + var(--lado-e)), calc((100% - var(--largura-conteudo)) / 2));
+    --margem-d: max(calc(16px + var(--lado-d)), calc((100% - var(--largura-conteudo)) / 2));
+  }
+  .icone-botao.so-tela-larga { display: inline-flex; }
+  .app, .tela-cheia { max-width: none; }
+  .topo, .conteudo, .rodape { padding-left: var(--margem-e); padding-right: var(--margem-d); }
+  /* A partida continua numa coluna no meio (a tela deitada da partida vem na parte 2). */
+  .tela-cheia.partida { max-width: 620px; box-shadow: 0 0 0 100vmax var(--floresta); }
+
+  /* O menu numa coluna à esquerda, de cima a baixo; o topo e o conteúdo ao lado. */
+  .app.com-menu { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .app.com-menu > .topo { grid-column: 2; grid-row: 1; }
+  .app.com-menu > .conteudo { grid-column: 2; grid-row: 2; }
+  .app.com-menu > .topo, .app.com-menu > .conteudo { --lado-e: 0px; }
+  .app.com-menu > .abas {
+    grid-column: 1; grid-row: 1 / 3;
+    display: flex; flex-direction: column; gap: 4px;
+    width: calc(88px + var(--lado-e));
+    padding: calc(var(--topo) + 12px) 0 calc(var(--base) + 12px) var(--lado-e);
+    overflow-y: auto;
+  }
+  .app.com-menu .aba { flex-shrink: 0; justify-content: center; min-height: 62px; padding: 8px 4px; font-size: 0.72rem; }
+  .app.com-menu .aba.ativa::after { bottom: auto; top: 50%; left: var(--lado-e); transform: translateY(-50%); width: 4px; height: 28px; border-radius: 0 4px 4px 0; }
+  .tema-copa .abas { border-top: 0; border-right: 1px solid var(--borda); }
+
+  /* O campinho da escalação não estica com a tela. */
+  .campo { max-width: 440px; margin-inline: auto; }
+
+  /* Folhas: janela no meio da tela, não gaveta presa embaixo. */
+  .veu { align-items: center; padding: 16px; }
+  .folha {
+    max-width: 600px;
+    max-height: calc(var(--altura) - 32px);
+    border-radius: 20px;
+    border-bottom: 1px solid var(--borda);
+    padding-bottom: 16px;
+    box-shadow: var(--sombra);
+    animation-name: abrir-janela;
+  }
+  .folha .alca { display: none; }
+
+  /* Abertura: tudo numa coluna no meio; os jogos salvos numa janela. */
+  /* A imagem do estádio é em pé: na tela larga, o estádio e o sol no meio da tela (sem isso só aparecia o céu). */
+  .fundo-abertura { background-position: center 52%; }
+  .inicio { padding-left: max(24px, calc((100% - 440px) / 2)); padding-right: max(24px, calc((100% - 440px) / 2)); }
+  .veu-salvos { align-items: center; justify-content: center; padding: 16px; }
+  .folha-salvos { max-width: 520px; max-height: calc(var(--altura) - 32px); border-radius: 24px; border: 1px solid rgb(255 255 255 / 18%); padding-bottom: 20px; }
+  .folha-salvos::before { display: none; }
+}
+
+/* Celular deitado (pouca altura): topo e menu mais baixos para sobrar espaço. */
+@media (min-width: 560px) and (max-height: 520px) {
+  .topo { min-height: 0; padding-top: calc(var(--topo) + 8px); padding-bottom: 8px; }
+  .topo .titulo { font-size: 1.2rem; }
+  .app.com-menu .aba { min-height: 54px; padding: 4px; }
+  .app.com-menu > .abas { gap: 0; padding-top: calc(var(--topo) + 6px); padding-bottom: calc(var(--base) + 6px); }
+  .inicio { padding-top: calc(var(--topo) + 24px); }
+  .acoes-abertura { padding-top: 20px; }
+}

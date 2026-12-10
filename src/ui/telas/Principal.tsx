@@ -15,6 +15,7 @@ import { classesDoTema, estiloDoTema, temaDaCompeticao, useFaixaDoTopo } from ".
 import { Tabelas } from "./Tabelas";
 import { Tatica } from "./Tatica";
 import { Tutorial } from "./Tutorial";
+import { alternarTelaCheia, podeTelaCheia, useEmTelaCheia } from "../telaLarga";
 
 const ABAS: { aba: Aba; rotulo: string; icone: string }[] = [
   { aba: "clube", rotulo: "Clube", icone: "clube" },
@@ -33,6 +34,7 @@ export function Principal() {
   const propostas = propostasPendentes(estado).length;
   // Modo Copa do Mundo: durante a Copa, a aba do clube vira a tela da Copa (R116–R118).
   const copa = emModoCopa(estado);
+  const emTelaCheia = useEmTelaCheia();
   // Dia de jogo de copa (R162): o painel do clube fica com as cores e o símbolo da copa; depois do jogo, volta ao normal.
   const diaDeCopa = aba === "clube" && !copa ? temaDaCompeticao(estado, meuJogoHoje(estado)?.serie) : undefined;
   useFaixaDoTopo(estado.tecnico.demissao ? undefined : diaDeCopa?.tema);
@@ -42,7 +44,7 @@ export function Principal() {
   if (estado.tecnico.demissao) return <Demissao />;
 
   return (
-    <div className={`app${diaDeCopa ? classesDoTema(diaDeCopa.chave) : ""}`} data-copa={diaDeCopa?.chave} style={diaDeCopa ? estiloDoTema(diaDeCopa.tema, diaDeCopa.chave) : undefined}>
+    <div className={`app com-menu${diaDeCopa ? classesDoTema(diaDeCopa.chave) : ""}`} data-copa={diaDeCopa?.chave} style={diaDeCopa ? estiloDoTema(diaDeCopa.tema, diaDeCopa.chave) : undefined}>
       <header className="topo">
         <Escudo clube={clube} tamanho={44} />
         <div className="cresce">
@@ -55,6 +57,12 @@ export function Principal() {
           <Icone nome="mensagens" />
           {novas > 0 && <span className="selo-numero" style={{ position: "absolute", top: 4, right: 4 }}>{novas > 9 ? "9+" : novas}</span>}
         </button>
+        {/* Notebook e tablet: tela cheia, sem as barras do navegador (R172). Some no celular em pé (CSS). */}
+        {podeTelaCheia() && (
+          <button className="icone-botao so-tela-larga" onClick={alternarTelaCheia} aria-label={emTelaCheia ? "Sair da tela cheia" : "Tela cheia"}>
+            <Icone nome={emTelaCheia ? "sair-tela-cheia" : "tela-cheia"} />
+          </button>
+        )}
         <button className="icone-botao" onClick={() => abrir({ tipo: "config" })} aria-label="Configurações"><Icone nome="config" /></button>
       </header>
 
