@@ -1220,7 +1220,12 @@ div.linha-do-painel { cursor: pointer; }
 /* A classificação em volta do clube: só nas telas altas. */
 .so-tela-alta { display: none; }
 .mini-tabela { padding: 4px 14px 10px; }
-.mini-tabela > .linha-do-painel { width: 100%; }
+/* O título abre as Tabelas (não é uma .linha-do-painel: os testes contam essas linhas, R137). */
+.mini-tabela > .cabeca-da-tabela {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 0;
+  border: 0; border-bottom: 1px solid var(--divisor); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer;
+}
+.mini-tabela > .cabeca-da-tabela .seta { color: var(--texto-3); }
 .mini-tabela h3 { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.09em; font-weight: 800; margin: 0; color: var(--texto); }
 .mini-tabela table { width: 100%; border-collapse: collapse; font-size: 0.9rem; font-variant-numeric: tabular-nums; table-layout: fixed; }
 .mini-tabela th { font-size: 0.72rem; color: var(--texto-3); font-weight: 700; padding: 4px 4px 6px; text-align: center; width: 3em; }

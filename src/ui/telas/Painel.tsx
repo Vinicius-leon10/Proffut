@@ -201,7 +201,7 @@ export function Painel() {
       {/* Telas altas (notebook, tablet): a classificação em volta do clube ocupa o resto da coluna (no celular não aparece). */}
       {tabela.length > 0 && (
         <section className="cartao mini-tabela so-tela-alta" aria-label="Classificação">
-          <button className="linha-do-painel" onClick={irParaTabelas}>
+          <button className="cabeca-da-tabela" onClick={irParaTabelas}>
             <h3 className="com-simbolo">Classificação · {nomeDaLiga}</h3><span className="seta">›</span>
           </button>
           <table>

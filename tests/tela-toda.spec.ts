@@ -37,7 +37,7 @@ const caixa = async (l: Locator) => {
 };
 
 /** A área com rolagem não rola: tudo cabe na altura da tela. */
-async function semRolar(page: Page, area: Locator, oQue: string) {
+async function semRolar(area: Locator, oQue: string) {
   const sobra = await area.evaluate((e) => e.scrollHeight - e.clientHeight);
   expect(sobra, `${oQue}: tudo cabe sem arrastar`).toBeLessThanOrEqual(1);
 }
@@ -50,7 +50,7 @@ async function conferirInicioDeitado(page: Page) {
   expect(status.x, "a situação do clube à direita do jogo").toBeGreaterThanOrEqual(jogo.x + jogo.width - 1);
   expect(lista.x, "as competições à direita do jogo").toBeGreaterThanOrEqual(jogo.x + jogo.width - 1);
   expect(status.y, "as duas colunas começam juntas").toBeLessThan(jogo.y + 2);
-  await semRolar(page, page.locator("main.conteudo"), "tela inicial");
+  await semRolar(page.locator("main.conteudo"), "tela inicial");
   for (const l of [botao(page, /Avançar|Ir para o jogo|Pular para/), page.getByRole("button", { name: "Sala de troféus e recordes" }), page.getByRole("button", { name: "Finanças" }), page.locator(".lista-do-painel .linha-do-painel").last()]) {
     await expect(l).toBeInViewport({ ratio: 1 });
   }
@@ -100,7 +100,7 @@ test.describe("no celular deitado (iPhone 15, app instalado)", () => {
     expect(campo.x, "o gramado até a borda esquerda").toBeLessThanOrEqual(1);
     expect(placar.x, "a faixa do placar até a borda esquerda").toBeLessThanOrEqual(1);
     expect(desenho.x, "o desenho do campo começa depois da câmera").toBeGreaterThanOrEqual(58);
-    await semRolar(page, page.locator(".coluna-do-campo"), "campo, placar e estatísticas");
+    await semRolar(page.locator(".coluna-do-campo"), "campo, placar e estatísticas");
     for (const nome of ["Ataques", "Ataques perigosos", "Posse de bola"]) {
       await expect(page.locator(".tela-cheia").getByRole("group", { name: nome, exact: true })).toBeInViewport({ ratio: 1 });
     }
@@ -111,7 +111,7 @@ test.describe("no celular deitado (iPhone 15, app instalado)", () => {
 async function conferirTelaAlta(page: Page, deitada: boolean) {
   const tela = page.viewportSize()!;
   if (deitada) await conferirInicioDeitado(page);
-  else await semRolar(page, page.locator("main.conteudo"), "tela inicial");
+  else await semRolar(page.locator("main.conteudo"), "tela inicial");
   const tabela = page.locator(".mini-tabela");
   await expect(tabela).toBeVisible();
   await expect(tabela.locator("tr.meu"), "o meu clube na classificação").toBeInViewport({ ratio: 1 });
