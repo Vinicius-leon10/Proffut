@@ -5,6 +5,7 @@ import { Episodio03, DURACAO_EP03 } from "./Episodio03";
 import { Episodio04, DURACAO_EP04 } from "./Episodio04";
 import { Episodio05, DURACAO_EP05 } from "./Episodio05";
 import { STORIES, Stories } from "./Stories";
+import { QuadroStory, STORIES_SEMANA, StoriesSemana, VIDEOS_SEMANA } from "./StoriesSemana";
 import { Episodio06, DURACAO_EP06 } from "./Episodio06";
 import { DURACAO_COPA, ModoCopaVideo } from "./ModoCopaVideo";
 import { CarreiraEp01, DURACAO_CAR01 } from "./carreira/CarreiraEp01";
@@ -29,6 +30,10 @@ export const Raiz = () => (
     <Composition id="CadaCopa" component={CadaCopa} durationInFrames={DURACAO_COPAS} {...tela} />
     <Composition id="ModoCopa" component={ModoCopaVideo} durationInFrames={DURACAO_COPA} {...tela} />
     <Composition id="Stories" component={Stories} durationInFrames={STORIES.length} {...tela} />
+    <Composition id="StoriesSemana" component={StoriesSemana} durationInFrames={STORIES_SEMANA.length} {...tela} />
+    {VIDEOS_SEMANA.map((v) => (
+      <Composition key={v.arquivo} id={`StoryVideo-${v.arquivo}`} component={QuadroStory} defaultProps={{ st: v }} durationInFrames={Math.round(v.segundos * 30)} {...tela} />
+    ))}
     <Composition id="Ep01-A-Mural" component={VersaoMural} durationInFrames={DURACAO} {...tela} />
     <Composition id="Ep01-B-Legendas" component={VersaoLegendas} durationInFrames={DURACAO} {...tela} />
     <Composition id="Ep01-D-Completo" component={VersaoCompleta} durationInFrames={DURACAO} {...tela} />
