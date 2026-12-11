@@ -5,7 +5,7 @@ Eles passam antes de qualquer publicação: se um falhar, o site não é atualiz
 
 ```bash
 npm run build && npm run test:e2e                                        # testa o site gerado em dist/
-BASE_URL=https://vinicius-leon10.github.io/Proffut/ npm run test:e2e     # testa o site publicado
+BASE_URL=https://proffut.com.br/ npm run test:e2e     # testa o site publicado
 npm run verificar                                                        # tudo: motor, tipos, site e estes testes
 ```
 
@@ -203,3 +203,4 @@ No GitHub, o resumo aparece na própria execução e a pasta vai nos Artifacts.
 | R176 | `telas-largas.spec.ts` | No notebook e no tablet deitado (1000 px ou mais de largura), Elenco e Mercado em duas colunas: a lista à esquerda e a ficha do jogador à direita, sem janela por cima ("Toque num jogador para ver a ficha dele aqui" antes do primeiro toque); o jogador escolhido fica marcado na lista, tocar em outro troca a ficha e Fechar volta ao aviso; girando o tablet para em pé, a ficha volta a abrir por cima. | "que ele também se adapte à tela de tablets... ou computador" (10/dez/2026) |
 | R177 | `tela-toda.spec.ts` | Celular deitado: a tela inicial vira duas colunas (o jogo do dia, o botão, Troféus e Histórico à esquerda; a série, o caixa, a confiança, as competições e as mensagens à direita) e tudo cabe sem arrastar; em pé volta a ser uma coluna, na ordem de sempre. | "a tela quando virar ele vai modificar para ficar outra coisa adaptada para essa tela virada... fique tudo visível sem precisar arrastar para cima" (10/dez/2026) |
 | R178 | `tela-toda.spec.ts` | Sem faixas vazias em nenhuma tela: no celular deitado o conteúdo encosta no menu, do lado sem câmera fica só a folga do canto (o lado da câmera sai do giro da tela) e, na partida, o gramado e a faixa do placar vão até a borda esquerda, com o desenho do campo depois da câmera, e o campo, o placar e as estatísticas cabem sem rolar; no notebook e no tablet (deitado e em pé) o conteúdo vai de ponta a ponta (antes ficava numa coluna de 760 px), a tela inicial vai até embaixo com a classificação em volta do clube e a partida no tablet em pé ocupa a largura toda. | "a tela toda do celular, a tela toda do notebook, a tela toda do tablet fique perfeito o jogo quando virar. Não ficar com espaços" e "Coloque pra ocupar o canto esquerdo todo tbm" (10/dez/2026) |
+| R179 | `dominio.spec.ts` | O site publicado leva o arquivo CNAME com proffut.com.br: a publicação refaz a branch gh-pages a cada envio e, sem ele, o GitHub Pages esqueceria o domínio próprio. | Domínio comprado no Registro.br: "Pago" e "Esse mesmo" (proffut.com.br, 11/dez/2026) |

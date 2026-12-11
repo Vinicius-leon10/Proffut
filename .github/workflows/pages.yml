@@ -1,7 +1,7 @@
 name: Publicar site
 
 # A cada alteração na main: roda todos os testes e só então publica na branch gh-pages,
-# que o GitHub Pages serve em https://<usuário>.github.io/Proffut/.
+# que o GitHub Pages serve em https://proffut.com.br/ (domínio próprio, arquivo public/CNAME).
 # Se qualquer teste falhar, o site publicado continua como estava.
 on:
   push:

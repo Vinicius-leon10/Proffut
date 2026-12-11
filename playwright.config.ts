@@ -4,7 +4,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 // Testes de ponta a ponta (pasta tests/): o jogo inteiro num navegador com tela de iPhone.
 //   npm run build && npm run test:e2e                                        → testa o site gerado em dist/
-//   BASE_URL=https://vinicius-leon10.github.io/Proffut/ npm run test:e2e     → testa o site publicado
+//   BASE_URL=https://proffut.com.br/ npm run test:e2e     → testa o site publicado
 const site = process.env.BASE_URL;
 
 // Saves montados pelo motor ficam numa pasta desta rodada (`montarSave` em tests/ajuda.ts): o mesmo save pedido por

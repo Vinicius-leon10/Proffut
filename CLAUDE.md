@@ -53,7 +53,7 @@ Leia isto antes de mexer no projeto. Detalhes de design em [PLANO.md](PLANO.md);
 
 ## Endereços
 
-- **Oficial:** https://vinicius-leon10.github.io/Proffut/ (branch `main` → workflow → branch `gh-pages`).
+- **Oficial:** https://proffut.com.br/ (domínio do Registro.br, dez/2026; `public/CNAME`, R179; DNS: 4 registros A e 4 AAAA do GitHub Pages e `www` CNAME para vinicius-leon10.github.io). O endereço antigo (vinicius-leon10.github.io/Proffut/) redireciona para ele. O save fica no aparelho por endereço: quem trocar de endereço exporta o save no antigo e importa no novo. Branch `main` → workflow → branch `gh-pages`.
 - **Teste:** não existe, por decisão do usuário. Se um dia ele pedir: branch `teste` publicando numa subpasta
   (`/teste/`) da `gh-pages`, build com `APP_ENV=teste`, selo "VERSÃO DE TESTE", commit no rodapé e dados com prefixo
   próprio no IndexedDB.
@@ -693,7 +693,7 @@ do clube, com as linhas que não cabem sumindo num degradê) ocupa o resto. **Pa
 faixa baixa (anéis de 28 px, sem os nomes) e o gramado e o placar até a borda esquerda (o `.campo-2d` tem `padding-left` da
 câmera com a cor do gramado). Antes do jogo, as camisas do campinho a 80% e o goleiro 16 px acima. Os testes simulam a câmera
 com `:root { --seguro-e: 59px; --seguro-d: 12px }` (`comCameraAEsquerda` em `tela-toda.spec.ts`). Capturas:
-`tools/e2e/capturas/tela-toda.mjs` (fora do git). **Próximo teste: R179.**
+`tools/e2e/capturas/tela-toda.mjs` (fora do git). **Próximo teste: R180.**
 **Checagem do site (6/dez/2026, R163):** falhava desde 12/nov porque cada teste abria o site do zero e o app baixava os ~3.000
 escudos: o GitHub Pages respondia 429 ("Rate limit exceeded") e 128 de 148 testes caíam. Agora (`checagem-diaria.yml`, nome
 "Checagem do site") a branch gh-pages vai para `site-publicado/` e `IMAGENS_LOCAIS` faz a fixture `imagensLocais` (`tests/ajuda.ts`)
