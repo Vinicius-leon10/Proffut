@@ -83,6 +83,7 @@ export function Config() {
     <div className="tela-cheia">
       <Topo titulo="Configurações" aoVoltar={fechar} />
       <div className="conteudo">
+        <div className="cartoes-em-colunas">
         {/* Chrome e Edge (notebook, Android): o jogo vira um app com janela própria, sem as barras do navegador (R173). */}
         {podeInstalar && (
           <Cartao titulo="Instalar">
@@ -170,6 +171,7 @@ export function Config() {
 
         <button className="botao cheio" onClick={() => { sair(); }}>Voltar ao menu inicial</button>
         <p className="mini muito-fraco centro">Proffut {__VERSAO__} · semente {estado.semente}</p>
+        </div>
       </div>
     </div>
   );

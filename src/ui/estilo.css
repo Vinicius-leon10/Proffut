@@ -1299,6 +1299,45 @@ div.linha-do-painel { cursor: pointer; }
   .partida.antes .campo .vaga[data-pos="G"] { translate: 0 -16px; }
 }
 
+/* Cartões em duas colunas com a tela deitada (R180): Finanças, Tática e Configurações. Em pé a caixa some
+   (display: contents) e os cartões ficam um embaixo do outro, como antes. */
+.cartoes-em-colunas { display: contents; }
+.cartoes-em-colunas > * { flex-shrink: 0; }
+@media (orientation: landscape) and (min-width: 560px) {
+  .cartoes-em-colunas { display: block; columns: 2; column-gap: 14px; }
+  .cartoes-em-colunas > * { break-inside: avoid; margin-bottom: 14px; }
+}
+
+/* Celular deitado (R180, "Está tudo muito grande"): com só ~390 px de altura, letras, botões, campos e cartões
+   menores que em pé, para caber mais na tela sem rolar. */
+@media (min-width: 560px) and (max-height: 520px) {
+  :root { font-size: 14px; }
+  .conteudo { padding-top: 10px; gap: 10px; }
+  .cartao { padding: 10px 12px; }
+  .cartao .cabeca { margin-bottom: 6px; }
+  .botao { min-height: 36px; padding: 0 14px; border-radius: 10px; }
+  .botao.grande { min-height: 44px; }
+  .botao.pequeno { min-height: 30px; padding: 0 10px; }
+  input, select { min-height: 34px; padding: 6px 10px; border-radius: 10px; }
+  .icone-botao { width: 34px; height: 34px; }
+  .icone-botao svg { width: 18px; height: 18px; }
+  .topo { gap: 10px; }
+  .topo .escudo { width: 32px; height: 32px; }
+  .item { min-height: 40px; padding: 6px 2px; gap: 8px; }
+  .segmentado button { min-height: 30px; }
+  .opcao { min-height: 30px; padding: 5px 10px; }
+  .opcoes { gap: 6px; }
+  .botao-filtro { width: 34px; height: 34px; border-radius: 10px; }
+  .forca.anel { width: 30px; height: 30px; border-width: 2px; }
+  .posicao { width: 22px; height: 22px; }
+  .estadio-imagem img { max-width: 200px; }
+  .cartoes-em-colunas { column-gap: 10px; }
+  .cartoes-em-colunas > * { margin-bottom: 10px; }
+  .app.com-menu > .abas { width: calc(72px + var(--lado-e)); }
+  .app.com-menu .aba { min-height: 46px; font-size: 0.68rem; }
+  .app.com-menu .aba svg { width: 20px; height: 20px; }
+}
+
 /* O lado do recorte da câmera no celular deitado (R178, telaLarga.ts): o outro lado só com a folga do canto. */
 html[data-recorte="esquerda"] { --seguro-d: min(env(safe-area-inset-right, 0px), 12px); }
 html[data-recorte="direita"] { --seguro-e: min(env(safe-area-inset-left, 0px), 12px); }

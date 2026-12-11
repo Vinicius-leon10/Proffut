@@ -385,6 +385,7 @@ export function Tatica() {
         </p>
       )}
 
+      <div className="cartoes-em-colunas">
       <Cartao titulo="Força do time">
         <div className="coluna" style={{ gap: 8 }}>
           {setores.map((x) => (
@@ -438,6 +439,7 @@ export function Tatica() {
         <span className="pequeno">Escalar automaticamente antes de cada jogo</span>
         <input type="checkbox" style={{ width: 24, minHeight: 24 }} checked={estado.config.escalacaoAutomatica} onChange={(e) => { estado.config.escalacaoAutomatica = e.target.checked; atualizar(); }} />
       </label>
+      </div>
 
     </>
   );

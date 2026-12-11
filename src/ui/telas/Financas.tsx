@@ -26,6 +26,7 @@ export function Financas() {
     <div className="tela-cheia">
       <Topo titulo="Finanças" sub={clube.nome} aoVoltar={fechar} />
       <div className="conteudo">
+        <div className="cartoes-em-colunas">
         <Estadio clube={clube} />
 
         <Cartao>
@@ -85,6 +86,7 @@ export function Financas() {
             {clube.extrato.length === 0 && <p className="vazio">Sem lançamentos ainda.</p>}
           </div>
         </Cartao>
+        </div>
       </div>
     </div>
   );
