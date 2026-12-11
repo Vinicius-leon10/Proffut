@@ -1303,9 +1303,13 @@ div.linha-do-painel { cursor: pointer; }
    (display: contents) e os cartões ficam um embaixo do outro, como antes. */
 .cartoes-em-colunas { display: contents; }
 .cartoes-em-colunas > * { flex-shrink: 0; }
+/* Uma grade de duas colunas, não colunas de texto (columns: 2): o Safari do iPhone deixava tudo na coluna da esquerda e a
+   direita vazia (R181). Em Finanças o estádio ocupa a esquerda ao lado do caixa, do ingresso e da temporada, e o extrato
+   vai embaixo, de ponta a ponta. */
 @media (orientation: landscape) and (min-width: 560px) {
-  .cartoes-em-colunas { display: block; columns: 2; column-gap: 14px; }
-  .cartoes-em-colunas > * { break-inside: avoid; margin-bottom: 14px; }
+  .cartoes-em-colunas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+  .cartoes-em-colunas.financas > :first-child { grid-row: span 3; }
+  .cartoes-em-colunas.financas > :last-child { grid-column: 1 / -1; }
 }
 
 /* Celular deitado (R180, "Está tudo muito grande"): com só ~390 px de altura, letras, botões, campos e cartões
@@ -1331,8 +1335,7 @@ div.linha-do-painel { cursor: pointer; }
   .forca.anel { width: 30px; height: 30px; border-width: 2px; }
   .posicao { width: 22px; height: 22px; }
   .estadio-imagem img { max-width: 200px; }
-  .cartoes-em-colunas { column-gap: 10px; }
-  .cartoes-em-colunas > * { margin-bottom: 10px; }
+  .cartoes-em-colunas { gap: 10px; }
   .app.com-menu > .abas { width: calc(72px + var(--lado-e)); }
   .app.com-menu .aba { min-height: 46px; font-size: 0.68rem; }
   .app.com-menu .aba svg { width: 20px; height: 20px; }

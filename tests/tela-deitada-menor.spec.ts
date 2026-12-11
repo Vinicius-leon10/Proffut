@@ -49,11 +49,11 @@ test.describe("no celular deitado (iPhone 15, app instalado)", () => {
     const config = await caixa(page.getByRole("button", { name: "Configurações" }));
     expect(config.height, "botões do topo menores").toBeLessThanOrEqual(36);
 
-    // Tática: a força do time à esquerda e o estilo de jogo à direita.
+    // Tática: a força do time à esquerda e o batedor e o capitão à direita (os cartões numa grade de duas colunas, R181).
     await page.locator("nav").getByRole("button", { name: "Tática" }).click();
     const forca = page.locator(".cartao").filter({ has: page.getByRole("heading", { name: "Força do time" }) });
-    const estilo = page.locator(".cartao").filter({ has: page.getByRole("heading", { name: "Estilo de jogo" }) });
-    await ladoALado(forca, estilo, "Tática");
+    const batedor = page.locator(".cartao").filter({ has: page.getByRole("heading", { name: "Batedor de pênalti e capitão" }) });
+    await ladoALado(forca, batedor, "Tática");
 
     // Finanças: o estádio à esquerda e o caixa à direita; a imagem do estádio pequena.
     await page.locator("nav").getByRole("button", { name: "Clube" }).click();
@@ -70,5 +70,40 @@ test.describe("no celular deitado (iPhone 15, app instalado)", () => {
     expect(await tamanhoDaLetra(page), "letra de sempre em pé").toBe(16);
     await umEmbaixoDoOutro(estadio, caixaDoClube, "Finanças em pé");
     expect((await caixa(caixaDoClube)).width, "o cartão de ponta a ponta").toBeGreaterThan(340);
+  });
+});
+
+// Pedido, com a captura de Finanças no iPhone deitado depois do R180 (os cartões todos na metade esquerda e a direita vazia: o
+// Safari não dividia as colunas de texto, columns: 2): "Corrija tbm".
+test.describe("no celular deitado, a tela toda (iPhone 15, app instalado)", () => {
+  test.use(IPHONE_DEITADO);
+
+  test("R181 celular deitado: em Finanças o estádio fica à esquerda, o caixa, o ingresso e a temporada à direita e o extrato embaixo de ponta a ponta; na Tática e nas Configurações os cartões vão lado a lado, dois por linha, sem metade vazia", async ({ page }) => {
+    await novoJogo(page, { serie: "Série C", clube: "Confiança" });
+
+    await page.getByRole("button", { name: "Finanças" }).click();
+    const tela = page.locator(".tela-cheia");
+    const cartao = (titulo: string) => tela.locator(".cartao").filter({ has: page.getByRole("heading", { name: titulo }) });
+    const estadio = cartao("Estádio");
+    const caixaDoClube = tela.locator(".cartao").filter({ hasText: "Folha mensal" });
+    const ingresso = cartao("Ingresso");
+    const temporada = cartao("Temporada 2026");
+    const extrato = cartao("Extrato");
+    await ladoALado(estadio, caixaDoClube, "Finanças");
+    const e = await caixa(estadio);
+    for (const [l, nome] of [[ingresso, "ingresso"], [temporada, "temporada"]] as const) {
+      expect((await caixa(l)).x, `${nome} à direita do estádio`).toBeGreaterThanOrEqual(e.x + e.width - 1);
+    }
+    const t = await caixa(temporada);
+    const x = await caixa(extrato);
+    expect(x.y, "o extrato embaixo do estádio e da temporada").toBeGreaterThanOrEqual(Math.max(e.y + e.height, t.y + t.height) - 1);
+    expect(Math.abs(x.x - e.x), "o extrato começa na borda esquerda").toBeLessThanOrEqual(1);
+    expect(x.x + x.width, "o extrato vai até a borda direita").toBeGreaterThanOrEqual(t.x + t.width - 1);
+    await page.getByRole("button", { name: "Voltar", exact: true }).click();
+
+    // Configurações: os dois primeiros cartões lado a lado.
+    await page.getByRole("button", { name: "Configurações" }).click();
+    const config = page.locator(".tela-cheia .cartoes-em-colunas > *");
+    await ladoALado(config.nth(0), config.nth(1), "Configurações");
   });
 });

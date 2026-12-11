@@ -26,7 +26,7 @@ export function Financas() {
     <div className="tela-cheia">
       <Topo titulo="Finanças" sub={clube.nome} aoVoltar={fechar} />
       <div className="conteudo">
-        <div className="cartoes-em-colunas">
+        <div className="cartoes-em-colunas financas">
         <Estadio clube={clube} />
 
         <Cartao>
