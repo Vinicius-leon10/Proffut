@@ -38,7 +38,7 @@ test("R125 em Finanças, o Estádio vem primeiro e ampliar/modernizar abrem num 
   await novoJogo(page, { serie: "Série B", clube: "Ceará" });
   await botao(page, "Finanças").click();
   const tela = page.locator(".tela-cheia");
-  const primeiro = tela.locator(".conteudo > .cartao").first();
+  const primeiro = tela.locator(".conteudo .cartao").first(); // (os cartões ficam numa caixa que vira duas colunas com a tela deitada, R180)
   await expect(primeiro.getByRole("heading", { name: "Estádio" })).toBeVisible();
   await expect(primeiro.locator(".estadio-imagem img")).toBeVisible();
   await expect(primeiro).toContainText("Público esperado");
