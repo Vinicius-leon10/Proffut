@@ -53,7 +53,7 @@ Leia isto antes de mexer no projeto. Detalhes de design em [PLANO.md](PLANO.md);
 
 ## Endereços
 
-- **Oficial:** https://vinicius-leon10.github.io/Proffut/ (branch `main` → workflow → branch `gh-pages`).
+- **Oficial:** https://proffut.com.br/ (domínio do Registro.br, dez/2026; `public/CNAME`, R179; DNS: 4 registros A e 4 AAAA do GitHub Pages e `www` CNAME para vinicius-leon10.github.io). O endereço antigo (vinicius-leon10.github.io/Proffut/) redireciona para ele. O save fica no aparelho por endereço: quem trocar de endereço exporta o save no antigo e importa no novo. Branch `main` → workflow → branch `gh-pages`.
 - **Teste:** não existe, por decisão do usuário. Se um dia ele pedir: branch `teste` publicando numa subpasta
   (`/teste/`) da `gh-pages`, build com `APP_ENV=teste`, selo "VERSÃO DE TESTE", commit no rodapé e dados com prefixo
   próprio no IndexedDB.

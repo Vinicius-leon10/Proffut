@@ -33,7 +33,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Esperar o GitHub Pages servir a versão da gh-pages
         env:
-          BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+          BASE_URL: https://proffut.com.br/
         run: |
           for i in $(seq 1 40); do
             if curl -fsS "${BASE_URL}index.html" | cmp -s - site-publicado/index.html; then echo "Versão nova no ar."; exit 0; fi
@@ -42,7 +42,7 @@ jobs:
           echo "O GitHub Pages ainda não serve a versão da gh-pages depois de 10 minutos."; exit 1
       - name: Testes no site publicado
         env:
-          BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+          BASE_URL: https://proffut.com.br/
           IMAGENS_LOCAIS: ${{ github.workspace }}/site-publicado
         run: npm run test:e2e
       - name: Mostrar o que a página tinha nos primeiros testes que falharam
