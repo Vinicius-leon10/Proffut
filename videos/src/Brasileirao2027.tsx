@@ -71,7 +71,7 @@ export function Brasileirao2027() {
       <Flashes cenas={CENAS} />
       <Sons cenas={CENAS} efeitos={EFEITOS} escala={VOZ ? 0.15 : 0.6} />
       {VOZ && <Audio src={staticFile(VOZ)} volume={1} />}
-      <Musica duracao={DURACAO_BR2027} />
+      <Musica duracao={DURACAO_BR2027} volume={0.01} />
     </AbsoluteFill>
   );
 }
