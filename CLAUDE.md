@@ -693,7 +693,20 @@ do clube, com as linhas que não cabem sumindo num degradê) ocupa o resto. **Pa
 faixa baixa (anéis de 28 px, sem os nomes) e o gramado e o placar até a borda esquerda (o `.campo-2d` tem `padding-left` da
 câmera com a cor do gramado). Antes do jogo, as camisas do campinho a 80% e o goleiro 16 px acima. Os testes simulam a câmera
 com `:root { --seguro-e: 59px; --seguro-d: 12px }` (`comCameraAEsquerda` em `tela-toda.spec.ts`). Capturas:
-`tools/e2e/capturas/tela-toda.mjs` (fora do git). **Tudo menor no celular deitado (11/dez/2026, R180; o R179 é o do domínio, na branch `claude/project-thread-druszo`; "Esta tudo muito grande, ajuste tbm"):** no bloco `(min-width: 560px) and (max-height: 520px)` do fim do estilo.css a letra do `:root` vai a 14 px e botões, campos, ícones do topo, cartões, listas e o menu ficam mais baixos; `.cartoes-em-colunas` (Finanças, Tática e Configurações) é `display: contents` em pé e, com a tela deitada, uma grade de duas colunas (R181: com `columns: 2` o Safari do iPhone deixava tudo na coluna da esquerda; em Finanças, `.financas`, o estádio ocupa 3 linhas à esquerda e o extrato vai embaixo de ponta a ponta). O Chromium dos testes não mostra os defeitos de desenho do Safari: no CSS do iPhone, prefira grade e flex. Capturas: `tools/e2e/capturas/deitado.mjs <sufixo>` (fora do git). **Próximo teste: R182.**
+`tools/e2e/capturas/tela-toda.mjs` (fora do git). **Tudo menor no celular deitado (11/dez/2026, R180; o R179 é o do domínio, na branch `claude/project-thread-druszo`; "Esta tudo muito grande, ajuste tbm"):** no bloco `(min-width: 560px) and (max-height: 520px)` do fim do estilo.css a letra do `:root` vai a 14 px e botões, campos, ícones do topo, cartões, listas e o menu ficam mais baixos; `.cartoes-em-colunas` (Finanças, Tática e Configurações) é `display: contents` em pé e, com a tela deitada, uma grade de duas colunas (R181: com `columns: 2` o Safari do iPhone deixava tudo na coluna da esquerda; em Finanças, `.financas`, o estádio ocupa 3 linhas à esquerda e o extrato vai embaixo de ponta a ponta). O Chromium dos testes não mostra os defeitos de desenho do Safari: no CSS do iPhone, prefira grade e flex. Capturas: `tools/e2e/capturas/deitado.mjs <sufixo>` (fora do git).
+**Brasileirão com as divisões de 2027 (12/dez/2026, R182; pedido "Atualize agora todo o Brasileirão"):** o jogo novo (ainda
+em 3/jan/2026) vem com quem subiu e caiu na vida real em 2026: na A Novorizontino, Juventude, Vila Nova e Fortaleza (Botafogo,
+Internacional, Remo e Chapecoense na B); na B Maringá, Santa Cruz, Ferroviária e Inter de Limeira (Avaí, Londrina, América-MG e
+Ponte Preta na C); na C Uberlândia, ASA, Gama, ABC, Goiatuba e Nacional-AM (Confiança e Itabaiana na D, que fica com 92).
+Mudado à mão em `clubes.json` e `serie-d-reserva.json` (rodar `tools/times` ou `tools/dados` de novo desfaz). A Série C
+cresce como no regulamento da CBF (`SERIE_C` em constantes.ts): turno único com o tamanho que tiver, caem 2 e a D sobe 6
+(`vagasDaSerieD`: os 4 semifinalistas e os 2 do playoff entre quem caiu nas quartas, fase "playoff", ida e volta nas datas
+da semifinal, sem pênaltis) até a C ter 28; depois sobem 2. `datasDaSerieC`: aos sábados se couber, senão também nas quartas
+de `datas.todas`. Zona de rebaixamento contada do fim (`zonaDaPosicao`), meta "não cair" da C pelo tamanho, premiação pelo
+tamanho, checagem do save aceita a C de 20 a 28. Na Copa do Brasil, os 4 que subiram da C em 2026 entram na 3ª fase. Os
+testes de tela agora jogam com a Ponte Preta na Série C (`novoJogo` de `tests/ajuda.ts`). O formato da B (1º e 2º direto,
+3º x 6º e 4º x 5º em ida e volta, empate: melhor campanha) já era o real. Vídeo: `videos/src/Brasileirao2027.tsx`.
+**Próximo teste: R183.**
 **Checagem do site (6/dez/2026, R163):** falhava desde 12/nov porque cada teste abria o site do zero e o app baixava os ~3.000
 escudos: o GitHub Pages respondia 429 ("Rate limit exceeded") e 128 de 148 testes caíam. Agora (`checagem-diaria.yml`, nome
 "Checagem do site") a branch gh-pages vai para `site-publicado/` e `IMAGENS_LOCAIS` faz a fixture `imagensLocais` (`tests/ajuda.ts`)
