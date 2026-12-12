@@ -10,6 +10,7 @@ import { DURACAO_COPA, ModoCopaVideo } from "./ModoCopaVideo";
 import { CarreiraEp01, DURACAO_CAR01 } from "./carreira/CarreiraEp01";
 import { DURACAO_T1E01, T1E01 } from "./carreira/T1E01";
 import { CadaCopa, DURACAO_COPAS } from "./CadaCopa";
+import { Brasileirao2027, DURACAO_BR2027 } from "./Brasileirao2027";
 import { DURACAO } from "./variantes/comum";
 import { VersaoCompleta } from "./variantes/VersaoCompleta";
 import { VersaoFlutuante } from "./variantes/VersaoFlutuante";
@@ -26,6 +27,7 @@ export const Raiz = () => (
     <Composition id="Episodio04" component={Episodio04} durationInFrames={DURACAO_EP04} {...tela} />
     <Composition id="Episodio05" component={Episodio05} durationInFrames={DURACAO_EP05} {...tela} />
     <Composition id="Episodio06" component={Episodio06} durationInFrames={DURACAO_EP06} {...tela} />
+    <Composition id="Brasileirao2027" component={Brasileirao2027} durationInFrames={DURACAO_BR2027} {...tela} />
     <Composition id="CadaCopa" component={CadaCopa} durationInFrames={DURACAO_COPAS} {...tela} />
     <Composition id="ModoCopa" component={ModoCopaVideo} durationInFrames={DURACAO_COPA} {...tela} />
     <Composition id="Stories" component={Stories} durationInFrames={STORIES.length} {...tela} />
