@@ -11,10 +11,12 @@ import { Flashes, Sons, Troca, s } from "./padrao";
 
 const TINTA = "#10221a";
 /** Segundo em que cada cena começa (a última marca é o fim do vídeo). */
-const CENAS = [0, 4.2, 8.4, 11.8, 16.4, 21.6, 26.9, 33.4, 38.2];
+// Cortes nas pausas da voz do Vinicius (silencedetect; o áudio começa 1,2 s depois do original).
+const CENAS = [0, 4.87, 9.9, 13.87, 18.51, 24.28, 30.23, 36.2, 40.6];
+const C = CENAS;
 export const DURACAO_BR2027 = s(CENAS[CENAS.length - 1]);
 /** Voz do usuário, quando chegar (public/voz-brasileirao-2027.mp3); sem ela o vídeo sai sem voz. */
-const VOZ: string | null = null;
+const VOZ: string | null = "voz-brasileirao-2027.mp3";
 
 /** A fala, para o usuário gravar (sem os segundos). */
 export const FALAS = [
@@ -42,13 +44,13 @@ const SERIE_C = ["america-mg", "amazonas-fc", "anapolis", "avai", "barra-sc", "b
 
 const EFEITOS: [number, string, number][] = [
   [0.1, "drone", 0.5], [1.2, "boom", 0.8], [2.4, "tecla", 0.6],
-  ...[0, 1, 2, 3].map((i) => [4.2 + 0.9 + i * 0.55, "tecla", 0.6] as [number, string, number]), [4.2 + 3.4, "torcida", 0.4],
-  ...[0, 1, 2, 3].map((i) => [8.4 + 0.6 + i * 0.45, "tecla", 0.5] as [number, string, number]), [8.4 + 2.6, "vaia", 0.35],
-  ...[0, 1, 2, 3].map((i) => [11.8 + 0.9 + i * 0.55, "tecla", 0.6] as [number, string, number]), [11.8 + 3.6, "boom", 0.5],
-  [16.4 + 0.5, "riser", 0.4], ...Array.from({ length: 6 }, (_, i) => [16.4 + 1.0 + i * 0.25, "tique", 0.4] as [number, string, number]), [16.4 + 2.6, "boom", 0.7],
-  ...[0, 1, 2, 3].map((i) => [21.6 + 0.8 + i * 0.4, "tecla", 0.55] as [number, string, number]), [21.6 + 3.3, "riser", 0.35], [21.6 + 3.9, "boom", 0.6],
-  [26.9 + 0.5, "apito", 0.35], [26.9 + 1.8, "tecla", 0.55], [26.9 + 3.6, "tecla", 0.55], [26.9 + 4.6, "boom", 0.55],
-  [33.4 + 0.4, "boom", 0.6], [33.4 + 2.2, "tecla", 0.6],
+  ...[0, 1, 2, 3].map((i) => [C[1] + 0.9 + i * 0.55, "tecla", 0.6] as [number, string, number]), [C[1] + 3.4, "torcida", 0.4],
+  ...[0, 1, 2, 3].map((i) => [C[2] + 0.6 + i * 0.45, "tecla", 0.5] as [number, string, number]), [C[2] + 2.6, "vaia", 0.35],
+  ...[0, 1, 2, 3].map((i) => [C[3] + 0.9 + i * 0.55, "tecla", 0.6] as [number, string, number]), [C[3] + 3.6, "boom", 0.5],
+  [C[4] + 0.5, "riser", 0.4], ...Array.from({ length: 6 }, (_, i) => [C[4] + 1.0 + i * 0.25, "tique", 0.4] as [number, string, number]), [C[4] + 2.6, "boom", 0.7],
+  ...[0, 1, 2, 3].map((i) => [C[5] + 0.8 + i * 0.4, "tecla", 0.55] as [number, string, number]), [C[5] + 3.3, "riser", 0.35], [C[5] + 3.9, "boom", 0.6],
+  [C[6] + 0.5, "apito", 0.35], [C[6] + 1.8, "tecla", 0.55], [C[6] + 3.6, "tecla", 0.55], [C[6] + 4.6, "boom", 0.55],
+  [C[7] + 0.4, "boom", 0.6], [C[7] + 2.2, "tecla", 0.6],
 ];
 
 export function Brasileirao2027() {
@@ -67,7 +69,7 @@ export function Brasileirao2027() {
         );
       })}
       <Flashes cenas={CENAS} />
-      <Sons cenas={CENAS} efeitos={EFEITOS} escala={VOZ ? 0.35 : 0.6} />
+      <Sons cenas={CENAS} efeitos={EFEITOS} escala={VOZ ? 0.15 : 0.6} />
       {VOZ && <Audio src={staticFile(VOZ)} volume={1} />}
     </AbsoluteFill>
   );
