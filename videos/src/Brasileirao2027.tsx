@@ -7,7 +7,7 @@ import { AbsoluteFill, Audio, Img, interpolate, Sequence, staticFile, useCurrent
 import { COR, FONTE, SERIFADA, Fundo, useFontes, useMola } from "./estilo";
 import { Icone } from "./pecas";
 import { Flutua, Pilula } from "./variantes/VersaoFlutuante";
-import { Flashes, Sons, Troca, s } from "./padrao";
+import { Musica, Flashes, Sons, Troca, s } from "./padrao";
 
 const TINTA = "#10221a";
 /** Segundo em que cada cena começa (a última marca é o fim do vídeo). */
@@ -71,6 +71,7 @@ export function Brasileirao2027() {
       <Flashes cenas={CENAS} />
       <Sons cenas={CENAS} efeitos={EFEITOS} escala={VOZ ? 0.15 : 0.6} />
       {VOZ && <Audio src={staticFile(VOZ)} volume={1} />}
+      <Musica duracao={DURACAO_BR2027} />
     </AbsoluteFill>
   );
 }

@@ -63,3 +63,18 @@ export function Sons({ cenas, efeitos, escala = 1 }: { cenas: number[]; efeitos:
     </>
   );
 }
+
+/**
+ * Música de fundo de todos os vídeos (pedido do Vinicius, 12/dez/2026): "Love Me Again", sempre a partir de 0:49,
+ * baixinha por baixo da voz. O arquivo fica fora do git (videos/public/musica-fundo.mp3; cópia em
+ * /mnt/project-files/videos/musica-fundo.mp3). Entra em 1 s e sai nos últimos 2 s do vídeo.
+ */
+export function Musica({ duracao, volume = 0.05 }: { duracao: number; volume?: number }) {
+  return (
+    <Audio
+      src={staticFile("musica-fundo.mp3")}
+      startFrom={s(49)}
+      volume={(f) => volume * interpolate(f, [0, s(1), duracao - s(2), duracao], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
+    />
+  );
+}
