@@ -238,3 +238,8 @@ export const PREMIO_FINAL_COPA = { campeao: 78_000_000, vice: 34_000_000 };
 /** Semanas (contando a partir de 0) que têm rodada no meio de semana. */
 export const SEMANAS_COM_MEIO_DE_SEMANA = [5, 10, 15, 20, 25];
 export const SABADOS_POR_TEMPORADA = 35;
+/**
+ * Série C (R182, regulamento da CBF): 24 clubes em 2027 e 28 em 2028. Cresce `crescimento` clubes por ano (a Série D sobe
+ * 2 + 4) até `tamanhoFinal`; depois a D sobe só os 2 que repõem os `caem` rebaixados.
+ */
+export const SERIE_C = { tamanhoFinal: 28, crescimento: 4, caem: 2 };

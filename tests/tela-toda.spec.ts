@@ -61,7 +61,7 @@ test.describe("no celular deitado (iPhone 15, app instalado)", () => {
 
   test("R177 celular deitado: a tela inicial vira duas colunas (o jogo e o botão à esquerda; a série, o caixa, a confiança, as competições e as mensagens à direita) e tudo cabe sem arrastar; virando para em pé, volta a ser uma coluna como antes", async ({ page }) => {
     await comCameraAEsquerda(page);
-    await novoJogo(page, { serie: "Série C", clube: "Confiança" });
+    await novoJogo(page, { serie: "Série C", clube: "Caxias" });
     await conferirInicioDeitado(page);
     // A classificação é só das telas altas (notebook e tablet).
     await expect(page.locator(".mini-tabela")).toBeHidden();
@@ -82,7 +82,7 @@ test.describe("no celular deitado (iPhone 15, app instalado)", () => {
   test("R178 celular deitado: sem faixas vazias. O conteúdo encosta no menu, do lado sem câmera não sobra a margem da câmera, e na partida o gramado e o placar vão até a borda esquerda (o desenho do campo começa depois da câmera), com o campo, o placar e as estatísticas cabendo sem rolar", async ({ page }) => {
     await comCameraAEsquerda(page);
     await page.clock.install();
-    await novoJogo(page, { serie: "Série C", clube: "Confiança" });
+    await novoJogo(page, { serie: "Série C", clube: "Caxias" });
     const tela = page.viewportSize()!;
     const menu = await caixa(page.locator("nav.abas"));
     const jogo = await caixa(page.locator(".placar-do-dia"));
@@ -126,7 +126,7 @@ async function conferirTelaAlta(page: Page, deitada: boolean) {
 test.describe("no notebook (1366 × 768)", () => {
   test.use(NOTEBOOK);
   test("R178 notebook: a tela inicial ocupa a tela toda (o jogo do dia à esquerda; a situação, as competições e a classificação em volta do clube à direita), sem faixas vazias e sem rolar", async ({ page }) => {
-    await novoJogo(page, { serie: "Série C", clube: "Confiança" });
+    await novoJogo(page, { serie: "Série C", clube: "Caxias" });
     await conferirTelaAlta(page, true);
   });
 });
@@ -134,7 +134,7 @@ test.describe("no notebook (1366 × 768)", () => {
 test.describe("no tablet deitado", () => {
   test.use(aparelho("iPad (gen 7) landscape"));
   test("R178 tablet deitado: a tela inicial ocupa a tela toda, com a classificação, sem faixas vazias e sem rolar", async ({ page }) => {
-    await novoJogo(page, { serie: "Série C", clube: "Confiança" });
+    await novoJogo(page, { serie: "Série C", clube: "Caxias" });
     await conferirTelaAlta(page, true);
   });
 });
@@ -143,7 +143,7 @@ test.describe("no tablet em pé", () => {
   test.use(aparelho("iPad (gen 7)"));
   test("R178 tablet em pé: a tela inicial vai até embaixo (a classificação ocupa o resto) e a partida ocupa a largura toda, sem as faixas dos lados", async ({ page }) => {
     await page.clock.install();
-    await novoJogo(page, { serie: "Série C", clube: "Confiança" });
+    await novoJogo(page, { serie: "Série C", clube: "Caxias" });
     await conferirTelaAlta(page, false);
     await irParaOMeuJogo(page);
     const tela = page.viewportSize()!;

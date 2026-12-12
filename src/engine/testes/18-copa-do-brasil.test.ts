@@ -19,7 +19,7 @@ describe("Copa do Brasil", () => {
     expect(new Set(copa.ranking).size).toBe(126);
     expect(copa.entram.fase1).toHaveLength(28);
     expect(copa.entram.fase2).toHaveLength(74);
-    expect([...copa.entram.fase3!].sort()).toEqual(["barra-sc", "confianca", "paysandu", "ponte-preta"]);
+    expect([...copa.entram.fase3!].sort()).toEqual(["ferroviaria", "inter-de-limeira", "maringa", "santa-cruz"]);
     expect([...copa.entram.fase5!].sort()).toEqual(Object.values(e.clubes).filter((c) => c.serie === "A").map((c) => c.id).sort());
     for (const id of copa.entram.fase1!) {
       expect(e.clubes[id].serie).toBe("D");

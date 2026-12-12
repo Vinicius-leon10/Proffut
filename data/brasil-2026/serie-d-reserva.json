@@ -1,32 +1,8 @@
 {
   "temporada": 2026,
   "geradoDe": "denisvick-dev/brasfoot (MIT), game/clubes.py",
-  "descricao": "Clubes da Série D 2026 (desde nov/2026 jogada no jogo). Conferida com a página da Série D de 2026 (relatório de tools/times/montar.ts): o Ivinhema está no lugar do Pantanal.",
+  "descricao": "Clubes da Série D 2026 (desde nov/2026 jogada no jogo). Conferida com a página da Série D de 2026 (relatório de tools/times/montar.ts): o Ivinhema está no lugar do Pantanal. Em dez/2026 (R182) com as divisões de 2027: saíram para a Série C os 6 que subiram em 2026 (Uberlândia, ASA, Gama, ABC, Goiatuba e Nacional-AM) e entraram o Confiança e o Itabaiana, que caíram da C.",
   "clubes": [
-    {
-      "id": "abc",
-      "nome": "ABC",
-      "sigla": "ABC",
-      "cidade": "Natal",
-      "estado": "RN",
-      "cores": {
-        "primaria": "#212121",
-        "secundaria": "#FFFFFF"
-      },
-      "estadio": {
-        "nome": "Frasqueirão",
-        "capacidade": 18000
-      },
-      "fundacao": 1915,
-      "rival": "america-rn",
-      "torcida": 20,
-      "reputacao": 52,
-      "forcaElenco": {
-        "min": 36,
-        "max": 58
-      },
-      "caixaInicial": 2500000
-    },
     {
       "id": "abecat",
       "nome": "ABECAT",
@@ -170,30 +146,6 @@
         "max": 46
       },
       "caixaInicial": 400000
-    },
-    {
-      "id": "asa",
-      "nome": "ASA",
-      "sigla": "ASA",
-      "cidade": "Arapiraca",
-      "estado": "AL",
-      "cores": {
-        "primaria": "#212121",
-        "secundaria": "#FFFFFF"
-      },
-      "estadio": {
-        "nome": "Coaracy da Mata Fonseca",
-        "capacidade": 17500
-      },
-      "fundacao": 1952,
-      "rival": "csa",
-      "torcida": 8,
-      "reputacao": 46,
-      "forcaElenco": {
-        "min": 32,
-        "max": 54
-      },
-      "caixaInicial": 1200000
     },
     {
       "id": "atletico-ce",
@@ -676,30 +628,6 @@
       "caixaInicial": 400000
     },
     {
-      "id": "gama",
-      "nome": "Gama",
-      "sigla": "GAM",
-      "cidade": "Gama",
-      "estado": "DF",
-      "cores": {
-        "primaria": "#2E7D32",
-        "secundaria": "#FFFFFF"
-      },
-      "estadio": {
-        "nome": "Bezerrão",
-        "capacidade": 20000
-      },
-      "fundacao": 1975,
-      "rival": "brasiliense",
-      "torcida": 6,
-      "reputacao": 44,
-      "forcaElenco": {
-        "min": 30,
-        "max": 52
-      },
-      "caixaInicial": 1000000
-    },
-    {
       "id": "gas",
       "nome": "GAS",
       "sigla": "GAS",
@@ -722,30 +650,6 @@
         "max": 44
       },
       "caixaInicial": 200000
-    },
-    {
-      "id": "goiatuba",
-      "nome": "Goiatuba",
-      "sigla": "GTB",
-      "cidade": "Goiatuba",
-      "estado": "GO",
-      "cores": {
-        "primaria": "#1565C0",
-        "secundaria": "#FFFFFF"
-      },
-      "estadio": {
-        "nome": "Divino Garcia Rosa",
-        "capacidade": 3000
-      },
-      "fundacao": 1975,
-      "rival": "abecat",
-      "torcida": 2,
-      "reputacao": 36,
-      "forcaElenco": {
-        "min": 26,
-        "max": 46
-      },
-      "caixaInicial": 400000
     },
     {
       "id": "guapore",
@@ -1322,30 +1226,6 @@
         "max": 52
       },
       "caixaInicial": 1000000
-    },
-    {
-      "id": "nacional",
-      "nome": "Nacional",
-      "sigla": "NAC",
-      "cidade": "Manaus",
-      "estado": "AM",
-      "cores": {
-        "primaria": "#1565C0",
-        "secundaria": "#FFFFFF"
-      },
-      "estadio": {
-        "nome": "Arena da Amazônia",
-        "capacidade": 44000
-      },
-      "fundacao": 1913,
-      "rival": "manaus",
-      "torcida": 8,
-      "reputacao": 46,
-      "forcaElenco": {
-        "min": 30,
-        "max": 52
-      },
-      "caixaInicial": 1200000
     },
     {
       "id": "noroeste",
@@ -2140,30 +2020,6 @@
       "caixaInicial": 700000
     },
     {
-      "id": "uberlandia",
-      "nome": "Uberlândia",
-      "sigla": "UBE",
-      "cidade": "Uberlândia",
-      "estado": "MG",
-      "cores": {
-        "primaria": "#2E7D32",
-        "secundaria": "#FFFFFF"
-      },
-      "estadio": {
-        "nome": "Parque do Sabiá",
-        "capacidade": 45000
-      },
-      "fundacao": 1949,
-      "rival": "tombense",
-      "torcida": 8,
-      "reputacao": 46,
-      "forcaElenco": {
-        "min": 30,
-        "max": 52
-      },
-      "caixaInicial": 1200000
-    },
-    {
       "id": "uniao-rondonopolis",
       "nome": "União Rondonópolis",
       "sigla": "UNI",
@@ -2306,6 +2162,54 @@
         "max": 50
       },
       "caixaInicial": 800000
+    },
+    {
+      "id": "confianca",
+      "nome": "Confiança",
+      "sigla": "CON",
+      "cidade": "Aracaju",
+      "estado": "SE",
+      "cores": {
+        "primaria": "#1565C0",
+        "secundaria": "#FFFFFF"
+      },
+      "estadio": {
+        "nome": "Batistão",
+        "capacidade": 15575
+      },
+      "fundacao": 1946,
+      "rival": "itabaiana",
+      "torcida": 15,
+      "reputacao": 52,
+      "forcaElenco": {
+        "min": 36,
+        "max": 58
+      },
+      "caixaInicial": 2000000
+    },
+    {
+      "id": "itabaiana",
+      "nome": "Itabaiana",
+      "sigla": "ITA",
+      "cidade": "Itabaiana",
+      "estado": "SE",
+      "cores": {
+        "primaria": "#C62828",
+        "secundaria": "#FFFFFF"
+      },
+      "estadio": {
+        "nome": "Etelvino Mendonça",
+        "capacidade": 11000
+      },
+      "fundacao": 1946,
+      "rival": "sergipe",
+      "torcida": 8,
+      "reputacao": 46,
+      "forcaElenco": {
+        "min": 34,
+        "max": 56
+      },
+      "caixaInicial": 1200000
     }
   ]
 }

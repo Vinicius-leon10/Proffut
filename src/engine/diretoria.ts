@@ -21,7 +21,8 @@ const METAS: Record<SerieId | "D", { ate: number; objetivo: Objetivo }[]> = {
   C: [
     { ate: 5, objetivo: { descricao: "Classificar para os quadrangulares em boa posição (até 4º)", posicaoAlvo: 4 } },
     { ate: 10, objetivo: { descricao: "Classificar para os quadrangulares (até 8º)", posicaoAlvo: 8 } },
-    { ate: 20, objetivo: { descricao: "Não cair (terminar até 18º)", posicaoAlvo: 18 } },
+    // A Série C cresce (24 clubes em 2027, 28 depois; R182): "não cair" é ficar fora dos 2 últimos (`definirObjetivo`).
+    { ate: 999, objetivo: { descricao: "Não cair (terminar até 18º)", posicaoAlvo: 18 } },
   ],
   // Série D: a posição é a do grupo (de 6); sobem os dois finalistas.
   D: [
@@ -39,7 +40,12 @@ export function definirObjetivo(estado: EstadoJogo): Objetivo {
     .map((c) => ({ id: c.id, forca: forcaDoTime(Object.values(estado.jogadores).filter((j) => j.clubeId === c.id)) }))
     .sort((a, b) => b.forca - a.forca);
   const ranking = forcas.findIndex((f) => f.id === meu.id) + 1;
-  return METAS[serie].find((m) => ranking <= m.ate)!.objetivo;
+  const objetivo = METAS[serie].find((m) => ranking <= m.ate)!.objetivo;
+  if (serie === "C" && objetivo.descricao.startsWith("Não cair")) {
+    const alvo = Math.max(18, forcas.length - 2);
+    return { descricao: `Não cair (terminar até ${alvo}º)`, posicaoAlvo: alvo };
+  }
+  return objetivo;
 }
 
 /**

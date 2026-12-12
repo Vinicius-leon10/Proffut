@@ -31,28 +31,28 @@ describe("artigo dos clubes", () => {
   });
 
   it("Copa: frases com \"a\" e fase no plural (nas oitavas de final)", () => {
-    const e = novoJogo({ nomeTecnico: "T", clubeId: "ponte-preta", semente: 53 });
+    const e = novoJogo({ nomeTecnico: "T", clubeId: "ferroviaria", semente: 53 });
     const jogo = (fase: string, extra: Partial<Partida> = {}): Partida => ({
       id: `teste-${fase}`, serie: "CB", fase, chave: 1, rodada: 1, data: "2026-09-02",
-      mandante: "ponte-preta", visitante: "flamengo", jogada: true, gm: 0, gv: 1, eventos: [], ...extra,
+      mandante: "ferroviaria", visitante: "flamengo", jogada: true, gm: 0, gv: 1, eventos: [], ...extra,
     });
-    expect(situacaoNaCopa(e, "ponte-preta")).toBe("A Ponte Preta entra na 3ª fase.");
+    expect(situacaoNaCopa(e, "ferroviaria")).toBe("A Ferroviária entra na 3ª fase.");
     e.partidas.push(jogo("oitavas", { jogada: false }));
     e.copa!.fase = "oitavas";
-    expect(situacaoNaCopa(e, "ponte-preta")).toBe("A Ponte Preta está nas oitavas de final.");
+    expect(situacaoNaCopa(e, "ferroviaria")).toBe("A Ferroviária está nas oitavas de final.");
     e.copa!.fase = "quartas";
-    expect(situacaoNaCopa(e, "ponte-preta")).toBe("A Ponte Preta foi eliminada nas oitavas de final.");
-    e.copa!.vice = "ponte-preta";
-    expect(situacaoNaCopa(e, "ponte-preta")).toBe("A Ponte Preta foi vice-campeã.");
-    e.copa!.campeao = "ponte-preta";
-    expect(situacaoNaCopa(e, "ponte-preta")).toBe("A Ponte Preta é a campeã da Copa do Brasil!");
+    expect(situacaoNaCopa(e, "ferroviaria")).toBe("A Ferroviária foi eliminada nas oitavas de final.");
+    e.copa!.vice = "ferroviaria";
+    expect(situacaoNaCopa(e, "ferroviaria")).toBe("A Ferroviária foi vice-campeã.");
+    e.copa!.campeao = "ferroviaria";
+    expect(situacaoNaCopa(e, "ferroviaria")).toBe("A Ferroviária é a campeã da Copa do Brasil!");
 
     const fase4 = jogo("fase4");
     e.partidas.push(fase4);
-    expect(desfechoDoConfronto(e, fase4, "ponte-preta")).toBe("A Ponte Preta está fora da Copa do Brasil.");
+    expect(desfechoDoConfronto(e, fase4, "ferroviaria")).toBe("A Ferroviária está fora da Copa do Brasil.");
     const final = jogo("final", { gm: 2, gv: 1, neutro: true });
     e.partidas.push(final);
-    expect(desfechoDoConfronto(e, final, "ponte-preta")).toBe("A Ponte Preta é campeã da Copa do Brasil!");
+    expect(desfechoDoConfronto(e, final, "ferroviaria")).toBe("A Ferroviária é campeã da Copa do Brasil!");
     expect(desfechoDoConfronto(e, final, "flamengo")).toBe("O Flamengo fica com o vice.");
   });
 

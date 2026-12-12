@@ -65,7 +65,7 @@ describe("temporada completa", () => {
     expect(estado.partidas.filter((p) => p.serie === "A").flatMap((p) => p.eventos).some((e) => e.tipo === "amarelo")).toBe(true);
   });
 
-  it("a virada mantém 20 clubes por série e elencos válidos", () => {
+  it("a virada mantém 20 clubes na A e na B (a C vai a 28) e elencos válidos", () => {
     const campeaoA = estado.series.A.campeao;
     // Os jogos das ligas de agosto a maio que ainda faltam antes da pausa do fim de ano saem antes (R141).
     let r = avancar(estado);
@@ -74,7 +74,8 @@ describe("temporada completa", () => {
     expect(estado.temporada).toBe(2027);
     expect(estado.historico).toHaveLength(1);
     expect(estado.historico[0].campeoes.A).toBe(campeaoA);
-    for (const s of SERIES) expect(Object.values(estado.clubes).filter((c) => c.serie === s)).toHaveLength(20);
+    // A e B com 20; a C cresce de 24 para 28 (R182).
+    for (const s of SERIES) expect(Object.values(estado.clubes).filter((c) => c.serie === s)).toHaveLength(s === "C" ? 28 : 20);
     for (const j of Object.values(estado.jogadores)) if (j.clubeId) expect(estado.clubes[j.clubeId]).toBeTruthy();
     for (const c of Object.values(estado.clubes)) {
       // Série D e clubes leves (sem jogadores, das divisões de baixo) ficam de fora; as seleções jogam com os convocados

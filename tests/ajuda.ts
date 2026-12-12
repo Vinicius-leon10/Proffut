@@ -125,7 +125,7 @@ export async function escolherPaisNoJogoNovo(page: Page, pais: string | RegExp =
   await page.getByRole("group", { name: "País" }).getByRole("button", { name: pais }).click();
 }
 
-export async function novoJogo(page: Page, { serie = "Série B", clube = "Ponte Preta" } = {}) {
+export async function novoJogo(page: Page, { serie = "Série C", clube = "Ponte Preta" } = {}) {
   await abrirSite(page);
   await escolherPaisNoJogoNovo(page);
   await page.getByRole("tab", { name: serie }).click();

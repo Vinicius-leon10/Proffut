@@ -13,6 +13,7 @@ import { comArtigo, concorda } from "./artigos";
 import { depoisDaCopa, inicioDaTemporada, naJanelaDaCopa, rodadasForaDaCopa, somarDias, turnoEReturno, turnoUnico, type Confronto } from "./calendario";
 import { chavesDaFase, classificacao, vencedorDaChave, type LinhaTabela } from "./competicoes";
 import { hashTexto, rngPara } from "./rng";
+import { SERIE_C } from "./constantes";
 import { anoDeCopa, competicoesDaSelecao, datasDaJanela } from "./selecoes";
 import type { Clube, Competicao, EstadoJogo, EstadoTorneio, IdTorneio, Partida } from "./tipos";
 
@@ -199,8 +200,17 @@ const ORDEM_REGIONAL = ["AC", "AM", "RR", "RO", "AP", "PA", "TO", "MA", "PI", "C
 const FASE_DO_MATA_MATA: Record<number, string> = { 64: "segunda", 32: "terceira", 16: "oitavas", 8: "quartas", 4: "semi", 2: "final" };
 export const NOME_FASE_TORNEIO: Record<string, string> = {
   liga: "Pontos corridos", grupos: "Fase de grupos", segunda: "2ª fase", terceira: "3ª fase", oitavas: "Oitavas de final",
-  quartas: "Quartas de final", semi: "Semifinal", final: "Final", encerrada: "Encerrado",
+  quartas: "Quartas de final", semi: "Semifinal", final: "Final", encerrada: "Encerrado", playoff: "Playoff de acesso",
 };
+
+/**
+ * Quantos sobem da Série D: os 2 que repõem os rebaixados da C e, enquanto a C cresce, mais 4 (6 em 2026 e 2027: os 4
+ * semifinalistas e os 2 vencedores do playoff entre quem caiu nas quartas). Conta a Série C de agora (antes da virada).
+ */
+export function vagasDaSerieD(estado: EstadoJogo): number {
+  const naC = Object.values(estado.clubes).filter((c) => c.serie === "C").length;
+  return SERIE_C.caem + Math.max(0, Math.min(SERIE_C.crescimento, SERIE_C.tamanhoFinal - naC));
+}
 
 export function ehTorneio(c: Competicao): c is IdTorneio {
   return c === "D" || c.startsWith("E-") || c.startsWith("L-");
@@ -536,6 +546,23 @@ function criarMataMata(estado: EstadoJogo, t: EstadoTorneio, clubes: string[]) {
   estado.partidas.sort((x, y) => x.data.localeCompare(y.data) || x.serie.localeCompare(y.serie));
 }
 
+/**
+ * Playoff de acesso da Série D (R182, como em 2026): os 4 que caíram nas quartas, pela campanha, 1º x 4º e 2º x 3º, em ida e
+ * volta nas datas da semifinal, com a volta na casa da melhor campanha; empate no agregado: sobe a melhor campanha.
+ */
+function criarPlayoffDaSerieD(estado: EstadoJogo, t: EstadoTorneio, perdedores: string[]) {
+  const ano = estado.temporada;
+  const ordem = [...perdedores].sort((a, b) => t.semeados!.indexOf(a) - t.semeados!.indexOf(b));
+  const proximo = depoisDaCopa(somarDias(ultimaData(estado, t.id), 7));
+  const base = { serie: t.id, fase: "playoff", jogada: false, gm: 0, gv: 0, eventos: [] };
+  for (let i = 0; i < ordem.length / 2; i++) {
+    const [melhor, pior] = [ordem[i], ordem[ordem.length - 1 - i]];
+    const chave = i + 1;
+    estado.partidas.push({ ...base, id: `${ano}-${t.id}-playoff-${chave}-ida`, chave, rodada: 1, perna: 1, data: proximo, mandante: pior, visitante: melhor });
+    estado.partidas.push({ ...base, id: `${ano}-${t.id}-playoff-${chave}-volta`, chave, rodada: 2, perna: 2, data: depoisDaCopa(somarDias(proximo, 7)), mandante: melhor, visitante: pior });
+  }
+}
+
 /** Quem passou num confronto do mata-mata (jogo único ou ida e volta); null se ainda não acabou. */
 export function vencedorNoTorneio(estado: EstadoJogo, id: IdTorneio, fase: string, chave: number): string | null {
   const jogos = estado.partidas.filter((p) => p.serie === id && p.fase === fase && p.chave === chave);
@@ -553,6 +580,8 @@ export function vencedorNoTorneio(estado: EstadoJogo, id: IdTorneio, fase: strin
 /** Mata-mata dos torneios: empate no jogo único ou no agregado da volta vai para os pênaltis. */
 export function torneioDecidePorPenaltis(p: Partida): boolean {
   if (!ehTorneio(p.serie) || p.fase === "liga" || p.fase === "grupos") return false;
+  // Playoff de acesso da Série D: sem pênaltis, empate no agregado sobe a melhor campanha (R182).
+  if (p.fase === "playoff") return false;
   return p.perna !== 1;
 }
 
@@ -609,6 +638,7 @@ export function avancarTorneios(estado: EstadoJogo): string[] {
       }
     }
     if (!t || t.fase === "encerrada" || !completas.has(`${t.id}|${t.fase}`)) continue;
+    if (t.tipo === "serie-d" && t.fase === "semi" && estado.partidas.some((p) => p.serie === t.id && p.fase === "playoff" && !p.jogada)) continue;
     const doUsuario = t.clubes.includes(meu);
     if (t.fase === "liga" || t.fase === "grupos") {
       if (t.tipo === "liga") {
@@ -644,9 +674,23 @@ export function avancarTorneios(estado: EstadoJogo): string[] {
       if (doUsuario || t.id === "D") noticias.push(`${campeao.nome} é ${concorda(campeao, "campeão", "campeã")} ${t.id === "D" ? "da" : "do"} ${t.nome} ${estado.temporada}!`);
       continue;
     }
-    if (t.tipo === "serie-d" && t.fase === "semi") {
-      t.promovidos = vencedores;
-      noticias.push(`Sobem para a Série C: ${vencedores.map(nome).join(" e ")}.`);
+    if (t.tipo === "serie-d" && t.fase === "quartas" && vagasDaSerieD(estado) >= 4) {
+      // Os 4 semifinalistas sobem; com mais vagas, quem caiu nas quartas joga o playoff (ida e volta, nas datas da semifinal).
+      t.promovidos = [...vencedores];
+      noticias.push(`Sobem para a Série C: ${vencedores.map(nome).join(", ")}.`);
+      const perdedores = [...new Set(estado.partidas.filter((p) => p.serie === t.id && p.fase === "quartas").flatMap((p) => [p.mandante, p.visitante]))]
+        .filter((c) => !vencedores.includes(c));
+      if (vagasDaSerieD(estado) > 4) criarPlayoffDaSerieD(estado, t, perdedores);
+    } else if (t.tipo === "serie-d" && t.fase === "semi") {
+      const playoff = [...new Set(estado.partidas.filter((p) => p.serie === t.id && p.fase === "playoff").map((p) => p.chave!))];
+      if (playoff.length && t.promovidos?.length) {
+        const ganhadores = playoff.sort((a, b) => a - b).map((c) => vencedorNoTorneio(estado, t.id, "playoff", c)).filter((c): c is string => !!c);
+        t.promovidos.push(...ganhadores);
+        noticias.push(`Playoff da Série D: ${ganhadores.map(nome).join(" e ")} também sobem para a Série C.`);
+      } else if (!t.promovidos?.length) {
+        t.promovidos = vencedores;
+        noticias.push(`Sobem para a Série C: ${vencedores.map(nome).join(" e ")}.`);
+      }
     }
     if (estavaNaFase && !vencedores.includes(meu)) {
       const clube = estado.clubes[meu];

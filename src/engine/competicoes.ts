@@ -41,9 +41,27 @@ export const ZONAS: Record<SerieId, { posicoes: number[]; tipo: "acesso" | "play
   ],
   C: [
     { posicoes: [1, 2, 3, 4, 5, 6, 7, 8], tipo: "classifica", nome: "Quadrangulares" },
-    { posicoes: [19, 20], tipo: "rebaixamento", nome: "Rebaixamento" },
+    // Os 2 últimos, contados do fim: a Série C cresce (24 clubes em 2027, 28 depois; R182).
+    { posicoes: [-2, -1], tipo: "rebaixamento", nome: "Rebaixamento" },
   ],
 };
+
+/** A zona da posição na tabela da série (posições negativas contam do fim: -1 é o último). */
+export function zonaDaPosicao(serie: SerieId, pos: number, total: number) {
+  return ZONAS[serie].find((z) => z.posicoes.some((p) => (p < 0 ? total + 1 + p : p) === pos));
+}
+
+/** Rodadas da 1ª fase da Série C (turno único) + 6 dos quadrangulares + 2 da final. */
+const JOGOS_DA_C_ALEM_DA_PRIMEIRA = 8;
+
+/**
+ * Datas da Série C: aos sábados enquanto couberem (até 26 clubes num ano sem Copa do Mundo); com mais clubes (ou com a pausa
+ * da Copa), também nas quartas das semanas com rodada das séries no meio da semana (R182).
+ */
+export function datasDaSerieC(datas: { todas: string[]; sabados: string[] }, clubes: number): string[] {
+  const rodadas = clubes - 1 + (clubes % 2);
+  return rodadas + JOGOS_DA_C_ALEM_DA_PRIMEIRA <= datas.sabados.length ? datas.sabados : datas.todas;
+}
 
 export const FASE_LIGA: Record<SerieId, string> = { A: "liga", B: "liga", C: "primeira" };
 
@@ -80,7 +98,7 @@ export function criarTemporada(estado: EstadoJogo) {
     const clubes = Object.values(estado.clubes).filter((c) => c.serie === serie).map((c) => c.id).sort();
     const rng = rngPara(estado.semente, `tabela/${ano}/${serie}`);
     const rodadas = serie === "C" ? turnoUnico(clubes, rng) : turnoEReturno(clubes, rng);
-    const datasSerie = serie === "C" ? datas.sabados : datas.todas;
+    const datasSerie = serie === "C" ? datasDaSerieC(datas, clubes.length) : datas.todas;
     estado.partidas.push(...partidasDeRodadas(ano, serie, FASE_LIGA[serie], rodadas, datasSerie));
     estado.series[serie] = {
       id: serie, nome: NOME_SERIE[serie], clubes, fase: "liga", promovidos: [], rebaixados: [],
@@ -302,10 +320,12 @@ export function avancarFases(estado: EstadoJogo): string[] {
     const t = tabelaDaLiga(estado, "C");
     const ids = t.map((l) => l.clubeId);
     c.grupos = [[ids[0], ids[3], ids[4], ids[7]], [ids[1], ids[2], ids[5], ids[6]]];
-    c.rebaixados = ids.slice(18);
+    c.rebaixados = ids.slice(-2);
+    const dc = datasDaSerieC(datas, ids.length);
+    const depois = ids.length - 1 + (ids.length % 2);
     c.grupos.forEach((grupo, g) => {
       const rodadas = turnoEReturno(grupo, rngPara(estado.semente, `quadrangular/${ano}/${g}`));
-      estado.partidas.push(...partidasDeRodadas(ano, "C", "quadrangulares", rodadas, datas.sabados.slice(19, 25), { grupo: g + 1 }));
+      estado.partidas.push(...partidasDeRodadas(ano, "C", "quadrangulares", rodadas, dc.slice(depois, depois + 6), { grupo: g + 1 }));
     });
     c.fase = "quadrangulares";
     noticias.push(`Série C: definidos os quadrangulares. ${c.rebaixados.map(nome).join(" e ")} caem para a Série D.`);
@@ -319,7 +339,9 @@ export function avancarFases(estado: EstadoJogo): string[] {
       lideres.push(t[0].clubeId);
     });
     lideres.sort((x, y) => ordemPrimeira.indexOf(x) - ordemPrimeira.indexOf(y));
-    estado.partidas.push(...criarChaves(ano, "C", "final", [[lideres[0], lideres[1]]], [datas.sabados[25], datas.sabados[26]]));
+    const dc = datasDaSerieC(datas, ordemPrimeira.length);
+    const depois = ordemPrimeira.length - 1 + (ordemPrimeira.length % 2) + 6;
+    estado.partidas.push(...criarChaves(ano, "C", "final", [[lideres[0], lideres[1]]], [dc[depois], dc[depois + 1]]));
     c.fase = "final";
     noticias.push(`Sobem para a Série B: ${c.promovidos.map(nome).join(", ")}. Final da Série C: ${nome(lideres[0])} x ${nome(lideres[1])}.`);
   } else if (c.fase === "final" && faseCompleta(estado, "C", "final")) {

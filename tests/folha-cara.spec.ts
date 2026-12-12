@@ -2,7 +2,7 @@ import { aba, expect, novoJogo, test } from "./ajuda";
 
 test("R138 time pequeno não monta elenco caro: o livre cobra luvas, a folha tem encargos e a diretoria barra a folha acima do que o clube arrecada", async ({ page }) => {
   test.setTimeout(120_000);
-  await novoJogo(page, { serie: "Série C", clube: "Confiança" });
+  await novoJogo(page, { serie: "Série C", clube: "Caxias" });
   await aba(page, "Mercado");
   await page.getByRole("tab", { name: "Livres", exact: true }).click();
   const ficha = page.getByRole("dialog");
@@ -17,7 +17,7 @@ test("R138 time pequeno não monta elenco caro: o livre cobra luvas, a folha tem
   await ficha.getByRole("button", { name: /^Contratar/ }).click();
   await expect(aviso).toContainText(/luvas/i);
 
-  // Os próximos melhores: em poucos a diretoria não aprova mais (o Confiança é da Série C).
+  // Os próximos melhores: em poucos a diretoria não aprova mais (o Caxias é da Série C).
   let barrado = false;
   for (let i = 0; i < 6 && !barrado; i++) {
     await primeiro.click();

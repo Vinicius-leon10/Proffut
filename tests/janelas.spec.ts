@@ -2,7 +2,7 @@ import { aba, expect, mexerNoSave, novoJogo, test } from "./ajuda";
 
 test("R139 janela de transferências e limite de estrangeiros: o Mercado mostra a janela e os estrangeiros; com a janela fechada não dá para comprar, só contratar livre", async ({ page }) => {
   test.setTimeout(150_000);
-  await novoJogo(page, { serie: "Série C", clube: "Confiança" });
+  await novoJogo(page, { serie: "Série C", clube: "Caxias" });
   await aba(page, "Mercado");
   const selo = page.locator(".janela-de-transferencias");
   await expect(selo).toContainText("Janela aberta até");

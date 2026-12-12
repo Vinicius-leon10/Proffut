@@ -2,7 +2,7 @@
 // corrigir e testa o motor com uma partida de verdade (numa cópia do jogo).
 import { comArtigo } from "./artigos";
 import { SERIES } from "./competicoes";
-import { MINIMO_POSICAO } from "./constantes";
+import { MINIMO_POSICAO, SERIE_C } from "./constantes";
 import { limitar } from "./gerador";
 import { elencoDe, livres } from "./mercado";
 import { iniciarPartida, montarLado, simularAteOFim } from "./partida";
@@ -41,7 +41,8 @@ export function checarEstado(estado: EstadoJogo): Problema[] {
 
   for (const s of SERIES) {
     const n = Object.values(estado.clubes).filter((c) => c.serie === s).length;
-    if (n !== 20) erro(`A Série ${s} tem ${n} clubes (deveria ter 20).`);
+    // A Série C cresce de 20 para 24 e 28 clubes (R182).
+    if (s === "C" ? n < 20 || n > SERIE_C.tamanhoFinal : n !== 20) erro(`A Série ${s} tem ${n} clubes (deveria ter ${s === "C" ? `de 20 a ${SERIE_C.tamanhoFinal}` : 20}).`);
   }
 
   let semClube = 0, foraDaFaixa = 0, ids = 0;

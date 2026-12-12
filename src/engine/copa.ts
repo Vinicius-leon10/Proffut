@@ -29,9 +29,8 @@ const IDA_E_VOLTA: FaseCopa[] = ["fase5", "oitavas", "quartas", "semi"];
 const COM_POTES: FaseCopa[] = ["fase1", "fase2", "fase3", "fase4", "fase5"];
 /** Semanas das quartas-feiras de cada fase (`SEMANAS_COPA_DO_BRASIL`, em calendario.ts; sem as da Copa do Mundo). */
 const SEMANAS = (ano: number) => semanasDaCopaDoBrasil(ano) as Record<FaseCopa, number[]>;
-/** Em 2026 entraram direto na 3ª fase os campeões da Copa Verde (Paysandu), da Série C (Ponte Preta)
- *  e da Série D de 2025 (Barra-SC), e o Confiança, no lugar do Bahia (Copa do Nordeste). */
-const DIRETOS_3A_FASE_2026 = ["paysandu", "ponte-preta", "barra-sc", "confianca"];
+/** Jogo novo (com as divisões de 2027, R182): entram direto na 3ª fase os 4 que subiram da Série C em 2026. */
+const DIRETOS_3A_FASE_2026 = ["maringa", "santa-cruz", "ferroviaria", "inter-de-limeira"];
 const ORDEM_SERIE = { A: 0, B: 1, C: 2, D: 3 } as const;
 
 /** Ranking da Copa: Série A, B, C e D, e dentro de cada uma a reputação do clube. */

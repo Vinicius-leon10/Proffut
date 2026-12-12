@@ -1,10 +1,10 @@
 import { useMemo, useState } from "react";
 import { comArtigo } from "../../engine/artigos";
 import { formatarData } from "../../engine/calendario";
-import { FASE_LIGA, SERIES, ZONAS, agregado, chavesDaFase, classificacao, tabelaDaLiga, type LinhaTabela } from "../../engine/competicoes";
+import { FASE_LIGA, SERIES, ZONAS, zonaDaPosicao, agregado, chavesDaFase, classificacao, tabelaDaLiga, type LinhaTabela } from "../../engine/competicoes";
 import { FASES_COPA, NOME_FASE_COPA, agregadoDoConfronto, faseDeEntrada, jogosDaCopa, situacaoNaCopa } from "../../engine/copa";
 import { DEFINICOES, definicaoDaCopa, fasesDe, regraDaFaseDaCopa, situacaoNaCopaDeClubes, tabelasDaCopa, type DefinicaoCopa } from "../../engine/copas";
-import { NOME_ESTADUAL, NOME_FASE_TORNEIO, NOME_REGIAO, PAISES, divisaoDaLiga, tabelaDoTorneio, tabelaDoTurno, vagasEntreDivisoes, type Regiao } from "../../engine/torneios";
+import { NOME_ESTADUAL, NOME_FASE_TORNEIO, NOME_REGIAO, PAISES, divisaoDaLiga, tabelaDoTorneio, tabelaDoTurno, vagasDaSerieD, vagasEntreDivisoes, type Regiao } from "../../engine/torneios";
 import { AMISTOSOS, NOME_FASE_SELECOES, confederacao, nomeDoGrupoDeSelecoes, nomeDoPais, paisDaSelecao, rankingDasSelecoes, tabelasDeSelecoes } from "../../engine/selecoes";
 import type { Competicao, EstadoCompeticaoSelecoes, EstadoTorneio, FaseCopa, IdCopa, Partida, SerieId } from "../../engine/tipos";
 import { letraDoGrupo } from "../formatos";
@@ -22,7 +22,7 @@ function TabelaClassificacao({ linhas, serie, zonas = true, zona, meu, rotulo = 
 }) {
   const estado = useJogo();
   const meuId = meu ?? estado.tecnico.clubeId;
-  const zonaDe = (pos: number) => (zona ? zona(pos) : zonas && serie ? ZONAS[serie].find((z) => z.posicoes.includes(pos))?.tipo ?? "" : "");
+  const zonaDe = (pos: number) => (zona ? zona(pos) : zonas && serie ? zonaDaPosicao(serie, pos, linhas.length)?.tipo ?? "" : "");
   return (
     <table className="tabela">
       <thead>
@@ -409,7 +409,7 @@ function Copas() {
 }
 
 /** Fases do mata-mata dos torneios, na ordem. */
-const ORDEM_MATA_MATA = ["segunda", "terceira", "oitavas", "quartas", "semi", "final"];
+const ORDEM_MATA_MATA = ["segunda", "terceira", "oitavas", "quartas", "playoff", "semi", "final"];
 
 /** Série D, estadual ou liga de fora: classificação (grupos ou pontos corridos e mata-mata), jogos e artilharia. */
 function Torneio({ t }: { t: EstadoTorneio }) {
@@ -440,7 +440,9 @@ function Torneio({ t }: { t: EstadoTorneio }) {
     caem ? `${caem === 1 ? "O último cai" : `Os ${caem} últimos caem`} para a ${nivel + 1}ª divisão.` : "",
   ].filter(Boolean).join(" ");
   const regra = t.tipo === "serie-d"
-    ? "Grupos de 6 em turno e returno; passam 4 de cada. Mata-mata em ida e volta; os dois finalistas sobem para a Série C."
+    ? (vagasDaSerieD(estado) > 2
+      ? "Grupos de 6 em turno e returno; passam 4 de cada. Mata-mata em ida e volta; os 4 semifinalistas sobem para a Série C e quem cai nas quartas joga o playoff de acesso (mais 2 vagas; empate no agregado: sobe a melhor campanha)."
+      : "Grupos de 6 em turno e returno; passam 4 de cada. Mata-mata em ida e volta; os dois finalistas sobem para a Série C.")
     : t.tipo === "estadual"
       ? t.grupos
         ? "Dois grupos em turno único; passam 4 de cada. Quartas, semifinal e final em jogo único; empate vai para os pênaltis."

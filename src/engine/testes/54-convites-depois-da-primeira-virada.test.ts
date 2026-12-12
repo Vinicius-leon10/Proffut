@@ -6,17 +6,17 @@ import { avancar, novoJogo, simularDia } from "../jogo";
 import { elencoDe } from "../mercado";
 import type { EstadoJogo } from "../tipos";
 
-/** Santa Cruz (Série C) com um elenco fortíssimo, para estar "encaminhado" no meio da fase de liga. */
+/** Paysandu (Série C) com um elenco fortíssimo, para estar "encaminhado" no meio da fase de liga. */
 function jogoForte(): EstadoJogo {
-  const e = novoJogo({ nomeTecnico: "T", clubeId: "santa-cruz", semente: 21 });
+  const e = novoJogo({ nomeTecnico: "T", clubeId: "paysandu", semente: 21 });
   e.config.escalacaoAutomatica = true;
-  for (const j of elencoDe(e, "santa-cruz")) { j.forca = 92; j.potencial = 92; }
+  for (const j of elencoDe(e, "paysandu")) { j.forca = 92; j.potencial = 92; }
   return e;
 }
 
 /** Joga até passar da metade da fase de liga da Série C do clube do usuário. */
 function jogarAtePassarDoMeio(e: EstadoJogo) {
-  const meus = () => e.partidas.filter((p) => p.serie === "C" && p.fase === FASE_LIGA.C && (p.mandante === "santa-cruz" || p.visitante === "santa-cruz"));
+  const meus = () => e.partidas.filter((p) => p.serie === "C" && p.fase === FASE_LIGA.C && (p.mandante === "paysandu" || p.visitante === "paysandu"));
   for (let k = 0; k < 400; k++) {
     const lista = meus();
     if (lista.length && lista.filter((p) => p.jogada).length > Math.ceil(lista.length / 2) + 1) return;

@@ -24,7 +24,7 @@ describe("Série D jogada", () => {
     }
   });
 
-  it("passam 4 de cada grupo, o mata-mata é em ida e volta (a volta na casa da melhor campanha) e sobem os 2 finalistas, que jogam a Série C no ano seguinte", () => {
+  it("passam 4 de cada grupo, o mata-mata é em ida e volta (a volta na casa da melhor campanha) e sobem 6 (semifinalistas e playoff), que jogam a Série C no ano seguinte", () => {
     simularRestoDaTemporada(estado);
     expect(D.fase).toBe("encerrada");
     const daFase = (fase: string) => estado.partidas.filter((p) => p.serie === "D" && p.fase === fase);
@@ -39,12 +39,14 @@ describe("Série D jogada", () => {
       }
     }
     expect(daFase("final")).toHaveLength(2);
-    expect([...D.promovidos!].sort()).toEqual([D.campeao, D.vice].sort());
+    // Com a Série C crescendo (R182) sobem 6: os 4 semifinalistas e os 2 do playoff entre quem caiu nas quartas.
+    expect(D.promovidos!).toHaveLength(6);
+    for (const id of [D.campeao!, D.vice!]) expect(D.promovidos).toContain(id);
     const rebaixadosC = [...estado.series.C.rebaixados];
     avancar(estado);
     for (const id of D.promovidos!) expect(estado.clubes[id].serie).toBe("C");
     for (const id of rebaixadosC) expect(estado.clubes[id].serie).toBe("D");
-    for (const s of SERIES) expect(Object.values(estado.clubes).filter((c) => c.serie === s)).toHaveLength(20);
+    for (const s of SERIES) expect(Object.values(estado.clubes).filter((c) => c.serie === s)).toHaveLength(s === "C" ? 28 : 20);
     expect(estado.historico[0].torneios?.D?.campeao).toBe(D.campeao);
     // Na temporada nova, a Série D tem os rebaixados da C e não tem quem subiu.
     expect(estado.torneios!.D!.clubes).toEqual(expect.arrayContaining(rebaixadosC));

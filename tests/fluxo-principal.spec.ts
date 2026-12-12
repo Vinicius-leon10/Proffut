@@ -7,7 +7,7 @@ test("R01 abre o jogo no celular e mostra o menu inicial", async ({ page }) => {
 });
 
 test("R02 cria um jogo novo e chega ao painel do clube", async ({ page }) => {
-  await novoJogo(page, { serie: "Série B", clube: "Ponte Preta" });
+  await novoJogo(page, { serie: "Série C", clube: "Ponte Preta" });
   await expect(page.locator(".topo")).toContainText("Ponte Preta");
   await expect(botao(page, /Avançar|Ir para o jogo/)).toBeVisible();
 });

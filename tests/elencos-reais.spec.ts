@@ -72,7 +72,7 @@ test("R119 a Série B com os elencos de 2026 do Transfermarkt: o jogo novo no Fo
     expect(deFora, `jogadores do ${clube} que não estão na lista de 2026`).toEqual([]);
   }
 
-  await novoJogo(page, { serie: "Série B", clube: "Fortaleza" });
+  await novoJogo(page, { serie: "Série A", clube: "Fortaleza" });
   await aba(page, "Elenco");
   const nomes = page.locator(".lista .item .negrito");
   await expect(nomes.filter({ hasText: exato("Paulo Baya") }), "Paulo Baya, do Fortaleza em 2026").toHaveCount(1);

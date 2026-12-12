@@ -9,8 +9,8 @@ import { fazerOferta, livres } from "../mercado";
 
 describe("folha cara (R138)", () => {
   it("encargos: o clube do usuário paga a folha com os encargos; os clubes do computador, não", () => {
-    const estado = novoJogo({ nomeTecnico: "T", clubeId: "confianca", semente: 7 });
-    const meu = estado.clubes.confianca;
+    const estado = novoJogo({ nomeTecnico: "T", clubeId: "caxias", semente: 7 });
+    const meu = estado.clubes.caxias;
     const outro = estado.clubes["ponte-preta"];
     const folha = folhaSalarial(estado, meu.id);
     processarMes(estado, estado.data);
@@ -20,8 +20,8 @@ describe("folha cara (R138)", () => {
   });
 
   it("luvas: o livre cobra meses de salário para assinar, e sem caixa para elas não assina", () => {
-    const estado = novoJogo({ nomeTecnico: "T", clubeId: "confianca", semente: 7 });
-    const meu = estado.clubes.confianca;
+    const estado = novoJogo({ nomeTecnico: "T", clubeId: "caxias", semente: 7 });
+    const meu = estado.clubes.caxias;
     const melhor = livres(estado).sort((a, b) => b.forca - a.forca)[0];
     const antes = meu.caixa;
     const r = fazerOferta(estado, melhor.id, 0);
@@ -37,8 +37,8 @@ describe("folha cara (R138)", () => {
   });
 
   it("limite da diretoria: um time da Série C traz um ou dois livres bons e depois a diretoria não aprova mais", () => {
-    const estado = novoJogo({ nomeTecnico: "T", clubeId: "confianca", semente: 7 });
-    const meu = estado.clubes.confianca;
+    const estado = novoJogo({ nomeTecnico: "T", clubeId: "caxias", semente: 7 });
+    const meu = estado.clubes.caxias;
     meu.caixa = 50_000_000; // dinheiro de sobra: quem barra é a diretoria, não o caixa
     const limite = limiteDaFolha(estado, meu);
     expect(folhaSalarial(estado, meu.id) * (1 + ENCARGOS_FOLHA)).toBeLessThan(limite);
@@ -66,8 +66,8 @@ describe("folha cara (R138)", () => {
   });
 
   it("limite da diretoria vale também para comprar de outro clube", () => {
-    const estado = novoJogo({ nomeTecnico: "T", clubeId: "confianca", semente: 7 });
-    const meu = estado.clubes.confianca;
+    const estado = novoJogo({ nomeTecnico: "T", clubeId: "caxias", semente: 7 });
+    const meu = estado.clubes.caxias;
     meu.caixa = 500_000_000;
     // Um craque da Série A: o salário dele sozinho passa do que a diretoria do Confiança aprova.
     const craque = Object.values(estado.jogadores).filter((j) => j.clubeId === "flamengo").sort((a, b) => b.salario - a.salario)[0];

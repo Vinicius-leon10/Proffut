@@ -158,7 +158,7 @@
       "sigla": "INT",
       "cidade": "Porto Alegre",
       "estado": "RS",
-      "serie": "A",
+      "serie": "B",
       "cores": {
         "primaria": "#C62828",
         "secundaria": "#FFFFFF"
@@ -233,7 +233,7 @@
       "sigla": "BOT",
       "cidade": "Rio de Janeiro",
       "estado": "RJ",
-      "serie": "A",
+      "serie": "B",
       "cores": {
         "primaria": "#212121",
         "secundaria": "#FFFFFF"
@@ -408,7 +408,7 @@
       "sigla": "CHA",
       "cidade": "Chapecó",
       "estado": "SC",
-      "serie": "A",
+      "serie": "B",
       "cores": {
         "primaria": "#2E7D32",
         "secundaria": "#FFFFFF"
@@ -458,7 +458,7 @@
       "sigla": "REM",
       "cidade": "Belém",
       "estado": "PA",
-      "serie": "A",
+      "serie": "B",
       "cores": {
         "primaria": "#1565C0",
         "secundaria": "#FFFFFF"
@@ -508,7 +508,7 @@
       "sigla": "AMG",
       "cidade": "Belo Horizonte",
       "estado": "MG",
-      "serie": "B",
+      "serie": "C",
       "cores": {
         "primaria": "#2E7D32",
         "secundaria": "#FFFFFF"
@@ -583,7 +583,7 @@
       "sigla": "AVA",
       "cidade": "Florianópolis",
       "estado": "SC",
-      "serie": "B",
+      "serie": "C",
       "cores": {
         "primaria": "#1565C0",
         "secundaria": "#FFFFFF"
@@ -733,7 +733,7 @@
       "sigla": "FOR",
       "cidade": "Fortaleza",
       "estado": "CE",
-      "serie": "B",
+      "serie": "A",
       "cores": {
         "primaria": "#1565C0",
         "secundaria": "#C62828"
@@ -783,7 +783,7 @@
       "sigla": "JUV",
       "cidade": "Caxias do Sul",
       "estado": "RS",
-      "serie": "B",
+      "serie": "A",
       "cores": {
         "primaria": "#2E7D32",
         "secundaria": "#FFFFFF"
@@ -808,7 +808,7 @@
       "sigla": "LON",
       "cidade": "Londrina",
       "estado": "PR",
-      "serie": "B",
+      "serie": "C",
       "cores": {
         "primaria": "#1565C0",
         "secundaria": "#FFFFFF"
@@ -833,7 +833,7 @@
       "sigla": "NOV",
       "cidade": "Novo Horizonte",
       "estado": "SP",
-      "serie": "B",
+      "serie": "A",
       "cores": {
         "primaria": "#F9A825",
         "secundaria": "#212121"
@@ -908,7 +908,7 @@
       "sigla": "PON",
       "cidade": "Campinas",
       "estado": "SP",
-      "serie": "B",
+      "serie": "C",
       "cores": {
         "primaria": "#212121",
         "secundaria": "#FFFFFF"
@@ -983,7 +983,7 @@
       "sigla": "VIL",
       "cidade": "Goiânia",
       "estado": "GO",
-      "serie": "B",
+      "serie": "A",
       "cores": {
         "primaria": "#C62828",
         "secundaria": "#FFFFFF"
@@ -1153,37 +1153,12 @@
       "caixaInicial": 2000000
     },
     {
-      "id": "confianca",
-      "nome": "Confiança",
-      "sigla": "CON",
-      "cidade": "Aracaju",
-      "estado": "SE",
-      "serie": "C",
-      "cores": {
-        "primaria": "#1565C0",
-        "secundaria": "#FFFFFF"
-      },
-      "estadio": {
-        "nome": "Batistão",
-        "capacidade": 15575
-      },
-      "fundacao": 1946,
-      "rival": "itabaiana",
-      "torcida": 15,
-      "reputacao": 52,
-      "forcaElenco": {
-        "min": 36,
-        "max": 58
-      },
-      "caixaInicial": 2000000
-    },
-    {
       "id": "ferroviaria",
       "nome": "Ferroviária",
       "sigla": "FRV",
       "cidade": "Araraquara",
       "estado": "SP",
-      "serie": "C",
+      "serie": "B",
       "cores": {
         "primaria": "#C62828",
         "secundaria": "#212121"
@@ -1283,7 +1258,7 @@
       "sigla": "INL",
       "cidade": "Limeira",
       "estado": "SP",
-      "serie": "C",
+      "serie": "B",
       "cores": {
         "primaria": "#212121",
         "secundaria": "#FFFFFF"
@@ -1301,31 +1276,6 @@
         "max": 56
       },
       "caixaInicial": 1500000
-    },
-    {
-      "id": "itabaiana",
-      "nome": "Itabaiana",
-      "sigla": "ITA",
-      "cidade": "Itabaiana",
-      "estado": "SE",
-      "serie": "C",
-      "cores": {
-        "primaria": "#C62828",
-        "secundaria": "#FFFFFF"
-      },
-      "estadio": {
-        "nome": "Etelvino Mendonça",
-        "capacidade": 11000
-      },
-      "fundacao": 1946,
-      "rival": "sergipe",
-      "torcida": 8,
-      "reputacao": 46,
-      "forcaElenco": {
-        "min": 34,
-        "max": 56
-      },
-      "caixaInicial": 1200000
     },
     {
       "id": "ituano",
@@ -1383,7 +1333,7 @@
       "sigla": "MGA",
       "cidade": "Maringá",
       "estado": "PR",
-      "serie": "C",
+      "serie": "B",
       "cores": {
         "primaria": "#2E7D32",
         "secundaria": "#FFFFFF"
@@ -1433,7 +1383,7 @@
       "sigla": "STA",
       "cidade": "Recife",
       "estado": "PE",
-      "serie": "C",
+      "serie": "B",
       "cores": {
         "primaria": "#C62828",
         "secundaria": "#212121"
@@ -1501,6 +1451,156 @@
         "max": 60
       },
       "caixaInicial": 2500000
+    },
+    {
+      "id": "abc",
+      "nome": "ABC",
+      "sigla": "ABC",
+      "cidade": "Natal",
+      "estado": "RN",
+      "serie": "C",
+      "cores": {
+        "primaria": "#212121",
+        "secundaria": "#FFFFFF"
+      },
+      "estadio": {
+        "nome": "Frasqueirão",
+        "capacidade": 18000
+      },
+      "fundacao": 1915,
+      "rival": "america-rn",
+      "torcida": 20,
+      "reputacao": 52,
+      "forcaElenco": {
+        "min": 36,
+        "max": 58
+      },
+      "caixaInicial": 2500000
+    },
+    {
+      "id": "asa",
+      "nome": "ASA",
+      "sigla": "ASA",
+      "cidade": "Arapiraca",
+      "estado": "AL",
+      "serie": "C",
+      "cores": {
+        "primaria": "#212121",
+        "secundaria": "#FFFFFF"
+      },
+      "estadio": {
+        "nome": "Coaracy da Mata Fonseca",
+        "capacidade": 17500
+      },
+      "fundacao": 1952,
+      "rival": "csa",
+      "torcida": 8,
+      "reputacao": 46,
+      "forcaElenco": {
+        "min": 32,
+        "max": 54
+      },
+      "caixaInicial": 1200000
+    },
+    {
+      "id": "gama",
+      "nome": "Gama",
+      "sigla": "GAM",
+      "cidade": "Gama",
+      "estado": "DF",
+      "serie": "C",
+      "cores": {
+        "primaria": "#2E7D32",
+        "secundaria": "#FFFFFF"
+      },
+      "estadio": {
+        "nome": "Bezerrão",
+        "capacidade": 20000
+      },
+      "fundacao": 1975,
+      "rival": "brasiliense",
+      "torcida": 6,
+      "reputacao": 44,
+      "forcaElenco": {
+        "min": 30,
+        "max": 52
+      },
+      "caixaInicial": 1000000
+    },
+    {
+      "id": "goiatuba",
+      "nome": "Goiatuba",
+      "sigla": "GTB",
+      "cidade": "Goiatuba",
+      "estado": "GO",
+      "serie": "C",
+      "cores": {
+        "primaria": "#1565C0",
+        "secundaria": "#FFFFFF"
+      },
+      "estadio": {
+        "nome": "Divino Garcia Rosa",
+        "capacidade": 3000
+      },
+      "fundacao": 1975,
+      "rival": "abecat",
+      "torcida": 2,
+      "reputacao": 36,
+      "forcaElenco": {
+        "min": 26,
+        "max": 46
+      },
+      "caixaInicial": 400000
+    },
+    {
+      "id": "nacional",
+      "nome": "Nacional",
+      "sigla": "NAC",
+      "cidade": "Manaus",
+      "estado": "AM",
+      "serie": "C",
+      "cores": {
+        "primaria": "#1565C0",
+        "secundaria": "#FFFFFF"
+      },
+      "estadio": {
+        "nome": "Arena da Amazônia",
+        "capacidade": 44000
+      },
+      "fundacao": 1913,
+      "rival": "manaus",
+      "torcida": 8,
+      "reputacao": 46,
+      "forcaElenco": {
+        "min": 30,
+        "max": 52
+      },
+      "caixaInicial": 1200000
+    },
+    {
+      "id": "uberlandia",
+      "nome": "Uberlândia",
+      "sigla": "UBE",
+      "cidade": "Uberlândia",
+      "estado": "MG",
+      "serie": "C",
+      "cores": {
+        "primaria": "#2E7D32",
+        "secundaria": "#FFFFFF"
+      },
+      "estadio": {
+        "nome": "Parque do Sabiá",
+        "capacidade": 45000
+      },
+      "fundacao": 1949,
+      "rival": "tombense",
+      "torcida": 8,
+      "reputacao": 46,
+      "forcaElenco": {
+        "min": 30,
+        "max": 52
+      },
+      "caixaInicial": 1200000
     }
   ]
 }

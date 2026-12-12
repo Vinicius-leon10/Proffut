@@ -42,7 +42,7 @@ test.describe("no celular deitado (iPhone 15, app instalado)", () => {
   test.use(IPHONE_DEITADO);
 
   test("R180 celular deitado: letras, botões e cartões menores e Finanças e Tática em duas colunas; virando para em pé, tudo volta ao tamanho e à coluna de antes", async ({ page }) => {
-    await novoJogo(page, { serie: "Série C", clube: "Confiança" });
+    await novoJogo(page, { serie: "Série C", clube: "Caxias" });
 
     // Letras menores (14 px; em pé, 16 px) e botões mais baixos.
     expect(await tamanhoDaLetra(page), "letra menor deitado").toBeLessThanOrEqual(14);
@@ -79,7 +79,7 @@ test.describe("no celular deitado, a tela toda (iPhone 15, app instalado)", () =
   test.use(IPHONE_DEITADO);
 
   test("R181 celular deitado: em Finanças o estádio fica à esquerda, o caixa, o ingresso e a temporada à direita e o extrato embaixo de ponta a ponta; na Tática e nas Configurações os cartões vão lado a lado, dois por linha, sem metade vazia", async ({ page }) => {
-    await novoJogo(page, { serie: "Série C", clube: "Confiança" });
+    await novoJogo(page, { serie: "Série C", clube: "Caxias" });
 
     await page.getByRole("button", { name: "Finanças" }).click();
     const tela = page.locator(".tela-cheia");

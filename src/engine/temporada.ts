@@ -17,7 +17,7 @@ import { gerarElenco, gerarJovem, limitar, salarioBase } from "./gerador";
 import { completarLivres, elencoDe, livres, reescalar, transferenciasDaIa } from "./mercado";
 import { enviarMensagem } from "./mensagens";
 import { rngPara, type Rng } from "./rng";
-import { PAISES, divisaoDaLiga, inicioDoAno, posicaoNoTorneio, trocarDivisoes } from "./torneios";
+import { PAISES, divisaoDaLiga, inicioDoAno, posicaoNoTorneio, trocarDivisoes, vagasDaSerieD } from "./torneios";
 import { anoNovoDasSelecoes, convitesDeSelecoes, guardarJogosQueContinuam, resumoDasSelecoes } from "./selecoes";
 import type { EstadoJogo, IdCopa, IdTorneio, Jogador, Posicao, RegistroTemporada, SerieClube, SerieId } from "./tipos";
 
@@ -410,7 +410,7 @@ export function encerrarTemporada(estado: EstadoJogo) {
   // ---- premiação ----
   for (const s of SERIES) {
     for (const l of tabelas[s]) {
-      lancar(estado.clubes[l.clubeId], data, "premiacao", `Premiação: ${l.pos}º na ${NOME_SERIE[s]}`, premiacao(s, l.pos));
+      lancar(estado.clubes[l.clubeId], data, "premiacao", `Premiação: ${l.pos}º na ${NOME_SERIE[s]}`, premiacao(s, l.pos, tabelas[s].length));
     }
   }
 
@@ -423,6 +423,8 @@ export function encerrarTemporada(estado: EstadoJogo) {
 
   // ---- acesso e rebaixamento ----
   const { A, B, C } = estado.series;
+  // Quantos sobem da D: antes de mexer nas séries (a Série C cresce até 28 clubes, R182).
+  const vagasDaD = vagasDaSerieD(estado);
   for (const id of A.rebaixados) estado.clubes[id].serie = "B";
   for (const id of B.promovidos) estado.clubes[id].serie = "A";
   for (const id of B.rebaixados) estado.clubes[id].serie = "C";
@@ -431,10 +433,10 @@ export function encerrarTemporada(estado: EstadoJogo) {
   // Sobem da Série D os finalistas dela; sem a Série D jogada (saves de antes dela), sorteio pela reputação.
   const sobemDaD: string[] = [];
   for (const id of estado.torneios?.D?.promovidos ?? []) {
-    if (sobemDaD.length < C.rebaixados.length && estado.clubes[id]?.serie === "D" && !C.rebaixados.includes(id)) sobemDaD.push(id);
+    if (sobemDaD.length < vagasDaD && estado.clubes[id]?.serie === "D" && !C.rebaixados.includes(id)) sobemDaD.push(id);
   }
   const candidatos = Object.values(estado.clubes).filter((c) => c.serie === "D" && !C.rebaixados.includes(c.id) && !sobemDaD.includes(c.id));
-  while (sobemDaD.length < C.rebaixados.length && candidatos.length) {
+  while (sobemDaD.length < vagasDaD && candidatos.length) {
     const escolhido = rng.escolherPeso(candidatos, (c) => c.reputacao);
     candidatos.splice(candidatos.indexOf(escolhido), 1);
     sobemDaD.push(escolhido.id);
