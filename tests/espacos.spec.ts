@@ -83,11 +83,11 @@ test("R84 cada jogo novo vai sozinho para um espaço livre, que salva junto a ca
 
 test("R85 com os 3 espaços ocupados, o jogo novo fica só no Continuar e o aparelho avisa antes de trocá-lo por um espaço (aí ele seria perdido)", async ({ page }) => {
   test.setTimeout(150_000);
-  for (const clube of ["Ponte Preta", "Avaí", "Sport"]) {
-    await novoJogo(page, { clube });
+  for (const [serie, clube] of [["Série C", "Ponte Preta"], ["Série C", "Avaí"], ["Série B", "Sport"]]) {
+    await novoJogo(page, { serie, clube });
     await irAoMenu(page);
   }
-  await novoJogo(page, { clube: "Ceará" });
+  await novoJogo(page, { serie: "Série B", clube: "Ceará" });
   await irAoMenu(page);
   await expect(page.locator(".inicio .item[data-continuar]")).toContainText("Ceará");
   await expect(page.locator(".inicio .item[data-continuar]")).toContainText("Fora dos espaços");

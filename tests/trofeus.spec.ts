@@ -2,7 +2,7 @@ import { abrirSite, botao, cartaoDoProximoJogo, expect, montarSave, test, voltar
 
 test("R42 sala de troféus e recordes: recordes do clube (maior goleada, maior público, artilheiros) e, depois da virada, os títulos do clube e da carreira", async ({ page }) => {
   test.setTimeout(120_000);
-  // Jogo montado pelo motor: a Ponte Preta, com um elenco muito forte, jogou a Série B de 2026 inteira.
+  // Jogo montado pelo motor: a Ponte Preta, com um elenco muito forte, jogou a Série C de 2026 inteira (desde o R182 ela começa na C).
   const save = montarSave("fim-da-temporada", "ponte-preta", "forte");
   await abrirSite(page);
   await page.locator('input[type="file"]').setInputFiles({ name: "save.json", mimeType: "application/json", buffer: Buffer.from(save) });
@@ -24,13 +24,13 @@ test("R42 sala de troféus e recordes: recordes do clube (maior goleada, maior p
   await expect(cartao("Títulos")).toContainText("Nenhum título ainda");
   await voltar(page);
 
-  // Depois da virada: o título da Série B e o acesso aparecem no clube e na carreira do técnico.
+  // Depois da virada: o título da Série C e o acesso aparecem no clube e na carreira do técnico.
   page.once("dialog", (d) => void d.accept());
   await botao(page, "Encerrar a temporada 2026").click();
   await botao(page, "Começar 2027").click();
   await expect(cartaoDoProximoJogo(page)).toBeVisible();
   await abrirSala();
-  await expect(cartao("Títulos")).toContainText(/Série B.*2026/);
+  await expect(cartao("Títulos")).toContainText(/Série C.*2026/);
   await expect(cartao("Títulos")).toContainText(/Acesso.*2026/);
-  await expect(cartao("Sua carreira")).toContainText(/Série B.*2026/);
+  await expect(cartao("Sua carreira")).toContainText(/Série C.*2026/);
 });

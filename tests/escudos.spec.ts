@@ -67,7 +67,8 @@ test("R30 o jogo já vem com os escudos que o usuário mandou: aparecem sem impo
   const tabelaDaSerieB = async () => {
     await aba(page, "Tabelas");
     await page.getByRole("tab", { name: "Séries" }).click();
-    await expect(escudos).toHaveCount(20);
+    // A tabela da série do clube: a Ponte Preta está na Série C, de 24 clubes desde o R182.
+    await expect(escudos).toHaveCount(24);
     await expect(page.locator("main table.tabela svg.escudo")).toHaveCount(0);
     await expect.poll(() => escudos.evaluateAll((els) => els.every((el) => (el as HTMLImageElement).complete && (el as HTMLImageElement).naturalWidth > 0))).toBe(true);
   };

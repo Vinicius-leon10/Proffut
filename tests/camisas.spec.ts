@@ -59,7 +59,7 @@ test("R133 antes do jogo, o campinho mostra a camisa oficial do clube com o núm
 });
 
 test("R133 clube sem a camisa oficial: a camisa desenhada nas cores dele, com o número", async ({ page }) => {
-  await novoJogo(page, { clube: "Vila Nova" }); // a camisa oficial do Vila Nova não foi achada
+  await novoJogo(page, { serie: "Série A", clube: "Vila Nova" }); // a camisa oficial do Vila Nova não foi achada
   await irParaOMeuJogo(page);
   const campo = page.locator(".tela-cheia .campo");
   await conferirCampinho(campo, "vila-nova", { oficial: false });

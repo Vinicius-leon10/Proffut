@@ -1,4 +1,7 @@
 import { abrirSite, agora, botao, cartaoDoProximoJogo, esperarNoSave, esperarSalvar, expect, irParaOMeuJogo, montarSave, test } from "./ajuda";
+import { readFileSync } from "node:fs";
+
+const CLUBES = (JSON.parse(readFileSync(new URL("../data/brasil-2026/clubes.json", import.meta.url), "utf8")) as { clubes: { id: string; nome: string; serie: string; reputacao: number }[] }).clubes;
 
 const nomeNoTopo = (page: import("@playwright/test").Page) => page.locator(".topo .titulo").first();
 
@@ -41,8 +44,9 @@ test("R36 demissão: com a diretoria sem paciência, uma derrota demite o técni
 
 test("R37 convite: quem vai bem até o meio da temporada recebe o convite de um clube maior e pode aceitar", async ({ page }) => {
   test.setTimeout(120_000);
-  // Jogo montado pelo motor: a Ponte Preta lidera a Série B, logo antes do jogo do meio da fase de liga.
-  const save = montarSave("meio-da-temporada", "ponte-preta");
+  // Jogo montado pelo motor: o Goiás lidera a Série B, logo antes do jogo do meio da fase de liga (até o R182 era a Ponte
+  // Preta, que caiu para a C).
+  const save = montarSave("meio-da-temporada", "goias");
   await abrirSite(page);
   await page.locator('input[type="file"]').setInputFiles({ name: "save.json", mimeType: "application/json", buffer: Buffer.from(save) });
   await expect(cartaoDoProximoJogo(page)).toBeVisible();
@@ -55,12 +59,14 @@ test("R37 convite: quem vai bem até o meio da temporada recebe o convite de um 
   await page.getByRole("button", { name: "Continuar", exact: true }).click();
   await expect(cartaoDoProximoJogo(page)).toBeVisible();
 
-  // O convite aparece no painel, de um clube maior que a Ponte Preta.
+  // O convite aparece no painel, de um clube maior que o Goiás, da Série B ou da A.
   await expect(convites).toHaveCount(1);
   const convite = convites.locator(".item").first();
   await expect(convite).toContainText(/quer você como técnico/);
   const clube = (await convite.textContent())!.match(/(?:O|A) (.+?) quer você como técnico/)![1];
-  expect(["Mirassol", "Chapecoense", "Coritiba", "Remo", "Vitória"]).toContain(clube);
+  const goias = CLUBES.find((c) => c.id === "goias")!;
+  const maiores = CLUBES.filter((c) => ["A", "B"].includes(c.serie) && c.reputacao > goias.reputacao + 3).map((c) => c.nome);
+  expect(maiores).toContain(clube);
 
   // Aceitar pergunta antes; aceito, o técnico assume o novo clube.
   page.once("dialog", (d) => void d.accept());

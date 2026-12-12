@@ -29,7 +29,9 @@ test("R66 Tabelas: Séries (com a Série D em grupos), Copa, Estaduais (escolhen
   await page.getByRole("tab", { name: "Séries" }).click();
   await page.getByRole("tab", { name: "Série D" }).click();
   await expect(page.getByRole("combobox", { name: "Grupo" })).toBeVisible();
-  await expect(page.locator("main table.tabela tbody tr")).toHaveCount(6);
+  // Grupos de 6 (com 92 clubes na D desde o R182, alguns ficam com 7).
+  await expect(page.locator("main table.tabela tbody tr").first()).toBeVisible();
+  expect([6, 7]).toContain(await page.locator("main table.tabela tbody tr").count());
 });
 
 test("R67 Mercado: a busca acha jogadores da Série D, dos clubes só do estadual e de cada país da América do Sul", async ({ page }) => {
@@ -161,7 +163,8 @@ test("R74 as listas dos campeonatos estão certas: nos estaduais não entram os 
     for (const n of fora) expect(lista, `${nome} sem ${n}`).not.toContain(n);
   }
 
-  // Série D: os 96, com o Ivinhema no lugar do Pantanal (que fica no estadual).
+  // Série D: os 92 (96 menos os 6 que subiram em 2026 mais os 2 que caíram da C, R182), com o Ivinhema no lugar do Pantanal
+  // (que fica no estadual).
   await page.getByRole("tab", { name: "Séries" }).click();
   await page.getByRole("tab", { name: "Série D" }).click();
   const grupo = page.getByRole("combobox", { name: "Grupo" });
@@ -170,7 +173,7 @@ test("R74 as listas dos campeonatos estão certas: nos estaduais não entram os 
     await grupo.selectOption(valor);
     todos.push(...(await nomes()));
   }
-  expect(todos).toHaveLength(96);
+  expect(todos).toHaveLength(92);
   expect(todos).toContain("Ivinhema");
   expect(todos).not.toContain("Pantanal");
 });
@@ -198,7 +201,7 @@ test("R94 jogo novo em três páginas: primeiro só o nome do técnico; depois s
   await page.getByRole("button", { name: "Voltar", exact: true }).click();
   await page.getByRole("button", { name: /Brasil/ }).click();
   expect(await page.getByRole("tab").allTextContents()).toEqual(["Série A", "Série B", "Série C", "Série D", "Só estadual"]);
-  await page.getByRole("tab", { name: "Série B" }).click();
+  await page.getByRole("tab", { name: "Série C" }).click();
   await botao(page, /Ponte Preta/).click();
   await botao(page, /^Assumir (o|a) /).click();
   await pularTutorial(page);

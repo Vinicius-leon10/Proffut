@@ -5,7 +5,7 @@ const PASSOS = ["Bem-vindo à Ponte Preta!", "Avance até o jogo", "Monte o time
 test("R43 tutorial rápido: no jogo novo, o tutorial mostra os passos principais; terminado ou pulado, não volta ao abrir o app; dá para ver de novo em Configurações", async ({ page }) => {
   await abrirSite(page);
   await escolherPaisNoJogoNovo(page);
-  await page.getByRole("tab", { name: "Série B" }).click();
+  await page.getByRole("tab", { name: "Série C" }).click();
   await botao(page, /Ponte Preta/).click();
   await botao(page, /^Assumir (o|a) /).click();
 

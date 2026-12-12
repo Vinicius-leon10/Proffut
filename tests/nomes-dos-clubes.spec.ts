@@ -4,6 +4,8 @@ test("R26 clube que se diz \"a\": Assumir a Chapecoense, Bem-vindo à Chapecoens
   // Na escolha do clube, o botão já fala certo.
   await abrirSite(page);
   await escolherPaisNoJogoNovo(page);
+  // Desde o R182 a Chapecoense está na Série B (caiu em 2026).
+  await page.getByRole("tab", { name: "Série B" }).click();
   await botao(page, /Chapecoense/).click();
   const assumir = botao(page, /^Assumir /);
   await expect(assumir).toHaveText("Assumir a Chapecoense");
@@ -19,5 +21,5 @@ test("R26 clube que se diz \"a\": Assumir a Chapecoense, Bem-vindo à Chapecoens
   await voltar(page);
   await aba(page, "Tabelas");
   await page.getByRole("tab", { name: "Copa" }).click();
-  await expect(page.getByText("A Chapecoense entra na 5ª fase.")).toBeVisible();
+  await expect(page.getByText("A Chapecoense entra na 2ª fase.")).toBeVisible();
 });

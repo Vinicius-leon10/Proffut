@@ -56,7 +56,7 @@ test("R44 o \"Jogo guardado no aparelho\" também espera o tutorial do jogo novo
   await segurarServiceWorker(page);
   await abrirSite(page);
   await escolherPaisNoJogoNovo(page);
-  await page.getByRole("tab", { name: "Série B" }).click();
+  await page.getByRole("tab", { name: "Série C" }).click();
   await botao(page, /Ponte Preta/).click();
   await botao(page, /^Assumir (o|a) /).click();
   const tutorial = page.getByRole("dialog");
