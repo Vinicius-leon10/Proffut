@@ -3,11 +3,46 @@
  * (taça com alças, a "orelhuda", o jogador em cima da Libertadores, o globo da Copa do Mundo...), sem copiar foto nem
  * marca de ninguém.
  */
-import { useId } from "react";
+import { useId, useState, type ReactElement } from "react";
 
 export type ModeloDeTrofeu =
   | "brasileirao" | "serie" | "copa-do-brasil" | "libertadores" | "sul-americana" | "orelhuda" | "liga-europa"
   | "mundial" | "conference" | "copa-europa" | "euro" | "copa-do-mundo" | "taca-alta" | "regional" | "estadual" | "liga" | "supercopa" | "acesso" | "vice";
+
+const FOTOS = new Set<string>(typeof __TROFEUS__ === "undefined" ? [] : __TROFEUS__);
+
+/**
+ * O troféu de um título na sala: a foto do troféu de verdade (public/trofeus/<chave>.webp, dez/2026, R183) quando há;
+ * senão o desenho no formato dele. Acesso é a bandeira e vice a medalha, sempre desenhadas.
+ */
+export function TrofeuDoTitulo({ chave, tipo, tamanho = 56 }: { chave: string; tipo: "campeao" | "vice" | "acesso"; tamanho?: number }) {
+  const [falhou, setFalhou] = useState(false);
+  if (tipo === "campeao" && FOTOS.has(chave) && !falhou) {
+    return <img className="trofeu-foto" src={`trofeus/${chave}.webp`} alt="" aria-hidden="true" style={{ height: tamanho * 1.4 }} onError={() => setFalhou(true)} />;
+  }
+  if (tipo === "acesso") return <Trofeu modelo="acesso" tamanho={tamanho} />;
+  if (tipo === "vice") return <Trofeu modelo="vice" tamanho={tamanho} />;
+  const [modelo, metal] = modeloDoCampeonato(chave);
+  return <Trofeu modelo={modelo} metal={metal} tamanho={tamanho} />;
+}
+
+/** O desenho de reserva de cada campeonato (para os que não têm foto). */
+export function modeloDoCampeonato(chave: string): [ModeloDeTrofeu, Metal?] {
+  if (chave === "A") return ["brasileirao"];
+  if (chave === "B") return ["serie", "prata"];
+  if (chave === "C" || chave === "D") return ["serie", "bronze"];
+  if (chave === "CB") return ["copa-do-brasil"];
+  if (chave.startsWith("E-")) return ["estadual"];
+  if (chave.startsWith("L-")) return ["liga"];
+  const copas: Record<string, ModeloDeTrofeu> = {
+    "K-LIB": "libertadores", "K-SUL": "sul-americana", "K-UCL": "orelhuda", "K-UEL": "liga-europa", "K-UECL": "conference",
+    "K-MUN": "mundial", "K-REC": "supercopa", "K-SUP": "supercopa", "K-USC": "supercopa",
+  };
+  if (copas[chave]) return [copas[chave]];
+  if (/^K-S[A-Z]{2}$/.test(chave)) return ["supercopa"];
+  if (/^K-(NE|VER|SSE|CONC|LEAG|CAM|CAR|AFC|CAF)$/.test(chave)) return ["regional"];
+  return ["copa-europa"];
+}
 
 export type Metal = "ouro" | "prata" | "bronze";
 
@@ -70,7 +105,7 @@ function Pedestal({ t, y = 108, largura = 52 }: { t: Tintas; y?: number; largura
   );
 }
 
-const DESENHOS: Record<ModeloDeTrofeu, (t: Tintas) => JSX.Element> = {
+const DESENHOS: Record<ModeloDeTrofeu, (t: Tintas) => ReactElement> = {
   // Brasileirão (CBF, desde 2014): banhado a ouro, base verde com detalhes de prata, um losango com a bola dourada no
   // meio (a bandeira do Brasil), mais largo que alto.
   brasileirao: (t) => (

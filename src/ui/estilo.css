@@ -805,6 +805,22 @@ p { margin: 0; }
 .taca.campeao { background: var(--dourado); color: #1a1500; }
 .taca.vice { background: var(--cartao-2); color: var(--texto-2); }
 .taca.acesso { background: var(--floresta); color: #fff; }
+/* Estante da sala de troféus (dez/2026, R183): a foto do troféu de verdade (ou o desenho) em prateleiras de madeira. */
+.estante { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 14px; }
+.estante .trofeu { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; }
+.estante .peca { height: 84px; width: 100%; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 2px;
+  border-bottom: 7px solid #6b4325; box-shadow: 0 5px 5px -3px rgb(0 0 0 / 22%); }
+.estante .trofeu:nth-child(3n + 1) .peca { border-bottom-left-radius: 3px; }
+.estante .trofeu:nth-child(3n) .peca { border-bottom-right-radius: 3px; }
+.estante .trofeu-foto { max-height: 80px; max-width: 92%; object-fit: contain; filter: drop-shadow(0 2px 2px rgb(0 0 0 / 18%)); }
+.estante .trofeu-desenho { max-height: 80px; width: auto; }
+.estante .nome { margin-top: 7px; font-size: 0.78rem; font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; }
+.estante .anos { font-size: 0.72rem; color: var(--texto-3); margin-top: 2px; }
+.estante .vezes { position: absolute; top: 0; right: 6px; z-index: 1; background: var(--floresta); color: var(--dourado);
+  font-size: 0.7rem; font-weight: 800; border-radius: 10px; padding: 1px 6px; }
+.taca-mini { width: 26px; height: 30px; display: flex; align-items: flex-end; justify-content: center; flex-shrink: 0; }
+.taca-mini .trofeu-foto { max-height: 30px; max-width: 26px; }
+.taca-mini .trofeu-desenho { max-height: 30px; width: auto; }
 
 /* ---- tutorial do jogo novo ------------------------------------------------------------------- */
 

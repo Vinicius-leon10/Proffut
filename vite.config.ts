@@ -30,6 +30,10 @@ const CACHE_LIGAS = `ligas-${conteudoLigas.digest("hex").slice(0, 10)}`;
 // leves, ~45 KB cada), para aparecerem sem internet; copa fora da lista fica com o degradê.
 const FUNDOS_COPAS = readdirSync("public/fundos-copas").filter((f) => f.endsWith(".webp")).sort();
 
+// As fotos dos troféus de verdade (public/trofeus/<chave>.webp, dez/2026, R183; recortadas sem fundo, ~30 KB cada):
+// vão na fila do service worker, para a sala de troféus funcionar sem internet; campeonato sem foto fica com o desenho.
+const TROFEUS = readdirSync("public/trofeus").filter((f) => f.endsWith(".webp")).sort();
+
 export default defineConfig({
   // Caminho relativo: o site funciona tanto em /Proffut/ (GitHub Pages) quanto na raiz.
   base: "./",
@@ -40,6 +44,7 @@ export default defineConfig({
     __CAMISAS__: JSON.stringify(CAMISAS.map((f) => f.slice(0, -4))),
     __LIGAS__: JSON.stringify(LIGAS.map((f) => f.slice(0, -4))),
     __FUNDOS_COPAS__: JSON.stringify(FUNDOS_COPAS.map((f) => f.slice(0, -5))),
+    __TROFEUS__: JSON.stringify(TROFEUS.map((f) => f.slice(0, -5))),
   },
   // Os elencos reais (data/brasil-2026/jogadores.json) vão junto no pacote (~120 KB, 30 KB compactados):
   // o jogo precisa deles sem internet e o app guarda tudo no aparelho de uma vez.

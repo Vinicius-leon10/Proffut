@@ -3,7 +3,8 @@
 import { definicaoDaCopa } from "./copas";
 import { comArtigo } from "./artigos";
 import { NOME_SERIE, SERIES, nomeDaCompeticao } from "./competicoes";
-import type { EstadoJogo, JogoRecorde, Partida, RecordesClube, SerieId } from "./tipos";
+import { nomeDoTorneio } from "./torneios";
+import type { EstadoJogo, IdTorneio, JogoRecorde, Partida, RecordesClube, SerieId } from "./tipos";
 
 const MAXIMO_ARTILHEIROS = 20;
 
@@ -50,26 +51,69 @@ export function montarRecordes(estado: EstadoJogo) {
 
 export interface Titulo {
   temporada: number;
+  /** "Campeão da Série B", "Vice da Libertadores", "Acesso à Série A". */
   titulo: string;
   clubeId: string;
+  /** O troféu: a chave do campeonato ("A", "CB", "K-LIB", "E-SP", "L-AR"; a mesma do símbolo e da foto em public/trofeus). No acesso, "acesso-A". */
+  chave: string;
+  tipo: "campeao" | "vice" | "acesso";
+  /** O nome curto, para a estante: "Série B", "Libertadores", "Campeonato Paulista". */
+  nome: string;
+}
+
+/** Um lugar na estante: o mesmo troféu (campeonato e tipo) com as temporadas em que veio (da mais recente à mais antiga). */
+export interface TrofeuNaEstante {
+  chave: string;
+  tipo: Titulo["tipo"];
+  nome: string;
+  titulo: string;
+  temporadas: number[];
+}
+
+/** Junta os títulos iguais: primeiro os de campeão, depois os vices e os acessos, cada um na ordem em que aparece. */
+export function estanteDeTrofeus(titulos: Titulo[]): TrofeuNaEstante[] {
+  const lugares = new Map<string, TrofeuNaEstante>();
+  for (const t of titulos) {
+    const id = `${t.tipo}|${t.chave}`;
+    const l = lugares.get(id);
+    if (l) { if (!l.temporadas.includes(t.temporada)) l.temporadas.push(t.temporada); }
+    else lugares.set(id, { chave: t.chave, tipo: t.tipo, nome: t.nome, titulo: t.titulo, temporadas: [t.temporada] });
+  }
+  const ordem = { campeao: 0, vice: 1, acesso: 2 };
+  return [...lugares.values()].sort((a, b) => ordem[a.tipo] - ordem[b.tipo]);
+}
+
+/** "da Série D", "do Campeonato Paulista", "da Premier League". */
+function doTorneio(nome: string) {
+  return /^(Campeonato|Torneio|Brasileirão)/.test(nome) ? `do ${nome}` : `da ${nome}`;
 }
 
 /** Títulos e acessos de um clube em cada temporada do histórico (do mais recente ao mais antigo). */
 export function titulosDoClube(estado: EstadoJogo, clubeId: string): Titulo[] {
   const lista: Titulo[] = [];
   for (const r of [...estado.historico].reverse()) {
-    for (const s of SERIES) if (r.campeoes[s] === clubeId) lista.push({ temporada: r.temporada, titulo: `Campeão da ${NOME_SERIE[s]}`, clubeId });
-    if (r.copa?.campeao === clubeId) lista.push({ temporada: r.temporada, titulo: "Campeão da Copa do Brasil", clubeId });
-    if (r.copa?.vice === clubeId) lista.push({ temporada: r.temporada, titulo: "Vice da Copa do Brasil", clubeId });
+    const t = (chave: string, tipo: Titulo["tipo"], nome: string, titulo: string) => lista.push({ temporada: r.temporada, titulo, clubeId, chave, tipo, nome });
+    for (const s of SERIES) if (r.campeoes[s] === clubeId) t(s, "campeao", NOME_SERIE[s], `Campeão da ${NOME_SERIE[s]}`);
+    if (r.copa?.campeao === clubeId) t("CB", "campeao", "Copa do Brasil", "Campeão da Copa do Brasil");
+    if (r.copa?.vice === clubeId) t("CB", "vice", "Copa do Brasil", "Vice da Copa do Brasil");
+    // Série D, estaduais e ligas de fora (dez/2026, R183: antes não apareciam na sala).
+    for (const [id, c] of Object.entries(r.torneios ?? {})) {
+      if (c?.campeao !== clubeId) continue;
+      const nome = nomeDoTorneio(id as IdTorneio);
+      t(id, "campeao", nome, `Campeão ${doTorneio(nome)}`);
+    }
     // Copas de clubes (Libertadores, Sul-Americana, Copa do Nordeste...): os títulos; os vices só das continentais.
     for (const [id, c] of Object.entries(r.copas ?? {})) {
       const def = definicaoDaCopa(id);
       if (!c || !def) continue;
-      if (c.campeao === clubeId) lista.push({ temporada: r.temporada, titulo: `Campeão da ${def.nome}`, clubeId });
-      else if (c.vice === clubeId && (def.grupo === "conmebol" || def.grupo === "concacaf" || def.grupo === "uefa" || def.grupo === "afc" || def.grupo === "caf" || def.grupo === "mundial")) lista.push({ temporada: r.temporada, titulo: `Vice da ${def.nome}`, clubeId });
+      if (c.campeao === clubeId) t(id, "campeao", def.nome, `Campeão da ${def.nome}`);
+      else if (c.vice === clubeId && (def.grupo === "conmebol" || def.grupo === "concacaf" || def.grupo === "uefa" || def.grupo === "afc" || def.grupo === "caf" || def.grupo === "mundial")) t(id, "vice", def.nome, `Vice da ${def.nome}`);
     }
     const subiu = (["B", "C"] as SerieId[]).find((s) => r.promovidos[s]?.includes(clubeId));
-    if (subiu) lista.push({ temporada: r.temporada, titulo: `Acesso à ${NOME_SERIE[subiu === "B" ? "A" : "B"]}`, clubeId });
+    if (subiu) {
+      const destino = NOME_SERIE[subiu === "B" ? "A" : "B"];
+      t(`acesso-${subiu === "B" ? "A" : "B"}`, "acesso", `Acesso à ${destino}`, `Acesso à ${destino}`);
+    }
   }
   return lista;
 }

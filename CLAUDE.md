@@ -694,6 +694,16 @@ faixa baixa (anéis de 28 px, sem os nomes) e o gramado e o placar até a borda 
 câmera com a cor do gramado). Antes do jogo, as camisas do campinho a 80% e o goleiro 16 px acima. Os testes simulam a câmera
 com `:root { --seguro-e: 59px; --seguro-d: 12px }` (`comCameraAEsquerda` em `tela-toda.spec.ts`). Capturas:
 `tools/e2e/capturas/tela-toda.mjs` (fora do git). **Tudo menor no celular deitado (11/dez/2026, R180; o R179 é o do domínio, na branch `claude/project-thread-druszo`; "Esta tudo muito grande, ajuste tbm"):** no bloco `(min-width: 560px) and (max-height: 520px)` do fim do estilo.css a letra do `:root` vai a 14 px e botões, campos, ícones do topo, cartões, listas e o menu ficam mais baixos; `.cartoes-em-colunas` (Finanças, Tática e Configurações) é `display: contents` em pé e, com a tela deitada, uma grade de duas colunas (R181: com `columns: 2` o Safari do iPhone deixava tudo na coluna da esquerda; em Finanças, `.financas`, o estádio ocupa 3 linhas à esquerda e o extrato vai embaixo de ponta a ponta). O Chromium dos testes não mostra os defeitos de desenho do Safari: no CSS do iPhone, prefira grade e flex. Capturas: `tools/e2e/capturas/deitado.mjs <sufixo>` (fora do git). **Próximo teste: R182.**
+**Troféus reais na sala de troféus (16/dez/2026, R183):** pedido "Quero os troféus reais"; ele aprovou usar as fotos mesmo
+sem licença livre ("ok, pode aplicar no jogo", como nos escudos). 40 fotos (Séries A a D, Copa do Brasil, copas da Conmebol, UEFA,
+Concacaf, AFC e CAF, Mundial, 7 copas nacionais da Europa e a da Argentina, 8 ligas e 6 torneios de seleções) do lote
+`lotes/trofeus-lote-01` (Claude no Chrome, Google Imagens; origem de cada uma em `docs/TROFEUS_FONTES.csv`), sem fundo com o
+rembg (`isnet-general-use`; `birefnet-general` em B, K-AFC, K-CAF, K-SUP, K-REC e L-NL; a perna ao lado do prato da Eredivisie
+cortada), em `public/trofeus/<chave>.webp` (até 400 × 420, ~30 KB, na fila do service worker; lista em `__TROFEUS__`). A chave
+é a do símbolo do campeonato. `Titulo` ganhou `chave`, `tipo` e `nome`; `estanteDeTrofeus` junta os iguais; a sala conta a
+Série D, os estaduais e as ligas de fora (`r.torneios`). Tela: `.estante` em Trofeus.tsx com `TrofeuDoTitulo`
+(`src/ui/desenhosDeTrofeus.tsx`: a foto ou, sem ela, o desenho em SVG no formato do troféu real; acesso = bandeira, vice =
+medalha, estaduais e copas menores = desenho). Prévia dos desenhos: `npx tsx tools/previa-trofeus.tsx`. Próximo teste: **R184**.
 **Checagem do site (6/dez/2026, R163):** falhava desde 12/nov porque cada teste abria o site do zero e o app baixava os ~3.000
 escudos: o GitHub Pages respondia 429 ("Rate limit exceeded") e 128 de 148 testes caíam. Agora (`checagem-diaria.yml`, nome
 "Checagem do site") a branch gh-pages vai para `site-publicado/` e `IMAGENS_LOCAIS` faz a fixture `imagensLocais` (`tests/ajuda.ts`)

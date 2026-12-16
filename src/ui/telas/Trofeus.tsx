@@ -1,8 +1,9 @@
 import { comArtigo } from "../../engine/artigos";
 import { reputacaoDoTecnico } from "../../engine/carreira";
-import { carreiraDoTecnico, descreverPublico, descreverRecorde, titulosDoClube, type Titulo } from "../../engine/trofeus";
+import { carreiraDoTecnico, descreverPublico, descreverRecorde, estanteDeTrofeus, titulosDoClube, type Titulo } from "../../engine/trofeus";
 import type { EstadoJogo } from "../../engine/tipos";
-import { Cartao, Escudo, Icone, Topo } from "../componentes";
+import { Cartao, Escudo, Topo } from "../componentes";
+import { TrofeuDoTitulo } from "../desenhosDeTrofeus";
 import { useJogo, useLoja } from "../store";
 
 const ARTILHEIROS_NA_TELA = 10;
@@ -22,7 +23,7 @@ export function Trofeus() {
       <Topo titulo="Sala de troféus" sub={clube.nome} aoVoltar={fechar} />
       <div className="conteudo trofeus">
         <Cartao titulo="Títulos">
-          {titulos.length ? <ListaDeTitulos estado={estado} titulos={titulos} /> : (
+          {titulos.length ? <Estante titulos={titulos} /> : (
             <p className="pequeno fraco">Nenhum título ainda. Os títulos e acessos conquistados aparecem aqui no fim de cada temporada.</p>
           )}
         </Cartao>
@@ -70,14 +71,40 @@ export function Trofeus() {
   );
 }
 
+/** Os títulos do clube numa estante: um troféu por campeonato, com quantas vezes ("2×") e os anos embaixo. */
+function Estante({ titulos }: { titulos: Titulo[] }) {
+  const lugares = estanteDeTrofeus(titulos);
+  const campeao = titulos.filter((t) => t.tipo === "campeao").length;
+  const acessos = titulos.filter((t) => t.tipo === "acesso").length;
+  const vices = titulos.filter((t) => t.tipo === "vice").length;
+  return (
+    <div className="coluna" style={{ gap: 10 }}>
+      <div className="estante">
+        {lugares.map((l) => (
+          <div key={`${l.tipo}|${l.chave}`} className="trofeu" data-chave={l.chave} data-tipo={l.tipo} title={l.titulo}>
+            {l.temporadas.length > 1 && <span className="vezes num">{l.temporadas.length}×</span>}
+            <div className="peca"><TrofeuDoTitulo chave={l.chave} tipo={l.tipo} tamanho={54} /></div>
+            <div className="nome">{l.tipo === "vice" ? `Vice · ${l.nome}` : l.nome}</div>
+            <div className="anos num">{[...l.temporadas].sort((a, b) => a - b).join(" · ")}</div>
+          </div>
+        ))}
+      </div>
+      <div className="linha pequeno fraco" style={{ gap: 18 }}>
+        <span><b className="num">{campeao}</b> {campeao === 1 ? "título" : "títulos"}</span>
+        {acessos > 0 && <span><b className="num">{acessos}</b> {acessos === 1 ? "acesso" : "acessos"}</span>}
+        {vices > 0 && <span><b className="num">{vices}</b> {vices === 1 ? "vice" : "vices"}</span>}
+      </div>
+    </div>
+  );
+}
+
 function ListaDeTitulos({ estado, titulos, comClube }: { estado: EstadoJogo; titulos: Titulo[]; comClube?: boolean }) {
   return (
     <div className="coluna" style={{ gap: 8 }}>
       {titulos.map((t, i) => {
-        const tipo = t.titulo.startsWith("Acesso") ? "acesso" : t.titulo.startsWith("Vice") ? "vice" : "campeao";
         return (
           <div key={i} className="linha titulo-conquistado">
-            <span className={`taca ${tipo}`}><Icone nome={tipo === "acesso" ? "subir" : "tabelas"} /></span>
+            <span className="taca-mini"><TrofeuDoTitulo chave={t.chave} tipo={t.tipo} tamanho={22} /></span>
             <div className="cresce" style={{ minWidth: 0 }}>
               <div className="pequeno negrito">{t.titulo}</div>
               <div className="mini fraco">{comClube ? `${estado.clubes[t.clubeId]?.nome ?? t.clubeId} · ` : ""}{t.temporada}</div>
