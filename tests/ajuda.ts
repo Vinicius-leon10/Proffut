@@ -18,7 +18,7 @@ const CAMADAS_DO_SAFARI = ".conteudo { position: relative; z-index: 0; } .abas {
  * (desde 12/nov/2026). Com `IMAGENS_LOCAIS` (a pasta com a branch gh-pages, os mesmos arquivos publicados), essas
  * imagens saem dela; o app, os dados e o service worker continuam vindo do site publicado. R163.
  */
-const PASTAS_DE_IMAGENS = /\/(escudos|camisas|ligas|estadios|abertura)\/[^/?#]+$/;
+const PASTAS_DE_IMAGENS = /\/(escudos|camisas|ligas|trofeus|estadios|abertura)\/[^/?#]+$/;
 export function arquivoLocalDaImagem(url: string, pasta: string): string | undefined {
   const caminho = new URL(url).pathname;
   const achado = PASTAS_DE_IMAGENS.exec(caminho);

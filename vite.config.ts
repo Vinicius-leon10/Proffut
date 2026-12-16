@@ -31,8 +31,12 @@ const CACHE_LIGAS = `ligas-${conteudoLigas.digest("hex").slice(0, 10)}`;
 const FUNDOS_COPAS = readdirSync("public/fundos-copas").filter((f) => f.endsWith(".webp")).sort();
 
 // As fotos dos troféus de verdade (public/trofeus/<chave>.webp, dez/2026, R183; recortadas sem fundo, ~30 KB cada):
-// vão na fila do service worker, para a sala de troféus funcionar sem internet; campeonato sem foto fica com o desenho.
+// fora da fila do service worker, como os símbolos (com elas a fila passava do limite do R76); cada uma é guardada quando
+// aparece na sala de troféus. Campeonato sem foto (ou foto que não carrega) fica com o desenho.
 const TROFEUS = readdirSync("public/trofeus").filter((f) => f.endsWith(".webp")).sort();
+const conteudoTrofeus = createHash("sha1");
+for (const f of TROFEUS) conteudoTrofeus.update(f).update(readFileSync(`public/trofeus/${f}`));
+const CACHE_TROFEUS = `trofeus-${conteudoTrofeus.digest("hex").slice(0, 10)}`;
 
 export default defineConfig({
   // Caminho relativo: o site funciona tanto em /Proffut/ (GitHub Pages) quanto na raiz.
@@ -78,7 +82,7 @@ export default defineConfig({
         // O pacote do jogo leva os dados de todos os clubes e jogadores do mundo (passou de 2 MB, o limite padrão, com
         // as copas, e de 6 MB com o resto da Europa, nov/2026): precisa ser guardado inteiro para jogar sem internet.
         maximumFileSizeToCacheInBytes: 12 * 1024 * 1024,
-        globIgnores: ["**/node_modules/**/*", "**/escudos/**", "**/camisas/**", "**/ligas/**"],
+        globIgnores: ["**/node_modules/**/*", "**/escudos/**", "**/camisas/**", "**/ligas/**", "**/trofeus/**"],
         // Recebe do app a lista dos escudos e baixa os que faltam, fora da tela (public/guardar-escudos.js).
         importScripts: ["guardar-escudos.js"],
         // O escudo que aparece na tela é guardado na hora; sem internet, sai do aparelho.
@@ -86,6 +90,7 @@ export default defineConfig({
           { urlPattern: /\/escudos\/[^/]+\.png$/, handler: "CacheFirst", options: { cacheName: CACHE_ESCUDOS } },
           { urlPattern: /\/camisas\/[^/]+\.png$/, handler: "CacheFirst", options: { cacheName: CACHE_CAMISAS } },
           { urlPattern: /\/ligas\/[^/]+\.png$/, handler: "CacheFirst", options: { cacheName: CACHE_LIGAS } },
+          { urlPattern: /\/trofeus\/[^/]+\.webp$/, handler: "CacheFirst", options: { cacheName: CACHE_TROFEUS } },
         ],
       },
     }),

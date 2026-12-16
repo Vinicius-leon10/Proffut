@@ -699,7 +699,7 @@ sem licença livre ("ok, pode aplicar no jogo", como nos escudos). 40 fotos (Sé
 Concacaf, AFC e CAF, Mundial, 7 copas nacionais da Europa e a da Argentina, 8 ligas e 6 torneios de seleções) do lote
 `lotes/trofeus-lote-01` (Claude no Chrome, Google Imagens; origem de cada uma em `docs/TROFEUS_FONTES.csv`), sem fundo com o
 rembg (`isnet-general-use`; `birefnet-general` em B, K-AFC, K-CAF, K-SUP, K-REC e L-NL; a perna ao lado do prato da Eredivisie
-cortada), em `public/trofeus/<chave>.webp` (até 400 × 420, ~30 KB, na fila do service worker; lista em `__TROFEUS__`). A chave
+cortada), em `public/trofeus/<chave>.webp` (até 400 × 420, ~30 KB, fora da fila do service worker como os símbolos, cache `trofeus-<hash>`: na fila passava do limite do R76; lista em `__TROFEUS__`). A chave
 é a do símbolo do campeonato. `Titulo` ganhou `chave`, `tipo` e `nome`; `estanteDeTrofeus` junta os iguais; a sala conta a
 Série D, os estaduais e as ligas de fora (`r.torneios`). Tela: `.estante` em Trofeus.tsx com `TrofeuDoTitulo`
 (`src/ui/desenhosDeTrofeus.tsx`: a foto ou, sem ela, o desenho em SVG no formato do troféu real; acesso = bandeira, vice =
