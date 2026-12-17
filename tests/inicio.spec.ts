@@ -37,9 +37,9 @@ test("R149 jogos salvos: uma lista só (o do Continuar aparece uma vez, com o se
   await expect(page.getByRole("button", { name: "Novo jogo" })).toHaveCount(1);
 
   // Instagram: o @ e um botão que abre o perfil.
-  const insta = page.getByRole("link", { name: /@proffut\.jogo/ });
+  const insta = page.getByRole("link", { name: /@proffutoficial/ });
   await expect(insta).toBeVisible();
-  await expect(insta).toHaveAttribute("href", "https://www.instagram.com/proffut.jogo");
+  await expect(insta).toHaveAttribute("href", "https://www.instagram.com/proffutoficial");
   await expect(insta).toContainText("Abrir");
 
   // Tocar na linha do Continuar abre o jogo.
@@ -113,7 +113,7 @@ test("R159 abertura com o estádio: sem jogo, Novo jogo dourado e Importar save;
 });
 
 // R184: antes de o site ir para proffut.com.br, o endereço antigo (github.io) avisa na abertura, em destaque, que o
-// endereço vai mudar, que é para exportar o save e que o link novo vai estar no Instagram @proffut.jogo.
+// endereço vai mudar, que é para exportar o save e que o link novo vai estar no Instagram @proffutoficial (R185: o @ mudou).
 // O teste roda em localhost: `__ENDERECO_ANTIGO__` faz a página se comportar como no github.io.
 test("R184 no endereço antigo a abertura mostra o aviso ATENÇÃO com a mudança de endereço, o save e o Instagram; no endereço novo, não", async ({ page }) => {
   await abrirSite(page);
@@ -126,8 +126,19 @@ test("R184 no endereço antigo a abertura mostra o aviso ATENÇÃO com a mudanç
   await expect(aviso).toContainText("ATENÇÃO");
   await expect(aviso).toContainText("vai mudar de endereço");
   await expect(aviso).toContainText("Exportar save");
-  await expect(aviso).toContainText("@proffut.jogo");
-  await expect(aviso.getByRole("link", { name: /Instagram/ })).toHaveAttribute("href", "https://www.instagram.com/proffut.jogo");
+  await expect(aviso).toContainText("@proffutoficial");
+  await expect(aviso.getByRole("link", { name: /Instagram/ })).toHaveAttribute("href", "https://www.instagram.com/proffutoficial");
   await esperarInteiroNaTela(page, aviso);
   await expect(botao(page, "Novo jogo")).toBeVisible();
+});
+
+// R185: o Instagram do jogo mudou de @proffut.jogo para @proffutoficial; nenhum lugar da abertura pode citar o antigo.
+test("R185 a abertura aponta para o Instagram novo @proffutoficial, nos dois endereços, e não cita mais o @proffut.jogo", async ({ page }) => {
+  await abrirSite(page);
+  await expect(page.locator(".inicio")).not.toContainText("proffut.jogo");
+  await expect(page.locator('.inicio a[href*="instagram.com"]')).toHaveAttribute("href", "https://www.instagram.com/proffutoficial");
+  await page.addInitScript(() => { (window as unknown as { __ENDERECO_ANTIGO__: boolean }).__ENDERECO_ANTIGO__ = true; });
+  await abrirSite(page);
+  await expect(page.locator(".inicio")).not.toContainText("proffut.jogo");
+  await expect(page.locator('.inicio a[href*="instagram.com"]')).toHaveAttribute("href", "https://www.instagram.com/proffutoficial");
 });
