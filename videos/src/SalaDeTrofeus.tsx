@@ -59,9 +59,9 @@ export function SalaDeTrofeus() {
         );
       })}
       <Flashes cenas={CENAS} />
-      <Sons cenas={CENAS} efeitos={EFEITOS} escala={0.35} />
+      <Sons cenas={CENAS} efeitos={EFEITOS} escala={0.1} />
       <Audio src={staticFile(VOZ)} volume={1} />
-      <Musica />
+      <Musica volume={0.02} />
     </AbsoluteFill>
   );
 }
