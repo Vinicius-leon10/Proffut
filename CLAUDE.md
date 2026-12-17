@@ -53,7 +53,7 @@ Leia isto antes de mexer no projeto. Detalhes de design em [PLANO.md](PLANO.md);
 
 ## Endereços
 
-- **Oficial:** https://vinicius-leon10.github.io/Proffut/ (branch `main` → workflow → branch `gh-pages`).
+- **Oficial:** https://proffut.com.br/ (domínio do Registro.br, dez/2026; `public/CNAME`, R179; DNS: 4 registros A e 4 AAAA do GitHub Pages e `www` CNAME para vinicius-leon10.github.io). O endereço antigo (vinicius-leon10.github.io/Proffut/) redireciona para ele. O save fica no aparelho por endereço: quem trocar de endereço exporta o save no antigo e importa no novo. Branch `main` → workflow → branch `gh-pages`.
 - **Teste:** não existe, por decisão do usuário. Se um dia ele pedir: branch `teste` publicando numa subpasta
   (`/teste/`) da `gh-pages`, build com `APP_ENV=teste`, selo "VERSÃO DE TESTE", commit no rodapé e dados com prefixo
   próprio no IndexedDB.
@@ -703,7 +703,8 @@ cortada), em `public/trofeus/<chave>.webp` (até 400 × 420, ~30 KB, fora da fil
 é a do símbolo do campeonato. `Titulo` ganhou `chave`, `tipo` e `nome`; `estanteDeTrofeus` junta os iguais; a sala conta a
 Série D, os estaduais e as ligas de fora (`r.torneios`). Tela: `.estante` em Trofeus.tsx com `TrofeuDoTitulo`
 (`src/ui/desenhosDeTrofeus.tsx`: a foto ou, sem ela, o desenho em SVG no formato do troféu real; acesso = bandeira, vice =
-medalha, estaduais e copas menores = desenho). Prévia dos desenhos: `npx tsx tools/previa-trofeus.tsx`. Próximo teste: **R184**.
+medalha, estaduais e copas menores = desenho). Prévia dos desenhos: `npx tsx tools/previa-trofeus.tsx`. Próximo teste: **R185**.
+**Aviso da mudança de endereço (17/dez/2026, R184):** antes de publicar o domínio, a abertura no endereço antigo (`noEnderecoAntigo` em Inicio.tsx: hostname `github.io`; nos testes `__ENDERECO_ANTIGO__`) mostra o cartão ATENÇÃO (`.aviso-endereco`, `role="alert"`): exportar o save e pegar o link novo no Instagram @proffut.jogo. Tirar quando ninguém mais usar o endereço antigo.
 **Checagem do site (6/dez/2026, R163):** falhava desde 12/nov porque cada teste abria o site do zero e o app baixava os ~3.000
 escudos: o GitHub Pages respondia 429 ("Rate limit exceeded") e 128 de 148 testes caíam. Agora (`checagem-diaria.yml`, nome
 "Checagem do site") a branch gh-pages vai para `site-publicado/` e `IMAGENS_LOCAIS` faz a fixture `imagensLocais` (`tests/ajuda.ts`)

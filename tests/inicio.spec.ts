@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { abrirJogosSalvos, abrirSite, botao, dataNoTopo, expect, novoJogo, test } from "./ajuda";
+import { abrirJogosSalvos, abrirSite, botao, dataNoTopo, esperarInteiroNaTela, expect, novoJogo, test } from "./ajuda";
 
 // Tela de abertura mais enxuta (pedido do usuário, nov/2026: "Tem muita informação, duplica o save e o jogar"; ele
 // escolheu a opção 2, "Uma lista só", com a lixeira em cada jogo, e o @ do Instagram com um botão para abrir).
@@ -110,4 +110,24 @@ test("R159 abertura com o estádio: sem jogo, Novo jogo dourado e Importar save;
   // O Continuar abre o último jogo.
   await continuar.click();
   await expect(page.locator(".topo")).toContainText("Avaí", { timeout: 20_000 });
+});
+
+// R184: antes de o site ir para proffut.com.br, o endereço antigo (github.io) avisa na abertura, em destaque, que o
+// endereço vai mudar, que é para exportar o save e que o link novo vai estar no Instagram @proffut.jogo.
+// O teste roda em localhost: `__ENDERECO_ANTIGO__` faz a página se comportar como no github.io.
+test("R184 no endereço antigo a abertura mostra o aviso ATENÇÃO com a mudança de endereço, o save e o Instagram; no endereço novo, não", async ({ page }) => {
+  await abrirSite(page);
+  await expect(page.locator(".aviso-endereco")).toHaveCount(0);
+
+  await page.addInitScript(() => { (window as unknown as { __ENDERECO_ANTIGO__: boolean }).__ENDERECO_ANTIGO__ = true; });
+  await abrirSite(page);
+  const aviso = page.getByRole("alert");
+  await expect(aviso).toBeVisible();
+  await expect(aviso).toContainText("ATENÇÃO");
+  await expect(aviso).toContainText("vai mudar de endereço");
+  await expect(aviso).toContainText("Exportar save");
+  await expect(aviso).toContainText("@proffut.jogo");
+  await expect(aviso.getByRole("link", { name: /Instagram/ })).toHaveAttribute("href", "https://www.instagram.com/proffut.jogo");
+  await esperarInteiroNaTela(page, aviso);
+  await expect(botao(page, "Novo jogo")).toBeVisible();
 });
