@@ -1,16 +1,20 @@
 // Vídeo "Troféus de verdade na sala do Proffut" (dez/2026): a atualização R183 (a sala de troféus virou uma estante com
 // a foto real de 40 troféus; Série D, estaduais e ligas de fora contam; acesso = bandeira, vice = medalha). Padrão de
-// sempre (frases animadas, Troca, Flashes, Sons, objetos flutuando), sem legenda e sem voz (a fala está em FALAS, no
-// ritmo de ~2,6 palavras por segundo), com a música padrão. As telas vêm de videos/sala (save montado e capturas).
+// sempre (frases animadas, Troca, Flashes, Sons, objetos flutuando), sem legenda, com a voz do usuário (a fala em
+// FALAS) e a música padrão. As telas vêm de videos/sala (save montado e capturas).
 import type { ReactNode } from "react";
-import { AbsoluteFill, Img, interpolate, Sequence, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, Img, interpolate, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { COR, FONTE, SERIFADA, Fundo, useFontes, useMola } from "./estilo";
 import { Icone } from "./pecas";
 import { Flutua, Pilula } from "./variantes/VersaoFlutuante";
 import { Flashes, Musica, Sons, Troca, s } from "./padrao";
 
 const TINTA = "#10221a";
-const CENAS = [0, 3.6, 8.8, 13, 17.4, 21.8, 26.2, 31.4, 35.8];
+/** Cortes pelas pausas da voz do usuário (silencedetect): cada frase começa logo depois do corte. */
+const CENAS = [0, 3.05, 7.4, 10.95, 15.6, 19.5, 23.45, 28.55, 32.4];
+const C = CENAS;
+/** Voz do usuário (a leitura da narração no app do Claude, tirada da gravação de tela dele). */
+const VOZ = "voz-sala.mp3";
 export const DURACAO_SALA = s(CENAS[CENAS.length - 1]);
 
 /** A fala, para o usuário gravar (sem os segundos). */
@@ -30,13 +34,13 @@ const tela = (nome: string) => staticFile(`sala/${nome}.png`);
 
 const EFEITOS: [number, string, number][] = [
   [0.1, "drone", 0.5], [1.0, "boom", 0.8], [2.2, "tecla", 0.6],
-  [3.6 + 0.4, "riser", 0.4], [3.6 + 1.4, "boom", 0.6], [3.6 + 3.2, "tecla", 0.5],
-  ...[0, 1, 2, 3, 4].map((i) => [8.8 + 0.6 + i * 0.45, "tecla", 0.55] as [number, string, number]), [8.8 + 3.0, "torcida", 0.35],
-  ...[0, 1, 2, 3].map((i) => [13 + 0.6 + i * 0.55, "tecla", 0.55] as [number, string, number]), [13 + 3.2, "boom", 0.5],
-  [17.4 + 0.5, "apito", 0.35], ...[0, 1, 2].map((i) => [17.4 + 1.0 + i * 0.6, "tecla", 0.55] as [number, string, number]), [17.4 + 3.0, "torcida", 0.4],
-  [21.8 + 0.4, "riser", 0.4], ...Array.from({ length: 8 }, (_, i) => [21.8 + 0.8 + i * 0.18, "tique", 0.35] as [number, string, number]), [21.8 + 2.3, "boom", 0.7],
-  [26.2 + 0.6, "tecla", 0.55], [26.2 + 1.8, "tecla", 0.55], [26.2 + 3.2, "boom", 0.5],
-  [31.4 + 0.4, "boom", 0.6], [31.4 + 2.2, "tecla", 0.6],
+  [C[1] + 0.4, "riser", 0.4], [C[1] + 1.4, "boom", 0.6], [C[1] + 3.2, "tecla", 0.5],
+  ...[0, 1, 2, 3, 4].map((i) => [C[2] + 0.6 + i * 0.45, "tecla", 0.55] as [number, string, number]), [C[2] + 2.8, "torcida", 0.35],
+  ...[0, 1, 2, 3].map((i) => [C[3] + 0.6 + i * 0.55, "tecla", 0.55] as [number, string, number]), [C[3] + 3.2, "boom", 0.5],
+  [C[4] + 0.5, "apito", 0.35], ...[0, 1, 2].map((i) => [C[4] + 1.0 + i * 0.6, "tecla", 0.55] as [number, string, number]), [C[4] + 2.9, "torcida", 0.4],
+  [C[5] + 0.4, "riser", 0.4], ...Array.from({ length: 8 }, (_, i) => [C[5] + 0.8 + i * 0.18, "tique", 0.35] as [number, string, number]), [C[5] + 2.3, "boom", 0.7],
+  [C[6] + 0.6, "tecla", 0.55], [C[6] + 1.8, "tecla", 0.55], [C[6] + 3.2, "boom", 0.5],
+  [C[7] + 0.4, "boom", 0.6], [C[7] + 2.2, "tecla", 0.6],
 ];
 
 export function SalaDeTrofeus() {
@@ -55,7 +59,8 @@ export function SalaDeTrofeus() {
         );
       })}
       <Flashes cenas={CENAS} />
-      <Sons cenas={CENAS} efeitos={EFEITOS} escala={0.6} />
+      <Sons cenas={CENAS} efeitos={EFEITOS} escala={0.35} />
+      <Audio src={staticFile(VOZ)} volume={1} />
       <Musica />
     </AbsoluteFill>
   );
@@ -139,7 +144,7 @@ function AEstante() {
   return (
     <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-start", paddingTop: 150, gap: 40 }}>
       <Titulo texto="A sala virou estante" desde={s(0.1)} tamanho={86} />
-      <Celular src={tela("sala-alta")} desde={s(0.4)} largura={580} altura={980} rolar={[0, 600]} durante={s(3.6)} />
+      <Celular src={tela("sala-alta")} desde={s(0.4)} largura={580} altura={980} rolar={[0, 600]} durante={s(3.2)} />
     </AbsoluteFill>
   );
 }
