@@ -97,6 +97,8 @@ export function Inicio() {
     <button className="linha-abertura" onClick={() => arquivo.current?.click()}>{iconeImportar}<span>Importar save de arquivo</span></button>
   );
 
+  const enderecoAntigo = noEnderecoAntigo();
+
   return (
     <main className="inicio">
       {/* Estádio ao amanhecer (imagem escolhida pelo usuário) descendo para o verde-floresta. */}
@@ -133,16 +135,27 @@ export function Inicio() {
       <input ref={arquivo} type="file" className="oculto" onChange={(e) => importar(e.target.files?.[0])} />
 
       <div className="pe-abertura">
-        {ehIphone() && !instalado() && (
+        {ehIphone() && !instalado() && !enderecoAntigo && (
           <p className="mini">Para instalar no iPhone: <b>Compartilhar</b> e depois <b>Adicionar à Tela de Início</b>.</p>
         )}
-        <a className="link-instagram" href="https://www.instagram.com/proffut.jogo" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-            <rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
-          </svg>
-          <span>Siga <b>@proffut.jogo</b></span>
-          <span className="abrir-insta">Abrir</span>
-        </a>
+        {enderecoAntigo ? (
+          <div className="aviso-endereco" role="alert">
+            <p className="titulo-aviso">ATENÇÃO</p>
+            <p>O Proffut vai mudar de endereço. Antes, salve seu jogo: dentro do jogo, em <b>Configurações → Exportar save</b>.</p>
+            <p>O link novo vai estar no Instagram <b>@proffut.jogo</b>.</p>
+            <a className="botao cheio primario" href="https://www.instagram.com/proffut.jogo" target="_blank" rel="noopener noreferrer">
+              Abrir o Instagram
+            </a>
+          </div>
+        ) : (
+          <a className="link-instagram" href="https://www.instagram.com/proffut.jogo" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
+            </svg>
+            <span>Siga <b>@proffut.jogo</b></span>
+            <span className="abrir-insta">Abrir</span>
+          </a>
+        )}
       </div>
 
       {verSalvos && linhas.length > 0 && (
@@ -187,4 +200,12 @@ export function Inicio() {
       )}
     </main>
   );
+}
+
+/**
+ * R184: o site vai para proffut.com.br e o save fica no aparelho por endereço. No endereço antigo (github.io) a
+ * abertura avisa para exportar o save e buscar o link novo no Instagram. `__ENDERECO_ANTIGO__` é só para o teste.
+ */
+function noEnderecoAntigo() {
+  return location.hostname.endsWith("github.io") || (window as unknown as { __ENDERECO_ANTIGO__?: boolean }).__ENDERECO_ANTIGO__ === true;
 }
