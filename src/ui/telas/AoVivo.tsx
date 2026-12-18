@@ -191,6 +191,7 @@ export function AoVivo({ vivas }: { vivas: PartidaViva[] }) {
   const pressao = !soAssistir && meu.estatisticas && !meu.terminada && !meu.intervalo ? sobPressao(meu.estatisticas, meuLado) : null;
   // O escudo do adversário abre o time titular dele no campinho.
   // Cada time com a sua cor, como nas estatísticas: o meu em verde, o adversário em azul.
+  const progresso = meu.terminada ? 100 : Math.min(100, ((meu.tempo === 2 ? 45 : 0) + Math.min(45, meu.tempo === 2 ? meu.minuto - 45 : meu.minuto)) / 90 * 100);
   const corDoLado = (lado: 0 | 1) => (lado === meuLado ? "var(--esmeralda)" : "var(--azul)");
   const escudoNoPlacar = (lado: 0 | 1, clube: Clube, tamanho: number) =>
     lado === meuLado ? <Escudo clube={clube} tamanho={tamanho} /> : (
@@ -204,7 +205,7 @@ export function AoVivo({ vivas }: { vivas: PartidaViva[] }) {
     iniciado ? (
       <div className="time">{escudoNoPlacar(lado, clube, 30)}<span className="nome corta">{clube.nome}</span></div>
     ) : (
-      <div className="time"><MediaDoTime lado={l} />{escudoNoPlacar(lado, clube, 36)}<span className="nome corta" style={{ maxWidth: "100%" }}>{clube.nome}</span></div>
+      <div className="time"><MediaDoTime lado={l} />{escudoNoPlacar(lado, clube, 48)}<span className="nome corta" style={{ maxWidth: "100%" }}>{clube.nome}</span></div>
     );
 
   return (
@@ -233,10 +234,13 @@ export function AoVivo({ vivas }: { vivas: PartidaViva[] }) {
           <div className="mini fraco centro com-simbolo" style={{ marginBottom: 6 }}>{daCopa && <SimboloDaLiga competicao={partida.serie} tamanho={26} />}{rotuloPartida(partida)}</div>
           <div className="times">
             {timeNoPlacar(0, lm, clubeM)}
-            {/* Antes do jogo, sem o relógio 0' e a barrinha do tempo: o placar mais baixo deixa tudo à vista (R188). */}
-            <div className="gols">{lm.gols} <span className="muito-fraco">x</span> {lv.gols}</div>
+            <div className="centro">
+              <div className="gols">{lm.gols} <span className="muito-fraco">x</span> {lv.gols}</div>
+              <div className="relogio">{relogio(meu)}</div>
+            </div>
             {timeNoPlacar(1, lv, clubeV)}
           </div>
+          <div style={{ marginTop: 10 }}><Barra valor={progresso} cor="var(--dourado)" /></div>
         </div>
       )}
 

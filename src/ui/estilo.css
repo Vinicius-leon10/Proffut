@@ -593,11 +593,9 @@ p { margin: 0; }
 .placar .gols, .jogo-rodada .r { font-variant-ligatures: no-contextual; font-feature-settings: "calt" 0; }
 .placar .gols { font-size: 2.4rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
 .placar .relogio { text-align: center; color: var(--dourado); font-weight: 700; font-variant-numeric: tabular-nums; }
-/* Antes do jogo, em pé, tudo cabe na tela sem rolar (R188, "Isso me incomoda que fica escondido"): o placar mais baixo
-   (sem o relógio e a barrinha), o Voltar na linha da Tática e dos Reservas, o campinho com a altura que sobra e o Começar o
-   jogo sempre embaixo. Deitado, as regras do fim do arquivo põem tudo em duas colunas. */
-.partida.antes > .placar { padding-bottom: 10px; }
-.partida.antes > .placar .gols { font-size: 1.9rem; }
+/* Antes do jogo, em pé, tudo cabe na tela sem rolar (R188, "Isso me incomoda que fica escondido", opção B): o Voltar na
+   linha da Tática e dos Reservas, o campinho com a altura que sobra e o Começar o jogo sempre embaixo. Deitado, as regras
+   do fim do arquivo põem tudo em duas colunas. */
 .partida.antes > .pre-jogo {
   display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 10px;
   overflow: hidden; padding-top: 12px; padding-bottom: calc(var(--base) + 10px);
@@ -608,6 +606,9 @@ p { margin: 0; }
   height: 100%; width: auto; max-width: 100%; justify-self: center; aspect-ratio: 0.7;
   max-height: calc((min(100vw, 560px) - 32px) / 0.7);
 }
+/* No campinho menor, as camisas um pouco menores e os zagueiros um pouco acima, para o goleiro não cobrir o nome deles. */
+.pre-jogo > .campo .vaga { transform: translate(-50%, -50%) scale(0.86); }
+.pre-jogo > .campo .vaga[data-pos="Z"] { transform: translate(-50%, calc(-50% - 8px)) scale(0.86); }
 /* Telinha muito baixa (navegador com as barras): o campinho não fica menor que isso; aí a tela rola. */
 @media (max-height: 700px) and (orientation: portrait) {
   .partida.antes > .pre-jogo { overflow-y: auto; grid-template-rows: auto minmax(340px, 1fr) auto; }
