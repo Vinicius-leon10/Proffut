@@ -179,7 +179,7 @@ test("R54 antes do jogo, o botão Reservas mostra os 7 do banco pela posição e
   expect(podemEntrar).not.toContain(sai);
 });
 
-test("R55 antes do jogo, embaixo do campinho ficam só Começar o jogo e Voltar ao clube, sem texto", async ({ page }) => {
+test("R55 antes do jogo, embaixo do campinho fica só Começar o jogo (o Voltar foi para cima, R188), sem texto", async ({ page }) => {
   await novoJogo(page);
   await irParaOMeuJogo(page);
   const conteudo = page.locator(".tela-cheia .conteudo");
@@ -188,7 +188,6 @@ test("R55 antes do jogo, embaixo do campinho ficam só Começar o jogo e Voltar 
   await expect(conteudo).not.toContainText("O número é a força");
   await expect(conteudo).not.toContainText("Hoje:");
   const depois = conteudo.locator(".campo ~ *");
-  await expect(depois).toHaveCount(2);
+  await expect(depois).toHaveCount(1);
   await expect(depois.nth(0)).toHaveText("Começar o jogo");
-  await expect(depois.nth(1)).toHaveText("Voltar ao clube");
 });
