@@ -15,6 +15,8 @@ import { classesDoTema, estiloDoTema, temaDaCompeticao, useFaixaDoTopo } from ".
 import { Tabelas } from "./Tabelas";
 import { Tatica } from "./Tatica";
 import { Tutorial } from "./Tutorial";
+import { useCallback, useRef } from "react";
+import { useArrastarParaOLado } from "../arrastarAbas";
 import { alternarTelaCheia, podeTelaCheia, useEmTelaCheia } from "../telaLarga";
 
 const ABAS: { aba: Aba; rotulo: string; icone: string }[] = [
@@ -35,6 +37,13 @@ export function Principal() {
   // Modo Copa do Mundo: durante a Copa, a aba do clube vira a tela da Copa (R116–R118).
   const copa = emModoCopa(estado);
   const emTelaCheia = useEmTelaCheia();
+  // Arrastar para o lado troca de aba (R189).
+  const conteudo = useRef<HTMLElement>(null);
+  const trocarPeloArrasto = useCallback((lado: 1 | -1) => {
+    const i = ABAS.findIndex((a) => a.aba === useLoja.getState().aba) + lado;
+    if (i >= 0 && i < ABAS.length) useLoja.getState().irParaAba(ABAS[i].aba);
+  }, []);
+  useArrastarParaOLado(conteudo, trocarPeloArrasto, !estado.tecnico.demissao && sobreposta?.tipo !== "fim-temporada");
   // Dia de jogo de copa (R162): o painel do clube fica com as cores e o símbolo da copa; depois do jogo, volta ao normal.
   const diaDeCopa = aba === "clube" && !copa ? temaDaCompeticao(estado, meuJogoHoje(estado)?.serie) : undefined;
   useFaixaDoTopo(estado.tecnico.demissao ? undefined : diaDeCopa?.tema);
@@ -66,7 +75,7 @@ export function Principal() {
         <button className="icone-botao" onClick={() => abrir({ tipo: "config" })} aria-label="Configurações"><Icone nome="config" /></button>
       </header>
 
-      <main className={`conteudo${aba === "clube" && copa ? " modo-copa" : ""}`}>
+      <main ref={conteudo} className={`conteudo${aba === "clube" && copa ? " modo-copa" : ""}`}>
         {aba === "clube" && (copa ? <ModoCopa /> : <Painel />)}
         {aba === "elenco" && <Elenco />}
         {aba === "tatica" && <Tatica />}
