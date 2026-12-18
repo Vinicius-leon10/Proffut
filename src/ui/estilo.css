@@ -593,6 +593,9 @@ p { margin: 0; }
 .placar .gols, .jogo-rodada .r { font-variant-ligatures: no-contextual; font-feature-settings: "calt" 0; }
 .placar .gols { font-size: 2.4rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
 .placar .relogio { text-align: center; color: var(--dourado); font-weight: 700; font-variant-numeric: tabular-nums; }
+/* Antes do jogo, o 0 x 0 na mesma linha dos escudos e o 0' logo embaixo, sem empurrar o placar para cima (R189). */
+.placar:not(.ao-vivo) .times > .centro { position: relative; }
+.placar:not(.ao-vivo) .times > .centro > .relogio { position: absolute; left: 0; right: 0; top: 100%; }
 /* Antes do jogo, em pé, tudo cabe na tela sem rolar (R188, "Isso me incomoda que fica escondido", opção B): o Voltar na
    linha da Tática e dos Reservas, o campinho com a altura que sobra e o Começar o jogo sempre embaixo. Deitado, as regras
    do fim do arquivo põem tudo em duas colunas. */
