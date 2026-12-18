@@ -9,12 +9,51 @@ import { valorMercado } from "../../engine/gerador";
 import { motivoParaNaoPegar, pegarEmprestado, taxaDeEmprestimo } from "../../engine/emprestimos";
 import { elencoDe, fazerOferta, leiloar, livres, luvasDoLivre, podeSair, precoPedido, propostasPendentes, salarioDoLivre, salarioDoReforco } from "../../engine/mercado";
 import { estrangeirosNoElenco, fimDaJanela, limiteDeEstrangeiros, motivoDaJanela, motivoDosEstrangeiros, proximaAbertura } from "../../engine/regras";
-import type { Jogador, Posicao } from "../../engine/tipos";
+import type { Clube, Jogador, Posicao } from "../../engine/tipos";
 import { BandeiraJogador, ComFichaAoLado, Escudo, Folha, Opcoes, Pos, Segmentado } from "../componentes";
 import { NOMES_NACIONALIDADE } from "../formatos";
 import { useJogo, useLoja } from "../store";
 import { NOME_REGIAO, PAISES, type Regiao } from "../../engine/torneios";
 import { FolhaJogador, LinhaJogador, Situacao } from "./Elenco";
+
+const POSICAO_MINUSCULA: Record<Posicao, string> = { G: "goleiro", L: "lateral", Z: "zagueiro", M: "meia", A: "atacante" };
+
+/** O anel da força pelo nível: 85+ dourado, 75–84 verde, 65–74 azul, abaixo cinza (R186). */
+function nivelDaForca(f: number): string {
+  return f >= 85 ? "ouro" : f >= 75 ? "prata" : f >= 65 ? "bronze" : "base";
+}
+
+/**
+ * A linha do jogador no Mercado (R186, prévia "E" escolhida pelo usuário): o escudo do clube com a posição, a bandeira e
+ * o nome, o clube e a idade, quanto ele melhora o meu time ("▲ +N sobre seu goleiro"), o preço com "cabe no bolso" ou
+ * "acima do caixa" e a força num anel.
+ */
+function LinhaMercado({ j, clube, preco, rotuloPreco, cabe, ganho, escolhido, aoTocar }: { j: Jogador; clube?: Clube; preco: number; rotuloPreco: string; cabe: boolean; ganho: number; escolhido?: boolean; aoTocar: () => void }) {
+  return (
+    <button className={`item linha-mercado${escolhido ? " escolhido" : ""}`} onClick={aoTocar} aria-current={escolhido || undefined}>
+      <div className="clube-do-jogador">
+        {clube ? <Escudo clube={clube} tamanho={26} /> : <span className="sem-clube">Livre</span>}
+        <Pos pos={j.posicao} />
+      </div>
+      <div className="cresce">
+        <div className="linha" style={{ gap: 6 }}>
+          <BandeiraJogador nacionalidade={j.nacionalidade} />
+          <span className="negrito corta pequeno">{j.nome}</span>
+          <Situacao j={j} />
+        </div>
+        <div className="mini fraco corta">
+          {clube ? `${clube.nome} · ` : ""}{j.idade} anos{j.posicao === "L" ? ` · ${j.lado === "D" ? "direita" : "esquerda"}` : ""}
+        </div>
+        {ganho > 0 && <span className="melhora">▲ +{ganho} sobre seu {POSICAO_MINUSCULA[j.posicao]}</span>}
+      </div>
+      <div className="preco-mercado">
+        <span className={`num${cabe ? "" : " vermelho"}`}>{formatarDinheiro(preco)}{rotuloPreco}</span>
+        <span className={`cabe-no-bolso${cabe ? " sim" : ""}`}>{cabe ? "cabe no bolso" : "acima do caixa"}</span>
+      </div>
+      <div className={`forca anel ${nivelDaForca(j.forca)}`}>{j.forca}</div>
+    </button>
+  );
+}
 import { AcoesDaProposta } from "./Mensagens";
 
 type Vista = "buscar" | "livres" | "venda";
@@ -148,6 +187,9 @@ export function Mercado() {
   // país, das duas divisões).
   const [serie, setSerie] = useState<string>("todas");
   const [busca, setBusca] = useState("");
+  // "Cabe no bolso" (R186): só quem dá para pagar (o preço pedido; nos livres, as luvas), até o "Preço até" (o caixa todo).
+  const [bolso, setBolso] = useState(false);
+  const [limiteBolso, setLimiteBolso] = useState<number | null>(null);
   const [aberto, setAberto] = useState<Jogador | null>(null);
   // A ficha de um jogador meu (a mesma do Elenco), aberta de Meus à venda (R65).
   const [ficha, setFicha] = useState<number | null>(null);
@@ -167,7 +209,17 @@ export function Mercado() {
     atualizar();
     avisar(r.texto);
   };
-  const resultados = useMemo(() => {
+  const caixaPositivo = Math.max(0, meu.caixa);
+  const limite = Math.min(limiteBolso ?? caixaPositivo, caixaPositivo);
+  // O que cada jogador custa agora: o preço pedido, ou as luvas do livre.
+  const custo = (j: Jogador) => (j.clubeId ? precoPedido(estado, j) : luvasDoLivre(j));
+  // O melhor do meu elenco em cada posição: o reforço "melhora o time" quando passa dele.
+  const melhorMeu = useMemo(() => {
+    const m: Record<Posicao, number> = { G: 0, L: 0, Z: 0, M: 0, A: 0 };
+    for (const j of elencoDe(estado, meuId)) m[j.posicao] = Math.max(m[j.posicao], j.forca);
+    return m;
+  }, [estado, versao, meuId]);
+  const filtrados = useMemo(() => {
     // Meus à venda: todos (os filtros não aparecem aqui), mais quem recebeu proposta sem estar à venda (R63); quem
     // tem proposta primeiro (R62).
     if (vista === "venda") {
@@ -189,9 +241,17 @@ export function Mercado() {
       .filter((j) => (posicao === "todas" || j.posicao === posicao) && (!forcaMin || (j.forca >= forcaMin && j.forca <= forcaMin + 9)) && j.idade <= idadeMax && (!termo || j.nome.toLowerCase().includes(termo)))
       .sort((a, b) => (crescente ? a.forca - b.forca : b.forca - a.forca) || a.id - b.id);
   }, [estado, versao, vista, posicao, forcaMin, idadeMax, serie, busca, meuId, propostaPor, crescente]);
+  // Quem cabe no caixa entre os filtrados (para o destaque e para o filtro).
+  const quemCabe = useMemo(() => (vista === "venda" ? [] : filtrados.filter((j) => custo(j) <= caixaPositivo)), [filtrados, vista, caixaPositivo]);
+  const resultados = useMemo(
+    () => (vista !== "venda" && bolso ? quemCabe.filter((j) => custo(j) <= limite) : filtrados),
+    [filtrados, quemCabe, vista, bolso, limite],
+  );
+  // "Cabem no seu bolso": os 3 mais fortes que cabem no caixa e melhoram o time.
+  const destaques = useMemo(() => quemCabe.filter((j) => j.forca > melhorMeu[j.posicao]).sort((a, b) => b.forca - a.forca).slice(0, 3), [quemCabe, melhorMeu]);
   const totalPaginas = Math.max(1, Math.ceil(resultados.length / POR_PAGINA));
   // Filtro novo volta para a página 1; a página nunca passa da última.
-  useEffect(() => setPagina(1), [vista, posicao, forcaMin, idadeMax, serie, busca, crescente]);
+  useEffect(() => setPagina(1), [vista, posicao, forcaMin, idadeMax, serie, busca, crescente, bolso, limite]);
   const paginaAtual = Math.min(pagina, totalPaginas);
   const visiveis = vista === "venda" ? resultados : resultados.slice((paginaAtual - 1) * POR_PAGINA, paginaAtual * POR_PAGINA);
   const paginas = vista !== "venda" && resultados.length > 0 && (
@@ -225,7 +285,7 @@ export function Mercado() {
     >
       <div className="linha entre">
         <h2>Mercado</h2>
-        <span className="pequeno fraco">Caixa <b className={meu.caixa < 0 ? "vermelho" : "verde"}>{formatarDinheiro(meu.caixa)}</b></span>
+        <span className="pequeno fraco caixa-do-mercado">Caixa <b className={meu.caixa < 0 ? "vermelho" : "verde"}>{formatarDinheiro(meu.caixa)}</b></span>
       </div>
       <SeloDaJanela />
       <Segmentado
@@ -246,7 +306,21 @@ export function Mercado() {
               {ligados.length > 0 && <span className="selo-filtro">{ligados.length}</span>}
             </button>
           </div>
-          <Opcoes opcoes={[{ valor: "todas", rotulo: "Todas" }, ...(["G", "L", "Z", "M", "A"] as Posicao[]).map((p) => ({ valor: p, rotulo: p }))]} valor={posicao} aoMudar={setPosicao} />
+          <div className="chips-do-mercado">
+            <button className={`chip-bolso${bolso ? " ligado" : ""}`} aria-pressed={bolso} onClick={() => setBolso(!bolso)}>
+              💰 Cabe no bolso{bolso ? " ✕" : ""}
+            </button>
+            <Opcoes opcoes={[{ valor: "todas", rotulo: "Todas" }, ...(["G", "L", "Z", "M", "A"] as Posicao[]).map((p) => ({ valor: p, rotulo: p }))]} valor={posicao} aoMudar={setPosicao} />
+          </div>
+          {bolso && caixaPositivo > 0 && (
+            <label className="preco-ate">
+              <span className="linha entre mini fraco">
+                <span>Preço até</span>
+                <b>{formatarDinheiro(limite)}{limite >= caixaPositivo ? " (todo o caixa)" : ""}</b>
+              </span>
+              <input type="range" aria-label="Preço até" min={0} max={caixaPositivo} step={50_000} value={limite} onChange={(e) => setLimiteBolso(Number(e.target.value))} />
+            </label>
+          )}
           {ligados.length > 0 && (
             <div className="filtros-ligados">
               {ligados.map((f) => <button key={f.rotulo} className="chip-filtro" onClick={f.tirar}>{f.rotulo} ✕</button>)}
@@ -299,6 +373,28 @@ export function Mercado() {
           </div>
         </Folha>
       )}
+      {vista === "buscar" && !bolso && !busca.trim() && destaques.length > 0 && (
+        <section className="cabem-no-bolso">
+          <div className="linha entre">
+            <h3>Cabem no seu bolso</h3>
+            <button className="ver-todos" onClick={() => setBolso(true)}>Ver todos ›</button>
+          </div>
+          {destaques.map((j) => (
+            <button key={j.id} className="destaque" onClick={() => { setFicha(null); setAberto(j); }}>
+              {j.clubeId && <Escudo clube={estado.clubes[j.clubeId]} tamanho={24} />}
+              <div className="cresce">
+                <div className="negrito corta pequeno">{j.nome}</div>
+                <div className="mini corta"><span className="ganho">▲ +{j.forca - melhorMeu[j.posicao]} no time</span> · {NOMES_POSICAO[j.posicao]} · {j.idade} anos</div>
+              </div>
+              <span className="num">{formatarDinheiro(custo(j))}</span>
+              <span className="forca-destaque">{j.forca}</span>
+            </button>
+          ))}
+        </section>
+      )}
+      {vista !== "venda" && bolso && (
+        <h3 className="contagem-bolso">{resultados.length.toLocaleString("pt-BR")} {resultados.length === 1 ? "cabe" : "cabem"} no bolso</h3>
+      )}
       {vista === "venda" && <p className="mini muito-fraco">Coloque jogadores à venda pela tela do Elenco. As propostas aparecem aqui, embaixo de cada jogador, e também nas mensagens.</p>}
       {paginas}
       <div className="lista">
@@ -346,18 +442,18 @@ export function Mercado() {
         )}
         {vista !== "venda" && visiveis.map((j) => {
           const c = j.clubeId ? estado.clubes[j.clubeId] : undefined;
+          const preco = vista === "livres" ? salarioDoLivre(j) : precoPedido(estado, j);
           return (
-            <LinhaJogador
+            <LinhaMercado
               key={j.id}
               j={j}
+              clube={c}
+              preco={preco}
+              rotuloPreco={vista === "livres" ? "/mês" : ""}
+              cabe={custo(j) <= caixaPositivo}
+              ganho={j.forca - melhorMeu[j.posicao]}
               escolhido={aberto?.id === j.id}
               aoTocar={() => { setFicha(null); setAberto(j); }}
-              direita={
-                <div className="coluna" style={{ alignItems: "flex-end", gap: 2 }}>
-                  {c ? <Escudo clube={c} tamanho={20} /> : null}
-                  <span className="mini fraco num">{vista === "livres" ? `${formatarDinheiro(salarioDoLivre(j))}/mês` : formatarDinheiro(precoPedido(estado, j))}</span>
-                </div>
-              }
             />
           );
         })}

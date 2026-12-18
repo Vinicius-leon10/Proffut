@@ -1372,3 +1372,37 @@ div.linha-do-painel { cursor: pointer; }
 /* O lado do recorte da câmera no celular deitado (R178, telaLarga.ts): o outro lado só com a folga do canto. */
 html[data-recorte="esquerda"] { --seguro-d: min(env(safe-area-inset-right, 0px), 12px); }
 html[data-recorte="direita"] { --seguro-e: min(env(safe-area-inset-left, 0px), 12px); }
+
+/* Mercado em lista com "Cabe no bolso" (R186, prévia E escolhida pelo usuário). */
+.chips-do-mercado { display: flex; gap: 6px; align-items: center; overflow-x: auto; scrollbar-width: none; }
+.chips-do-mercado::-webkit-scrollbar { display: none; }
+.chips-do-mercado .opcoes { flex-wrap: nowrap; }
+.chip-bolso { flex: 0 0 auto; white-space: nowrap; min-height: 36px; padding: 0 12px; border-radius: 18px; border: 1.5px solid var(--dourado); background: var(--cartao); color: var(--texto); font: inherit; font-size: 0.85rem; font-weight: 700; }
+.chip-bolso.ligado { background: var(--dourado); }
+.preco-ate { display: flex; flex-direction: column; gap: 4px; }
+.preco-ate b { color: var(--texto); }
+.preco-ate input[type="range"] { width: 100%; accent-color: var(--dourado); padding: 0; border: 0; background: transparent; min-height: 28px; }
+.cabem-no-bolso { background: linear-gradient(160deg, var(--floresta-2), var(--floresta)); color: #fff; border-radius: var(--raio); padding: 10px 12px 4px; flex-shrink: 0; }
+.cabem-no-bolso h3 { font-family: var(--serifa); font-weight: 400; font-size: 1.15rem; margin: 0; color: #fff; }
+.cabem-no-bolso .ver-todos { border: 0; background: none; color: var(--dourado); font: inherit; font-size: 0.8rem; font-weight: 700; padding: 6px 0; }
+.cabem-no-bolso .destaque { display: flex; align-items: center; gap: 9px; width: 100%; padding: 7px 0; border: 0; border-top: 1px solid rgb(255 255 255 / 12%); background: none; color: #fff; font: inherit; text-align: left; }
+.cabem-no-bolso .destaque .escudo { background: #fff; border-radius: 50%; padding: 2px; }
+.cabem-no-bolso .destaque .mini { color: #c5d8cc; }
+.cabem-no-bolso .ganho { color: #8ee8b8; font-weight: 800; }
+.cabem-no-bolso .num { font-weight: 800; font-size: 0.85rem; white-space: nowrap; }
+.cabem-no-bolso .forca-destaque { background: var(--dourado); color: var(--floresta); font-weight: 900; font-size: 0.85rem; border-radius: 8px; padding: 2px 6px; font-variant-numeric: tabular-nums; }
+.contagem-bolso { font-family: var(--serifa); font-weight: 400; font-size: 1.15rem; margin: 0; flex-shrink: 0; }
+.linha-mercado { gap: 10px; }
+.clube-do-jogador { position: relative; width: 40px; height: 40px; flex-shrink: 0; border-radius: 11px; background: var(--cartao); border: 1px solid var(--borda); display: grid; place-items: center; }
+.clube-do-jogador .posicao { position: absolute; right: -6px; bottom: -6px; width: 20px; height: 20px; font-size: 0.65rem; border-radius: 6px; box-shadow: 0 0 0 2px var(--fundo); }
+.clube-do-jogador .sem-clube { font-size: 0.6rem; font-weight: 700; color: var(--texto-3); }
+.linha-mercado .melhora { display: inline-block; margin-top: 3px; font-size: 0.68rem; font-weight: 700; padding: 1px 6px; border-radius: 7px; background: var(--destaque); color: var(--verde); }
+.preco-mercado { display: flex; flex-direction: column; align-items: flex-end; text-align: right; flex-shrink: 0; }
+.preco-mercado .num { font-weight: 800; font-size: 0.85rem; color: var(--texto); white-space: nowrap; }
+.preco-mercado .num.vermelho { color: var(--vermelho); }
+.preco-mercado .cabe-no-bolso { font-size: 0.64rem; font-weight: 700; color: var(--vermelho); white-space: nowrap; }
+.preco-mercado .cabe-no-bolso.sim { color: var(--verde); }
+.forca.anel.ouro { border-color: #d9a90f; }
+.forca.anel.prata { border-color: var(--esmeralda); }
+.forca.anel.bronze { border-color: #6f9fd8; }
+.forca.anel.base { border-color: var(--borda); }
