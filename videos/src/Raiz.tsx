@@ -32,6 +32,7 @@ export const Raiz = () => (
     <Composition id="Brasileirao2027" component={Brasileirao2027} durationInFrames={DURACAO_BR2027} {...tela} />
     <Composition id="SalaDeTrofeus" component={SalaDeTrofeus} durationInFrames={DURACAO_SALA} {...tela} />
     <Composition id="NovoEndereco" component={NovoEndereco} durationInFrames={DURACAO_ENDERECO} {...tela} />
+    <Composition id="NovoEnderecoComVoz" component={NovoEndereco} defaultProps={{ comVoz: true }} durationInFrames={DURACAO_ENDERECO} {...tela} />
     <Composition id="CadaCopa" component={CadaCopa} durationInFrames={DURACAO_COPAS} {...tela} />
     <Composition id="ModoCopa" component={ModoCopaVideo} durationInFrames={DURACAO_COPA} {...tela} />
     <Composition id="Stories" component={Stories} durationInFrames={STORIES.length} {...tela} />

@@ -3,14 +3,16 @@
 // (frases animadas, Troca, Flashes, Sons, objetos flutuando), sem legenda e sem voz (a fala em FALAS, ~2,6 palavras por
 // segundo), com a música padrão. Telas de videos/endereco/capturar.mjs.
 import type { ReactNode } from "react";
-import { AbsoluteFill, Img, interpolate, Sequence, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, Img, interpolate, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { COR, FONTE, SERIFADA, Fundo, useFontes, useMola } from "./estilo";
 import { Icone } from "./pecas";
 import { Flutua, Pilula } from "./variantes/VersaoFlutuante";
 import { Flashes, Musica, Sons, Troca, s } from "./padrao";
 
 const TINTA = "#10221a";
-const CENAS = [0, 3.0, 9.2, 15.7, 20.7, 26.3, 31.7, 37.3, 41.0];
+/** Cortes pelas pausas da voz do usuário (silencedetect, voz cortada 0,5 s no começo). */
+const CENAS = [0, 2.5, 7.6, 13.15, 18.7, 24.55, 29.95, 35.4, 39.1];
+const VOZ = "voz-endereco.mp3";
 const C = CENAS;
 export const DURACAO_ENDERECO = s(CENAS[CENAS.length - 1]);
 
@@ -31,18 +33,18 @@ const NOVO = "proffut.com.br";
 const ANTIGO = "vinicius-leon10.github.io/Proffut";
 
 const EFEITOS: [number, string, number][] = [
-  [0.1, "drone", 0.5], [0.9, "boom", 0.7], [1.7, "tecla", 0.5],
+  [0.1, "drone", 0.5], [0.5, "boom", 0.7], [1.1, "tecla", 0.5],
   ...Array.from({ length: 14 }, (_, i) => [C[1] + 0.5 + i * 0.09, "tique", 0.3] as [number, string, number]), [C[1] + 1.9, "boom", 0.7],
   [C[1] + 3.0, "tecla", 0.5], [C[1] + 4.4, "tecla", 0.5],
   [C[2] + 0.5, "riser", 0.4], [C[2] + 2.6, "tecla", 0.5], [C[2] + 4.2, "tecla", 0.5],
-  [C[3] + 0.3, "boom", 0.5], [C[3] + 2.9, "tecla", 0.7],
-  [C[4] + 0.3, "boom", 0.5], ...Array.from({ length: 14 }, (_, i) => [C[4] + 0.9 + i * 0.07, "tique", 0.25] as [number, string, number]), [C[4] + 3.5, "tecla", 0.7],
-  [C[5] + 0.3, "boom", 0.5], [C[5] + 1.3, "tecla", 0.6], [C[5] + 3.0, "tecla", 0.6], [C[5] + 4.1, "riser", 0.4],
+  [C[3] + 0.3, "boom", 0.5], [C[3] + 3.7, "tecla", 0.7],
+  [C[4] + 0.3, "boom", 0.5], ...Array.from({ length: 14 }, (_, i) => [C[4] + 0.9 + i * 0.07, "tique", 0.25] as [number, string, number]), [C[4] + 3.8, "tecla", 0.7],
+  [C[5] + 0.3, "boom", 0.5], [C[5] + 1.3, "tecla", 0.6], [C[5] + 3.4, "tecla", 0.6], [C[5] + 4.3, "riser", 0.4],
   [C[6] + 0.4, "apito", 0.35], [C[6] + 1.6, "torcida", 0.4], [C[6] + 2.6, "tecla", 0.5], [C[6] + 3.6, "tecla", 0.5],
   [C[7] + 0.3, "boom", 0.7], [C[7] + 2.2, "tecla", 0.6],
 ];
 
-export function NovoEndereco() {
+export function NovoEndereco({ comVoz = false }: { comVoz?: boolean }) {
   useFontes();
   const partes = [Gancho, Endereco, OSave, Passo1, Passo2, Passo3, Pronto, Final];
   return (
@@ -59,6 +61,7 @@ export function NovoEndereco() {
       })}
       <Flashes cenas={CENAS} />
       <Sons cenas={CENAS} efeitos={EFEITOS} escala={0.1} />
+      {comVoz && <Audio src={staticFile(VOZ)} volume={1} />}
       <Musica volume={0.02} />
     </AbsoluteFill>
   );
@@ -151,8 +154,8 @@ function Passo({ n, texto, desde }: { n: number; texto: string; desde: number })
 /** O endereço antigo é riscado e o novo é digitado. */
 function Gancho() {
   const f = useCurrentFrame();
-  const risco = interpolate(f, [s(0.6), s(1.1)], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const sai = interpolate(f, [s(1.4), s(1.8)], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const risco = interpolate(f, [s(0.3), s(0.7)], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const sai = interpolate(f, [s(0.9), s(1.2)], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <Palco gap={70}>
       <Titulo texto="O Proffut mudou de endereço" desde={2} tamanho={104} />
@@ -162,7 +165,7 @@ function Gancho() {
         </div>
         {sai > 0.3 && (
           <div style={{ position: "absolute" }}>
-            <BarraDeEndereco texto={NOVO} desde={s(1.7)} letra={0.8} tamanho={70} />
+            <BarraDeEndereco texto={NOVO} desde={s(1.1)} letra={0.6} tamanho={70} />
           </div>
         )}
       </div>
@@ -213,7 +216,7 @@ function Passo1() {
     <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-start", paddingTop: 140, gap: 40 }}>
       <Passo n={1} texto="Exportar save" desde={2} />
       <Pilula desde={s(1.0)} fundo="rgba(255,255,255,0.12)" cor="white" tamanho={40}>⚙ Configurações → Exportar save</Pilula>
-      <Celular src={tela("config")} desde={s(0.3)} largura={540} endereco="vinicius-leon10.github.io" toque={{ x: 0.5, y: 0.6, em: s(2.9) }} />
+      <Celular src={tela("config")} desde={s(0.3)} largura={540} endereco="vinicius-leon10.github.io" toque={{ x: 0.5, y: 0.6, em: s(3.7) }} />
     </AbsoluteFill>
   );
 }
@@ -223,7 +226,7 @@ function Passo2() {
     <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-start", paddingTop: 140, gap: 40 }}>
       <Passo n={2} texto="Importar no novo" desde={2} />
       <Pilula desde={s(1.0)} fundo={COR.dourado} cor={TINTA} tamanho={44}>{NOVO}</Pilula>
-      <Celular src={tela("abertura-nova")} desde={s(0.3)} largura={540} endereco={NOVO} toque={{ x: 0.37, y: 0.66, em: s(3.5) }} />
+      <Celular src={tela("abertura-nova")} desde={s(0.3)} largura={540} endereco={NOVO} toque={{ x: 0.37, y: 0.66, em: s(3.8) }} />
     </AbsoluteFill>
   );
 }
@@ -242,8 +245,8 @@ const MaisQuadrado = () => (
 function Passo3() {
   const f = useCurrentFrame();
   const folha = useMola(s(1.4), 150);
-  const acende = f >= s(2.9);
-  const casa = useMola(s(4.1), 140);
+  const acende = f >= s(3.4);
+  const casa = useMola(s(4.3), 140);
   const linhas = ["Copiar", "Adicionar aos Favoritos", "Adicionar à Tela de Início", "Buscar na Página"];
   const toqueShare = f - s(1.2);
   return (
@@ -262,7 +265,7 @@ function Passo3() {
             {linhas.map((l) => {
               const essa = l === "Adicionar à Tela de Início";
               return (
-                <div key={l} style={{ margin: "0 18px 10px", padding: "18px 22px", borderRadius: 18, background: essa && acende ? COR.dourado : "white", display: "flex", justifyContent: "space-between", alignItems: "center", fontWeight: essa ? 800 : 600, fontSize: 28, color: "#222", transform: essa && acende ? `scale(${f - s(2.9) < 6 ? 1.06 : 1.02})` : undefined }}>
+                <div key={l} style={{ margin: "0 18px 10px", padding: "18px 22px", borderRadius: 18, background: essa && acende ? COR.dourado : "white", display: "flex", justifyContent: "space-between", alignItems: "center", fontWeight: essa ? 800 : 600, fontSize: 28, color: "#222", transform: essa && acende ? `scale(${f - s(3.4) < 6 ? 1.06 : 1.02})` : undefined }}>
                   {l}{essa && <MaisQuadrado />}
                 </div>
               );
@@ -272,7 +275,7 @@ function Passo3() {
         <div style={{ position: "absolute", right: -90, top: 120, opacity: casa, transform: `translateY(${(1 - casa) * -200}px) scale(${0.5 + casa * 0.5}) rotate(${(1 - casa) * 20}deg)` }}>
           <Flutua amplitude={8}>
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}>
-              <Icone tamanho={170} desde={s(4.1)} />
+              <Icone tamanho={170} desde={s(4.3)} />
               <span style={{ fontWeight: 800, fontSize: 36, color: "white", textShadow: "0 4px 14px rgba(0,0,0,0.6)" }}>Proffut</span>
             </div>
           </Flutua>
