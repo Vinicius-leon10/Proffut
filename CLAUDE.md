@@ -739,8 +739,7 @@ que ele não acompanha); (2) a checagem diária do site (opções 1, 2 ou 3, mai
 pode querer mudar:** sem liguilha no México e na América Central; o Caribe (fora a Rep. Dominicana) no ano civil; convite de clube de
 outro ciclo leva o técnico ao meio da temporada; amistosos de pré-temporada ficaram para depois (decisão dele). **Próximo combinado
 (quando ele pedir):** terminar a Europa (vagas dos 31 países menores nas copas da UEFA, 2ª divisão dos 31 menores e 3ª dos 16 médios,
-copas nacionais deles, as 80 camisas da Europa para refazer). Guardados: convites mais difíceis (lista de 17/nov, item 3), disputa de
-pênaltis do usuário, parte 5 do "jogo completo", liga online.
+copas nacionais deles, as 80 camisas da Europa para refazer). Guardados: convites mais difíceis (lista de 17/nov, item 3), parte 5 do "jogo completo", liga online.
 **Onde parou (18/nov/2026, tarde; branch `claude/focused-wright-8ynop9`, publicado na `main`, commit 292822c):** camisas da
 Europa (Inglaterra à Ucrânia, 588 de 668; 80 para refazer em `docs/RETORNO_DOS_LOTES.md`) e a folha cara (R138, abaixo). Os
 5 stories do Instagram sobre essas mudanças foram para uma conversa nova de vídeos e redes. Próximo no jogo: vagas dos 31
@@ -961,6 +960,8 @@ amigos. Jeitos de jogar o confronto entre dois jogadores: (a) prazo, cada um dei
 jogo simula sozinho no horário (o mais simples, como as ligas de fantasy; o mesmo resultado para os dois pela semente igual);
 (b) ao vivo, os dois entram na hora marcada e mexem durante a partida (precisa dos dois online ao mesmo tempo); (c) misto,
 simula no horário e quem estiver online pode mexer. Recomendação inicial: (a), com (c) depois.
+
+**Cronograma (18/dez/2026):** PLANO.md §14 tem o que já está no jogo e o que falta; atualize lá.
 
 **Esperando o usuário:** em aberto no PLANO.md §11: nome final
 ("Proffut" é provisório?). O 2D da partida começou (R60) e
@@ -1203,7 +1204,7 @@ pedir. (1) e (2) feitos em 18/nov (folha cara, acima). (3) Ficar mais
 difícil outros clubes chamarem o técnico (convites, `CONVITES` em constantes.ts e `carreira.ts`).
 
 **Guardado para fazer no futuro (18/nov/2026, "Coisas para guardar para a gente fazer futuramente"; não começar sem ele pedir):**
-(1) **Disputa de pênaltis do usuário:** num jogo de mata-mata ou final que empatou e foi aos pênaltis, o usuário escolhe quem
+(1) **Disputa de pênaltis do usuário: feito em 6/dez/2026 (R165), ver acima.** Texto original: num jogo de mata-mata ou final que empatou e foi aos pênaltis, o usuário escolhe quem
 bate e a ordem das cobranças (hoje `cobradores` em `partida.ts` ordena sozinho, só com o `Clube.batedor` na frente) e vê as
 cobranças uma a uma, com dramatização (placar da disputa, a bola, comemoração e lamento; ligar com os sons e o campo 2D).
 (2) e (3) **feitos em 19/nov/2026 (R139, `src/engine/regras.ts`, pesquisa em `docs/PESQUISA_JANELAS_E_ESTRANGEIROS.md`):** `JANELAS` por país/região (Brasil e América do Sul jan–mar e jul–2/set; Europa, África e Oceania jan–25/mar e 15/jun–15/jul, ajustadas ao calendário do jogo; México, América Central e Caribe jun–ago e dez–jan; MLS fev–abr e jul–ago); fora da janela `fazerOferta` e `motivoParaNaoPegar` recusam (livre assina sempre); `LIMITE_ESTRANGEIROS` no elenco (Espanha e França contam só os de fora da UE), para o usuário e para o mercado do computador (que já só roda em julho e na pré-temporada); limite em campo e a regra italiana (2 de fora da UE por janela) ficaram de fora. Mercado com `SeloDaJanela`. Os testes que pegam emprestado no fim da temporada usam uma data com a janela aberta. Texto original: (2) **Janela de transferências:** hoje o mercado funciona o ano todo; passar a ter janelas parecidas com as do mundo real. Antes,

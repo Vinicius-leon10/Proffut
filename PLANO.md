@@ -6,7 +6,11 @@
 
 ---
 
-## 0. Situação atual (out/2026)
+## 0. Situação atual
+
+> **Cronograma atualizado em 18/dez/2026:** veja a seção [14. Cronograma](#14-cronograma-dez2026) no fim deste documento, com o que já está no jogo e o que de fato falta. As fases abaixo ficaram como histórico.
+
+**Em out/2026:**
 
 **O MVP está pronto, jogável e publicado** em https://vinicius-leon10.github.io/Proffut/ (Fases 0, 1 e 2 do roteiro):
 - Site instalável no iPhone, funciona offline, save no aparelho com exportar/importar.
@@ -338,26 +342,26 @@ Navegação por abas inferiores: **Clube · Elenco · Competições · Mercado �
 
 ### Fase 3 · Profundidade (4–8 semanas)
 - ✅ Copa do Brasil (out/2026: regulamento de 2026, `src/engine/copa.ts`).
-- ✅ Contratos e renovação (out/2026, `src/engine/contratos.ts`); ✅ empréstimos (`src/engine/emprestimos.ts`); falta categorias de base.
+- ✅ Contratos e renovação (out/2026, `src/engine/contratos.ts`); ✅ empréstimos (`src/engine/emprestimos.ts`); ✅ base (jovens que sobem na virada; sem tela própria de categorias de base).
 - ✅ Objetivos da diretoria, demissão, propostas de emprego e convites de clubes maiores, com reputação do técnico (out/2026, `src/engine/carreira.ts`).
 - ✅ Sala de troféus e recordes (out/2026, `src/engine/trofeus.ts`).
-- Estádio e patrocínio.
+- ✅ Estádio (ampliar, modernizar, imagem por nível, R122/R125); patrocínio negociado ainda não.
 - **Pronto quando:** uma carreira de 10 temporadas tem altos e baixos e troca de clube.
 
 ### Fase 4 · Conteúdo e comunidade (4–6 semanas)
-- Série D jogável, estaduais, competições continentais.
-- Editor no jogo + importar/exportar pacotes.
-- Histórico, recordes e conquistas.
+- ✅ Série D jogável, ✅ estaduais, ✅ competições continentais (Libertadores, Sul-Americana, copas da Concacaf, UEFA, Ásia, África, Mundial).
+- Editor no jogo + importar/exportar pacotes (falta).
+- ✅ Histórico, recordes e conquistas (sala de troféus com fotos reais, R183).
 
 ### Fase 5 · Polimento e divulgação do site (3–4 semanas)
 - ✅ Tutorial rápido (out/2026: seis passos no começo do jogo novo, `src/ui/telas/Tutorial.tsx`), ícone, ✅ identidade visual (out/2026: visual claro "opção 3", o design system que o usuário mandou), ✅ sons.
-- Desempenho em celular simples, acessibilidade (tamanho de fonte, contraste, leitor de tela).
-- Domínio próprio (opcional) e divulgação em comunidades de jogos de técnico.
+- Desempenho em celular simples, acessibilidade (tamanho de fonte, contraste, leitor de tela). ✅ Jogo em qualquer tela (notebook, tablet, celular deitado, R168–R181).
+- ✅ Domínio próprio: https://proffut.com.br/ (dez/2026, R179). Divulgação: Instagram e TikTok @proffutoficial.
 
 ### Fase 6 · Depois
 - **Lojas:** empacotar com Capacitor → Google Play e App Store (seção 9).
 - Multijogador local (vários técnicos no mesmo celular, revezando, como no Brasfoot).
-- Backup na nuvem (opcional, com conta), partida em 2D simples (opcional).
+- Backup na nuvem (opcional, com conta); ✅ partida em 2D (campo ao vivo, R60).
 
 **Total até o site completo (Fase 5):** cerca de 5 a 8 meses em meio período. A Fase 2 já entrega algo jogável em ~3 meses.
 
@@ -427,17 +431,17 @@ lojas, começando por uma peça pequena (o painel de códigos), com o jogo conti
 
 **Em aberto**
 1. **Nome:** "Proffut" é o nome final ou provisório?
-2. **Partida:** só texto (como o Brasfoot) ou planejar um 2D simples para o futuro?
+2. ~~**Partida:** só texto ou 2D?~~ Decidido: campo 2D ao vivo (R60).
 
 ---
 
 ## 12. Próximos passos
 
 1. ✅ Publicar o site e jogar no iPhone.
-2. Montar os elencos reais de 2026 (liberar `pt.wikipedia.org` na rede do ambiente ou colar as listas).
+2. ✅ Elencos reais de 2026 (Cartola, súmulas, Transfermarkt, Wikipédia pelo robô do GitHub).
 3. Ajustar o equilíbrio e as telas com base no que você sentir jogando.
 4. Fase 3: ✅ Copa do Brasil; ✅ demissão e convites; ✅ contratos e renovação; ✅ empréstimos; ✅ sala de troféus.
-5. O resto da lista de mudanças (§13), quando o usuário escolher.
+5. O resto: ver §14.
 
 ---
 
@@ -449,7 +453,7 @@ prontas. Tamanho: pequena (rápida), média ou grande (várias etapas).
 **Carreira do técnico**
 1. ✅ Demissão: campanha ruim faz a diretoria te demitir, e você recebe propostas de clubes menores. (média)
 2. ✅ Convites de clubes maiores quando você vai bem, no meio ou no fim da temporada. (média)
-3. Seleção brasileira: convite para treinar a seleção, com Copa América e Copa do Mundo. (grande)
+3. ✅ Seleções: convite para treinar qualquer seleção (depois de ganhar uma liga principal), Eliminatórias, Copa América, Eurocopa e Copa do Mundo com o Modo Copa (R90–R105, R115–R118, R131–R132). (grande)
 
 **Elenco**
 4. ✅ Contratos com data para acabar: renovar, o jogador pede aumento e, se não renovar, sai de graça. (média)
@@ -461,12 +465,12 @@ prontas. Tamanho: pequena (rápida), média ou grande (várias etapas).
 8. ✅ Nota de cada jogador no fim do jogo (0 a 10) e o melhor em campo. (pequena)
 9. Mais estatísticas: faltas, impedimentos e defesas do goleiro. (pequena)
 10. Gráfico da pressão minuto a minuto, como nos aplicativos de futebol. (pequena)
-11. 🚧 Partida em 2D: começou (nov/2026, R60) com o campo ao vivo no alto da partida, no estilo dos aplicativos (bola, sombra do time com a bola, lance de cada minuto). (grande)
+11. ✅ Partida em 2D: começou (nov/2026, R60) com o campo ao vivo no alto da partida, no estilo dos aplicativos (bola, sombra do time com a bola, lance de cada minuto). (grande)
 
 **Competições**
-12. Estaduais no começo do ano (Paulistão, Carioca, Mineiro...). (grande)
-13. Série D jogável (hoje, cair para a D tira você do clube). (grande)
-14. Libertadores e Sul-Americana (precisa incluir clubes de outros países). (grande)
+12. ✅ Estaduais no começo do ano, os 27 (nov/2026, R66–R69). (grande)
+13. ✅ Série D jogável; rebaixado, o técnico continua no clube (R66, R81). (grande)
+14. ✅ Libertadores, Sul-Americana e as outras copas, com os clubes da América, Europa, Ásia e África (R88–R89, R107–R111, R167). (grande)
 
 **Clube e dinheiro**
 15. Negociar patrocínio: escolher entre propostas, com mais dinheiro garantido ou mais prêmio por resultado. (média)
@@ -494,3 +498,32 @@ mesma base, ele gera as imagens em outra IA, e eu coloco no jogo (com teste). "N
 Prévia aprovada (artifact "Campinho com camisas", claude.ai/artifact/NwJwK2gbN7JeJS1BDSsD75, estilo D): camisa do clube com o
 número real, nome em cima e a força numa faixinha colorida embaixo. "Gostei dessa, guarde que usaremos outro momento".
 Detalhes no CLAUDE.md ("Camisas no campinho").
+
+## 14. Cronograma (dez/2026)
+
+Conferido no código em 18/dez/2026 (`main` 5b5ddaf). Pedido do usuário: "Então atualize o cronograma".
+
+**Já está no jogo (muita coisa que estava como "a fazer" em listas antigas):**
+- Brasil inteiro: Séries A, B, C e D, os 27 estaduais e a Copa do Brasil, com os jogadores reais.
+- Mundo: América (Conmebol e Concacaf, até a 3ª divisão em vários países), Europa (55 países; 2ª e 3ª das 7 grandes, 2ª dos 16 médios), Ásia, África e Oceania.
+- Copas: Libertadores, Sul-Americana, Recopa, Supercopa, Nordeste, Verde, Sul-Sudeste, Concacaf, copas nacionais, Liga dos Campeões/Liga Europa/Conference no formato real de 36 (R167), Ásia, África e Mundial de Clubes.
+- Seleções: as 217, convocação, Eliminatórias, Liga das Nações, Copa América, Euro, Copa Ouro, Copa Africana, da Ásia e da Oceania, Copa do Mundo com o Modo Copa; técnico de seleção.
+- Carreira: demissão, convites (só depois da primeira temporada no clube, R153), reputação, contratos, empréstimos, leilão/venda rápida, batedor e capitão, notas, sala de troféus com fotos reais.
+- Regras reais: temporadas por calendário de cada país (R140–R148), janelas de transferência e limite de estrangeiros (R139), folha cara (encargos, luvas, limite da diretoria, R138), força máxima 99 (R152).
+- Partida: campo 2D, estatísticas, sons, **disputa de pênaltis do usuário** (escolher a ordem e ver as cobranças, R165), troca manual do machucado.
+- Visual: tema de cada copa e fundos pintados (R162, R166), animações (R164), camisas oficiais no campinho (R133), estádio por nível, abertura nova, jogo em qualquer tela, domínio proffut.com.br.
+
+**O que de fato falta (só começar quando o usuário pedir):**
+1. Treino da semana (foco físico, ataque ou defesa).
+2. Negociar patrocínio (garantido x prêmio por resultado).
+3. Mais estatísticas na partida (impedimentos, defesas na tela) e gráfico da pressão.
+4. Vários técnicos no mesmo celular, revezando.
+5. Editor no jogo (nomes, força, cores) e pacotes de importar/exportar.
+6. Convites de clubes ainda mais difíceis (lista de 17/nov, item 3; o primeiro passo foi o R153).
+7. Europa: 2ª divisão dos 31 países menores, 3ª dos 16 médios e as copas nacionais deles; 80 camisas para refazer.
+8. Jogadores reais dos clubes leves (3ª divisões, parte 5 do "jogo completo") e a 2ª divisão dos estaduais.
+9. 20 símbolos de campeonato que faltam (`docs/SIMBOLOS_QUE_FALTAM.md`).
+10. Liga online privada com amigos (só ideia).
+11. Lojas (Google Play e App Store) e backup na nuvem (fase "Depois").
+12. Ajustes de equilíbrio pelo que ele sentir jogando.
+
