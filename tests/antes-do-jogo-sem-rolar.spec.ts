@@ -45,7 +45,7 @@ test("R188 antes do jogo, o Começar o jogo e o Voltar ficam à vista sem rolar,
     }
 });
 
-test("R189 antes do jogo, o 0 x 0 fica na mesma linha dos escudos dos dois times, com o 0' embaixo", async ({ page }) => {
+test("R190 antes do jogo, o 0 x 0 fica na mesma linha dos escudos dos dois times, com o 0' embaixo", async ({ page }) => {
   await novoJogo(page);
   await irParaOMeuJogo(page);
   await comoNoApp(page);
