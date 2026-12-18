@@ -306,7 +306,7 @@ function Final() {
         <span style={{ fontFamily: SERIFADA, fontSize: 120, color: "white" }}>Proffut</span>
       </div>
       <BarraDeEndereco texto={NOVO} desde={s(0.4)} letra={0.9} tamanho={76} />
-      <Pilula desde={s(2.0)} fundo={COR.dourado} cor={TINTA} tamanho={52}>Link na bio · @proffut.jogo</Pilula>
+      <Pilula desde={s(2.0)} fundo={COR.dourado} cor={TINTA} tamanho={52}>Link na bio · @proffutoficial</Pilula>
     </Palco>
   );
 }
