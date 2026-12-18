@@ -185,13 +185,13 @@ export function AoVivo({ vivas }: { vivas: PartidaViva[] }) {
   const [lm, lv] = meu.lados;
   const clubeM = estado.clubes[lm.clubeId];
   const clubeV = estado.clubes[lv.clubeId];
-  const progresso = meu.terminada ? 100 : Math.min(100, ((meu.tempo === 2 ? 45 : 0) + Math.min(45, meu.tempo === 2 ? meu.minuto - 45 : meu.minuto)) / 90 * 100);
   const lances = useMemo(() => [...meu.narracao].reverse(), [meu.narracao, meu.narracao.length]);
   const adversario = meuLado === 0 ? clubeV : clubeM;
   // O adversário dominando os últimos 15 minutos: avisa e convida a mexer no time (no intervalo já há o convite).
   const pressao = !soAssistir && meu.estatisticas && !meu.terminada && !meu.intervalo ? sobPressao(meu.estatisticas, meuLado) : null;
   // O escudo do adversário abre o time titular dele no campinho.
   // Cada time com a sua cor, como nas estatísticas: o meu em verde, o adversário em azul.
+  const progresso = meu.terminada ? 100 : Math.min(100, ((meu.tempo === 2 ? 45 : 0) + Math.min(45, meu.tempo === 2 ? meu.minuto - 45 : meu.minuto)) / 90 * 100);
   const corDoLado = (lado: 0 | 1) => (lado === meuLado ? "var(--esmeralda)" : "var(--azul)");
   const escudoNoPlacar = (lado: 0 | 1, clube: Clube, tamanho: number) =>
     lado === meuLado ? <Escudo clube={clube} tamanho={tamanho} /> : (
@@ -343,6 +343,7 @@ function PreJogo({ meu, meuLado, aoComecar, aoVoltar }: { meu: PartidaViva; meuL
   const [reservas, setReservas] = useState(false);
   const eu = meu.lados[meuLado];
   const clube = estado.clubes[eu.clubeId];
+  const voltar = eu.clubeId.startsWith("sel-") ? "Voltar" : "Voltar ao clube";
   // O campinho mostra quem vai jogar (o lado da partida, já sem lesionados e suspensos), vaga por vaga.
   const titulares = FORMACOES[clube.tatica.formacao].map((v) => eu.emCampo.find((a) => a.vaga === v)?.jogadorId ?? null);
   // Mexer no campinho muda a escalação do clube e monta de novo o time desta partida (ainda no minuto 0).
@@ -353,17 +354,17 @@ function PreJogo({ meu, meuLado, aoComecar, aoVoltar }: { meu: PartidaViva; meuL
   };
   return (
     <div className="conteudo pre-jogo">
-      {/* No alto, a tática (R50) e os reservas (R54); a força média de cada time fica no placar (R46). */}
+      {/* No alto, o Voltar (R188), a tática (R50) e os reservas (R54); a força média de cada time fica no placar (R46). */}
       <div className="linha" style={{ gap: 8 }}>
+        <button className="botao voltar" onClick={aoVoltar} aria-label={voltar}>‹ Voltar</button>
         <button className="botao cresce" onClick={() => setTatica(true)}>Mudar a tática</button>
         <button className="botao cresce" onClick={() => setReservas(true)}>Reservas</button>
       </div>
       {tatica && <PainelTatica pv={meu} lado={meuLado} antesDoJogo aoFechar={() => setTatica(false)} />}
       {reservas && <FolhaDosReservas clube={clube} titulares={titulares} banco={eu.banco} aoMudar={(banco) => mudarEscalacao(titulares, banco)} aoFechar={() => setReservas(false)} />}
-      {/* Embaixo do campinho, só os dois botões (R55). */}
+      {/* Embaixo do campinho, só o Começar o jogo (R55, R188): tudo cabe na tela, sem rolar. */}
       <CampoDaEscalacao clube={clube} titulares={titulares} reservas={eu.banco} aoMudar={mudarEscalacao} />
       <button className="botao primario grande cheio" onClick={aoComecar}>Começar o jogo</button>
-      <button className="botao cheio" onClick={aoVoltar}>{eu.clubeId.startsWith("sel-") ? "Voltar" : "Voltar ao clube"}</button>
     </div>
   );
 }
