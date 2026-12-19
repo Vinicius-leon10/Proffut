@@ -23,8 +23,8 @@ export const FALAS = [
   "E agora tem filtro de nacionalidade. Escolha a Argentina e veja só os argentinos.",
   "Reforce o time sem estourar o caixa. Proffut ponto com ponto br.",
 ];
-/** Cada cena dura a fala (~2,6 palavras por segundo) mais um respiro. */
-const CENAS = FALAS.reduce<number[]>((acc, f) => [...acc, +(acc[acc.length - 1] + f.split(/\s+/).length / 2.6 + 1).toFixed(2)], [0]);
+/** Cortes pelas pausas da voz do usuário (silencedetect; voz cortada 0,7 s no começo). */
+const CENAS = [0, 2.7, 7.45, 13.28, 17.5, 22.8, 26.87, 30.2, 35.3, 40.8];
 const C = CENAS;
 export const DURACAO_MERCADO = s(CENAS[CENAS.length - 1]);
 const VOZ = "voz-mercado.mp3";
