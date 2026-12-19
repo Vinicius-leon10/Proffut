@@ -12,7 +12,15 @@ Leia isto antes de mexer no projeto. Detalhes de design em [PLANO.md](PLANO.md);
    passando 100%. Nunca desligar, pular (`test.skip`, `test.only`, `retries`) ou apagar um teste para ficar verde.
    Para ganhar tempo (pedido do usuário, nov/2026: "Vc num tinha feito um modo de acelerar isso?"), o envio para a
    branch pode ir assim que o build passar, com a verificação daqui rodando ao mesmo tempo que o "Testes" do GitHub;
-   a `main` só recebe com as duas verdes.
+   a `main` só recebe com as duas verdes. **Só os testes da mudança (pedido do usuário, 19/dez/2026: "sempre que fizer alguma atualização,
+   a gente só roda ... testes específicos que envolvem aquela atualização"):** `tools/ci/o-que-testar.mjs` compara com a
+   `main`: o motor só roda se mudou o que ele lê (src/engine, src/save, data, tools...); de tela, os essenciais
+   (`ESSENCIAIS`), os `.spec.ts` que mudaram, os da tela mexida (`Mercado.tsx` → `mercado*.spec.ts`) e os de tela larga
+   se mudou o estilo; tudo se mudou o que todos usam (`tests/ajuda.ts`, configurações, pacotes). Vale no `npm run verificar`
+   e no "Testes"; `npm run verificar:tudo` roda tudo. O "Testes" não roda na `main` e o "Publicar site" publica direto quando
+   o mesmo commit já passou no "Testes" da branch. **Testes completos todo domingo às 22h** (Maceió; workflow
+   `testes-da-semana.yml`, motor e tela inteiros na `main`); a tarefa agendada do Claude confere, corrige o que quebrou sem
+   pedir permissão (com teste R antes, como sempre) e manda o relatório na segunda às 6h30 (pedido do usuário).
 3. **Sem versão de teste.** O usuário decidiu não ter versão de teste separada ("Não precisa criar uma versão de teste")
    e escolheu que cada mudança vá **direto para a oficial, só se todos os testes passarem**. Fluxo:
    trabalhar na branch `claude/plano-do-jogo` → push → esperar o workflow "Testes" ficar verde nela no GitHub →
@@ -1275,11 +1283,11 @@ npm run capturas    # captura cada tela jogando (tools/e2e/capturas/, fora do gi
 ```
 
 Testar o site publicado: `BASE_URL=https://vinicius-leon10.github.io/Proffut/ npm run test:e2e` (daqui não dá: a rede
-bloqueia `*.github.io`; o workflow "Checagem do site" faz isso depois de cada publicação e aos domingos, e pode ser disparado à mão).
+bloqueia `*.github.io`; o workflow "Checagem do site" faz isso aos domingos às 22h, e pode ser disparado à mão).
 Resultado dos testes em `tests/resultado/` (fora do git): `resumo.md`, relatório HTML e, quando falha, captura e gravação.
 
 **Workflows:** `ci.yml` "Testes" (todo push e PR), `pages.yml` (main: testa e publica na `gh-pages`),
-`checagem-diaria.yml` "Checagem do site" (depois de cada publicação e domingo 6h17 de Brasília, no site publicado; imagens da gh-pages, R163). Use as ferramentas MCP do GitHub para ver execuções e
+`checagem-diaria.yml` "Checagem do site" (domingo 22h de Maceió, no site publicado; imagens da gh-pages, R163), `testes-da-semana.yml` "Testes completos da semana" (domingo 22h, tudo na `main`). Use as ferramentas MCP do GitHub para ver execuções e
 logs (não há `gh` neste ambiente).
 
 **Limites do ambiente:** a rede bloqueia `pt.wikipedia.org`, `en.wikipedia.org`, Wikidata, Cartola e `*.github.io`;

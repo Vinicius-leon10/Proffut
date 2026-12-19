@@ -1,23 +1,18 @@
 name: Checagem do site
 
 # Os testes de ponta a ponta rodam no site publicado (inclusive sem internet). Se falhar, o GitHub avisa por e-mail.
-# Quando: logo depois de cada publicação (o "Publicar site" já testou os mesmos arquivos antes; aqui confere que o
-# GitHub Pages está servindo a versão nova direito) e uma vez por semana (domingo, 6h17 em Brasília), para pegar
-# mudança de fora (navegador, GitHub Pages). Todo dia era demais: o site só muda quando há publicação.
+# Quando: uma vez por semana, domingo às 22h de Maceió, junto com os "Testes completos da semana" (pedido do usuário,
+# 19/dez/2026: testes completos só no domingo; antes rodava também depois de cada publicação, ~20 min de máquina cada).
 # As imagens pesadas (escudos, camisas, símbolos) saem da branch gh-pages (os mesmos arquivos publicados): cada teste
 # abre o site do zero e o app baixa os ~3.000 escudos; com 148 testes o GitHub Pages respondia "Rate limit exceeded"
 # (429) e a checagem falhava inteira desde 12/nov/2026 (R163).
 on:
-  workflow_run:
-    workflows: ["Publicar site"]
-    types: [completed]
   schedule:
-    - cron: "17 9 * * 0"
+    - cron: "0 1 * * 1"
   workflow_dispatch:
 
 jobs:
   checar:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
