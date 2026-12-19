@@ -187,6 +187,8 @@ export function Mercado() {
   // país, das duas divisões).
   const [serie, setSerie] = useState<string>("todas");
   const [busca, setBusca] = useState("");
+  // Nacionalidade do jogador (R191): "todas" ou o código ("ARG").
+  const [nacionalidade, setNacionalidade] = useState("todas");
   // "Cabe no bolso" (R186): só quem dá para pagar (o preço pedido; nos livres, as luvas), até o "Preço até" (o caixa todo).
   const [bolso, setBolso] = useState(false);
   const [limiteBolso, setLimiteBolso] = useState<number | null>(null);
@@ -238,9 +240,19 @@ export function Mercado() {
       return serie === "todas" || (serie.startsWith("pais:") ? c.pais === serie.slice(5) : c.serie === serie);
     });
     return base
-      .filter((j) => (posicao === "todas" || j.posicao === posicao) && (!forcaMin || (j.forca >= forcaMin && j.forca <= forcaMin + 9)) && j.idade <= idadeMax && (!termo || j.nome.toLowerCase().includes(termo)))
+      .filter((j) => (posicao === "todas" || j.posicao === posicao) && (!forcaMin || (j.forca >= forcaMin && j.forca <= forcaMin + 9)) && j.idade <= idadeMax && (nacionalidade === "todas" || j.nacionalidade === nacionalidade) && (!termo || j.nome.toLowerCase().includes(termo)))
       .sort((a, b) => (crescente ? a.forca - b.forca : b.forca - a.forca) || a.id - b.id);
-  }, [estado, versao, vista, posicao, forcaMin, idadeMax, serie, busca, meuId, propostaPor, crescente]);
+  }, [estado, versao, vista, posicao, forcaMin, idadeMax, nacionalidade, serie, busca, meuId, propostaPor, crescente]);
+  // As nacionalidades de quem está no Mercado (clubes e livres), pelo nome do país; o Brasil primeiro.
+  const nacionalidades = useMemo(() => {
+    const cods = new Set<string>();
+    for (const j of Object.values(estado.jogadores)) {
+      if (j.clubeId && estado.clubes[j.clubeId]?.serie === "selecao") continue;
+      cods.add(j.nacionalidade);
+    }
+    const nome = (c: string) => NOMES_NACIONALIDADE[c] ?? c;
+    return [...cods].sort((a, b) => Number(b === "BRA") - Number(a === "BRA") || nome(a).localeCompare(nome(b), "pt-BR")).map((c) => ({ codigo: c, nome: nome(c) }));
+  }, [estado, versao]);
   // Quem cabe no caixa entre os filtrados (para o destaque e para o filtro).
   const quemCabe = useMemo(() => (vista === "venda" ? [] : filtrados.filter((j) => custo(j) <= caixaPositivo)), [filtrados, vista, caixaPositivo]);
   const resultados = useMemo(
@@ -251,7 +263,7 @@ export function Mercado() {
   const destaques = useMemo(() => quemCabe.filter((j) => j.forca > melhorMeu[j.posicao]).sort((a, b) => b.forca - a.forca).slice(0, 3), [quemCabe, melhorMeu]);
   const totalPaginas = Math.max(1, Math.ceil(resultados.length / POR_PAGINA));
   // Filtro novo volta para a página 1; a página nunca passa da última.
-  useEffect(() => setPagina(1), [vista, posicao, forcaMin, idadeMax, serie, busca, crescente, bolso, limite]);
+  useEffect(() => setPagina(1), [vista, posicao, forcaMin, idadeMax, nacionalidade, serie, busca, crescente, bolso, limite]);
   const paginaAtual = Math.min(pagina, totalPaginas);
   const visiveis = vista === "venda" ? resultados : resultados.slice((paginaAtual - 1) * POR_PAGINA, paginaAtual * POR_PAGINA);
   const paginas = vista !== "venda" && resultados.length > 0 && (
@@ -273,10 +285,11 @@ export function Mercado() {
   const ligados = [
     ...(forcaMin ? [{ rotulo: `Força ${forcaMin} a ${forcaMin + 9}`, tirar: () => setForcaMin(0) }] : []),
     ...(vista === "buscar" && serie !== "todas" ? [{ rotulo: nomeOnde, tirar: () => setSerie("todas") }] : []),
+    ...(nacionalidade !== "todas" ? [{ rotulo: NOMES_NACIONALIDADE[nacionalidade] ?? nacionalidade, tirar: () => setNacionalidade("todas") }] : []),
     ...(idadeMax !== 40 ? [{ rotulo: `Até ${idadeMax} anos`, tirar: () => setIdadeMax(40) }] : []),
     ...(crescente ? [{ rotulo: "Do mais fraco", tirar: () => setCrescente(false) }] : []),
   ];
-  const limparFiltros = () => { setForcaMin(0); setSerie("todas"); setIdadeMax(40); setCrescente(false); };
+  const limparFiltros = () => { setForcaMin(0); setSerie("todas"); setIdadeMax(40); setNacionalidade("todas"); setCrescente(false); };
 
   return (
     <ComFichaAoLado
@@ -357,6 +370,13 @@ export function Mercado() {
               </select>
             </label>
           )}
+          <label className="grupo-filtro">
+            <span className="mini fraco">Nacionalidade</span>
+            <select value={nacionalidade} onChange={(e) => setNacionalidade(e.target.value)} aria-label="Nacionalidade">
+              <option value="todas">Todas</option>
+              {nacionalidades.map((n) => <option key={n.codigo} value={n.codigo}>{n.nome}</option>)}
+            </select>
+          </label>
           <div className="grupo-filtro" role="group" aria-label="Idade">
             <div className="mini fraco">Idade</div>
             <Opcoes opcoes={[40, 21, 24, 27, 30, 33].map((i) => ({ valor: String(i), rotulo: i === 40 ? "Todas" : `Até ${i}` }))} valor={String(idadeMax)} aoMudar={(v) => setIdadeMax(Number(v))} />
