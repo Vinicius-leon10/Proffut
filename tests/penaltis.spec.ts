@@ -1,7 +1,8 @@
 import { botao, cartaoDoProximoJogo, esperarNoSave, expect, irParaOMeuJogo, montarSave, abrirSite, test } from "./ajuda";
 
 test("R165 disputa de pênaltis do usuário: no mata-mata empatado ele escolhe a ordem dos batedores e vê as cobranças uma a uma, com o placar da disputa e o campo; o resultado é o que ele viu", async ({ page }) => {
-  test.setTimeout(150_000);
+  // O save é montado pelo motor dentro do teste (~2 min aqui e mais no GitHub): 150 s estourava (19/dez/2026).
+  test.setTimeout(300_000);
   // Jogo montado pelo motor: a partida do Confiança no dia do save é um mata-mata que termina empatado.
   const save = montarSave("disputa-de-penaltis", "confianca");
   await abrirSite(page);
