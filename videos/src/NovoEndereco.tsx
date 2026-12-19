@@ -70,11 +70,11 @@ export function NovoEndereco({ comVoz = false }: { comVoz?: boolean }) {
 // ---- Peças --------------------------------------------------------------------------------------------------------
 
 /** Área de cima; os 640 px de baixo ficam livres para a legenda do CapCut. */
-const Palco = ({ children, gap = 50 }: { children: ReactNode; gap?: number }) => (
+export const Palco = ({ children, gap = 50 }: { children: ReactNode; gap?: number }) => (
   <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", gap, paddingBottom: 640, paddingTop: 140 }}>{children}</AbsoluteFill>
 );
 
-function Titulo({ texto, desde, cor = "white", tamanho = 96 }: { texto: ReactNode; desde: number; cor?: string; tamanho?: number }) {
+export function Titulo({ texto, desde, cor = "white", tamanho = 96 }: { texto: ReactNode; desde: number; cor?: string; tamanho?: number }) {
   const m = useMola(desde, 140);
   return (
     <div style={{ fontFamily: SERIFADA, fontSize: tamanho, lineHeight: 1.05, color: cor, textAlign: "center", opacity: m, transform: `translateY(${(1 - m) * 40}px)`, filter: `blur(${(1 - m) * 8}px)`, textShadow: "0 10px 40px rgba(0,0,0,0.6)", padding: "0 60px" }}>
@@ -108,7 +108,7 @@ function BarraDeEndereco({ texto, desde, tamanho = 64, letra = 1.6, riscado = 0,
 const PROPORCAO = 390 / 664;
 
 /** Uma tela do jogo numa moldura de celular inclinada, com um toque opcional (x e y de 0 a 1 na tela). */
-function Celular({ src, desde, largura = 560, toque, endereco, children }: { src?: string; desde: number; largura?: number; toque?: { x: number; y: number; em: number }; endereco?: string; children?: ReactNode }) {
+export function Celular({ src, desde, largura = 560, toque, endereco, children }: { src?: string; desde: number; largura?: number; toque?: { x: number; y: number; em: number }; endereco?: string; children?: ReactNode }) {
   const f = useCurrentFrame();
   const m = useMola(desde, 90);
   const dentro = largura - 32;
