@@ -32,6 +32,7 @@ export const test = base.extend<{
   pastaDeImagensLocais: string;
   imagensLocais: void;
   camadasDoSafari: void;
+  semNovidade: void;
   semErrosNoNavegador: void;
 }>({
   pastaDeImagensLocais: [process.env.IMAGENS_LOCAIS ?? "", { option: true }],
@@ -57,6 +58,15 @@ export const test = base.extend<{
           document.head.appendChild(estilo);
         });
       }, CAMADAS_DO_SAFARI);
+      await use();
+    },
+    { auto: true },
+  ],
+  // R192: o aviso da última novidade (pílula e cartão do Instagram) muda a abertura a cada atualização; os testes abrem
+  // sem ele, como quem já fechou o aviso. Só o R192 liga de volta (`__SEM_NOVIDADE__ = false`).
+  semNovidade: [
+    async ({ page }, use) => {
+      await page.addInitScript(() => { (window as unknown as { __SEM_NOVIDADE__: boolean }).__SEM_NOVIDADE__ = true; });
       await use();
     },
     { auto: true },

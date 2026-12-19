@@ -775,6 +775,34 @@ p { margin: 0; }
 .link-instagram b { color: #fff; }
 .link-instagram svg { color: #fff; flex-shrink: 0; }
 .abrir-insta { padding: 2px 10px; border-radius: 8px; border: 1px solid rgb(255 255 255 / 30%); color: #fff; font-size: 0.8rem; }
+/* R192: novidade da última atualização: pílula no alto e cartão no rodapé, levando ao vídeo no Instagram. */
+.pilula-novidade {
+  margin-top: 10px; display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 5px;
+  border-radius: 999px; background: rgb(14 40 27 / 80%); border: 1px solid rgb(245 199 44 / 70%);
+  color: #fff; font-size: 0.85rem; text-decoration: none;
+}
+.pilula-novidade .selo-novo {
+  background: var(--dourado); color: #10221a; font-weight: 800; font-size: 0.7rem; letter-spacing: 0.04em;
+  padding: 3px 8px; border-radius: 999px;
+}
+.cartao-novidade {
+  position: relative; width: 100%; border-radius: 16px; border: 1px solid rgb(245 199 44 / 60%);
+  background: rgb(14 40 27 / 85%); text-align: left;
+}
+.cartao-novidade > a { display: flex; align-items: center; gap: 12px; padding: 12px 40px 12px 14px; color: #fff; text-decoration: none; }
+.cartao-novidade .icone-insta {
+  width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0; display: grid; place-items: center; color: #fff;
+  background: linear-gradient(45deg, #f5c72c, #e1306c 55%, #833ab4);
+}
+.cartao-novidade .cresce { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.cartao-novidade .rotulo-novidade { color: var(--dourado); font-weight: 800; font-size: 0.72rem; letter-spacing: 0.05em; }
+.cartao-novidade .titulo-novidade { font-weight: 700; font-size: 0.98rem; line-height: 1.25; }
+.pe-abertura .cartao-novidade .mini { color: #c7d4cb; }
+.cartao-novidade .seta-novidade { margin-left: auto; font-size: 1.4rem; color: var(--dourado); }
+.fechar-novidade {
+  position: absolute; top: 2px; right: 2px; width: 36px; height: 36px; display: grid; place-items: center;
+  background: none; border: 0; color: #c7d4cb; font-size: 1rem;
+}
 /* R184: aviso da mudança de endereço (só no endereço antigo). */
 .aviso-endereco {
   width: 100%; display: flex; flex-direction: column; gap: 6px; padding: 12px 14px;

@@ -5,6 +5,7 @@ import { prontoParaOffline } from "../../save/aparelho";
 import { apagarJogo, carregar, espacoLivre, importarTexto, ligarOContinuar, listarSaves, podeTrocarOContinuar, type ResumoSave } from "../../save/salvamento";
 import { Escudo } from "../componentes";
 import { esperarGravacaoAoSair, useLoja } from "../store";
+import { fecharNovidade, INSTAGRAM, novidadeAberta } from "../novidade";
 
 function ehIphone(): boolean {
   return /iPhone|iPad|iPod/.test(navigator.userAgent);
@@ -22,6 +23,7 @@ export function Inicio() {
   const [offline, setOffline] = useState(false);
   // Os jogos salvos ficam numa folha (R159), aberta pelo botão "Jogos salvos".
   const [verSalvos, setVerSalvos] = useState(false);
+  const [novidade, setNovidade] = useState(novidadeAberta);
 
   useEffect(() => {
     // Antes de listar: o jogo do Continuar vai para um espaço, se ainda não estiver (saves antigos, R86).
@@ -98,6 +100,11 @@ export function Inicio() {
   );
 
   const enderecoAntigo = noEnderecoAntigo();
+  const iconeInstagram = (
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
+    </svg>
+  );
 
   return (
     <main className="inicio">
@@ -107,6 +114,12 @@ export function Inicio() {
         <h1>Proffut</h1>
         <p>Seja o técnico.</p>
         {offline && <span className="mini" data-offline="pronto">Funciona sem internet</span>}
+        {novidade && !enderecoAntigo && (
+          <a className="pilula-novidade" href={INSTAGRAM} target="_blank" rel="noopener noreferrer">
+            <span className="selo-novo">NOVO</span>
+            <span>{novidade.curto} ›</span>
+          </a>
+        )}
       </div>
 
       <div className="acoes-abertura">
@@ -146,6 +159,19 @@ export function Inicio() {
             <a className="botao cheio primario" href="https://www.instagram.com/proffutoficial" target="_blank" rel="noopener noreferrer">
               Abrir o Instagram
             </a>
+          </div>
+        ) : novidade ? (
+          <div className="cartao-novidade">
+            <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer">
+              <span className="icone-insta">{iconeInstagram}</span>
+              <span className="cresce">
+                <span className="rotulo-novidade">SAIU ATUALIZAÇÃO</span>
+                <span className="titulo-novidade">{novidade.titulo}</span>
+                <span className="mini">Veja o vídeo no @proffutoficial</span>
+              </span>
+              <span className="seta-novidade" aria-hidden="true">›</span>
+            </a>
+            <button className="fechar-novidade" aria-label="Fechar a novidade" onClick={() => { fecharNovidade(); setNovidade(null); }}>✕</button>
           </div>
         ) : (
           <a className="link-instagram" href="https://www.instagram.com/proffutoficial" target="_blank" rel="noopener noreferrer">
