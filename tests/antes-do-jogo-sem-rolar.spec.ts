@@ -44,3 +44,17 @@ test("R188 antes do jogo, o Começar o jogo e o Voltar ficam à vista sem rolar,
       expect(cruza(a.nome, b.nome), `nome ${i} encosta no nome ${j}`).toBe(false);
     }
 });
+
+test("R190 antes do jogo, o 0 x 0 fica na mesma linha dos escudos dos dois times, com o 0' embaixo", async ({ page }) => {
+  await novoJogo(page);
+  await irParaOMeuJogo(page);
+  await comoNoApp(page);
+  const meio = (b: { y: number; height: number }) => b.y + b.height / 2;
+  const gols = (await page.locator(".placar .gols").boundingBox())!;
+  for (const time of await page.locator(".placar .time").all()) {
+    const escudo = (await time.locator(".escudo").first().boundingBox())!;
+    expect(Math.abs(meio(gols) - meio(escudo)), "o placar no meio do escudo").toBeLessThanOrEqual(3);
+  }
+  const relogio = (await page.locator(".placar .relogio").boundingBox())!;
+  expect(relogio.y, "o 0' embaixo do placar").toBeGreaterThanOrEqual(gols.y + gols.height - 2);
+});
