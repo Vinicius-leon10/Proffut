@@ -5,7 +5,7 @@ import { prontoParaOffline } from "../../save/aparelho";
 import { apagarJogo, carregar, espacoLivre, importarTexto, ligarOContinuar, listarSaves, podeTrocarOContinuar, type ResumoSave } from "../../save/salvamento";
 import { Escudo } from "../componentes";
 import { esperarGravacaoAoSair, useLoja } from "../store";
-import { fecharNovidade, INSTAGRAM, novidadeAberta } from "../novidade";
+import { INSTAGRAM, novidadeAtual } from "../novidade";
 
 function ehIphone(): boolean {
   return /iPhone|iPad|iPod/.test(navigator.userAgent);
@@ -23,7 +23,7 @@ export function Inicio() {
   const [offline, setOffline] = useState(false);
   // Os jogos salvos ficam numa folha (R159), aberta pelo botão "Jogos salvos".
   const [verSalvos, setVerSalvos] = useState(false);
-  const [novidade, setNovidade] = useState(novidadeAberta);
+  const novidade = novidadeAtual();
 
   useEffect(() => {
     // Antes de listar: o jogo do Continuar vai para um espaço, se ainda não estiver (saves antigos, R86).
@@ -171,7 +171,6 @@ export function Inicio() {
               </span>
               <span className="seta-novidade" aria-hidden="true">›</span>
             </a>
-            <button className="fechar-novidade" aria-label="Fechar a novidade" onClick={() => { fecharNovidade(); setNovidade(null); }}>✕</button>
           </div>
         ) : (
           <a className="link-instagram" href="https://www.instagram.com/proffutoficial" target="_blank" rel="noopener noreferrer">
