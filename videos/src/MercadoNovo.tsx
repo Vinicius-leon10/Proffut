@@ -20,6 +20,7 @@ export const FALAS = [
   "Logo no alto, o cartão Cabem no seu bolso traz os três mais fortes que você consegue pagar.",
   "Toque em Cabe no bolso e o Mercado mostra só quem dá para contratar.",
   "Arraste o Preço até e escolha quanto quer gastar.",
+  "E agora tem filtro de nacionalidade. Escolha a Argentina e veja só os argentinos.",
   "Reforce o time sem estourar o caixa. Proffut ponto com ponto br.",
 ];
 /** Cada cena dura a fala (~2,6 palavras por segundo) mais um respiro. */
@@ -38,12 +39,13 @@ const EFEITOS: [number, string, number][] = [
   [C[4] + 0.3, "boom", 0.5], [C[4] + 1.8, "tecla", 0.5], [C[4] + 2.3, "tecla", 0.5], [C[4] + 2.8, "tecla", 0.5],
   [C[5] + 0.3, "boom", 0.5], [C[5] + 2.1, "tecla", 0.7], [C[5] + 3.0, "riser", 0.35],
   ...Array.from({ length: 16 }, (_, i) => [C[6] + 1.2 + i * 0.09, "tique", 0.25] as [number, string, number]),
-  [C[7] + 0.3, "apito", 0.35], [C[7] + 1.0, "torcida", 0.4], [C[7] + 2.4, "boom", 0.6],
+  [C[7] + 0.3, "boom", 0.5], [C[7] + 1.6, "tecla", 0.6], [C[7] + 3.2, "tecla", 0.6], [C[7] + 3.5, "riser", 0.35],
+  [C[8] + 0.3, "apito", 0.35], [C[8] + 1.0, "torcida", 0.4], [C[8] + 2.4, "boom", 0.6],
 ];
 
 export function MercadoNovo({ comVoz = false }: { comVoz?: boolean }) {
   useFontes();
-  const partes = [Gancho, ListaNova, Melhora, Caixa, Cabem, Botao, PrecoAte, Final];
+  const partes = [Gancho, ListaNova, Melhora, Caixa, Cabem, Botao, PrecoAte, Nacionalidade, Final];
   return (
     <AbsoluteFill style={{ fontFamily: FONTE }}>
       <Fundo />
@@ -188,6 +190,20 @@ function PrecoAte() {
           <div style={{ position: "absolute", left: `${x * 100}%`, top: "54.6%", width: 64, height: 64, borderRadius: "50%", background: "rgba(255,255,255,0.75)", border: `5px solid ${COR.dourado}`, transform: "translate(-50%, -50%)", boxShadow: "0 6px 20px rgba(0,0,0,0.35)" }} />
         )}
       </Celular>
+    </AbsoluteFill>
+  );
+}
+
+/** Filtros → Nacionalidade → Argentina: a lista fica só com os argentinos (R191). */
+function Nacionalidade() {
+  const f = useCurrentFrame();
+  const src = f < s(1.7) ? "filtros" : f < s(3.3) ? "filtros-arg" : "argentinos";
+  const toque = f < s(2.6) ? { x: 0.5, y: 0.605, em: s(1.6) } : { x: 0.73, y: 0.96, em: s(3.2) };
+  return (
+    <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-start", paddingTop: 130, gap: 34 }}>
+      <Titulo texto="Filtro de nacionalidade" desde={2} tamanho={84} />
+      <Pilula desde={s(3.4)} fundo={COR.dourado} cor={TINTA} tamanho={42}>Só os argentinos: 2.546</Pilula>
+      <Celular src={tela(src)} desde={s(0.3)} largura={560} toque={toque} />
     </AbsoluteFill>
   );
 }

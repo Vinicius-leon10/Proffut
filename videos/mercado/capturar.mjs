@@ -32,6 +32,22 @@ if (await comGanho.count()) await comGanho.first().screenshot({ path: `${pasta}/
 await page.locator(".lista").evaluate((el) => el.scrollIntoView({ block: "start" }));
 await page.waitForTimeout(600);
 await page.screenshot({ path: `${pasta}/lista.png` });
+// Filtro de nacionalidade (R191): Filtros → Nacionalidade → Argentina.
+await page.locator(".conteudo").evaluate((el) => el.scrollTo(0, 0));
+await page.locator(".botao-filtro").click();
+const nac = page.getByLabel("Nacionalidade");
+await nac.waitFor();
+await nac.scrollIntoViewIfNeeded();
+await page.waitForTimeout(800);
+await page.screenshot({ path: `${pasta}/filtros.png` });
+await nac.selectOption("ARG");
+await page.waitForTimeout(800);
+await page.screenshot({ path: `${pasta}/filtros-arg.png` });
+await page.getByRole("dialog").getByRole("button", { name: /^Ver / }).click();
+await page.waitForTimeout(1500);
+await page.screenshot({ path: `${pasta}/argentinos.png` });
+await page.locator(".filtros-ligados").getByRole("button").first().click();
+await page.waitForTimeout(800);
 // Liga o "Cabe no bolso".
 await page.locator(".conteudo").evaluate((el) => el.scrollTo(0, 0));
 await page.locator(".chip-bolso").click();
