@@ -1,0 +1,64 @@
+name: Testes completos da semana
+
+# Todos os testes (motor e tela inteiros) na main, todo domingo às 22h de Maceió (1h de segunda em UTC).
+# Pedido do usuário (19/dez/2026): nas atualizações rodam só os testes que a mudança envolve (tools/ci/o-que-testar.mjs);
+# uma vez por semana, tudo, "para ver se o jogo está funcionando ok, se acha algum erro para consertar".
+# A tarefa agendada do Claude confere o resultado, corrige o que quebrou e manda o relatório na segunda às 6h30.
+on:
+  schedule:
+    - cron: "0 1 * * 1"
+  workflow_dispatch:
+
+jobs:
+  motor:
+    name: Testes do motor (parte ${{ matrix.parte }} de 3)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx vitest run --shard=${{ matrix.parte }}/3
+
+  tela:
+    name: Testes de tela (parte ${{ matrix.parte }} de 5)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - id: versao-playwright
+        run: echo "v=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+      - id: cache-playwright
+        uses: actions/cache@v5
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.versao-playwright.outputs.v }}
+      - if: steps.cache-playwright.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+      - if: steps.cache-playwright.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
+      - run: npx playwright test --shard=${{ matrix.parte }}/5
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: testes-parte-${{ matrix.parte }}
+          path: tests/resultado/

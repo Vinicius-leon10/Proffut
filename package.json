@@ -15,7 +15,8 @@
     "medir-forca": "tsx tools/sim/medir-forca.ts",
     "icones": "node tools/icones/gerar.mjs",
     "capturas": "node tools/e2e/jogar.mjs",
-    "verificar": "npm test && npm run build && npm run test:e2e"
+    "verificar": "node tools/ci/verificar.mjs",
+    "verificar:tudo": "npm test && npm run build && npm run test:e2e"
   },
   "dependencies": {
     "@fontsource/dm-serif-display": "5.3.0",

@@ -10,16 +10,37 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: pages
   cancel-in-progress: true
 
 jobs:
+  # O mesmo commit já passou no "Testes" da branch (o caminho de sempre: branch verde → main)? Então o site é o mesmo que
+  # já foi testado, e publica sem repetir os testes (pedido do usuário, 19/dez/2026: ~8 min a menos por publicação).
+  # Commit que não passou por lá (junção feita na main, envio direto): roda tudo, como antes.
+  conferido:
+    name: Já testado na branch?
+    runs-on: ubuntu-latest
+    outputs:
+      ja: ${{ steps.ver.outputs.ja }}
+    steps:
+      - id: ver
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          n=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs?head_sha=${GITHUB_SHA}&status=success&per_page=100" \
+            --jq '[.workflow_runs[] | select(.name == "Testes" and .head_branch != "main")] | length')
+          if [ "${n:-0}" -gt 0 ]; then echo "ja=sim" >> "$GITHUB_OUTPUT"; echo "Já passou no Testes da branch: publica direto.";
+          else echo "ja=nao" >> "$GITHUB_OUTPUT"; echo "Ainda não testado: roda todos os testes."; fi
+
   # Os testes do motor ficam em src/engine/testes/, um arquivo por assunto, e rodam em 3 partes ao mesmo tempo (--shard);
   # em cada máquina os arquivos ainda rodam em paralelo. Antes era um arquivo só e levava 13 a 16 minutos.
   motor:
     name: Testes do motor (parte ${{ matrix.parte }} de 3)
+    needs: conferido
+    if: needs.conferido.outputs.ja != 'sim'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -38,6 +59,8 @@ jobs:
   # Testes de tela em 5 partes ao mesmo tempo (--shard), como no workflow "Testes".
   tela:
     name: Testes de tela (parte ${{ matrix.parte }} de 5)
+    needs: conferido
+    if: needs.conferido.outputs.ja != 'sim'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -73,8 +96,11 @@ jobs:
           path: tests/resultado/
 
   publicar:
-    # Só publica com todos os testes verdes (o motor e as 5 partes de tela).
-    needs: [motor, tela]
+    # Só publica com todos os testes verdes (o motor e as 5 partes de tela), aqui ou no "Testes" da branch com o mesmo commit.
+    needs: [conferido, motor, tela]
+    if: >-
+      always() && needs.conferido.result == 'success' &&
+      (needs.conferido.outputs.ja == 'sim' || (needs.motor.result == 'success' && needs.tela.result == 'success'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

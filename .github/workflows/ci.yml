@@ -1,10 +1,13 @@
 name: Testes
 
 # Os testes do motor e os de tela rodam ao mesmo tempo, em máquinas separadas: os do motor em 3 partes e os de tela em 5 (--shard),
-# cada uma com um quinto dos testes. Nenhum teste fica de fora: o workflow só fica verde com as 8 máquinas verdes (3 do motor e 5 de tela).
+# cada uma com um quinto dos testes. O workflow só fica verde com todas as máquinas verdes.
+# Só os testes que a mudança envolve (tools/ci/o-que-testar.mjs, pedido do usuário, 19/dez/2026): o motor só se mudou o que ele
+# lê; de tela, os essenciais, os que mudaram e os da tela mexida. Os completos rodam todo domingo ("Testes completos da semana").
+# Na main não roda: o "Publicar site" já confere (e, se este commit passou aqui na branch, publica sem repetir os testes).
 on:
   push:
-    branches-ignore: [gh-pages, dados-elencos, dados-times, dados-segundas, dados-america]
+    branches-ignore: [main, gh-pages, dados-elencos, dados-times, dados-segundas, dados-america]
     # Os lotes de escudos e jogadores que o Claude no computador do usuário manda (pasta lotes/) são só arquivos para
     # conferir: não mudam o jogo e não precisam da conferência inteira (nov/2026, cada envio gastava ~1 h de máquina).
     # Também as mudanças só em textos de anotação (.md), que não mexem no jogo.
@@ -19,10 +22,27 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Decide se a mudança precisa dos testes do motor (compara com a main).
+  decidir:
+    name: O que testar
+    runs-on: ubuntu-latest
+    outputs:
+      motor: ${{ steps.decidir.outputs.motor }}
+      telas: ${{ steps.decidir.outputs.telas }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - id: decidir
+        run: node tools/ci/o-que-testar.mjs origin/main
+
   # Os testes do motor ficam em src/engine/testes/, um arquivo por assunto, e rodam em 3 partes ao mesmo tempo (--shard);
   # em cada máquina os arquivos ainda rodam em paralelo. Antes era um arquivo só e levava 13 a 16 minutos.
   motor:
     name: Testes do motor (parte ${{ matrix.parte }} de 3)
+    needs: decidir
+    if: needs.decidir.outputs.motor != 'nao'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -40,6 +60,7 @@ jobs:
 
   tela:
     name: Testes de tela (parte ${{ matrix.parte }} de 5)
+    needs: decidir
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -67,7 +88,11 @@ jobs:
       - if: steps.cache-playwright.outputs.cache-hit == 'true'
         run: npx playwright install-deps chromium
       - name: Testes de ponta a ponta (tela de iPhone, inclusive sem internet)
-        run: npx playwright test --shard=${{ matrix.parte }}/5
+        env:
+          TELAS: ${{ needs.decidir.outputs.telas }}
+        run: |
+          if [ "$TELAS" = "tudo" ] || [ -z "$TELAS" ]; then npx playwright test --shard=${{ matrix.parte }}/5
+          else npx playwright test $TELAS --shard=${{ matrix.parte }}/5 --pass-with-no-tests; fi
       - uses: actions/upload-artifact@v7
         if: always()
         with:
