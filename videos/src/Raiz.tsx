@@ -14,7 +14,7 @@ import { Brasileirao2027, DURACAO_BR2027 } from "./Brasileirao2027";
 import { SalaDeTrofeus, DURACAO_SALA } from "./SalaDeTrofeus";
 import { NovoEndereco, DURACAO_ENDERECO } from "./NovoEndereco";
 import { MercadoNovo, DURACAO_MERCADO } from "./MercadoNovo";
-import { BaseDoClube, DURACAO_BASE } from "./BaseDoClube";
+import { BaseDoClube, DURACAO_BASE, DURACAO_BASE_VOZ } from "./BaseDoClube";
 import { DURACAO } from "./variantes/comum";
 import { VersaoCompleta } from "./variantes/VersaoCompleta";
 import { VersaoFlutuante } from "./variantes/VersaoFlutuante";
@@ -36,7 +36,7 @@ export const Raiz = () => (
     <Composition id="MercadoNovo" component={MercadoNovo} durationInFrames={DURACAO_MERCADO} {...tela} />
     <Composition id="MercadoNovoComVoz" component={MercadoNovo} defaultProps={{ comVoz: true }} durationInFrames={DURACAO_MERCADO} {...tela} />
     <Composition id="BaseDoClube" component={BaseDoClube} durationInFrames={DURACAO_BASE} {...tela} />
-    <Composition id="BaseDoClubeComVoz" component={BaseDoClube} defaultProps={{ comVoz: true }} durationInFrames={DURACAO_BASE} {...tela} />
+    <Composition id="BaseDoClubeComVoz" component={BaseDoClube} defaultProps={{ comVoz: true }} durationInFrames={DURACAO_BASE_VOZ} {...tela} />
     <Composition id="NovoEndereco" component={NovoEndereco} durationInFrames={DURACAO_ENDERECO} {...tela} />
     <Composition id="NovoEnderecoComVoz" component={NovoEndereco} defaultProps={{ comVoz: true }} durationInFrames={DURACAO_ENDERECO} {...tela} />
     <Composition id="CadaCopa" component={CadaCopa} durationInFrames={DURACAO_COPAS} {...tela} />

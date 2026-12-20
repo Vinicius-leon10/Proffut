@@ -22,14 +22,16 @@ export const FALAS = [
   "Atenção: dispensar agora tem multa. Metade dos salários que faltam no contrato.",
   "Forme seus jogadores em casa. Proffut ponto com ponto br.",
 ];
-const CENAS = [0, 2.6, 6.6, 13.2, 19.2, 26.8, 30.6, 37.4, 42.6, 47];
-const C = CENAS;
-export const DURACAO_BASE = s(CENAS[CENAS.length - 1]);
+const CENAS_SEM_VOZ = [0, 2.6, 6.6, 13.2, 19.2, 26.8, 30.6, 37.4, 42.6, 47];
+/** Cortes pelas pausas da voz do usuário (silencedetect; voz cortada 1,0 s no começo). */
+const CENAS_VOZ = [0, 2.2, 6.0, 13.4, 19.4, 27.1, 30.6, 37.4, 41.7, 47.6];
+export const DURACAO_BASE = s(CENAS_SEM_VOZ[CENAS_SEM_VOZ.length - 1]);
+export const DURACAO_BASE_VOZ = s(CENAS_VOZ[CENAS_VOZ.length - 1]);
 const VOZ = "voz-base.mp3";
 
 const tela = (nome: string) => staticFile(`base/${nome}.png`);
 
-const EFEITOS: [number, string, number][] = [
+const efeitos = (C: number[]): [number, string, number][] => [
   [0.1, "drone", 0.5], [0.4, "boom", 0.7], [1.2, "tecla", 0.5],
   [C[1] + 0.4, "riser", 0.4], [C[1] + 2.0, "tecla", 0.6], [C[1] + 2.6, "boom", 0.5],
   [C[2] + 0.3, "boom", 0.5], ...[0, 1, 2, 3, 4].map((i) => [C[2] + 1.6 + i * 0.25, "tique", 0.35] as [number, string, number]), [C[2] + 3.4, "tecla", 0.5], [C[2] + 4.2, "tecla", 0.5], [C[2] + 5.0, "tecla", 0.5],
@@ -43,6 +45,8 @@ const EFEITOS: [number, string, number][] = [
 
 export function BaseDoClube({ comVoz = false }: { comVoz?: boolean }) {
   useFontes();
+  const CENAS = comVoz ? CENAS_VOZ : CENAS_SEM_VOZ;
+  const EFEITOS = efeitos(CENAS);
   const partes = [Gancho, Abas, Estrelas, Teto, Treino, Joia, Subir, Dispensa, Final];
   return (
     <AbsoluteFill style={{ fontFamily: FONTE }}>
