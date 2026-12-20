@@ -1454,3 +1454,19 @@ html[data-recorte="direita"] { --seguro-e: min(env(safe-area-inset-left, 0px), 1
 .forca.anel.prata { border-color: var(--esmeralda); }
 .forca.anel.bronze { border-color: #6f9fd8; }
 .forca.anel.base { border-color: var(--borda); }
+
+/* Base do clube (R194): abas do Elenco, estrelas, barra até o teto e as opções de treino. */
+.abas-elenco .opcoes { flex-wrap: nowrap; }
+.abas-elenco .opcao { flex: 1; }
+.cartao-base { display: flex; flex-direction: column; gap: 8px; }
+.cartao-base .estrelas { color: #c99a06; font-size: 1.05rem; letter-spacing: 1px; white-space: nowrap; }
+.resumo-base { grid-template-columns: repeat(3, 1fr); }
+.barra-base { height: 6px; border-radius: 3px; background: var(--borda); margin-top: 5px; overflow: hidden; }
+.barra-base.alta { height: 10px; border-radius: 5px; }
+.barra-base > div { height: 100%; background: var(--esmeralda); border-radius: inherit; }
+.chip.pronto { background: var(--dourado); color: var(--texto); }
+.chip.joia { background: #fbecb5; color: #7a5600; border: 1px solid #d9a90f; }
+.treinos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.treino { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; border: 1.5px solid var(--borda); border-radius: 10px; background: var(--cartao); color: var(--texto); font: inherit; font-size: .85rem; text-align: center; }
+.treino.ativo { border-color: var(--floresta); background: #e4eee7; font-weight: 700; }
+.treino:disabled { opacity: .45; }

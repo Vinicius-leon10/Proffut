@@ -116,6 +116,8 @@ export interface Jogador {
   selecao?: { jogos: number; gols: number };
   /** Com a seleção agora (o id dela): não joga pelo clube até voltar (selecoes.ts, `atualizarConcentracoes`). */
   convocado?: string;
+  /** Subiu da base do usuário (R194): até essa data não pode ser vendido. */
+  daBaseAte?: string;
 }
 
 export type TipoLancamento =
@@ -553,4 +555,25 @@ export interface EstadoJogo {
    * depois do campeão; `assistir` é a final que ele escolheu ver ao vivo (fica fora da simulação rápida).
    */
   modoCopa?: { abertura?: number; fim?: number; assistir?: string };
+  /** Base do clube do usuário (R194): jovens fora do elenco, treinando até subir. Falta nos saves antigos: nasce ao abrir. */
+  base?: BaseDoClube;
+}
+
+/** Treino de um jovem da base: 0 sem, 1 leve, 2 normal, 3 intenso. */
+export type TreinoDaBase = 0 | 1 | 2 | 3;
+
+export interface JovemDaBase {
+  /** Fora de `estado.jogadores` (id negativo, sem clube) até subir: mercado, seleções e escalação não o veem. */
+  jogador: Jogador;
+  teto: number;
+  treino: TreinoDaBase;
+  joia?: boolean;
+  chegouEm: string;
+}
+
+export interface BaseDoClube {
+  clubeId: string;
+  jovens: JovemDaBase[];
+  /** Contador dos ids (negativos) dos jovens. */
+  proximoId: number;
 }

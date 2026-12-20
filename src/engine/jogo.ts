@@ -1,4 +1,5 @@
 // Orquestra o jogo: criar carreira, avançar o calendário, jogar os dias de jogo.
+import { garantirBase, treinarBase } from "./base";
 import clubesJson from "../../data/brasil-2026/clubes.json";
 import reservaJson from "../../data/brasil-2026/serie-d-reserva.json";
 import jogadoresJson from "../../data/brasil-2026/jogadores.json";
@@ -394,6 +395,8 @@ export function novoJogo(opcoes: { nomeTecnico: string; clubeId: string; semente
     texto: `A diretoria confia no seu trabalho. Objetivo para ${TEMPORADA_INICIAL}: ${estado.objetivo.descricao}. Caixa disponível: R$ ${meu.caixa.toLocaleString("pt-BR")}.`,
   });
   marcarFolhaAprovada(estado);
+  // Os primeiros jovens da base (R194), com sorteio próprio: o resto do mundo não muda.
+  garantirBase(estado);
   return estado;
 }
 
@@ -517,7 +520,12 @@ export function processarDias(estado: EstadoJogo, ate: string) {
         }
       }
     }
-    if (mudouMes) processarMes(estado, dia);
+    // Base do usuário (R194): nasce no jogo novo, no save antigo e ao trocar de clube; o treino é cobrado na virada do mês.
+    garantirBase(estado);
+    if (mudouMes) {
+      processarMes(estado, dia);
+      treinarBase(estado, dia);
+    }
     // Seleções: quem está concentrado (fora dos clubes) e as convocações.
     atualizarConcentracoes(estado);
     concluirObras(estado, dia);

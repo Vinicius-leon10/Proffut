@@ -243,3 +243,36 @@ export const SABADOS_POR_TEMPORADA = 35;
  * 2 + 4) até `tamanhoFinal`; depois a D sobe só os 2 que repõem os `caem` rebaixados.
  */
 export const SERIE_C = { tamanhoFinal: 28, crescimento: 4, caem: 2 };
+
+/**
+ * Base do clube do usuário (R194, pedido de 20/dez/2026). Os jovens ficam fora do elenco até subirem; o teto de cada um é a
+ * média dos 18 melhores do elenco quando ele chega (as estrelas mexem um pouco); a joia rara chega à média dos 11 melhores.
+ */
+export const BASE = {
+  vagas: 8,
+  iniciais: 3,
+  /** Quantos chegam em cada virada (até encher as vagas). */
+  chegam: [2, 4] as [number, number],
+  /** Com essa idade o jovem deixa a base: sobe sozinho (se houver vaga no elenco) ou sai. */
+  idadeDeSair: 19,
+  /** Pontos de força por mês em cada treino (sem, leve, normal, intenso) e o custo, em salários de um jogador do teto. */
+  ganho: [0, 1, 2, 3],
+  custo: [0, 0.4, 0.8, 1.5],
+  maxIntenso: 2,
+  /** Ajuste do teto pelas estrelas (1 a 5) e chance de joia. */
+  ajusteEstrelas: [-3, -2, -1, 1, 2],
+  chanceJoia: [0.03, 0.04, 0.05, 0.065, 0.08],
+  /** Quanto abaixo do teto o jovem chega (a joia chega mais perto). */
+  abaixo: [10, 18] as [number, number],
+  abaixoJoia: [4, 8] as [number, number],
+  /** Ao subir: contrato, salário de jovem, luvas e a folga sorteada acima do teto para crescer jogando. */
+  anosDeContrato: 3,
+  salarioJovem: 0.6,
+  luvasSalarios: 2,
+  folga: [8, 15] as [number, number],
+  /** Quem sobe só pode ser vendido depois desse tempo no profissional (senão a base vira fábrica de dinheiro). */
+  diasSemVenda: 365,
+} as const;
+
+/** Multa da dispensa (R194): metade dos salários que faltam no contrato, entre 1 e 12 salários. */
+export const MULTA_DISPENSA = { fracao: 0.5, minimo: 1, maximo: 12 } as const;

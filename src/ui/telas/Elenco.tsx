@@ -8,7 +8,9 @@ import { NOMES_CARACTERISTICA, NOMES_POSICAO, fatorEnergia } from "../../engine/
 import { formatarDinheiro } from "../../engine/financas";
 import { formatarNota, notaMedia } from "../../engine/notas";
 import { valorMercado } from "../../engine/gerador";
-import { dispensar, elencoDe, leiloar, podeSair, precoPedido, tirarDaVenda } from "../../engine/mercado";
+import { dispensar, elencoDe, leiloar, multaDaDispensa, podeSair, precoPedido, tirarDaVenda } from "../../engine/mercado";
+import { BASE } from "../../engine/constantes";
+import { BaseDoClube } from "./Base";
 import type { Jogador, Posicao } from "../../engine/tipos";
 import { BandeiraJogador, Barra, Cartao, ComFichaAoLado, Escudo, Folha, Opcoes, Pos } from "../componentes";
 import { NOMES_NACIONALIDADE } from "../formatos";
@@ -217,7 +219,8 @@ export function FolhaJogador({ jogadorId, aoFechar }: { jogadorId: number; aoFec
             className="botao perigo cheio"
             disabled={!podeSair(estado, j)}
             onClick={() => {
-              if (!confirm(`Dispensar ${j.nome}? O clube paga 3 salários de rescisão (${formatarDinheiro(j.salario * 3)}).`)) return;
+              const multa = multaDaDispensa(estado, j);
+              if (!confirm(`Dispensar ${j.nome}? O clube paga ${formatarDinheiro(multa)} de multa (${multa / Math.max(1, j.salario)} ${multa === j.salario ? "salário" : "salários"}, metade do que falta no contrato).`)) return;
               const r = dispensar(estado, j.id);
               avisar(r.texto);
               atualizar();
@@ -233,7 +236,36 @@ export function FolhaJogador({ jogadorId, aoFechar }: { jogadorId: number; aoFec
   );
 }
 
+/** Abas do Elenco (R194): a lista aceita mais abas depois (Titulares, Médico...). */
+type AbaDoElenco = "jogadores" | "base";
+
+function AbasDoElenco({ aba, aoMudar }: { aba: AbaDoElenco; aoMudar: (a: AbaDoElenco) => void }) {
+  const estado = useJogo();
+  const naBase = estado.base?.jovens.length ?? 0;
+  return (
+    <div className="abas-elenco">
+      <Opcoes<AbaDoElenco>
+        opcoes={[{ valor: "jogadores", rotulo: "Profissional" }, { valor: "base", rotulo: `Base · ${naBase}/${BASE.vagas}` }]}
+        valor={aba}
+        aoMudar={aoMudar}
+      />
+    </div>
+  );
+}
+
 export function Elenco() {
+  const [aba, setAba] = useState<AbaDoElenco>("jogadores");
+  const topo = (
+    <>
+      <div className="linha entre"><h2>Elenco</h2></div>
+      <AbasDoElenco aba={aba} aoMudar={setAba} />
+    </>
+  );
+  if (aba === "base") return <BaseDoClube topo={topo} />;
+  return <ElencoProfissional topo={topo} />;
+}
+
+function ElencoProfissional({ topo }: { topo: React.ReactNode }) {
   const estado = useJogo();
   const [filtro, setFiltro] = useState<Posicao | "todos">("todos");
   const [aberto, setAberto] = useState<number | null>(null);
@@ -256,10 +288,8 @@ export function Elenco() {
 
   return (
     <ComFichaAoLado vazio="Toque num jogador para ver a ficha dele aqui." ficha={aberto !== null && <FolhaJogador jogadorId={aberto} aoFechar={() => setAberto(null)} />}>
-      <div className="linha entre">
-        <h2>Elenco</h2>
-        <span className="pequeno fraco">{elenco.length} jogadores</span>
-      </div>
+      {topo}
+      <div className="pequeno fraco">{elenco.length} jogadores</div>
       <div className="resumo-elenco">
         <div><b>{media}</b><span>força média</span></div>
         <div><b>{idadeMedia.toFixed(1).replace(".", ",")}</b><span>idade média</span></div>

@@ -2,6 +2,7 @@
 import { createStore, del, get, set, setMany } from "idb-keyval";
 import { FORCA_MAXIMA } from "../engine/constantes";
 import { acertarCiclos, acertarNacionalidades, acertarParticipantes, juntarAoSaveAntigo, tirarRepetidos } from "../engine/jogo";
+import { garantirBase } from "../engine/base";
 import { garantirContratos } from "../engine/contratos";
 import { montarRecordes } from "../engine/trofeus";
 import { juntarSelecoes } from "../engine/selecoes";
@@ -166,6 +167,8 @@ function migrar(estado: EstadoJogo): EstadoJogo {
     if (j.forca > FORCA_MAXIMA) j.forca = FORCA_MAXIMA;
     if (j.potencial > FORCA_MAXIMA) j.potencial = FORCA_MAXIMA;
   }
+  // Base do clube do usuário (R194, dez/2026): o save de antes já abre com os primeiros jovens.
+  garantirBase(estado);
   return estado;
 }
 

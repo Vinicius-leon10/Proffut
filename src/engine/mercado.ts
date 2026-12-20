@@ -1,8 +1,9 @@
 // Mercado de transferências: compra, venda, livres, propostas e as trocas entre clubes da IA.
 import { comArtigo } from "./artigos";
 import { dasSeries } from "./competicoes";
-import { ELENCO_MAXIMO, LEILAO, LUVAS_MESES, MINIMO_POSICAO } from "./constantes";
-import { contratoNovo, liberar } from "./contratos";
+import { ELENCO_MAXIMO, LEILAO, LUVAS_MESES, MINIMO_POSICAO, MULTA_DISPENSA } from "./constantes";
+import { cruzaOAno } from "./ciclos";
+import { cicloDoClubeId, contratoNovo, liberar } from "./contratos";
 import { escalarAutomatico, forcaDoTime } from "./forca";
 import { formatarDinheiro, lancar, motivoDaDiretoria } from "./financas";
 import { gerarLivre, salarioBase, valorMercado } from "./gerador";
@@ -10,7 +11,7 @@ import { contaComoEstrangeiro, motivoDaJanela, motivoDosEstrangeiros } from "./r
 import { rngPara } from "./rng";
 import type { EstadoJogo, Jogador, Mensagem, Posicao } from "./tipos";
 import { enviarMensagem } from "./mensagens";
-import { somarDias } from "./calendario";
+import { diasEntre, somarDias } from "./calendario";
 
 export function elencoDe(estado: EstadoJogo, clubeId: string): Jogador[] {
   return Object.values(estado.jogadores).filter((j) => j.clubeId === clubeId);
@@ -150,13 +151,31 @@ export function fazerOferta(estado: EstadoJogo, jogadorId: number, oferta: numbe
 }
 
 /** Dispensa: o jogador vira livre e o clube paga 3 salários de rescisão. */
+/**
+ * Multa da dispensa (R194): metade dos salários que faltam até o fim do contrato, entre 1 e 12 salários (antes eram sempre
+ * 3). Dispensar quem ainda tem anos de contrato pesa; esperar o fim do contrato quase não custa.
+ */
+export function multaDaDispensa(estado: EstadoJogo, j: Jogador): number {
+  if (j.contratoAte == null) return j.salario * MULTA_DISPENSA.minimo;
+  const fim = cruzaOAno(cicloDoClubeId(estado, j.clubeId)) ? `${j.contratoAte + 1}-06-30` : `${j.contratoAte}-12-31`;
+  const meses = Math.max(0, Math.ceil(diasEntre(estado.data, fim) / 30));
+  const salarios = Math.min(MULTA_DISPENSA.maximo, Math.max(MULTA_DISPENSA.minimo, Math.ceil(meses * MULTA_DISPENSA.fracao)));
+  return j.salario * salarios;
+}
+
+/** Quem subiu da base só pode ser vendido depois de uma temporada no profissional (R194). */
+export function travadoPelaBase(estado: EstadoJogo, j: Jogador): string | null {
+  if (!j.daBaseAte || j.daBaseAte <= estado.data) return null;
+  return `${j.nome} subiu da base há pouco: só pode ser vendido a partir de ${j.daBaseAte.split("-").reverse().join("/")}.`;
+}
+
 export function dispensar(estado: EstadoJogo, jogadorId: number): ResultadoNegocio {
   const j = estado.jogadores[jogadorId];
   if (!j?.clubeId) return { ok: false, texto: "Jogador inválido." };
   if (j.emprestimo) return { ok: false, texto: `${j.nome} está emprestado: volta ${comArtigo("ao", estado.clubes[j.emprestimo.de])} no fim da temporada.` };
   if (!podeSair(estado, j)) return { ok: false, texto: "Não dá para dispensar: o elenco ficaria abaixo do mínimo na posição." };
   const clube = estado.clubes[j.clubeId];
-  lancar(clube, estado.data, "rescisao", `Rescisão de ${j.nome}`, -j.salario * 3);
+  lancar(clube, estado.data, "rescisao", `Rescisão de ${j.nome}`, -multaDaDispensa(estado, j));
   tirarDaEscalacao(estado, j);
   liberar(j);
   return { ok: true, texto: `${j.nome} foi dispensado.` };
@@ -180,7 +199,7 @@ export function gerarPropostas(estado: EstadoJogo, data: string) {
   const rng = rngPara(estado.semente, `propostas/${data}`);
   for (const j of elencoDe(estado, meuId)) {
     const pendente = estado.mensagens.some((m) => m.proposta?.jogadorId === j.id && !m.proposta.resolvida);
-    if (pendente || j.emprestimo) continue;
+    if (pendente || j.emprestimo || travadoPelaBase(estado, j)) continue;
     const chance = j.aVenda ? 0.22 : j.forca >= 70 && j.idade <= 27 ? 0.006 : 0;
     if (!rng.chance(chance)) continue;
     const valor = Math.round((valorMercado(j) * rng.real(j.aVenda ? 0.75 : 1.0, j.aVenda ? 1.15 : 1.4)) / 10_000) * 10_000;
@@ -210,6 +229,8 @@ export function leiloar(estado: EstadoJogo, jogadorId: number): ResultadoNegocio
   const j = estado.jogadores[jogadorId];
   if (!j || j.clubeId !== meuId) return { ok: false, texto: "Esse jogador não é do seu clube." };
   if (j.emprestimo) return { ok: false, texto: `${j.nome} está emprestado: não dá para vender.` };
+  const trava = travadoPelaBase(estado, j);
+  if (trava) return { ok: false, texto: trava };
   j.aVenda = true;
   const pendente = estado.mensagens.find((m) => m.proposta?.jogadorId === j.id && !m.proposta.resolvida);
   if (pendente) return { ok: true, texto: `${j.nome} foi colocado à venda. Já há uma proposta por ele em Meus à venda.` };
@@ -270,6 +291,8 @@ export function responderProposta(estado: EstadoJogo, mensagemId: number, aceita
   if (!aceitar) { p.resolvida = "recusada"; return { ok: true, texto: "Proposta recusada." }; }
   if (j.clubeId !== estado.tecnico.clubeId) { p.resolvida = "expirada"; return { ok: false, texto: "O jogador não está mais no seu clube." }; }
   if (!podeSair(estado, j)) return { ok: false, texto: "Não dá para vender: o elenco ficaria abaixo do mínimo na posição." };
+  const trava = travadoPelaBase(estado, j);
+  if (trava) return { ok: false, texto: trava };
   const comprador = estado.clubes[p.clubeId];
   if (comprador.caixa < p.valor) { p.resolvida = "expirada"; return { ok: false, texto: `${comArtigo("O", comprador)} não tem mais dinheiro para o negócio.` }; }
   transferir(estado, j, comprador.id, p.valor, estado.data);
@@ -303,6 +326,8 @@ export function pedirMais(estado: EstadoJogo, mensagemId: number, pedido: number
   if (j?.clubeId !== estado.tecnico.clubeId) { p.resolvida = "expirada"; return { ok: false, texto: "O jogador não está mais no seu clube." }; }
   if (pedido <= p.valor) return { ok: false, texto: "Peça mais do que a oferta." };
   if (!podeSair(estado, j)) return { ok: false, texto: "Não dá para vender: o elenco ficaria abaixo do mínimo na posição." };
+  const trava = travadoPelaBase(estado, j);
+  if (trava) return { ok: false, texto: trava };
   const comprador = estado.clubes[p.clubeId];
   const limite = limiteDaProposta(estado, m);
   p.inicial ??= p.valor;

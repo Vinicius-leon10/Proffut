@@ -1,5 +1,6 @@
 // Virada de temporada: histórico, premiação, acesso/rebaixamento, evolução dos
 // jogadores, aposentadorias, base e preparação do ano seguinte.
+import { viradaDaBase } from "./base";
 import { comArtigo, concorda } from "./artigos";
 import { demitir, gerarConvites, mudarReputacao, passouDaCarencia, reputacaoDoTecnico } from "./carreira";
 import { cicloDoClubeId, encerrarContratos, garantirContratos, liberar } from "./contratos";
@@ -201,8 +202,9 @@ function virarJogadores(estado: EstadoJogo, ciclos: Ciclo[], fim: number, rng: R
     const quantos = elenco.length < 24 ? 3 : elenco.length < 28 ? 2 : 1;
     for (let i = 0; i < quantos; i++) {
       const jovem = gerarJovem(rng, clube, posicaoMaisCarente(elenco), estado.proximoIdJogador++, doPais);
+      // Os jovens do usuário vão para a base (R194, `viradaDaBase`); o sorteio continua o mesmo para os outros clubes.
+      if (clube.id === meuId) continue;
       entrar(jovem);
-      if (clube.id === meuId) jovensMeus.push(`${jovem.nome} (${jovem.posicao}, ${jovem.idade} anos)`);
     }
     // Garante o mínimo por posição com jogadores livres (ou da base, se não houver).
     for (const pos of Object.keys(MINIMO_POSICAO) as Posicao[]) {
@@ -234,6 +236,7 @@ function virarJogadores(estado: EstadoJogo, ciclos: Ciclo[], fim: number, rng: R
   const listaLivres = livres(estado).sort((a, b) => b.forca - a.forca);
   for (const j of listaLivres.slice(70)) delete estado.jogadores[j.id];
   completarLivres(estado, `${fim + 1}${dezembro ? "" : "-jul"}`);
+  if (doGrupo(meuId)) viradaDaBase(estado);
   // Quem subiu da base ou chegou para completar um elenco ganha contrato (pelo menos até o fim do ano seguinte).
   garantirContratos(estado, fim + 2, ciclos);
 
