@@ -63,3 +63,8 @@ export function Sons({ cenas, efeitos, escala = 1 }: { cenas: number[]; efeitos:
     </>
   );
 }
+
+/** Música de fundo padrão (dez/2026: o arquivo que o usuário mandou, de 0:49 em diante, bem baixinha sob a voz). */
+export function Musica({ inicio = 49, volume = 0.05 }: { inicio?: number; volume?: number }) {
+  return <Audio src={staticFile("musica-fundo.mp3")} startFrom={s(inicio)} volume={volume} />;
+}
