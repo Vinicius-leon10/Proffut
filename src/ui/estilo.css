@@ -998,6 +998,7 @@ div.linha-do-painel { cursor: pointer; }
 .simbolo-liga { flex-shrink: 0; width: auto; max-width: 44px; object-fit: contain; background: #fff; border-radius: 4px; padding: 1px; margin-block: -4px; }
 .linha-do-painel b { font-weight: 700; }
 .linha-do-painel .seta { color: var(--texto-3); margin-left: 6px; }
+.linha-do-painel.nao-cabe { display: none; }
 .linha-do-painel .cortar { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .linha-do-painel > span:last-child { flex-shrink: 0; }
 .faixa-status .chip { white-space: nowrap; max-width: 100%; line-height: 1.2; } /* uma linha só (R160) */

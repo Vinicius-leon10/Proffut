@@ -124,10 +124,9 @@ export function Painel() {
   const naoLidas = estado.mensagens.filter((m) => !m.lida).length;
   const irParaTabelas = () => useLoja.getState().irParaAba("tabelas");
   const sobrando = useSemRolarEmPe(estado);
-  // As competições que não cabem (as últimas primeiro) viram uma linha "+N competições" (R198).
-  const linhasDeCompeticao = (estadual ? 1 : 0) + minhasCopas.length;
-  const escondidas = Math.min(sobrando.escondidas, linhasDeCompeticao);
-  const visiveis = linhasDeCompeticao - escondidas;
+  // As copas que não cabem (as últimas primeiro) viram uma linha "+N competições" (R198); o estadual fica sempre.
+  const escondidas = Math.min(sobrando.escondidas, minhasCopas.length);
+  const copasVisiveis = minhasCopas.length - escondidas;
   const ondeJoga = proximo ? (proximo.neutro ? "campo neutro" : proximo.mandante === meuNoJogo ? "em casa" : "fora de casa") : "";
 
   // Celular em pé: uma coluna, como sempre (as duas divs somem, display: contents). Deitado (R177): o jogo do dia e os
@@ -216,15 +215,15 @@ export function Painel() {
       </section>
 
       <section className="cartao lista-do-painel">
-        {estadual && visiveis > 0 && (
+        {estadual && (
           <div className="linha-do-painel" onClick={irParaTabelas}>
             <h4 className="com-simbolo"><SimboloDaLiga competicao={estadual.id} /><span className="cortar">{estadual.nome} {estado.temporada}</span></h4><span><b>{textoDoEstadual}</b><span className="seta">›</span></span>
           </div>
         )}
-        {minhasCopas.slice(0, Math.max(0, visiveis - (estadual ? 1 : 0))).map((c) => {
+        {minhasCopas.map((c, i) => {
           const { copa, situacao: sit } = situacaoCurtaNaCopa(estado, c.id, meuId);
           return (
-            <button key={c.id} className="linha-do-painel" onClick={irParaTabelas}>
+            <button key={c.id} className={`linha-do-painel${i >= copasVisiveis ? " nao-cabe" : ""}`} onClick={irParaTabelas}>
               <span className="com-simbolo"><SimboloDaLiga competicao={c.id} /><span className="cortar">{copa}</span></span><span><b>{sit}</b><span className="seta">›</span></span>
             </button>
           );
