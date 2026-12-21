@@ -9,11 +9,24 @@ test("R138 time pequeno não monta elenco caro: o livre cobra luvas, a folha tem
   const aviso = page.locator(".aviso");
   const primeiro = page.locator("main .lista .item").first();
 
-  // O melhor livre: a ficha mostra as luvas, os encargos e quanto da folha a diretoria aprova.
-  await primeiro.click();
-  await expect(ficha).toContainText("Luvas");
-  await expect(ficha).toContainText("encargos");
-  await expect(ficha).toContainText("A diretoria aprova uma folha de até");
+  // O melhor livre que a diretoria aprova: a ficha mostra as luvas, os encargos e quanto da folha ela aprova.
+  // O jogo novo tem semente sorteada: em ~1 de 8 o melhor livre já passa do limite por pouco (R$ 540 mil contra
+  // R$ 539 mil na checagem de 19/dez/2026); aí vale o próximo da lista.
+  const itens = page.locator("main .lista .item");
+  let aprovado = false;
+  for (let i = 0; i < 8 && !aprovado; i++) {
+    await itens.nth(i).click();
+    await expect(ficha).toContainText("Luvas");
+    await expect(ficha).toContainText("encargos");
+    await expect(ficha.getByText(/A diretoria (aprova uma folha de até|não aprova)/)).toBeVisible();
+    aprovado = await ficha.getByText("A diretoria aprova uma folha de até").isVisible();
+    if (!aprovado) {
+      await expect(ficha.getByRole("button", { name: /^Contratar/ })).toBeDisabled();
+      await ficha.getByRole("button", { name: "Fechar" }).click();
+      await expect(ficha).toHaveCount(0);
+    }
+  }
+  expect(aprovado, "a diretoria aprova algum dos 8 melhores livres").toBe(true);
   await ficha.getByRole("button", { name: /^Contratar/ }).click();
   await expect(aviso).toContainText(/luvas/i);
 
