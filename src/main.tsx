@@ -4,6 +4,7 @@ import { registerSW } from "virtual:pwa-register";
 import App from "./ui/App";
 import { guardarEscudos } from "./ui/guardarEscudos";
 import { useLoja } from "./ui/store";
+import { travarZoom } from "./ui/semZoom";
 import { ocuparTelaInteira } from "./ui/telaInteira";
 import { marcarRecorte, ouvirInstalacao } from "./ui/telaLarga";
 // Letra serifada dos títulos (só o alfabeto latino, que tem os acentos do português), guardada com o app.
@@ -14,6 +15,7 @@ ocuparTelaInteira();
 // Chrome e Edge: o pedido de instalação fica guardado para o botão das Configurações (R173).
 ouvirInstalacao();
 marcarRecorte();
+travarZoom();
 
 // Service worker: guarda o jogo no aparelho para abrir sem internet e se atualiza sozinho.
 registerSW({
