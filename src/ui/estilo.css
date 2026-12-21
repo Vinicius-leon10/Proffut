@@ -1338,15 +1338,15 @@ div.linha-do-painel { cursor: pointer; }
    iPhone sem rolar. */
 @media (max-width: 767px) and (orientation: portrait) {
   .conteudo:has(> .painel) { gap: 12px; padding-bottom: 14px; }
-  .painel .placar-do-dia { order: -2; gap: 8px; padding: 12px 14px; }
+  .painel .placar-do-dia { order: -2; gap: 6px; padding: 12px 14px; }
   .painel .placar-do-dia .botao.grande { font-size: 1rem; white-space: nowrap; min-height: 48px; }
   .painel .mini-tabela { display: block; order: -1; padding-bottom: 8px; }
   .mini-tabela .chip.so-em-pe { display: inline-flex; }
   .mini-tabela .meta-da-tabela.so-em-pe { display: block; }
   .mini-tabela tr.fora-em-pe { display: none; }
-  .mini-tabela > .cabeca-da-tabela { padding: 8px 0; }
+  .mini-tabela > .cabeca-da-tabela { padding: 6px 0; }
   .mini-tabela th { padding: 2px 4px 3px; }
-  .mini-tabela td { padding: 3px 4px; font-size: 0.86rem; vertical-align: middle; }
+  .mini-tabela td { padding: 2px 4px; font-size: 0.86rem; vertical-align: middle; }
   .mini-tabela .meta-da-tabela { padding-top: 4px; }
   .frente-a-frente { align-items: center; gap: 8px; }
   .frente-a-frente .time { flex-direction: row; gap: 8px; min-width: 0; }
@@ -1358,14 +1358,14 @@ div.linha-do-painel { cursor: pointer; }
   .faixa-status.com-tabela { grid-template-columns: 1fr 1fr; gap: 12px; padding: 0; background: none; border: 0; box-shadow: none; }
   .faixa-status.com-tabela > :first-child { display: none; }
   .faixa-status.com-tabela > * {
-    flex-direction: row; flex-wrap: wrap; align-content: flex-start; column-gap: 4px; row-gap: 1px; padding: 9px 14px;
+    flex-direction: row; flex-wrap: wrap; align-content: flex-start; column-gap: 4px; row-gap: 0; padding: 8px 14px;
     background: var(--cartao); border: 1px solid var(--borda); border-radius: var(--raio); box-shadow: var(--sombra-cartao);
   }
   .faixa-status.com-tabela > * > :not(.mini) { flex-basis: 100%; }
   .faixa-status.com-tabela .mini + .mini::before { content: "· "; }
-  .faixa-status.com-tabela .numero { font-size: 1.15rem; }
+  .faixa-status.com-tabela .numero { font-size: 1.1rem; }
   .faixa-status.com-tabela .chip { flex-basis: auto; margin-top: 4px; }
-  .painel .linha-do-painel { padding: 8px 0; }
+  .painel .linha-do-painel { padding: 7px 0; }
   .painel .botoes-duplos .botao { border-radius: 12px; font-weight: 700; }
 }
 /* Tablet em pé: o cartaz do jogo com a altura dele e a classificação embaixo, até o fim da tela. */
