@@ -76,7 +76,7 @@ test.describe("no celular deitado (iPhone 15, app instalado)", () => {
     expect(lista.y, "as competições embaixo da situação").toBeGreaterThanOrEqual(status.y + status.height - 1);
     expect(trofeus.y, "Troféus e Histórico no fim").toBeGreaterThanOrEqual(lista.y + lista.height - 1);
     expect(jogo.width, "o jogo de ponta a ponta").toBeGreaterThan(340);
-    // Em pé, a classificação logo embaixo do jogo (R195, opção A).
+    // Em pé, a classificação logo embaixo do jogo (R196, opção A).
     await expect(page.locator(".mini-tabela")).toBeVisible();
   });
 

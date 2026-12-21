@@ -15,7 +15,7 @@ test("R161 símbolo do campeonato: no painel, o do Brasileirão ao lado da Séri
     await expect.poll(() => img.evaluate((el) => (el as HTMLImageElement).complete && (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   };
 
-  // O campeonato (em pé, no alto da classificação desde o R195): o símbolo da Série A ao lado do nome.
+  // O campeonato (em pé, no alto da classificação desde o R196): o símbolo da Série A ao lado do nome.
   const faixa = principal.locator(".mini-tabela");
   await expect(faixa.locator("h3").first()).toContainText("Série A");
   await carregada('.mini-tabela img.simbolo-liga[data-liga="A"]');

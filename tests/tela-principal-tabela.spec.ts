@@ -3,7 +3,7 @@ import { botao, expect, novoJogo, test } from "./ajuda";
 // Tela principal "jogo e tabela" (20/dez/2026). Pedido: "Manda um prompt pra gente tentar refazer a tela inicial ali do jogo...
 // sem mudar o design do jogo"; das três prévias (previas-tela-principal/A, B e C) ele escolheu a A: "gostei desse A, jogo
 // tabela. Use esse, aplique no jogo."
-test("R195 tela principal em pé (opção A): o jogo numa linha com os dois escudos, a classificação em volta do meu clube logo embaixo (com o campeonato, o selo da meta e a meta), o Caixa e a Confiança em dois cartões lado a lado e tudo cabendo na tela do iPhone sem rolar", async ({ page }) => {
+test("R196 tela principal em pé (opção A): o jogo numa linha com os dois escudos, a classificação em volta do meu clube logo embaixo (com o campeonato, o selo da meta e a meta), o Caixa e a Confiança em dois cartões lado a lado e tudo cabendo na tela do iPhone sem rolar", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   // O Bahia na Série A joga também o Baiano e a Libertadores: a lista mais comprida.
   await novoJogo(page, { serie: "Série A", clube: "Bahia" });

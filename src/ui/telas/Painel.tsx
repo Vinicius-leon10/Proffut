@@ -38,7 +38,7 @@ function inicioPerto<T extends { clubeId: string }>(tabela: T[], clubeId: string
   return Math.max(0, Math.min(i - 2, tabela.length - minimo));
 }
 
-/** Celular em pé (R195): a classificação mostra só as 4 linhas em volta do clube. */
+/** Celular em pé (R196): a classificação mostra só as 4 linhas em volta do clube. */
 const LINHAS_EM_PE = 4;
 
 export function Painel() {
@@ -206,7 +206,7 @@ export function Painel() {
         </button>
       </section>
 
-      {/* A classificação em volta do clube (R195). Em pé: logo embaixo do jogo, com 4 linhas, o selo da meta e a meta (a
+      {/* A classificação em volta do clube (R196). Em pé: logo embaixo do jogo, com 4 linhas, o selo da meta e a meta (a
           coluna do campeonato da faixa some). Telas altas (notebook, tablet): ocupa o resto da coluna. Celular deitado: não
           aparece. */}
       {tabela.length > 0 && (

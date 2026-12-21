@@ -23,7 +23,7 @@ test("R135 tela inicial (opção D desde o R137): o jogo com os dois escudos e o
   await expect(colunas.nth(1)).toContainText(/folha/);
   await expect(colunas.nth(2)).toContainText(/torcida \d+/);
   await expect(colunas.nth(2)).toContainText(/reputação \d+/);
-  // Desde o R195 (opção A), em pé o campeonato vai para o alto da classificação e o Caixa e a Confiança ficam lado a lado.
+  // Desde o R196 (opção A), em pé o campeonato vai para o alto da classificação e o Caixa e a Confiança ficam lado a lado.
   await expect(colunas.first()).toBeHidden();
   await expect(principal.locator(".mini-tabela h3")).toContainText(/Série/);
   const caixas = await colunas.evaluateAll((els) => els.map((e) => e.getBoundingClientRect()));
@@ -111,7 +111,7 @@ test("R160 o selo da meta no painel fica numa linha só, também quando o time e
   // Meta impossível: o selo mostra a situação "abaixo".
   await mexerNoSave(page, "estado.objetivo.posicaoAlvo = -10");
   const principal = page.locator("main.conteudo");
-  // Em pé, o selo fica no alto da classificação (R195).
+  // Em pé, o selo fica no alto da classificação (R196).
   const selo = principal.locator(".mini-tabela .chip");
   await expect(selo).toHaveClass(/vermelho/);
   const medida = await selo.evaluate((el) => {

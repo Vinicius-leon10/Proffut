@@ -1293,7 +1293,7 @@ div.linha-do-painel { cursor: pointer; }
   .painel .placar-do-dia { flex: 1 0 auto; justify-content: space-between; }
   .painel .lista-do-painel { flex: 1 0 auto; }
 }
-/* A classificação em volta do clube: em pé (R195) e nas telas altas; no celular deitado, não. */
+/* A classificação em volta do clube: em pé (R196) e nas telas altas; no celular deitado, não. */
 .so-tela-alta, .mini-tabela, .so-em-pe { display: none; }
 .mini-tabela { padding: 4px 14px 10px; }
 .mini-tabela .meta-da-tabela { padding-top: 6px; }
@@ -1332,7 +1332,7 @@ div.linha-do-painel { cursor: pointer; }
     mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
   }
 }
-/* Celular em pé, opção A (R195; "gostei desse A, jogo tabela"): o jogo numa linha (escudo ao lado do nome), a
+/* Celular em pé, opção A (R196; "gostei desse A, jogo tabela"): o jogo numa linha (escudo ao lado do nome), a
    classificação em volta do clube logo embaixo (com o campeonato, o selo e a meta; a coluna do campeonato da faixa some),
    o Caixa e a Confiança em dois cartões lado a lado, as competições e as mensagens, e Troféus e Histórico. Cabe na tela do
    iPhone sem rolar. */
