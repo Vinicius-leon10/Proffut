@@ -128,8 +128,23 @@ export function marcarFolhaAprovada(estado: EstadoJogo) {
 export function motivoDaDiretoria(estado: EstadoJogo, clube: Clube, salarioNovo: number): string | null {
   const limite = limiteDaFolha(estado, clube);
   const depois = (folhaSalarial(estado, clube.id) + salarioNovo) * (1 + ENCARGOS_FOLHA);
-  if (salarioNovo <= 0 || depois <= limite) return null;
+  if (aprovaNaFolha(salarioNovo, folhaSalarial(estado, clube.id), limite)) return null;
   return `A diretoria não aprova: com os encargos, a folha iria a ${formatarDinheiro(depois)}/mês, e ela aprova até ${formatarDinheiro(limite)}/mês (o que o clube arrecada num mês permite). Venda ou dispense alguém antes.`;
+}
+
+/** A conta da diretoria (R138): o salário novo cabe se a folha com ele e os encargos fica dentro do limite. */
+function aprovaNaFolha(salarioNovo: number, folha: number, limite: number): boolean {
+  return salarioNovo <= 0 || (folha + salarioNovo) * (1 + ENCARGOS_FOLHA) <= limite;
+}
+
+/**
+ * Para conferir muitos salários de uma vez (o "Cabe no bolso" do Mercado, R195): a folha e o limite são calculados uma vez
+ * só, e a função diz se a diretoria aprova cada salário (a mesma conta de `motivoDaDiretoria`).
+ */
+export function aprovaSalario(estado: EstadoJogo, clube: Clube): (salarioNovo: number) => boolean {
+  const limite = limiteDaFolha(estado, clube);
+  const folha = folhaSalarial(estado, clube.id);
+  return (salarioNovo) => aprovaNaFolha(salarioNovo, folha, limite);
 }
 
 export function cotaDeTv(serie: SerieId): number {

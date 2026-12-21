@@ -3,7 +3,7 @@ import { comArtigo } from "../../engine/artigos";
 import { formatarData } from "../../engine/calendario";
 import { contratosTerminando } from "../../engine/contratos";
 import { NOMES_CARACTERISTICA, NOMES_POSICAO } from "../../engine/forca";
-import { folhaSalarial, formatarDinheiro, limiteDaFolha, motivoDaDiretoria } from "../../engine/financas";
+import { aprovaSalario, folhaSalarial, formatarDinheiro, limiteDaFolha, motivoDaDiretoria } from "../../engine/financas";
 import { ENCARGOS_FOLHA, LUVAS_MESES } from "../../engine/constantes";
 import { valorMercado } from "../../engine/gerador";
 import { motivoParaNaoPegar, pegarEmprestado, taxaDeEmprestimo } from "../../engine/emprestimos";
@@ -26,9 +26,9 @@ function nivelDaForca(f: number): string {
 /**
  * A linha do jogador no Mercado (R186, prévia "E" escolhida pelo usuário): o escudo do clube com a posição, a bandeira e
  * o nome, o clube e a idade, quanto ele melhora o meu time ("▲ +N sobre seu goleiro"), o preço com "cabe no bolso" ou
- * "acima do caixa" e a força num anel.
+ * "acima do caixa" (ou "acima da folha", quando o preço cabe mas a diretoria não aprova o salário, R195) e a força num anel.
  */
-function LinhaMercado({ j, clube, preco, rotuloPreco, cabe, ganho, escolhido, aoTocar }: { j: Jogador; clube?: Clube; preco: number; rotuloPreco: string; cabe: boolean; ganho: number; escolhido?: boolean; aoTocar: () => void }) {
+function LinhaMercado({ j, clube, preco, rotuloPreco, cabe, ganho, escolhido, aoTocar }: { j: Jogador; clube?: Clube; preco: number; rotuloPreco: string; cabe: "sim" | "caixa" | "folha"; ganho: number; escolhido?: boolean; aoTocar: () => void }) {
   return (
     <button className={`item linha-mercado${escolhido ? " escolhido" : ""}`} onClick={aoTocar} aria-current={escolhido || undefined}>
       <div className="clube-do-jogador">
@@ -47,8 +47,8 @@ function LinhaMercado({ j, clube, preco, rotuloPreco, cabe, ganho, escolhido, ao
         {ganho > 0 && <span className="melhora">▲ +{ganho} sobre seu {POSICAO_MINUSCULA[j.posicao]}</span>}
       </div>
       <div className="preco-mercado">
-        <span className={`num${cabe ? "" : " vermelho"}`}>{formatarDinheiro(preco)}{rotuloPreco}</span>
-        <span className={`cabe-no-bolso${cabe ? " sim" : ""}`}>{cabe ? "cabe no bolso" : "acima do caixa"}</span>
+        <span className={`num${cabe === "sim" ? "" : " vermelho"}`}>{formatarDinheiro(preco)}{rotuloPreco}</span>
+        <span className={`cabe-no-bolso${cabe === "sim" ? " sim" : ""}`}>{cabe === "sim" ? "cabe no bolso" : cabe === "caixa" ? "acima do caixa" : "acima da folha"}</span>
       </div>
       <div className={`forca anel ${nivelDaForca(j.forca)}`}>{j.forca}</div>
     </button>
@@ -253,8 +253,12 @@ export function Mercado() {
     const nome = (c: string) => NOMES_NACIONALIDADE[c] ?? c;
     return [...cods].sort((a, b) => Number(b === "BRA") - Number(a === "BRA") || nome(a).localeCompare(nome(b), "pt-BR")).map((c) => ({ codigo: c, nome: nome(c) }));
   }, [estado, versao]);
-  // Quem cabe no caixa entre os filtrados (para o destaque e para o filtro).
-  const quemCabe = useMemo(() => (vista === "venda" ? [] : filtrados.filter((j) => custo(j) <= caixaPositivo)), [filtrados, vista, caixaPositivo]);
+  // Quem a diretoria aprova (R195): o preço (ou as luvas) cabe no caixa e o salário cabe no limite da folha.
+  const aprova = useMemo(() => aprovaSalario(estado, meu), [estado, versao, meu]);
+  const salario = (j: Jogador) => (j.clubeId ? salarioDoReforco(j) : salarioDoLivre(j));
+  const cabe = (j: Jogador): "sim" | "caixa" | "folha" => (custo(j) > caixaPositivo ? "caixa" : aprova(salario(j)) ? "sim" : "folha");
+  // Quem cabe entre os filtrados (para o destaque e para o filtro).
+  const quemCabe = useMemo(() => (vista === "venda" ? [] : filtrados.filter((j) => cabe(j) === "sim")), [filtrados, vista, caixaPositivo, aprova]);
   const resultados = useMemo(
     () => (vista !== "venda" && bolso ? quemCabe.filter((j) => custo(j) <= limite) : filtrados),
     [filtrados, quemCabe, vista, bolso, limite],
@@ -470,7 +474,7 @@ export function Mercado() {
               clube={c}
               preco={preco}
               rotuloPreco={vista === "livres" ? "/mês" : ""}
-              cabe={custo(j) <= caixaPositivo}
+              cabe={cabe(j)}
               ganho={j.forca - melhorMeu[j.posicao]}
               escolhido={aberto?.id === j.id}
               aoTocar={() => { setFicha(null); setAberto(j); }}
