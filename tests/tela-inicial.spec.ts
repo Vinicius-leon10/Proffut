@@ -23,9 +23,11 @@ test("R135 tela inicial (opção D desde o R137): o jogo com os dois escudos e o
   await expect(colunas.nth(1)).toContainText(/folha/);
   await expect(colunas.nth(2)).toContainText(/torcida \d+/);
   await expect(colunas.nth(2)).toContainText(/reputação \d+/);
+  // Desde o R196 (opção A), em pé o campeonato vai para o alto da classificação e o Caixa e a Confiança ficam lado a lado.
+  await expect(colunas.first()).toBeHidden();
+  await expect(principal.locator(".mini-tabela h3")).toContainText(/Série/);
   const caixas = await colunas.evaluateAll((els) => els.map((e) => e.getBoundingClientRect()));
-  expect(Math.abs(caixas[0].y - caixas[1].y), "colunas na mesma linha").toBeLessThan(2);
-  expect(Math.abs(caixas[1].y - caixas[2].y), "colunas na mesma linha").toBeLessThan(2);
+  expect(Math.abs(caixas[1].y - caixas[2].y), "Caixa e Confiança na mesma linha").toBeLessThan(2);
 
   // Os cartões antigos saíram.
   await expect(principal.getByRole("heading", { name: "Últimas mensagens" })).toHaveCount(0);
@@ -109,7 +111,8 @@ test("R160 o selo da meta no painel fica numa linha só, também quando o time e
   // Meta impossível: o selo mostra a situação "abaixo".
   await mexerNoSave(page, "estado.objetivo.posicaoAlvo = -10");
   const principal = page.locator("main.conteudo");
-  const selo = principal.locator(".faixa-status .chip");
+  // Em pé, o selo fica no alto da classificação (R196).
+  const selo = principal.locator(".mini-tabela .chip");
   await expect(selo).toHaveClass(/vermelho/);
   const medida = await selo.evaluate((el) => {
     const r = el.getBoundingClientRect();

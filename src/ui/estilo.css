@@ -1293,9 +1293,11 @@ div.linha-do-painel { cursor: pointer; }
   .painel .placar-do-dia { flex: 1 0 auto; justify-content: space-between; }
   .painel .lista-do-painel { flex: 1 0 auto; }
 }
-/* A classificação em volta do clube: só nas telas altas. */
-.so-tela-alta { display: none; }
+/* A classificação em volta do clube: em pé (R196) e nas telas altas; no celular deitado, não. */
+.so-tela-alta, .mini-tabela, .so-em-pe { display: none; }
 .mini-tabela { padding: 4px 14px 10px; }
+.mini-tabela .meta-da-tabela { padding-top: 6px; }
+.linha-do-painel .icone-da-linha svg { width: 18px; height: 18px; flex-shrink: 0; color: var(--texto-2); }
 /* O título abre as Tabelas (não é uma .linha-do-painel: os testes contam essas linhas, R137). */
 .mini-tabela > .cabeca-da-tabela {
   width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 0;
@@ -1315,7 +1317,7 @@ div.linha-do-painel { cursor: pointer; }
 /* Telas altas (notebook, tablet em pé ou deitado): o jogo do dia vira um cartaz, com os escudos grandes no meio (o título
    em cima e o botão embaixo), e a classificação ocupa o resto da coluna da direita. Nada de faixa vazia. */
 @media (min-width: 768px) and (min-height: 600px) {
-  .so-tela-alta { display: block; }
+  .so-tela-alta, .painel .mini-tabela { display: block; }
   .painel .placar-do-dia { flex: 1 0 auto; justify-content: flex-start; gap: 14px; padding: 18px 20px; }
   .painel .placar-do-dia > .frente-a-frente { margin-top: auto; }
   .painel .placar-do-dia > .botao.primario { margin-top: auto; }
@@ -1329,6 +1331,42 @@ div.linha-do-painel { cursor: pointer; }
     flex: 1 1 0; min-height: 180px; overflow: hidden;
     mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
   }
+}
+/* Celular em pé, opção A (R196; "gostei desse A, jogo tabela"): o jogo numa linha (escudo ao lado do nome), a
+   classificação em volta do clube logo embaixo (com o campeonato, o selo e a meta; a coluna do campeonato da faixa some),
+   o Caixa e a Confiança em dois cartões lado a lado, as competições e as mensagens, e Troféus e Histórico. Cabe na tela do
+   iPhone sem rolar. */
+@media (max-width: 767px) and (orientation: portrait) {
+  .conteudo:has(> .painel) { gap: 12px; padding-bottom: 14px; }
+  .painel .placar-do-dia { order: -2; gap: 6px; padding: 12px 14px; }
+  .painel .placar-do-dia .botao.grande { font-size: 1rem; white-space: nowrap; min-height: 48px; }
+  .painel .mini-tabela { display: block; order: -1; padding-bottom: 8px; }
+  .mini-tabela .chip.so-em-pe { display: inline-flex; }
+  .mini-tabela .meta-da-tabela.so-em-pe { display: block; }
+  .mini-tabela tr.fora-em-pe { display: none; }
+  .mini-tabela > .cabeca-da-tabela { padding: 6px 0; }
+  .mini-tabela th { padding: 2px 4px 3px; }
+  .mini-tabela td { padding: 2px 4px; font-size: 0.86rem; vertical-align: middle; }
+  .mini-tabela .meta-da-tabela { padding-top: 4px; }
+  .frente-a-frente { align-items: center; gap: 8px; }
+  .frente-a-frente .time { flex-direction: row; gap: 8px; min-width: 0; }
+  .frente-a-frente .time:last-child { flex-direction: row-reverse; }
+  .frente-a-frente .time b { min-width: 0; line-height: 1.2; text-align: left; }
+  .frente-a-frente .time:last-child b { text-align: right; }
+  .frente-a-frente .escudo { width: 42px; height: 42px; }
+  .frente-a-frente .versus { padding-top: 0; font-size: 1.1rem; }
+  .faixa-status.com-tabela { grid-template-columns: 1fr 1fr; gap: 12px; padding: 0; background: none; border: 0; box-shadow: none; }
+  .faixa-status.com-tabela > :first-child { display: none; }
+  .faixa-status.com-tabela > * {
+    flex-direction: row; flex-wrap: wrap; align-content: flex-start; column-gap: 4px; row-gap: 0; padding: 8px 14px;
+    background: var(--cartao); border: 1px solid var(--borda); border-radius: var(--raio); box-shadow: var(--sombra-cartao);
+  }
+  .faixa-status.com-tabela > * > :not(.mini) { flex-basis: 100%; }
+  .faixa-status.com-tabela .mini + .mini::before { content: "· "; }
+  .faixa-status.com-tabela .numero { font-size: 1.1rem; }
+  .faixa-status.com-tabela .chip { flex-basis: auto; margin-top: 4px; }
+  .painel .linha-do-painel { padding: 7px 0; }
+  .painel .botoes-duplos .botao { border-radius: 12px; font-weight: 700; }
 }
 /* Tablet em pé: o cartaz do jogo com a altura dele e a classificação embaixo, até o fim da tela. */
 @media (min-width: 768px) and (min-height: 600px) and (orientation: portrait) {
@@ -1470,3 +1508,44 @@ html[data-recorte="direita"] { --seguro-e: min(env(safe-area-inset-left, 0px), 1
 .treino { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; border: 1.5px solid var(--borda); border-radius: 10px; background: var(--cartao); color: var(--texto); font: inherit; font-size: .85rem; text-align: center; }
 .treino.ativo { border-color: var(--floresta); background: #e4eee7; font-weight: 700; }
 .treino:disabled { opacity: .45; }
+
+/* ---- Cansaço e risco de lesão (R197) ---------------------------------------------------------- */
+.risco-texto { display: inline-flex; align-items: center; gap: 4px; font-size: .68rem; font-weight: 700; white-space: nowrap; }
+.risco-texto .ponto, .aviso-risco .ponto { width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+.risco-texto.leve { color: var(--verde); }
+.risco-texto.medio { color: var(--amarelo); }
+.risco-texto.alto { color: var(--vermelho); }
+.forca-e-risco { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; flex-shrink: 0; }
+.item.faixa-risco { position: relative; }
+.item.faixa-risco.medio, .item.faixa-risco.alto { box-shadow: inset 3px 0 0 var(--dourado); padding-left: 8px; }
+.item.faixa-risco.alto { box-shadow: inset 3px 0 0 #d9463a; }
+.cartao-lesao { border-left: 4px solid #d9463a; }
+.cartao-lesao .tipo-lesao, .cartao-lesao .negrito.vermelho { color: var(--vermelho); }
+.cartao-risco { border-left: 4px solid var(--esmeralda); }
+.cartao-risco.medio { border-left-color: var(--dourado); }
+.cartao-risco.alto { border-left-color: #d9463a; }
+.contador-medico { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; margin-left: 4px; border-radius: 99px; background: #d9463a; color: #fff; font-size: .68rem; font-weight: 800; }
+.aviso-risco { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 12px; background: rgb(245 199 44 / 18%); color: var(--texto); font-size: .8rem; flex-shrink: 0; }
+.aviso-risco .ponto { color: var(--amarelo); }
+.campo-dos-titulares { flex-shrink: 0; }
+.campo-dos-titulares .campo { max-width: 440px; margin: 0 auto; }
+.cartao.lesionado { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; }
+.anel-dias { --feito: 0%; width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center;
+  background: conic-gradient(#d9463a var(--feito), #ecdcd6 0); }
+.anel-dias > * { width: 38px; height: 38px; border-radius: 50%; background: var(--cartao); display: grid; place-items: center; line-height: 1; text-align: center; }
+.tipo-lesao { font-weight: 700; font-size: .9rem; }
+.etiqueta-lesao { display: inline-block; margin-top: 4px; padding: 1px 8px; border-radius: 99px; font-size: .68rem; font-weight: 700; }
+.etiqueta-lesao.musculo { background: rgb(217 70 58 / 12%); color: var(--vermelho); }
+.etiqueta-lesao.contato { background: rgb(16 34 26 / 7%); color: var(--texto-2); }
+.vaga .risco-marca {
+  position: absolute; top: -4px; left: calc(50% - 28px);
+  width: 16px; height: 16px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.66rem; font-weight: 900; color: #10221a;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 40%);
+}
+.vaga .risco-marca.medio { background: var(--dourado); }
+.vaga .risco-marca.alto { background: #ef6a5a; color: #fff; }
+.anel-dias b { font-size: .95rem; }
+.anel-dias span { font-size: .55rem; color: var(--texto-2); }
+.abas-elenco .opcao { white-space: nowrap; padding-left: 4px; padding-right: 4px; font-size: .84rem; }

@@ -168,6 +168,8 @@ function virarJogadores(estado: EstadoJogo, ciclos: Ciclo[], fim: number, rng: R
     j.suspensaoJogos = 0;
     j.amarelosAcumulados = 0;
     j.lesaoDias = Math.max(0, j.lesaoDias - 60);
+    if (j.lesao && j.lesaoDias === 0) j.lesao = undefined;
+    if (j.recaida) j.recaida = undefined;
     // No clube do usuário vale o salário do contrato (muda na renovação); nos outros, o de mercado.
     if (j.clubeId !== meuId) j.salario = Math.round(salarioBase(j.forca) * (j.idade <= 20 ? 0.6 : 1));
     if (vaiSeAposentar(rng, j)) {

@@ -1,4 +1,5 @@
 import type { Caracteristica, EstadoJogo, Formacao, Jogadas, Jogador, Lado, Posicao } from "./tipos";
+import { riscoDeLesao } from "./lesoes";
 
 export interface Vaga {
   pos: Posicao;
@@ -208,6 +209,9 @@ export function disponivel(j: Jogador, paraSelecao = false): boolean {
   return j.lesaoDias <= 0 && j.suspensaoJogos <= 0 && !j.convocado;
 }
 
+/** R197: a escalação automática (do computador e do usuário) poupa quem está com risco de lesão. */
+const PESO_DO_RISCO = { leve: 1, medio: 0.97, alto: 0.9 } as const;
+
 /**
  * Escolhe os 11 e os 7 reservas. Cada vaga fica com quem rende mais nela,
  * considerando o cansaço (é o que faz o rodízio acontecer).
@@ -222,7 +226,7 @@ export function escalarAutomatico(
   const livres = elenco.filter((j) => disponivel(j, paraSelecao));
   const pares: { vaga: number; jogador: Jogador; nota: number }[] = [];
   vagas.forEach((vaga, i) => {
-    for (const j of livres) pares.push({ vaga: i, jogador: j, nota: forcaEfetiva(j, vaga, j.energia, jogadas) });
+    for (const j of livres) pares.push({ vaga: i, jogador: j, nota: forcaEfetiva(j, vaga, j.energia, jogadas) * PESO_DO_RISCO[riscoDeLesao(j)] });
   });
   pares.sort((a, b) => b.nota - a.nota);
   const titulares: (number | null)[] = vagas.map(() => null);

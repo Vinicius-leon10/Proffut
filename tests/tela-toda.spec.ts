@@ -76,7 +76,8 @@ test.describe("no celular deitado (iPhone 15, app instalado)", () => {
     expect(lista.y, "as competições embaixo da situação").toBeGreaterThanOrEqual(status.y + status.height - 1);
     expect(trofeus.y, "Troféus e Histórico no fim").toBeGreaterThanOrEqual(lista.y + lista.height - 1);
     expect(jogo.width, "o jogo de ponta a ponta").toBeGreaterThan(340);
-    await expect(page.locator(".mini-tabela")).toBeHidden();
+    // Em pé, a classificação logo embaixo do jogo (R196, opção A).
+    await expect(page.locator(".mini-tabela")).toBeVisible();
   });
 
   test("R178 celular deitado: sem faixas vazias. O conteúdo encosta no menu, do lado sem câmera não sobra a margem da câmera, e na partida o gramado e o placar vão até a borda esquerda (o desenho do campo começa depois da câmera), com o campo, o placar e as estatísticas cabendo sem rolar", async ({ page }) => {

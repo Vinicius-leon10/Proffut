@@ -3,6 +3,7 @@ import { comArtigo } from "../../engine/artigos";
 import { ESTILOS } from "../../engine/constantes";
 import { FORMACOES, NOMES_POSICAO, calcularSetores, capitaoDoTime, corForca, disponivel, escalarAutomatico, forcaEfetiva, type Vaga } from "../../engine/forca";
 import { elencoDoTime } from "../../engine/jogo";
+import { NOME_DO_RISCO, riscoDeLesao } from "../../engine/lesoes";
 import { elencoDe } from "../../engine/mercado";
 import { notaCobrador, redistribuir, type LadoVivo } from "../../engine/partida";
 import type { Clube, EstadoJogo, Estilo, Formacao, Jogador, Posicao, Tatica as TaticaTipo } from "../../engine/tipos";
@@ -286,6 +287,8 @@ export function CampoDaEscalacao({ clube, titulares, reservas, aoMudar }: {
           const ef = j ? Math.round(forcaEfetiva(j, v, j.energia, clube.tatica.jogadas)) : 0;
           const cor = j ? (disponivel(j, selecao) ? corForca(ef, j.forca) : "vermelho") : "vazia";
           const arrastada = arrasto?.de === i;
+          // Risco de lesão pelo cansaço (R197): "!" amarelo no médio e vermelho no alto.
+          const risco = j && disponivel(j, selecao) ? riscoDeLesao(j) : "leve";
           const classes = ["vaga", "arrastavel", vagaAberta === i && "selecionada", arrastada && "arrastando", arrasto?.alvo === i && "alvo"].filter(Boolean).join(" ");
           return (
             <button
@@ -304,6 +307,7 @@ export function CampoDaEscalacao({ clube, titulares, reservas, aoMudar }: {
               {j && <Uniforme clube={clube} numero={numeros.get(j.id) ?? 0} goleiro={v.pos === "G"} />}
               <span className={`camisa ${cor}`}>{j ? ef : v.pos}</span>
               {j && j.id === capitao && <Bracadeira />}
+              {risco !== "leve" && <span className={`risco-marca ${risco}`} title={`${NOME_DO_RISCO[risco]} de lesão`} data-risco={risco}>!</span>}
               <span className="nome">{j ? nomeCurto(j.nome) : "—"}</span>
               {j && <span className="cansaco" title={`Energia ${Math.round(j.energia)}%`}><Barra valor={j.energia} /></span>}
             </button>

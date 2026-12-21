@@ -29,18 +29,48 @@ export const PROB_AMARELO_FALTA = 0.6;
 export const PROB_VERMELHO_FALTA = 0.008;
 export const CONVERSAO_PENALTI = 0.76;
 export const PROB_ASSISTENCIA = 0.7;
-/** Chance de um titular se lesionar ao longo de uma partida. */
-export const PROB_LESAO_JOGO = 0.016;
+/**
+ * Chance de lesão por partida inteira (R197, pedido do usuário, 20/dez/2026): a de contato (pancada, entorse, joelho, LCA) não
+ * depende do cansaço; a muscular vale `muscular` para quem está inteiro e é multiplicada pela energia do momento
+ * (`MULTIPLICADOR_MUSCULAR`), pela volta de lesão muscular (`recaida`) e pela idade (31+). Descansado: ~1,3% por jogo (antes 1,6%
+ * para todos); cansado, 3 a 4 vezes isso.
+ */
+export const LESAO_POR_JOGO = { contato: 0.006, muscular: 0.005, recaida: 2, veterano: 1.25, idadeVeterano: 31 };
+/** Energia do momento → quanto a chance de lesão muscular sobe (o primeiro par cuja energia mínima o jogador alcança). */
+export const MULTIPLICADOR_MUSCULAR: [number, number][] = [[75, 1], [55, 2.5], [40, 5], [0, 8]];
+/** Risco de lesão antes do jogo (R197): energia abaixo de `medio` conta 1 ponto, abaixo de `alto` 2; recaída +1; 31+ anos +0,5. */
+export const RISCO_DE_LESAO = { medio: 75, alto: 55, diasDeRecaida: 14 };
+/**
+ * Tipos de lesão com o tempo de verdade (R197; Ekstrand 2012 nas lesões da coxa por grau: 8, 17, 22 e 73 dias; LCA mediana de 222
+ * dias no Campeonato Alemão; ~0,43 LCA por clube por temporada nos clubes de elite da Europa). `peso` sorteia o tipo entre os do
+ * mesmo grupo (muscular ou contato); nas musculares, por risco (leve, médio, alto).
+ */
+export const LESOES = {
+  desconforto: { nome: "Desconforto muscular", muscular: true, dias: [5, 10], peso: [20, 13, 8] },
+  estiramento: { nome: "Estiramento muscular", muscular: true, dias: [10, 24], peso: [55, 55, 47] },
+  "muscular-moderada": { nome: "Lesão muscular moderada", muscular: true, dias: [15, 35], peso: [23, 28, 37] },
+  ruptura: { nome: "Ruptura muscular", muscular: true, dias: [42, 98], peso: [2, 4, 8] },
+  pancada: { nome: "Pancada", muscular: false, dias: [2, 7], peso: [42, 42, 42] },
+  entorse: { nome: "Entorse no tornozelo", muscular: false, dias: [7, 28], peso: [27, 27, 27] },
+  colateral: { nome: "Lesão no ligamento do lado do joelho", muscular: false, dias: [28, 56], peso: [11, 11, 11] },
+  menisco: { nome: "Lesão no menisco", muscular: false, dias: [42, 84], peso: [6, 6, 6] },
+  fratura: { nome: "Fratura no pé", muscular: false, dias: [56, 90], peso: [4, 4, 4] },
+  lca: { nome: "Ruptura do ligamento cruzado (LCA)", muscular: false, dias: [180, 270], peso: [9, 9, 9] },
+  aquiles: { nome: "Ruptura do tendão de Aquiles", muscular: false, dias: [200, 270], peso: [1, 1, 1] },
+} satisfies Record<string, { nome: string; muscular: boolean; dias: [number, number]; peso: [number, number, number] }>;
+/** Onde foi a lesão muscular (só para o texto). */
+export const LOCAIS_MUSCULARES = ["na coxa", "na coxa", "na panturrilha", "na virilha", "na parte da frente da coxa"];
 export const MAX_SUBSTITUICOES = 5;
 
 /** Multiplicadores de cada estilo nos setores e no gasto de energia por minuto. */
 export const ESTILOS: Record<Estilo, { nome: string; defesa: number; meio: number; ataque: number; energia: number }> = {
-  equilibrado: { nome: "Equilibrado", defesa: 1.0, meio: 1.0, ataque: 1.0, energia: 0.36 },
-  ofensivo: { nome: "Ofensivo", defesa: 0.92, meio: 1.0, ataque: 1.1, energia: 0.41 },
-  defensivo: { nome: "Defensivo", defesa: 1.12, meio: 0.98, ataque: 0.86, energia: 0.31 },
-  "contra-ataque": { nome: "Contra-ataque", defesa: 1.08, meio: 0.9, ataque: 1.0, energia: 0.33 },
-  "ataque-total": { nome: "Ataque total", defesa: 0.82, meio: 1.0, ataque: 1.22, energia: 0.46 },
-  posse: { nome: "Posse de bola", defesa: 1.0, meio: 1.12, ataque: 0.92, energia: 0.31 },
+  // R197 ("Moderado"): ~40 de energia num jogo equilibrado, ~37 na posse (antes ~29) e ~52 no ataque total.
+  equilibrado: { nome: "Equilibrado", defesa: 1.0, meio: 1.0, ataque: 1.0, energia: 0.44 },
+  ofensivo: { nome: "Ofensivo", defesa: 0.92, meio: 1.0, ataque: 1.1, energia: 0.5 },
+  defensivo: { nome: "Defensivo", defesa: 1.12, meio: 0.98, ataque: 0.86, energia: 0.4 },
+  "contra-ataque": { nome: "Contra-ataque", defesa: 1.08, meio: 0.9, ataque: 1.0, energia: 0.42 },
+  "ataque-total": { nome: "Ataque total", defesa: 0.82, meio: 1.0, ataque: 1.22, energia: 0.56 },
+  posse: { nome: "Posse de bola", defesa: 1.0, meio: 1.12, ataque: 0.92, energia: 0.4 },
 };
 export const PRESSAO = { meio: 1.05, defesa: 1.02, energia: 1.18, faltas: 1.35 };
 
@@ -114,8 +144,8 @@ export const NOTAS = {
 };
 
 // ---- energia e recuperação --------------------------------------------------
-export const RECUPERACAO_POR_DIA = 9;
-export const DIAS_LESAO = { min: 4, max: 35 };
+/** R197: 7 por dia (antes 9): quem joga quarta e domingo sem descanso vai caindo; uma semana de folga deixa inteiro. */
+export const RECUPERACAO_POR_DIA = 7;
 
 /** Venda rápida (leilão, R154): até `clubes` dão lance, cada um entre `minimo` e `maximo` do valor de mercado. */
 export const LEILAO = { clubes: 4, minimo: 0.8, maximo: 1.15 };

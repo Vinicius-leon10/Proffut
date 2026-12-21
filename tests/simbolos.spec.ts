@@ -15,10 +15,10 @@ test("R161 símbolo do campeonato: no painel, o do Brasileirão ao lado da Séri
     await expect.poll(() => img.evaluate((el) => (el as HTMLImageElement).complete && (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   };
 
-  // A faixa do campeonato: o símbolo da Série A ao lado do nome.
-  const faixa = principal.locator(".faixa-status");
+  // O campeonato (em pé, no alto da classificação desde o R196): o símbolo da Série A ao lado do nome.
+  const faixa = principal.locator(".mini-tabela");
   await expect(faixa.locator("h3").first()).toContainText("Série A");
-  await carregada('.faixa-status img.simbolo-liga[data-liga="A"]');
+  await carregada('.mini-tabela img.simbolo-liga[data-liga="A"]');
 
   // A Libertadores com o dela.
   const lista = principal.locator(".lista-do-painel");

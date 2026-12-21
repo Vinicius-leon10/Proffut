@@ -10,7 +10,7 @@ import { copasDoClube, situacaoCurtaNaCopa } from "../../engine/copas";
 import { emPreTemporada, meuJogoHoje, meuTimeNaPartida, provavelTime, proximaDataComJogo, proximoJogoDoClube, temporadaDoUsuarioEncerrada } from "../../engine/jogo";
 import { NOME_FASE_TORNEIO, posicaoNoTorneio, torneiosDoClube } from "../../engine/torneios";
 import { avancarJogo, simularFimDaTemporada } from "../acoes";
-import { Cartao, Escudo, SimboloDaLiga } from "../componentes";
+import { Cartao, Escudo, Icone, SimboloDaLiga } from "../componentes";
 import { rotuloPartida } from "../formatos";
 import { temaDaCompeticao } from "../temasDasCopas";
 import { useJogo, useLoja } from "../store";
@@ -28,10 +28,18 @@ const SITUACAO = {
 /** As linhas da tabela a partir de pouco antes do clube (ele entre as 5 primeiras linhas, que sempre aparecem; as de
  *  baixo somem quando falta altura). */
 function pertoDoClube<T extends { clubeId: string }>(tabela: T[], clubeId: string, quantas: number): T[] {
-  const i = Math.max(0, tabela.findIndex((l) => l.clubeId === clubeId));
-  const inicio = Math.max(0, Math.min(i - 2, tabela.length - 5));
+  const inicio = inicioPerto(tabela, clubeId, 5);
   return tabela.slice(inicio, inicio + quantas);
 }
+
+/** Onde começa a janela de `minimo` linhas com o clube (duas linhas antes dele, sem passar do fim da tabela). */
+function inicioPerto<T extends { clubeId: string }>(tabela: T[], clubeId: string, minimo: number): number {
+  const i = Math.max(0, tabela.findIndex((l) => l.clubeId === clubeId));
+  return Math.max(0, Math.min(i - 2, tabela.length - minimo));
+}
+
+/** Celular em pé (R196): a classificação mostra só as 4 linhas em volta do clube. */
+const LINHAS_EM_PE = 4;
 
 export function Painel() {
   const estado = useJogo();
@@ -139,8 +147,8 @@ export function Painel() {
       )}
 
       <div className="botoes-duplos">
-        <button className="botao" aria-label="Sala de troféus e recordes" onClick={() => abrir({ tipo: "trofeus" })}>🏆 Troféus</button>
-        <button className="botao" aria-label="Histórico e campeões" onClick={() => abrir({ tipo: "historico" })}>📜 Histórico</button>
+        <button className="botao" aria-label="Sala de troféus e recordes" onClick={() => abrir({ tipo: "trofeus" })}>Troféus</button>
+        <button className="botao" aria-label="Histórico e campeões" onClick={() => abrir({ tipo: "historico" })}>Histórico</button>
       </div>
       </div>
 
@@ -156,7 +164,7 @@ export function Painel() {
         </Cartao>
       )}
 
-      <section className="cartao faixa-status">
+      <section className={`cartao faixa-status${tabela.length > 0 ? " com-tabela" : ""}`}>
         <div>
           <h3>{nomeDaLiga} {estado.temporada}</h3>
           <span className="com-simbolo"><span className="numero num">{linha.j ? `${linha.pos}º` : "—"}</span><SimboloDaLiga competicao={ehSerie(serie) ? serie : principal?.id} /></span>
@@ -193,29 +201,37 @@ export function Painel() {
           );
         })}
         <button className="linha-do-painel" onClick={() => abrir({ tipo: "mensagens" })}>
-          <span className="cortar">{recente ? `${recente.lida ? "✉️" : "📩"} ${recente.titulo}` : "Mensagens"}</span>
+          <span className="com-simbolo icone-da-linha"><Icone nome="mensagens" /><span className="cortar">{recente ? recente.titulo : "Mensagens"}</span></span>
           <span className="mini fraco">{naoLidas ? `${naoLidas > 9 ? "9+" : naoLidas} ${naoLidas === 1 ? "nova" : "novas"}` : "ver todas"}<span className="seta">›</span></span>
         </button>
       </section>
 
-      {/* Telas altas (notebook, tablet): a classificação em volta do clube ocupa o resto da coluna (no celular não aparece). */}
+      {/* A classificação em volta do clube (R196). Em pé: logo embaixo do jogo, com 4 linhas, o selo da meta e a meta (a
+          coluna do campeonato da faixa some). Telas altas (notebook, tablet): ocupa o resto da coluna. Celular deitado: não
+          aparece. */}
       {tabela.length > 0 && (
-        <section className="cartao mini-tabela so-tela-alta" aria-label="Classificação">
+        <section className="cartao mini-tabela" aria-label="Classificação">
           <button className="cabeca-da-tabela" onClick={irParaTabelas}>
-            <h3 className="com-simbolo">Classificação · {nomeDaLiga}</h3><span className="seta">›</span>
+            <h3 className="com-simbolo"><SimboloDaLiga competicao={ehSerie(serie) ? serie : principal?.id} tamanho={16} />{nomeDaLiga} {estado.temporada}</h3>
+            <span className="com-simbolo"><span className={`chip so-em-pe ${SITUACAO[situacao].cor}`}>{SITUACAO[situacao].texto}</span><span className="seta">›</span></span>
           </button>
           <table>
             <thead><tr><th>#</th><th className="esq">Clube</th><th>J</th><th>SG</th><th>Pts</th></tr></thead>
             <tbody>
-              {pertoDoClube(tabela, meuId, 12).map((l) => (
-                <tr key={l.clubeId} className={l.clubeId === meuId ? "meu" : undefined}>
-                  <td>{l.pos}</td>
-                  <td className="esq"><span className="com-simbolo"><Escudo clube={estado.clubes[l.clubeId]} tamanho={20} /><span className="corta">{estado.clubes[l.clubeId].nome}</span></span></td>
-                  <td>{l.j}</td><td>{l.sg}</td><td><b>{l.pts}</b></td>
-                </tr>
-              ))}
+              {pertoDoClube(tabela, meuId, 12).map((l, k) => {
+                const n = inicioPerto(tabela, meuId, 5) + k;
+                const emPe = n >= inicioPerto(tabela, meuId, LINHAS_EM_PE) && n < inicioPerto(tabela, meuId, LINHAS_EM_PE) + LINHAS_EM_PE;
+                return (
+                  <tr key={l.clubeId} className={[l.clubeId === meuId ? "meu" : "", emPe ? "" : "fora-em-pe"].join(" ").trim() || undefined}>
+                    <td>{l.pos}</td>
+                    <td className="esq"><span className="com-simbolo"><Escudo clube={estado.clubes[l.clubeId]} tamanho={20} /><span className="corta">{estado.clubes[l.clubeId].nome}</span></span></td>
+                    <td>{l.j}</td><td>{l.sg}</td><td><b>{l.pts}</b></td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
+          {meta && <div className="mini fraco so-em-pe meta-da-tabela">meta: {meta}</div>}
         </section>
       )}
       </div>

@@ -90,6 +90,13 @@ export interface Jogador {
   clubeId: string | null;
   salario: number;
   lesaoDias: number;
+  /**
+   * A lesão de agora (R197): o tipo (chave de `LESOES` em constantes.ts), onde, o tempo total, o dia e o risco com que ele
+   * jogava. Falta nos saves antigos e nas lesões de antes (a tela mostra só os dias).
+   */
+  lesao?: { tipo: import("./lesoes").TipoDeLesao; local?: string; dias: number; data: string; risco?: import("./lesoes").Risco };
+  /** Dias com risco de recaída depois de uma lesão muscular (R197). */
+  recaida?: number;
   suspensaoJogos: number;
   /** Amarelos acumulados para suspensão (3 = um jogo de gancho). */
   amarelosAcumulados: number;

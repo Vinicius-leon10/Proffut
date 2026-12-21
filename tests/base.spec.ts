@@ -23,6 +23,6 @@ test("R194 Elenco → Base: os jovens da base, o treino cobrado no mês e o bot�
   // Subir para o profissional: sai da base e entra no elenco.
   await ficha.getByRole("button", { name: "Subir para o profissional" }).click();
   await expect(abaBase).toHaveText("Base · 2/8");
-  await page.getByRole("button", { name: "Profissional" }).click();
+  await page.getByRole("button", { name: "Jogadores" }).click();
   await expect(page.locator("main .lista .item .negrito", { hasText: nome }).first()).toBeVisible();
 });

@@ -47,7 +47,9 @@ test("R186 Mercado em lista com o escudo do clube, quanto melhora o time, se cab
   const todas = await linhas(page);
   expect(todas.length).toBeGreaterThan(10);
   for (const l of todas.slice(0, 20)) {
-    expect(l.cabe).toBe(dinheiro(l.preco) <= caixa ? "cabe no bolso" : "acima do caixa");
+    // Desde o R195, quem cabe no caixa mas passaria do limite da folha aparece "acima da folha".
+    if (dinheiro(l.preco) > caixa) expect(l.cabe).toBe("acima do caixa");
+    else expect(["cabe no bolso", "acima da folha"]).toContain(l.cabe);
     const ganho = l.forca - melhor[l.pos];
     expect(l.melhora).toBe(ganho > 0 ? `▲ +${ganho} sobre seu ${NOMES[l.pos as keyof typeof NOMES]}` : "");
   }
