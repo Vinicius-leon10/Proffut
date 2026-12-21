@@ -28,7 +28,8 @@ import {
   FASE_LIGA, agregado, avancarFases, chaveDaPartida, criarTemporada, decidePorPenaltis, ehSerie, temporadaEncerrada,
 } from "./competicoes";
 import { avancarCopasDeClubes, criarCopasDeClubes, viradaDasCopasDoCiclo } from "./copas";
-import { COTA_TV_ESTADUAL, COTA_TV_RODADA, DIAS_LESAO, MINIMO_POSICAO, RECUPERACAO_POR_DIA, TEMPORADA_INICIAL } from "./constantes";
+import { aplicarLesao, nomeDaLesao, passarDiaDaLesao, sortearLesao, tempoDeLesao } from "./lesoes";
+import { COTA_TV_ESTADUAL, COTA_TV_RODADA, MINIMO_POSICAO, RECUPERACAO_POR_DIA, TEMPORADA_INICIAL } from "./constantes";
 import { depoisDoMeuJogo, expirarConvites } from "./carreira";
 import { avisarContratos, cicloDoClubeId, garantirContratos } from "./contratos";
 import { melhorEmCampo, notasDaPartida } from "./notas";
@@ -36,7 +37,7 @@ import { registrarRecordes } from "./trofeus";
 import { atualizarConfianca, definirObjetivo } from "./diretoria";
 import { escalarAutomatico, forcaDoTime } from "./forca";
 import { lancar, marcarFolhaAprovada, precoDeReferencia, processarMes, publicoDoJogo } from "./financas";
-import { anotarLesao, elencoReal, gerarElenco, type JogadorReal } from "./gerador";
+import { elencoReal, gerarElenco, type JogadorReal } from "./gerador";
 import { completarLivres, elencoDe, gerarPropostas, reescalar, transferenciasDaIa } from "./mercado";
 import { enviarMensagem } from "./mensagens";
 import {
@@ -503,6 +504,8 @@ export function emPreTemporada(estado: EstadoJogo): boolean {
   return !estado.partidas.some((p) => p.jogada && p.data >= limite && (p.mandante === meu || p.visitante === meu));
 }
 
+const minuscula = (t: string) => t[0].toLowerCase() + t.slice(1);
+
 /** Passa os dias até `ate`: recuperação, lesões, virada de mês, propostas e janela de julho. */
 export function processarDias(estado: EstadoJogo, ate: string) {
   const dias = diasEntre(estado.data, ate);
@@ -513,11 +516,9 @@ export function processarDias(estado: EstadoJogo, ate: string) {
     estado.data = dia;
     for (const j of Object.values(estado.jogadores)) {
       j.energia = Math.min(100, j.energia + RECUPERACAO_POR_DIA);
-      if (j.lesaoDias > 0) {
-        j.lesaoDias--;
-        if (j.lesaoDias === 0 && j.clubeId === meu) {
-          enviarMensagem(estado, { tipo: "lesao", titulo: `${j.nome} recuperado`, texto: `${j.nome} está liberado pelo departamento médico.` });
-        }
+      if ((j.lesaoDias > 0 || j.recaida) && passarDiaDaLesao(j) && j.clubeId === meu) {
+        const recaida = j.recaida ? " Nos próximos dias ele ainda tem risco de recaída: vá com calma." : "";
+        enviarMensagem(estado, { tipo: "lesao", titulo: `${j.nome} recuperado`, texto: `${j.nome} está liberado pelo departamento médico.${recaida}` });
       }
     }
     // Base do usuário (R194): nasce no jogo novo, no save antigo e ao trocar de clube; o treino é cobrado na virada do mês.
@@ -758,9 +759,9 @@ function aplicarResultado(estado: EstadoJogo, pv: PartidaViva, elencos: Map<stri
       j.suspensaoJogos = 1;
     }
     for (const id of lado.lesionados) {
-      const j = estado.jogadores[id];
-      j.lesaoDias = rng.int(DIAS_LESAO.min, DIAS_LESAO.max);
-      anotarLesao(j);
+      // R197: o tipo e o tempo sorteados no lance (a partida de um save antigo não tem: uma de contato).
+      const l = lado.lesoes?.[id] ?? { ...sortearLesao(rng, false, "leve"), risco: "leve" as const };
+      aplicarLesao(estado.jogadores[id], l, p.data, l.risco);
     }
   }
   for (const e of p.eventos) {
@@ -792,7 +793,12 @@ function aplicarResultado(estado: EstadoJogo, pv: PartidaViva, elencos: Map<stri
     depoisDoMeuJogo(estado, p);
     const lado = p.mandante === meu ? lm : lv;
     const avisos: string[] = [];
-    for (const id of lado.lesionados) avisos.push(`${estado.jogadores[id].nome} está lesionado (${estado.jogadores[id].lesaoDias} dias).`);
+    for (const id of lado.lesionados) {
+      const j = estado.jogadores[id];
+      const l = j.lesao;
+      const cansado = l?.risco === "alto" ? " Ele jogava cansado, com risco alto." : l?.risco === "medio" ? " Ele jogava com risco médio." : "";
+      avisos.push(l ? `${j.nome}: ${minuscula(nomeDaLesao(l))}, fora por cerca de ${tempoDeLesao(j.lesaoDias)}.${cansado}` : `${j.nome} está lesionado (${j.lesaoDias} dias).`);
+    }
     for (const j of elencoDe(estado, meu)) {
       if (j.suspensaoJogos > 0 && (lado.expulsos.includes(j.id) || lado.amarelos[j.id])) avisos.push(`${j.nome} está suspenso para o próximo jogo.`);
     }

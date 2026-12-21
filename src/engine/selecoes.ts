@@ -24,9 +24,10 @@ import convocadosJson from "../../data/selecoes-2026/convocados.json";
 import { diasEntre, janelaDaCopa, somarDias, turnoEReturno, turnoUnico, type Confronto } from "./calendario";
 import { chavesDaFase, classificacao, vencedorDaChave, type LinhaTabela } from "./competicoes";
 import { diaDaSemana, sortearGrupos, type Dia } from "./copas";
-import { DIAS_LESAO, REPUTACAO } from "./constantes";
+import { REPUTACAO } from "./constantes";
+import { aplicarLesao, riscoDeLesao, sortearLesao } from "./lesoes";
 import { escalarAutomatico, forcaDoTime } from "./forca";
-import { anotarLesao, criarJogador, limitar } from "./gerador";
+import { criarJogador, limitar } from "./gerador";
 import { enviarMensagem } from "./mensagens";
 import { melhorEmCampo, notasDaPartida } from "./notas";
 import { disputarPenaltis, eventosParaGuardar, type PartidaViva } from "./partida";
@@ -1744,10 +1745,12 @@ function publicoDoJogoDeSelecoes(rng: Rng, estado: EstadoJogo, p: Partida): numb
 }
 
 /** Cansaço e risco de lesão de quem jogou um jogo de seleção da simulação rápida. */
-function desgaste(rng: Rng, jogadores: Jogador[]) {
+function desgaste(rng: Rng, jogadores: Jogador[], data: string) {
   for (const j of jogadores) {
+    const risco = riscoDeLesao(j);
     j.energia = Math.max(30, j.energia - rng.int(15, 25));
-    if (rng.chance(0.012)) { j.lesaoDias = Math.max(j.lesaoDias, rng.int(DIAS_LESAO.min, 20)); anotarLesao(j); }
+    // R197: o tipo da lesão (a muscular sobe com o risco de quem chegou cansado).
+    if (rng.chance(0.012)) aplicarLesao(j, sortearLesao(rng, rng.chance(risco === "leve" ? 0.4 : 0.6), risco), data, risco);
   }
 }
 
@@ -1768,7 +1771,12 @@ export function aplicarJogoDeSelecoes(estado: EstadoJogo, pv: PartidaViva, p: Pa
       j.selecao = { jogos: (j.selecao?.jogos ?? 0) + 1, gols: j.selecao?.gols ?? 0 };
       j.energia = Math.round(lado.energia[id] ?? j.energia);
     }
-    for (const id of lado.lesionados) if (estado.jogadores[id]) { estado.jogadores[id].lesaoDias = rng.int(DIAS_LESAO.min, DIAS_LESAO.max); anotarLesao(estado.jogadores[id]); }
+    for (const id of lado.lesionados) {
+      const j = estado.jogadores[id];
+      if (!j) continue;
+      const l = lado.lesoes?.[id] ?? { ...sortearLesao(rng, false, "leve"), risco: "leve" as const };
+      aplicarLesao(j, l, p.data, l.risco);
+    }
   }
   for (const e of p.eventos) {
     const j = e.jogador != null ? estado.jogadores[e.jogador] : undefined;
@@ -1795,7 +1803,7 @@ function depoisDoJogo(estado: EstadoJogo, p: Partida, _rng: Rng) {
 /** Depois de um jogo de seleções da simulação rápida (rapida.ts): cansaço, lesões, moral e ranking. */
 export function depoisDoJogoRapido(estado: EstadoJogo, p: Partida, jogaram: Jogador[]) {
   const rng = rngPara(estado.semente, `pos-jogo/${p.id}`);
-  desgaste(rng, jogaram);
+  desgaste(rng, jogaram, p.data);
   p.publico = publicoDoJogoDeSelecoes(rng, estado, p);
   depoisDoJogo(estado, p, rng);
 }

@@ -1508,3 +1508,44 @@ html[data-recorte="direita"] { --seguro-e: min(env(safe-area-inset-left, 0px), 1
 .treino { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; border: 1.5px solid var(--borda); border-radius: 10px; background: var(--cartao); color: var(--texto); font: inherit; font-size: .85rem; text-align: center; }
 .treino.ativo { border-color: var(--floresta); background: #e4eee7; font-weight: 700; }
 .treino:disabled { opacity: .45; }
+
+/* ---- Cansaço e risco de lesão (R197) ---------------------------------------------------------- */
+.risco-texto { display: inline-flex; align-items: center; gap: 4px; font-size: .68rem; font-weight: 700; white-space: nowrap; }
+.risco-texto .ponto, .aviso-risco .ponto { width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+.risco-texto.leve { color: var(--verde); }
+.risco-texto.medio { color: var(--amarelo); }
+.risco-texto.alto { color: var(--vermelho); }
+.forca-e-risco { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; flex-shrink: 0; }
+.item.faixa-risco { position: relative; }
+.item.faixa-risco.medio, .item.faixa-risco.alto { box-shadow: inset 3px 0 0 var(--dourado); padding-left: 8px; }
+.item.faixa-risco.alto { box-shadow: inset 3px 0 0 #d9463a; }
+.cartao-lesao { border-left: 4px solid #d9463a; }
+.cartao-lesao .tipo-lesao, .cartao-lesao .negrito.vermelho { color: var(--vermelho); }
+.cartao-risco { border-left: 4px solid var(--esmeralda); }
+.cartao-risco.medio { border-left-color: var(--dourado); }
+.cartao-risco.alto { border-left-color: #d9463a; }
+.contador-medico { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; margin-left: 4px; border-radius: 99px; background: #d9463a; color: #fff; font-size: .68rem; font-weight: 800; }
+.aviso-risco { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 12px; background: rgb(245 199 44 / 18%); color: var(--texto); font-size: .8rem; flex-shrink: 0; }
+.aviso-risco .ponto { color: var(--amarelo); }
+.campo-dos-titulares { flex-shrink: 0; }
+.campo-dos-titulares .campo { max-width: 440px; margin: 0 auto; }
+.cartao.lesionado { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; }
+.anel-dias { --feito: 0%; width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center;
+  background: conic-gradient(#d9463a var(--feito), #ecdcd6 0); }
+.anel-dias > * { width: 38px; height: 38px; border-radius: 50%; background: var(--cartao); display: grid; place-items: center; line-height: 1; text-align: center; }
+.tipo-lesao { font-weight: 700; font-size: .9rem; }
+.etiqueta-lesao { display: inline-block; margin-top: 4px; padding: 1px 8px; border-radius: 99px; font-size: .68rem; font-weight: 700; }
+.etiqueta-lesao.musculo { background: rgb(217 70 58 / 12%); color: var(--vermelho); }
+.etiqueta-lesao.contato { background: rgb(16 34 26 / 7%); color: var(--texto-2); }
+.vaga .risco-marca {
+  position: absolute; top: -4px; left: calc(50% - 28px);
+  width: 16px; height: 16px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.66rem; font-weight: 900; color: #10221a;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 40%);
+}
+.vaga .risco-marca.medio { background: var(--dourado); }
+.vaga .risco-marca.alto { background: #ef6a5a; color: #fff; }
+.anel-dias b { font-size: .95rem; }
+.anel-dias span { font-size: .55rem; color: var(--texto-2); }
+.abas-elenco .opcao { white-space: nowrap; padding-left: 4px; padding-right: 4px; font-size: .84rem; }

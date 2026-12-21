@@ -4,10 +4,11 @@
 import {
   AVISO_PRESSAO, CHANCE_EVENTO, CONVERSAO, CONVERSAO_PENALTI, ESTATISTICAS, ESTILOS, EXPOENTE_DISPUTA, EXPOENTE_POSSE, MANDO,
   MAX_SUBSTITUICOES, PESO_LANCE, PRESSAO, PROB_AMARELO_FALTA, PROB_ASSISTENCIA, PROB_CABECEIO_ESCANTEIO,
-  PROB_LESAO_JOGO, PROB_PENALTI_FALTA, PROB_VERMELHO_FALTA,
+  PROB_PENALTI_FALTA, PROB_VERMELHO_FALTA,
 } from "./constantes";
 import { FORMACOES, calcularSetores, disponivel, forcaEfetiva, type EmCampo, type Setores, type Vaga } from "./forca";
 import { lanceDoMinuto, lanceInicial, type MinutoEmNumeros } from "./campo";
+import { chanceNoMinuto, nomeDaLesao, riscoDeLesao, sortearLesao, type LesaoSorteada, type Risco } from "./lesoes";
 import type { Rng } from "./rng";
 import type { Clube, Estilo, EventoPartida, Jogador, Partida, Tatica } from "./tipos";
 
@@ -28,6 +29,8 @@ export interface LadoVivo {
   amarelos: Record<number, number>;
   expulsos: number[];
   lesionados: number[];
+  /** O tipo e o tempo de cada lesão do jogo (R197), e o risco com que ele estava no lance. Falta nas partidas de saves antigos. */
+  lesoes?: Record<number, LesaoSorteada & { risco: Risco }>;
   jogaram: number[];
   gols: number;
   /** Moral do clube (0–100): vale de 0,95 a 1,05 em todos os setores. */
@@ -198,6 +201,7 @@ export function montarLado(clube: Clube, jogadores: Jogadores, elenco: Jogador[]
     amarelos: {},
     expulsos: [],
     lesionados: [],
+    lesoes: {},
     jogaram: emCampo.map((a) => a.jogadorId),
     gols: 0,
     moral: clube.moral,
@@ -666,14 +670,22 @@ function gastarEnergia(lado: LadoVivo, jogadores: Jogadores) {
   }
 }
 
+const minuscula = (t: string) => t[0].toLowerCase() + t.slice(1);
+
 function verificarLesoes(pv: PartidaViva, iLado: 0 | 1, jogadores: Jogadores) {
   const lado = pv.lados[iLado];
   for (const a of [...lado.emCampo]) {
-    const cansaco = lado.energia[a.jogadorId] < 40 ? 1.6 : 1;
-    if (!pv.rng.chance((PROB_LESAO_JOGO / 92) * cansaco)) continue;
+    // R197: a muscular sobe com o cansaço do momento (e com a recaída e a idade); a de contato é igual para todos.
     const j = jogadores[a.jogadorId];
+    const energia = lado.energia[a.jogadorId] ?? j.energia;
+    const chance = chanceNoMinuto(j, energia);
+    if (!pv.rng.chance(chance.muscular + chance.contato)) continue;
+    const muscular = pv.rng() < chance.muscular / (chance.muscular + chance.contato);
+    const risco = riscoDeLesao(j, energia);
+    const lesao = sortearLesao(pv.rng, muscular, risco);
+    (lado.lesoes ??= {})[j.id] = { ...lesao, risco };
     lado.lesionados.push(j.id);
-    registrar(pv, { tipo: "lesao", lado: iLado, jogador: j.id, texto: `${j.nome} sente uma lesão e não tem condições de continuar.` });
+    registrar(pv, { tipo: "lesao", lado: iLado, jogador: j.id, texto: `${j.nome} sente uma lesão e não tem condições de continuar (${minuscula(nomeDaLesao(lesao))}).` });
     const entra = lado.substituicoes < MAX_SUBSTITUICOES ? melhorReserva(lado, a.vaga, jogadores) : undefined;
     if (entra != null) {
       substituir(pv, iLado, j.id, entra, jogadores);
