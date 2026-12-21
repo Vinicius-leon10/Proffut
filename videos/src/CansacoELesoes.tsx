@@ -26,8 +26,8 @@ export const FALAS = [
   "Rode o elenco e cuide do seu time. Proffut ponto com ponto br.",
 ];
 const CENAS_SEM_VOZ = [0, 3.0, 10.0, 17.4, 29.0, 33.6, 41.4, 46.8, 51.6, 56.4];
-/** Cortes pelas pausas da voz do usuário (preencher quando ele mandar o áudio). */
-const CENAS_VOZ = CENAS_SEM_VOZ;
+/** Cortes pelas pausas da voz do usuário (silencedetect; voz cortada 1,0 s no começo). */
+const CENAS_VOZ = [0, 2.35, 7.4, 14.55, 24.55, 28.75, 34.45, 39.0, 43.3, 48.8];
 export const DURACAO_LESOES = s(CENAS_SEM_VOZ[CENAS_SEM_VOZ.length - 1]);
 export const DURACAO_LESOES_VOZ = s(CENAS_VOZ[CENAS_VOZ.length - 1]);
 const VOZ = "voz-lesoes.mp3";
@@ -133,8 +133,8 @@ function Posse() {
     <Palco gap={44}>
       <Titulo texto={<>Posse de bola<br />também cansa</>} desde={2} tamanho={110} />
       <BarraDeEnergia rotulo="⚽ Depois do jogo" de={100} ate={60} desde={s(0.8)} duracao={s(2.2)} cor="white" />
-      <BarraDeEnergia rotulo="🛌 3 dias depois" de={60} ate={81} desde={s(3.4)} duracao={s(2.2)} cor="white" />
-      <Pilula desde={s(4.4)} fundo={COR.vermelho} cor="white" tamanho={44}>Recupera mais devagar</Pilula>
+      <BarraDeEnergia rotulo="🛌 3 dias depois" de={60} ate={81} desde={s(2.4)} duracao={s(2.0)} cor="white" />
+      <Pilula desde={s(3.4)} fundo={COR.vermelho} cor="white" tamanho={44}>Recupera mais devagar</Pilula>
     </Palco>
   );
 }
