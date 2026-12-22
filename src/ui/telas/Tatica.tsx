@@ -12,6 +12,7 @@ import { Barra, Cartao, Escudo, Folha, Pos } from "../componentes";
 import { voarEscudo } from "../movimento";
 import { useJogo, useLoja } from "../store";
 import { Situacao } from "./Elenco";
+import { Prancheta } from "./Prancheta";
 import { ComoOTimeJoga, ContraOAdversario, EscolherEstilo, EscolherFormacao, FuncoesDoTime, PlanoDeJogo } from "./OpcoesDaTatica";
 
 export function nomeCurto(nome: string): string {
@@ -57,7 +58,7 @@ function CamisaDesenhada({ cor, detalhe }: { cor: string; detalhe: string }) {
 }
 
 /** A camisa no campinho (R133): a oficial do clube, ou a desenhada nas cores dele; o goleiro de amarelo. O número vai por cima. */
-function Uniforme({ clube, numero, goleiro }: { clube: Clube; numero: number; goleiro: boolean }) {
+export function Uniforme({ clube, numero, goleiro }: { clube: Clube; numero: number; goleiro: boolean }) {
   const [, setFalhou] = useState(false);
   const oficial = !goleiro && CAMISAS.has(clube.id) && !CAMISAS_QUE_FALHARAM.has(clube.id);
   return (
@@ -379,10 +380,7 @@ export function Tatica() {
 
   return (
     <>
-      <div className="linha entre">
-        <h2>Tática</h2>
-        <button className="botao pequeno" onClick={automatica}>Escalar automático</button>
-      </div>
+      <Prancheta tatica={clube.tatica} setores={setores} />
 
       {problemas > 0 && (
         <p className="chip vermelho" style={{ whiteSpace: "normal" }}>
@@ -393,17 +391,9 @@ export function Tatica() {
 
       <div className="cartoes-em-colunas">
       <Cartao titulo="Força do time">
-        <div className="coluna" style={{ gap: 8 }}>
-          {setores.map((x) => (
-            <div key={x.nome}>
-              <div className="linha entre pequeno"><span>{x.nome}</span><span className="num negrito">{Math.round(x.valor)}</span></div>
-              <Barra valor={x.valor} cor="var(--esmeralda)" />
-            </div>
-          ))}
-          <div className="linha entre pequeno" style={{ marginTop: 4 }}>
-            <span>Cansaço por jogo</span>
-            <span className={`chip ${cansaco === "Baixo" ? "verde" : cansaco === "Normal" ? "azul" : cansaco === "Alto" ? "amarelo" : "vermelho"}`} data-cansaco={cansaco}>{cansaco}</span>
-          </div>
+        <div className="linha entre">
+          <span className="pequeno">Cansaço por jogo <span className={`chip ${cansaco === "Baixo" ? "verde" : cansaco === "Normal" ? "azul" : cansaco === "Alto" ? "amarelo" : "vermelho"}`} data-cansaco={cansaco}>{cansaco}</span></span>
+          <button className="botao pequeno" onClick={automatica}>Escalar automático</button>
         </div>
       </Cartao>
 

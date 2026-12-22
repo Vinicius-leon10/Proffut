@@ -35,9 +35,8 @@ const noDesenho = ([x, y]: [number, number]): [number, number] => [1 + (x / 100)
  * O campo 2D da partida (R60), no estilo dos aplicativos de futebol ao vivo: a bola com o caminho do minuto, a sombra
  * do time com a bola (do gol dele até onde chegou, com a ponta virada para o ataque) e o lance com o time e o jogador.
  */
-export function CampoDaPartida({ pv, meuLado, duracao, relogio, rotulo }: {
+export function CampoDaPartida({ pv, duracao, relogio, rotulo }: {
   pv: PartidaViva;
-  meuLado: 0 | 1;
   duracao: number;
   relogio: string;
   /** A competição e a rodada ("Série A · 1ª rodada"), embaixo no campo. */
@@ -46,7 +45,7 @@ export function CampoDaPartida({ pv, meuLado, duracao, relogio, rotulo }: {
   const estado = useJogo();
   const lance = pv.campo?.lance;
   if (!lance) return null;
-  const cor = (lado: 0 | 1) => (lado === meuLado ? "var(--esmeralda)" : "var(--azul)");
+  const cor = (lado: 0 | 1) => (lado === 0 ? "var(--fundo-m)" : "var(--fundo-v)");
   const pontos = lance.caminho.map(noDesenho);
   const fim = lance.caminho[lance.caminho.length - 1];
   const [bx, by] = pontos[pontos.length - 1];

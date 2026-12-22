@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { lerEscudos } from "../save/escudos";
 import { Aviso } from "./componentes";
+import { useCoresDoClube } from "./coresDoClube";
 import { useLoja } from "./store";
 import { AoVivo } from "./telas/AoVivo";
 import { Checagem } from "./telas/Checagem";
@@ -35,6 +36,8 @@ function Sobreposta() {
 
 export default function App() {
   const tela = useLoja((s) => s.tela);
+  // O jogo inteiro nas cores do clube do técnico.
+  useCoresDoClube(useLoja((s) => (s.tela === "jogo" && s.estado ? s.estado.clubes[s.estado.tecnico.clubeId]?.cores : undefined)));
   // Escudos importados pelo usuário, guardados no aparelho.
   useEffect(() => {
     lerEscudos().then((escudos) => useLoja.setState({ escudos }), () => undefined);

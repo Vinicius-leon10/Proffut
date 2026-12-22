@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { comArtigo } from "../../engine/artigos";
 import { MAX_SUBSTITUICOES } from "../../engine/constantes";
 import { FORMACOES, corForca, forcaEfetiva } from "../../engine/forca";
@@ -18,6 +18,7 @@ import { rotuloPartida } from "../formatos";
 import { apito, liberarSom, pararSons, tocarLances } from "../sons";
 import { useJogo, useLoja } from "../store";
 import { CampoDaPartida } from "./CampoDaPartida";
+import { Cartaz, estiloDoConfronto } from "./Cartaz";
 import { DisputaDePenaltisNaTela } from "./Penaltis";
 import { CampoDaEscalacao, FolhaDoTime, FolhaDosReservas, forcaMediaDoTime, mudarTaticaDoClube } from "./Tatica";
 import { ComoOTimeJoga, EscolherEstilo, EscolherFormacao, FuncoesDoTime } from "./OpcoesDaTatica";
@@ -34,16 +35,9 @@ function classeLance(e: EventoPartida): string {
   return "lance";
 }
 
-function prefixo(e: EventoPartida): string {
-  switch (e.tipo) {
-    case "gol": case "gol-penalti": return "⚽ ";
-    case "amarelo": return "🟨 ";
-    case "vermelho": return "🟥 ";
-    case "lesao": return "🩹 ";
-    case "substituicao": return "🔁 ";
-    case "penalti": return "❗ ";
-    default: return "";
-  }
+/** O cartãozinho antes do lance; os outros lances só com o texto. */
+function prefixo(e: EventoPartida) {
+  return e.tipo === "amarelo" || e.tipo === "vermelho" ? <i className={`cartao-juiz ${e.tipo}`} aria-hidden="true" /> : null;
 }
 
 function relogio(pv: PartidaViva): string {
@@ -191,9 +185,6 @@ export function AoVivo({ vivas }: { vivas: PartidaViva[] }) {
   // O adversário dominando os últimos 15 minutos: avisa e convida a mexer no time (no intervalo já há o convite).
   const pressao = !soAssistir && meu.estatisticas && !meu.terminada && !meu.intervalo ? sobPressao(meu.estatisticas, meuLado) : null;
   // O escudo do adversário abre o time titular dele no campinho.
-  // Cada time com a sua cor, como nas estatísticas: o meu em verde, o adversário em azul.
-  const progresso = meu.terminada ? 100 : Math.min(100, ((meu.tempo === 2 ? 45 : 0) + Math.min(45, meu.tempo === 2 ? meu.minuto - 45 : meu.minuto)) / 90 * 100);
-  const corDoLado = (lado: 0 | 1) => (lado === meuLado ? "var(--esmeralda)" : "var(--azul)");
   const escudoNoPlacar = (lado: 0 | 1, clube: Clube, tamanho: number) =>
     lado === meuLado ? <Escudo clube={clube} tamanho={tamanho} /> : (
       <button className="escudo-botao" onClick={() => setPainel("adversario")} aria-label={`Ver o time titular ${comArtigo("do", clube)}`}>
@@ -202,12 +193,9 @@ export function AoVivo({ vivas }: { vivas: PartidaViva[] }) {
     );
   // Antes do jogo, o placar grande com a força média em cima do escudo (R46); na partida, o campo 2D no alto e o placar
   // numa barra embaixo dele, como no exemplo do usuário (R60), sem a força média, para sobrar espaço para o campo (R61).
-  const timeNoPlacar = (lado: 0 | 1, l: LadoVivo, clube: Clube) =>
-    iniciado ? (
-      <div className="time">{escudoNoPlacar(lado, clube, 30)}<span className="nome corta">{clube.nome}</span></div>
-    ) : (
-      <div className="time"><MediaDoTime lado={l} />{escudoNoPlacar(lado, clube, 48)}<span className="nome corta" style={{ maxWidth: "100%" }}>{clube.nome}</span></div>
-    );
+  const timeNoPlacar = (lado: 0 | 1, clube: Clube) => (
+    <div className="time">{escudoNoPlacar(lado, clube, 30)}<span className="nome corta">{clube.nome}</span></div>
+  );
 
   return (
     <div className={`tela-cheia partida ${iniciado ? "iniciada" : "antes"}${daCopa ? classesDoTema(daCopa.chave) : ""}`} data-copa={daCopa?.chave} style={daCopa ? estiloDoTema(daCopa.tema, daCopa.chave) : undefined}>
@@ -216,12 +204,12 @@ export function AoVivo({ vivas }: { vivas: PartidaViva[] }) {
           sempre. As mesmas peças nos dois jeitos: virar a tela não recomeça nada (nem a disputa de pênaltis). */}
       {iniciado ? (
         <div className="coluna-do-campo">
-          <div className="placar ao-vivo" style={{ "--cor-m": corDoLado(0), "--cor-v": corDoLado(1) } as CSSProperties}>
-            <CampoDaPartida pv={meu} meuLado={meuLado} duracao={Math.round(INTERVALO_MS[velocidade] * 0.8)} relogio={temDisputa ? "Pênaltis" : relogio(meu)} rotulo={rotuloPartida(partida)} />
+          <div className="placar ao-vivo" style={estiloDoConfronto(clubeM, clubeV, meuLado)}>
+            <CampoDaPartida pv={meu} duracao={Math.round(INTERVALO_MS[velocidade] * 0.8)} relogio={temDisputa ? "Pênaltis" : relogio(meu)} rotulo={rotuloPartida(partida)} />
             <div className="times">
-              {timeNoPlacar(0, lm, clubeM)}
+              {timeNoPlacar(0, clubeM)}
               <div className="gols">{lm.gols} <span className="muito-fraco">x</span> {lv.gols}</div>
-              {timeNoPlacar(1, lv, clubeV)}
+              {timeNoPlacar(1, clubeV)}
             </div>
           </div>
           {!temDisputa && meu.estatisticas && (
@@ -233,15 +221,8 @@ export function AoVivo({ vivas }: { vivas: PartidaViva[] }) {
       ) : (
         <div className="placar">
           <div className="mini fraco centro com-simbolo" style={{ marginBottom: 6 }}>{daCopa && <SimboloDaLiga competicao={partida.serie} tamanho={26} />}{rotuloPartida(partida)}</div>
-          <div className="times">
-            {timeNoPlacar(0, lm, clubeM)}
-            <div className="centro">
-              <div className="gols">{lm.gols} <span className="muito-fraco">x</span> {lv.gols}</div>
-              <div className="relogio">{relogio(meu)}</div>
-            </div>
-            {timeNoPlacar(1, lv, clubeV)}
-          </div>
-          <div style={{ marginTop: 10 }}><Barra valor={progresso} cor="var(--dourado)" /></div>
+          <Cartaz clubes={[clubeM, clubeV]} meuLado={meuLado} tamanho={64} aoTocar={soAssistir ? undefined : () => setPainel("adversario")}
+            notas={[<MediaDoTime key="m" lado={lm} />, <MediaDoTime key="v" lado={lv} />]} />
         </div>
       )}
 
@@ -269,7 +250,7 @@ export function AoVivo({ vivas }: { vivas: PartidaViva[] }) {
                 <Segmentado opcoes={[{ valor: "1", rotulo: "1x" }, { valor: "2", rotulo: "2x" }]} valor={String(velocidade) as "1" | "2"} aoMudar={(v) => setVelocidade(Number(v) as 1 | 2)} />
               </div>
             )}
-            {!todasTerminadas && <button className="botao pequeno" onClick={irAoFim}>Fim ⏭</button>}
+            {!todasTerminadas && <button className="botao pequeno" onClick={irAoFim}>Ir ao fim</button>}
             {todasTerminadas && !emDisputa && <button className="botao primario cheio" onClick={continuar}>Continuar</button>}
           </div>
           {/* Numa linha só: Substituir e Tática durante o jogo, Notas no fim (R45) e a caixa da Rodada no lugar das abas
@@ -381,9 +362,8 @@ function EstatisticasDaPartida({ pv, meuLado }: { pv: PartidaViva; meuLado: 0 | 
   const [m, v] = e.lados;
   const par = (f: (l: EstatisticasLado) => number): [number, number] => [f(m), f(v)];
   const [cm, cv] = [cartoes(pv.lados[0]), cartoes(pv.lados[1])];
-  const cores = meuLado === 0 ? ["var(--esmeralda)", "var(--azul)"] : ["var(--azul)", "var(--esmeralda)"];
   return (
-    <div className="cartao estatisticas" style={{ "--cor-m": cores[0], "--cor-v": cores[1] } as CSSProperties}>
+    <div className="cartao estatisticas" style={estiloDoConfronto(estado.clubes[pv.lados[0].clubeId], estado.clubes[pv.lados[1].clubeId], meuLado)}>
       <div className="estat-times">
         {pv.lados.map((l) => (
           <span key={l.clubeId}>
@@ -608,7 +588,7 @@ function PainelTrocas({ pv, lado, aoFechar }: { pv: PartidaViva; lado: 0 | 1; ao
               <button key={j.id} className="item" onClick={() => setSai(j.id)} disabled={restantes <= 0}>
                 <Pos pos={a.vaga.pos} />
                 <div className="cresce">
-                  <div className="pequeno negrito corta">{j.nome}{l.amarelos[j.id] ? " 🟨" : ""}</div>
+                  <div className="pequeno negrito corta">{j.nome} {l.amarelos[j.id] ? <i className="cartao-juiz amarelo" /> : null}</div>
                   <div style={{ width: 90, marginTop: 4 }}><Barra valor={l.energia[j.id]} /></div>
                 </div>
                 <span className={`forca ${corForca(ef, j.forca)}`}>{ef}</span>

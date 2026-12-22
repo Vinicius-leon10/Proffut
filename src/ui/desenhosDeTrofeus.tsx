@@ -9,7 +9,8 @@ export type ModeloDeTrofeu =
   | "brasileirao" | "serie" | "copa-do-brasil" | "libertadores" | "sul-americana" | "orelhuda" | "liga-europa"
   | "mundial" | "conference" | "copa-europa" | "euro" | "copa-do-mundo" | "taca-alta" | "regional" | "estadual" | "liga" | "supercopa" | "acesso" | "vice";
 
-const FOTOS = new Set<string>(typeof __TROFEUS__ === "undefined" ? [] : __TROFEUS__);
+/** Campeonatos com a foto do troféu. */
+export const TROFEUS_COM_FOTO = new Set<string>(typeof __TROFEUS__ === "undefined" ? [] : __TROFEUS__);
 
 /**
  * O troféu de um título na sala: a foto do troféu de verdade (public/trofeus/<chave>.webp, dez/2026, R183) quando há;
@@ -17,7 +18,7 @@ const FOTOS = new Set<string>(typeof __TROFEUS__ === "undefined" ? [] : __TROFEU
  */
 export function TrofeuDoTitulo({ chave, tipo, tamanho = 56 }: { chave: string; tipo: "campeao" | "vice" | "acesso"; tamanho?: number }) {
   const [falhou, setFalhou] = useState(false);
-  if (tipo === "campeao" && FOTOS.has(chave) && !falhou) {
+  if (tipo === "campeao" && TROFEUS_COM_FOTO.has(chave) && !falhou) {
     return <img className="trofeu-foto" src={`trofeus/${chave}.webp`} alt="" aria-hidden="true" style={{ height: tamanho * 1.4 }} onError={() => setFalhou(true)} />;
   }
   if (tipo === "acesso") return <Trofeu modelo="acesso" tamanho={tamanho} />;

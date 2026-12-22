@@ -10,9 +10,12 @@ import { copasDoClube, situacaoCurtaNaCopa } from "../../engine/copas";
 import { emPreTemporada, meuJogoHoje, meuTimeNaPartida, provavelTime, proximaDataComJogo, proximoJogoDoClube, temporadaDoUsuarioEncerrada } from "../../engine/jogo";
 import { NOME_FASE_TORNEIO, posicaoNoTorneio, torneiosDoClube } from "../../engine/torneios";
 import { avancarJogo, simularFimDaTemporada } from "../acoes";
-import { Cartao, Escudo, Icone, SimboloDaLiga } from "../componentes";
+import { Barra, Cartao, Escudo, Icone, SimboloDaLiga } from "../componentes";
 import { rotuloPartida } from "../formatos";
+import { Cartaz } from "./Cartaz";
 import { temaDaCompeticao } from "../temasDasCopas";
+import { nivelDoEstadio } from "../../engine/estadio";
+import { TROFEUS_COM_FOTO } from "../desenhosDeTrofeus";
 import { useJogo, useLoja } from "../store";
 import { MensagemItem } from "./Mensagens";
 import { FolhaDoTime } from "./Tatica";
@@ -63,6 +66,24 @@ function useSemRolarEmPe(estado: unknown) {
     if (area && area.scrollHeight - area.clientHeight > 1 && escondidas < 12) setEscondidas(escondidas + 1);
   });
   return { escondidas };
+}
+
+/** A foto do troféu do campeonato do clube (a da Série A quando o dele não tem foto). */
+function TrofeuDoAtalho({ chave }: { chave: string }) {
+  return <img src={`trofeus/${TROFEUS_COM_FOTO.has(chave) ? chave : "A"}.webp`} alt="" />;
+}
+
+/** Os últimos 5 jogos do clube no campeonato dele: vitória, empate ou derrota, do mais antigo ao mais novo. */
+function UltimosJogos({ competicao, clubeId }: { competicao: string | undefined; clubeId: string }) {
+  const estado = useJogo();
+  const jogos = estado.partidas.filter((p) => p.serie === competicao && p.jogada && (p.mandante === clubeId || p.visitante === clubeId))
+    .sort((a, b) => a.data.localeCompare(b.data)).slice(-5);
+  if (!jogos.length) return null;
+  const letra = (p: (typeof jogos)[number]) => {
+    const saldo = (p.gm - p.gv) * (p.mandante === clubeId ? 1 : -1);
+    return saldo > 0 ? "V" : saldo < 0 ? "D" : "E";
+  };
+  return <span className="ultimos-jogos" aria-label={`Últimos jogos: ${jogos.map(letra).join(", ")}`}>{jogos.map((p) => <i key={p.id} className={letra(p)}>{letra(p)}</i>)}</span>;
 }
 
 export function Painel() {
@@ -135,48 +156,47 @@ export function Painel() {
     <div className="painel">
       <div className="painel-jogo">
       <section className="cartao placar-do-dia">
-        {diaDeCopa && hoje ? (
-          <div className="faixa-da-copa">
-            <SimboloDaLiga competicao={hoje.serie} tamanho={44} />
-            <div className="cresce">
-              <div className="nome-da-copa">{diaDeCopa.tema.nome}</div>
-              <h3>Jogo de hoje</h3>
-            </div>
-            <span className="mini fraco">{formatarData(hoje.data)}</span>
-          </div>
-        ) : (
-          <div className="linha entre">
-            <h3>{hoje ? "Jogo de hoje" : "Próximo jogo"}</h3>
-            {proximo && <span className="mini fraco">{formatarData(proximo.data)}</span>}
-          </div>
-        )}
         {proximo && adversario ? (
-          <>
-            <div className="frente-a-frente">
-              <div className="time"><Escudo clube={estado.clubes[meuNoJogo]} tamanho={56} /><b>{estado.clubes[meuNoJogo].nome}</b></div>
-              <div className="versus">x</div>
-              <div className="time">
-                <button className="escudo-botao" onClick={(e) => setVerAdversario(e.currentTarget.querySelector(".escudo")?.getBoundingClientRect() ?? e.currentTarget.getBoundingClientRect())} aria-label={`Ver o provável time titular ${comArtigo("do", adversario)}`}>
-                  <Escudo clube={adversario} tamanho={56} />
-                </button>
-                <b>{adversario.nome}{posAdversario ? <span className="fraco"> ({posAdversario}º)</span> : null}</b>
-              </div>
-            </div>
-            <div className="mini fraco centro com-simbolo"><SimboloDaLiga competicao={proximo.serie} tamanho={16} />{rotuloPartida(proximo)} · {ondeJoga}</div>
-          </>
+          <Cartaz
+            clubes={[estado.clubes[meuNoJogo], adversario]}
+            notas={[linha.j && proximo.serie === (ehSerie(serie) ? serie : principal?.id) ? `${linha.pos}º lugar` : null, posAdversario && proximo.serie === serie ? `${posAdversario}º lugar` : null]}
+            aoTocar={setVerAdversario}
+            tamanho={66}
+            rotuloDoToque={`Ver o provável time titular ${comArtigo("do", adversario)}`}
+          />
         ) : (
-          <p className="fraco pequeno">{encerrada ? "A temporada terminou." : minhaSerieAcabou ? `${nomeDaLiga} terminou para você. Os outros campeonatos ainda estão em andamento.` : "Sem jogos marcados."}</p>
+          <p className="sem-jogo">{encerrada ? "A temporada terminou." : minhaSerieAcabou ? `${nomeDaLiga} terminou para você. Os outros campeonatos ainda estão em andamento.` : "Sem jogos marcados."}</p>
         )}
-        <button className="botao primario grande cheio" aria-label={rotuloBotao} onClick={avancarJogo}>{encerrada ? `Encerrar ${estado.temporada} ▶` : hoje ? "Jogar ▶" : preTemporada ? "Pular para o início da temporada ▶" : "Avançar ▶"}</button>
+        <div className="acao-do-dia">
+          {diaDeCopa && hoje && <SimboloDaLiga competicao={hoje.serie} tamanho={46} />}
+          {proximo && (
+            <div className="cresce">
+              {diaDeCopa && hoje && <div className="nome-da-copa">{diaDeCopa.tema.nome}</div>}
+              <h3>{hoje ? "Jogo de hoje" : "Próximo jogo"}, {ondeJoga}</h3>
+              <span className="com-simbolo"><SimboloDaLiga competicao={diaDeCopa ? undefined : proximo.serie} tamanho={16} /><span className="corta">{diaDeCopa ? rotuloPartida(proximo).split(" · ").slice(1).join(" · ") : rotuloPartida(proximo)}{hoje ? "" : ` · ${formatarData(proximo.data)}`}</span></span>
+            </div>
+          )}
+          <button className="botao primario grande" aria-label={rotuloBotao} onClick={avancarJogo}>{encerrada ? `Encerrar ${estado.temporada}` : hoje ? "Jogar" : preTemporada ? "Pular para o início da temporada" : "Avançar"}<Icone nome="play" /></button>
+        </div>
       </section>
 
       {minhaSerieAcabou && !encerrada && (
         <button className="botao cheio" onClick={simularFimDaTemporada}>Simular até o fim da temporada</button>
       )}
 
-      <div className="botoes-duplos">
-        <button className="botao" aria-label="Sala de troféus e recordes" onClick={() => abrir({ tipo: "trofeus" })}>Troféus</button>
-        <button className="botao" aria-label="Histórico e campeões" onClick={() => abrir({ tipo: "historico" })}>Histórico</button>
+      <div className="botoes-duplos atalhos">
+        <button className="atalho" aria-label="Estádio" onClick={() => abrir({ tipo: "financas" })}>
+          <img src={`estadios/estadio-${nivelDoEstadio(clube.estadio.capacidade).nivel}.webp`} alt="" />
+          <span>{clube.estadio.nome}</span>
+        </button>
+        <button className="atalho" aria-label="Sala de troféus e recordes" onClick={() => abrir({ tipo: "trofeus" })}>
+          <TrofeuDoAtalho chave={ehSerie(serie) ? serie : principal?.id ?? "A"} />
+          <span>Troféus</span>
+        </button>
+        <button className="atalho" aria-label="Histórico e campeões" onClick={() => abrir({ tipo: "historico" })}>
+          <span className="ano-do-atalho" aria-hidden="true">{estado.temporada}</span>
+          <span>Histórico</span>
+        </button>
       </div>
       </div>
 
@@ -200,18 +220,18 @@ export function Painel() {
           {meta && <span className="mini fraco">meta: {meta}</span>}
         </div>
         <button className="coluna-botao" aria-label="Finanças" onClick={() => abrir({ tipo: "financas" })}>
-          <h3>Caixa</h3>
           <span className={`numero num ${clube.caixa < 0 ? "vermelho" : ""}`}>{formatarDinheiro(clube.caixa).replace("R$ ", "")}</span>
+          <h3>Caixa</h3>
           <span className="mini fraco">folha {formatarDinheiro(folhaSalarial(estado, meuId)).replace("R$ ", "")}</span>
-          <span className="mini fraco">moral {Math.round(clube.moral)}</span>
         </button>
-        <div>
-          <h3>Confiança</h3>
-          <span className="numero num">{Math.round(estado.tecnico.confiancaDiretoria)}</span>
-          <span className="mini fraco">torcida {Math.round(estado.tecnico.confiancaTorcida)}</span>
-          <span className="mini fraco">reputação {Math.round(reputacaoDoTecnico(estado))}</span>
-          {emRisco && <span className="chip vermelho">Cargo em risco</span>}
-        </div>
+        {([["Diretoria", estado.tecnico.confiancaDiretoria], ["Torcida", estado.tecnico.confiancaTorcida], ["Moral", clube.moral], ["Reputação", reputacaoDoTecnico(estado)]] as const).map(([nome, v]) => (
+          <div key={nome} className="medidor">
+            <span className="numero num">{Math.round(v)}</span>
+            <h3>{nome}</h3>
+            <Barra valor={v} cor={nome === "Diretoria" && emRisco ? "var(--vermelho)" : "var(--clube)"} />
+          </div>
+        ))}
+        {emRisco && <span className="chip vermelho cargo-em-risco">Cargo em risco</span>}
       </section>
 
       <section className="cartao lista-do-painel">
@@ -248,6 +268,11 @@ export function Painel() {
             <h3 className="com-simbolo"><SimboloDaLiga competicao={ehSerie(serie) ? serie : principal?.id} tamanho={16} />{nomeDaLiga} {estado.temporada}</h3>
             <span className="com-simbolo">{meta && <span className="mini fraco so-em-pe meta-da-tabela">meta: {meta}</span>}<span className={`chip so-em-pe ${SITUACAO[situacao].cor}`}>{SITUACAO[situacao].texto}</span><span className="seta">›</span></span>
           </button>
+          <div className="campanha">
+          <div className="posicao-no-campeonato so-em-pe">
+            <span className="grande num">{linha.j ? linha.pos : "–"}<sup>º</sup></span>
+            <UltimosJogos competicao={ehSerie(serie) ? serie : principal?.id} clubeId={meuId} />
+          </div>
           <table>
             <thead><tr><th>#</th><th className="esq">Clube</th><th>J</th><th>SG</th><th>Pts</th></tr></thead>
             <tbody>
@@ -264,6 +289,7 @@ export function Painel() {
               })}
             </tbody>
           </table>
+          </div>
         </section>
       )}
       </div>
