@@ -1,4 +1,4 @@
-// Vídeo "Visual novo" (dez/2026, R200–R203): antes e depois, o jogo na cor de cada clube, o cartaz de cada partida, o placar
+// Vídeo "Visual novo" (dez/2026, R200–R205, já com o visual arredondado): antes e depois, o jogo na cor de cada clube, o cartaz de cada partida, o placar
 // de TV num Grêmio x São Paulo de verdade do jogo, a prancheta que se mexe e as camisas no Elenco e no Mercado. O próprio
 // vídeo usa o visual novo: letra Archivo, fundo na cor do clube da cena e as listras do cartaz.
 // Padrão de sempre (Troca, Flashes, Sons, música), sem legenda e sem voz (a fala em FALAS). Telas de videos/visual/capturar.mjs.
@@ -116,7 +116,7 @@ function Titulo({ children, desde = 2, tamanho = 150, cor = "white" }: { childre
 
 function Etiqueta({ children, desde, fundo = COR.dourado, cor = TINTA, tamanho = 52 }: { children: ReactNode; desde: number; fundo?: string; cor?: string; tamanho?: number }) {
   const m = useMola(desde, 190);
-  return <div style={{ ...ARCHIVO, fontStretch: "85%", fontWeight: 750, fontSize: tamanho, background: fundo, color: cor, borderRadius: 22, padding: "14px 34px", opacity: m, transform: `scale(${0.6 + m * 0.4})`, boxShadow: "0 18px 50px rgba(0,0,0,0.35)", whiteSpace: "nowrap" }}>{children}</div>;
+  return <div style={{ ...ARCHIVO, fontStretch: "85%", fontWeight: 750, fontSize: tamanho, background: fundo, color: cor, borderRadius: 999, padding: "14px 40px", opacity: m, transform: `scale(${0.6 + m * 0.4})`, boxShadow: "0 18px 50px rgba(0,0,0,0.35)", whiteSpace: "nowrap" }}>{children}</div>;
 }
 
 const PROPORCAO = 393 / 852;
@@ -239,7 +239,7 @@ function Faixa({ nome, i, f }: { nome: string; i: number; f: number }) {
   // Os seis cabem na tela dois a dois na altura: a pilha sobe devagar para mostrar todos.
   const sobe = interpolate(f, [s(1.6), s(4.4)], [0, -560], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: (t) => t * t * (3 - 2 * t) });
   return (
-    <div style={{ position: "absolute", left: 50, top: i * 392 + sobe, width: 980, height: 360, borderRadius: 30, overflow: "hidden", opacity: Math.min(1, m * 1.5), transform: `translateX(${(1 - m) * (i % 2 ? 1000 : -1000)}px)`, boxShadow: "0 26px 60px rgba(20,23,26,0.3)" }}>
+    <div style={{ position: "absolute", left: 50, top: i * 392 + sobe, width: 980, height: 360, borderRadius: 72, overflow: "hidden", opacity: Math.min(1, m * 1.5), transform: `translateX(${(1 - m) * (i % 2 ? 1000 : -1000)}px)`, boxShadow: "0 26px 60px rgba(20,23,26,0.3)" }}>
       <Img src={tela(`cartaz-${nome}`)} style={{ position: "absolute", left: -4, top: -8, width: 988 }} />
     </div>
   );
@@ -308,7 +308,7 @@ function PranchetaViva() {
       <AbsoluteFill style={{ ...coluna, paddingTop: 230, gap: 70 }}>
         <Titulo tamanho={166}>A prancheta<br />se mexe</Titulo>
         <div style={{ perspective: 2000 }}>
-          <div style={{ width: 1000, background: "#430000", borderRadius: 44, padding: "34px 30px 26px", boxSizing: "border-box", boxShadow: "0 50px 110px rgba(0,0,0,0.5)", opacity: m, transform: `translateY(${(1 - m) * 300}px) rotateX(${10 - m * 4}deg) rotateY(${Math.sin(f / 40) * 3}deg)` }}>
+          <div style={{ width: 1000, background: "#430000", borderRadius: 70, padding: "34px 30px 26px", boxSizing: "border-box", boxShadow: "0 50px 110px rgba(0,0,0,0.5)", opacity: m, transform: `translateY(${(1 - m) * 300}px) rotateX(${10 - m * 4}deg) rotateY(${Math.sin(f / 40) * 3}deg)` }}>
             <svg viewBox={`3 2 ${L - 6} ${A - 4}`} style={{ width: "100%", display: "block" }}>
               <defs><marker id="seta-video" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M1 1 L6 4 L1 7" fill="none" stroke={COR.dourado} strokeWidth="1.5" strokeLinecap="round" /></marker></defs>
               <rect x={ap[0]} y={4} width={ap[1] - ap[0]} height={A - 8} fill="rgba(255,255,255,0.09)" />

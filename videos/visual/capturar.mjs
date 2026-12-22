@@ -23,7 +23,7 @@ const abrir = async (clube, porta = 4173) => {
 const foto = (page, nome) => page.screenshot({ path: `${pasta}/${nome}.png` });
 const aba = async (page, nome) => { await page.locator("nav.abas").getByRole("button", { name: nome }).click(); await page.waitForTimeout(1200); };
 
-if (parte === "clubes") for (const c of ["flamengo", "palmeiras", "gremio", "corinthians", "fluminense", "criciuma", "santa-cruz", "boca-juniors"]) {
+if (parte === "clubes") for (const c of ["flamengo", "palmeiras", "gremio", "corinthians", "fluminense", "criciuma", "santa-cruz"]) {
   const page = await abrir(c);
   await foto(page, `clube-${c}`);
   await page.locator(".cartaz").first().screenshot({ path: `${pasta}/cartaz-${c}.png` });
@@ -54,7 +54,7 @@ if (parte === "partida") {
   await page.waitForTimeout(1200);
   await foto(page, "antes-do-jogo");
   await page.getByRole("button", { name: "Começar o jogo", exact: true }).click();
-  await page.waitForTimeout(1500); await foto(page, "jogo-debug"); await page.getByText("2x", { exact: true }).click();
+  await page.waitForTimeout(1500); await page.getByText("2x", { exact: true }).click();
   let placar = "";
   for (let i = 0; i < 1200; i++) {
     const v = await page.evaluate(() => document.querySelector(".placar .gols")?.textContent?.replace(/\s+/g, "") ?? "");
