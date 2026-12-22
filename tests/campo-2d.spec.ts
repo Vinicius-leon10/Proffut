@@ -31,7 +31,10 @@ test("R60 na partida, o campo 2D fica em cima, no lugar do placar grande e dos e
   await expect(campo).toBeVisible();
   const caixa = (await campo.boundingBox())!;
   expect(caixa.y, "o campo começa no alto").toBeLessThanOrEqual(1);
-  expect(caixa.width, "de ponta a ponta").toBeCloseTo(page.viewportSize()!.width, 0);
+  // Desde o R204 (visual arredondado) o campo tem os cantos redondos e só uma folga fina, igual dos dois lados.
+  const direita = page.viewportSize()!.width - caixa.x - caixa.width;
+  expect(caixa.x, "quase de ponta a ponta").toBeLessThanOrEqual(10);
+  expect(direita, "a mesma folga dos dois lados").toBeCloseTo(caixa.x, 0);
   await expect(campo.locator(".relogio")).toBeVisible();
   const gols = (await page.locator(".placar .gols").boundingBox())!;
   expect(gols.y, "o placar fica embaixo do campo").toBeGreaterThanOrEqual(caixa.y + caixa.height - 1);

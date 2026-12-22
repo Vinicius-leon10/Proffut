@@ -84,7 +84,8 @@ test.describe("no celular deitado", () => {
     await page.setViewportSize({ width: 390, height: 664 });
     const campo = await caixa(page.locator(".campo-2d"));
     const lances = await caixa(page.locator(".tela-cheia .conteudo", { has: page.getByRole("heading", { name: "Lances" }) }));
-    expect(campo.width, "o campo de ponta a ponta").toBeGreaterThan(388);
+    // Desde o R204, com os cantos redondos e uma folga fina dos dois lados.
+    expect(campo.width, "o campo quase de ponta a ponta").toBeGreaterThanOrEqual(370);
     expect(lances.y, "os lances embaixo do campo").toBeGreaterThanOrEqual(campo.y + campo.height - 1);
   });
 });
