@@ -1,3 +1,4 @@
+import { ComoInstalar, DURACAO_INSTALAR, DURACAO_INSTALAR_VOZ } from "./ComoInstalar";
 import { Composition } from "remotion";
 import { Episodio01, DURACAO_EP01 } from "./Episodio01";
 import { Episodio02, DURACAO_EP02 } from "./Episodio02";
@@ -46,6 +47,8 @@ export const Raiz = () => (
     <Composition id="TaticasNovasComVoz" component={TaticasNovas} defaultProps={{ comVoz: true }} durationInFrames={DURACAO_TATICAS_VOZ} {...tela} />
     <Composition id="VisualNovo" component={VisualNovo} durationInFrames={DURACAO_VISUAL} {...tela} />
     <Composition id="VisualNovoComVoz" component={VisualNovo} defaultProps={{ comVoz: true }} durationInFrames={DURACAO_VISUAL_VOZ} {...tela} />
+    <Composition id="ComoInstalar" component={ComoInstalar} durationInFrames={DURACAO_INSTALAR} {...tela} />
+    <Composition id="ComoInstalarComVoz" component={ComoInstalar} defaultProps={{ comVoz: true }} durationInFrames={DURACAO_INSTALAR_VOZ} {...tela} />
     <Composition id="NovoEndereco" component={NovoEndereco} durationInFrames={DURACAO_ENDERECO} {...tela} />
     <Composition id="NovoEnderecoComVoz" component={NovoEndereco} defaultProps={{ comVoz: true }} durationInFrames={DURACAO_ENDERECO} {...tela} />
     <Composition id="CadaCopa" component={CadaCopa} durationInFrames={DURACAO_COPAS} {...tela} />
