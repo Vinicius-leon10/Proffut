@@ -61,14 +61,16 @@ test("R31 visual claro: fundo claro, topo na cor do clube, menu de baixo claro c
   expect(contraste(await cor(cartao.locator("h3").first()), fundoCartao)).toBeGreaterThanOrEqual(7);
   expect(contraste(await cor(cartao.locator(".fraco").first()), fundoCartao)).toBeGreaterThanOrEqual(4.5);
 
-  // Tabelas: as abas de cima continuam o topo, na cor do clube, com a escolhida em branco (e o risco embaixo dela).
+  // Tabelas: as abas de cima numa barra clara, com a escolhida numa pílula na cor do clube (R204), todas legíveis.
   await aba(page, "Tabelas");
-  const escolhido = page.locator("main .segmentado button.ativo").first();
-  const corSegmento = await cor(page.locator("main .segmentado").first(), "background-color");
-  expect(corSegmento, "abas de cima na cor do clube").toEqual(corDoClube);
-  expect(contraste(await cor(escolhido), corSegmento)).toBeGreaterThanOrEqual(4.5);
-  expect(contraste(await cor(page.locator("main .segmentado").first().locator("button:not(.ativo)").first()), corSegmento)).toBeGreaterThanOrEqual(4.5);
-  expect(await estilo(escolhido, "box-shadow"), "o risco embaixo da escolhida").toContain("inset");
+  const barra = page.locator("main .segmentado").first();
+  const escolhido = barra.locator("button.ativo");
+  const corDaBarra = await cor(barra, "background-color");
+  expect(luz(corDaBarra), "abas de cima numa barra clara").toBeGreaterThan(0.85);
+  const corEscolhido = await cor(escolhido, "background-color");
+  expect(corEscolhido, "a escolhida na cor do clube").toEqual(corDoClube);
+  expect(contraste(await cor(escolhido), corEscolhido)).toBeGreaterThanOrEqual(4.5);
+  expect(contraste(await cor(barra.locator("button:not(.ativo)").first()), corDaBarra)).toBeGreaterThanOrEqual(4.5);
 
   // Tática: título da página na letra do jogo. O campinho continua verde (o do time do adversário, no painel).
   await aba(page, "Tática");

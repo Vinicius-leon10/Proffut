@@ -12,6 +12,7 @@ import "@fontsource/dm-serif-display/latin-400.css";
 import "@fontsource-variable/archivo/wdth.css";
 import "./ui/estilo.css";
 import "./ui/repaginada.css";
+import "./ui/arredondado.css";
 
 ocuparTelaInteira();
 // Chrome e Edge: o pedido de instalação fica guardado para o botão das Configurações (R173).
