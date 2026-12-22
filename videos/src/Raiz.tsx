@@ -17,6 +17,7 @@ import { MercadoNovo, DURACAO_MERCADO } from "./MercadoNovo";
 import { BaseDoClube, DURACAO_BASE, DURACAO_BASE_VOZ } from "./BaseDoClube";
 import { CansacoELesoes, DURACAO_LESOES, DURACAO_LESOES_VOZ } from "./CansacoELesoes";
 import { TaticasNovas, DURACAO_TATICAS, DURACAO_TATICAS_VOZ } from "./TaticasNovas";
+import { VisualNovo, DURACAO_VISUAL, DURACAO_VISUAL_VOZ } from "./VisualNovo";
 import { DURACAO } from "./variantes/comum";
 import { VersaoCompleta } from "./variantes/VersaoCompleta";
 import { VersaoFlutuante } from "./variantes/VersaoFlutuante";
@@ -43,6 +44,8 @@ export const Raiz = () => (
     <Composition id="CansacoELesoesComVoz" component={CansacoELesoes} defaultProps={{ comVoz: true }} durationInFrames={DURACAO_LESOES_VOZ} {...tela} />
     <Composition id="TaticasNovas" component={TaticasNovas} durationInFrames={DURACAO_TATICAS} {...tela} />
     <Composition id="TaticasNovasComVoz" component={TaticasNovas} defaultProps={{ comVoz: true }} durationInFrames={DURACAO_TATICAS_VOZ} {...tela} />
+    <Composition id="VisualNovo" component={VisualNovo} durationInFrames={DURACAO_VISUAL} {...tela} />
+    <Composition id="VisualNovoComVoz" component={VisualNovo} defaultProps={{ comVoz: true }} durationInFrames={DURACAO_VISUAL_VOZ} {...tela} />
     <Composition id="NovoEndereco" component={NovoEndereco} durationInFrames={DURACAO_ENDERECO} {...tela} />
     <Composition id="NovoEnderecoComVoz" component={NovoEndereco} defaultProps={{ comVoz: true }} durationInFrames={DURACAO_ENDERECO} {...tela} />
     <Composition id="CadaCopa" component={CadaCopa} durationInFrames={DURACAO_COPAS} {...tela} />
