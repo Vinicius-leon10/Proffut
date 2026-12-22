@@ -4,8 +4,8 @@
  * atualização, troque os textos. `null` tira o aviso.
  */
 export const NOVIDADE: { curto: string; titulo: string } | null = {
-  curto: "Cansaço e lesões",
-  titulo: "Cansaço de verdade, risco de lesão e departamento médico no Elenco",
+  curto: "Táticas novas",
+  titulo: "12 formações, táticas que se enfrentam e plano de jogo na partida",
 };
 
 export const INSTAGRAM = "https://www.instagram.com/proffutoficial";

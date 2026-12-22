@@ -47,15 +47,46 @@ export type Caracteristica =
   | "VEL"; // velocidade
 
 export type Estilo = "equilibrado" | "ofensivo" | "defensivo" | "contra-ataque" | "ataque-total" | "posse";
-export type Marcacao = "normal" | "pressao";
-export type Jogadas = "meio" | "pontas";
-export type Formacao = "4-4-2" | "4-3-3" | "3-5-2" | "4-5-1" | "5-3-2" | "4-2-4";
+export type Marcacao = "recuada" | "normal" | "pressao";
+export type Jogadas = "meio" | "pontas" | "longa";
+export type Formacao =
+  | "4-4-2" | "4-3-3" | "3-5-2" | "4-5-1" | "5-3-2" | "4-2-4"
+  | "4-2-3-1" | "4-1-4-1" | "4-3-1-2" | "3-4-3" | "3-4-2-1" | "5-4-1";
+/** Linha de defesa (R199): recuada fecha os espaços atrás; alta aperta o adversário e sofre com atacante rápido. */
+export type LinhaDefesa = "recuada" | "normal" | "alta";
+/** Ritmo do time (R199): cadenciar troca passes e cansa menos; acelerar cria mais lances e cansa mais. */
+export type Ritmo = "cadenciado" | "normal" | "acelerado";
+/** Escanteios e faltas (R199): bola alta na área (vale cabeceio) ou cobrança curta. */
+export type BolaParada = "area" | "curta";
+/** Funções por setor (R199; parte 3). Falta = "normal". */
+export interface Funcoes {
+  laterais?: "apoiam" | "normal" | "ficam";
+  meias?: "chegam" | "normal" | "protegem";
+  centroavante?: "fixo" | "normal" | "sai";
+}
+/** Quando uma ordem do plano de jogo vale (R199; parte 3). */
+export type SituacaoDoPlano = "perdendo" | "empatando" | "ganhando" | "um-a-menos";
+/** Uma ordem do plano de jogo: na situação e a partir do minuto, o auxiliar muda a tática assim. */
+export interface OrdemDoPlano {
+  quando: SituacaoDoPlano;
+  /** A partir deste minuto (1 a 90). Na "um-a-menos", vale a qualquer hora. */
+  minuto: number;
+  ligada: boolean;
+  muda: Partial<Pick<Tatica, "estilo" | "marcacao" | "linha" | "ritmo" | "jogadas">>;
+}
 
 export interface Tatica {
   formacao: Formacao;
   estilo: Estilo;
   marcacao: Marcacao;
   jogadas: Jogadas;
+  /** Campos do R199, opcionais (saves antigos e clubes do computador de antes: "normal"). */
+  linha?: LinhaDefesa;
+  ritmo?: Ritmo;
+  bolaParada?: BolaParada;
+  funcoes?: Funcoes;
+  /** Plano de jogo do usuário (falta = o plano padrão, `PLANO_PADRAO`). */
+  plano?: OrdemDoPlano[];
 }
 
 export interface EstatisticasJogador {

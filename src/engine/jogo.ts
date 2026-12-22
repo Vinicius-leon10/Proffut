@@ -105,9 +105,11 @@ export const ELENCOS_REAIS = { ...(jogadoresJson.elencos as Record<string, Jogad
 /** Tática inicial dos clubes da IA: os fortes atacam mais, os fracos se fecham. */
 function taticaDaIa(ficha: FichaClube, rng: ReturnType<typeof criarRng>): Tatica {
   const forca = (ficha.forcaElenco.min + ficha.forcaElenco.max) / 2;
-  const formacao = rng.escolherPeso<Formacao>(["4-4-2", "4-3-3", "4-5-1", "3-5-2", "5-3-2"], (f) =>
-    ({ "4-4-2": 4, "4-3-3": 3, "4-5-1": 2, "3-5-2": 1, "5-3-2": 1, "4-2-4": 0 })[f],
-  );
+  // R199: as formações novas entram na escolha (o mesmo sorteio de antes, uma só vez).
+  const pesos: Partial<Record<Formacao, number>> = {
+    "4-4-2": 4, "4-3-3": 3, "4-2-3-1": 2, "4-5-1": 1.5, "4-1-4-1": 0.5, "4-3-1-2": 1, "3-5-2": 1, "3-4-3": 0.5, "3-4-2-1": 0.25, "5-3-2": 0.75, "5-4-1": 0.25,
+  };
+  const formacao = rng.escolherPeso<Formacao>(Object.keys(pesos) as Formacao[], (f) => pesos[f] ?? 0);
   const estilos: Estilo[] = forca >= 72 ? ["ofensivo", "posse", "equilibrado"] : forca >= 55 ? ["equilibrado", "equilibrado", "ofensivo", "contra-ataque"] : ["equilibrado", "defensivo", "contra-ataque"];
   return { formacao, estilo: rng.escolher(estilos), marcacao: rng.chance(0.25) ? "pressao" : "normal", jogadas: rng.chance(0.5) ? "meio" : "pontas" };
 }

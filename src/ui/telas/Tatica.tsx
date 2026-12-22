@@ -1,16 +1,18 @@
 import { useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from "react";
 import { comArtigo } from "../../engine/artigos";
-import { ESTILOS } from "../../engine/constantes";
 import { FORMACOES, NOMES_POSICAO, calcularSetores, capitaoDoTime, corForca, disponivel, escalarAutomatico, forcaEfetiva, type Vaga } from "../../engine/forca";
 import { elencoDoTime } from "../../engine/jogo";
 import { NOME_DO_RISCO, riscoDeLesao } from "../../engine/lesoes";
 import { elencoDe } from "../../engine/mercado";
+import { ESTILOS } from "../../engine/constantes";
 import { notaCobrador, redistribuir, type LadoVivo } from "../../engine/partida";
-import type { Clube, EstadoJogo, Estilo, Formacao, Jogador, Posicao, Tatica as TaticaTipo } from "../../engine/tipos";
-import { Barra, Cartao, Escudo, Folha, Opcoes, Pos } from "../componentes";
+import { cansacoDoJogo, fatoresDaTatica } from "../../engine/taticas";
+import type { Clube, EstadoJogo, Estilo, Jogador, Posicao, Tatica as TaticaTipo } from "../../engine/tipos";
+import { Barra, Cartao, Escudo, Folha, Pos } from "../componentes";
 import { voarEscudo } from "../movimento";
 import { useJogo, useLoja } from "../store";
 import { Situacao } from "./Elenco";
+import { ComoOTimeJoga, ContraOAdversario, EscolherEstilo, EscolherFormacao, FuncoesDoTime, PlanoDeJogo } from "./OpcoesDaTatica";
 
 export function nomeCurto(nome: string): string {
   if (nome.length <= 12) return nome;
@@ -18,7 +20,6 @@ export function nomeCurto(nome: string): string {
   return partes.length > 1 ? `${partes[0]} ${partes[partes.length - 1][0]}.` : nome.slice(0, 11) + "…";
 }
 
-const FORMACOES_LISTA = Object.keys(FORMACOES) as Formacao[];
 
 export function LinhasDoCampo() {
   return (
@@ -357,13 +358,14 @@ export function Tatica() {
   const emCampo = titulares
     .map((id, i) => ({ jogador: jog(id)!, vaga: vagas[i], energia: jog(id)?.energia ?? 0 }))
     .filter((x) => x.jogador);
-  const s = calcularSetores(emCampo, clube.tatica.jogadas);
-  const estilo = ESTILOS[clube.tatica.estilo];
+  const s = calcularSetores(emCampo, clube.tatica.jogadas, clube.tatica.funcoes);
+  const estilo = fatoresDaTatica(clube.tatica);
   const setores = [
     { nome: "Defesa", valor: s.defesa * estilo.defesa },
     { nome: "Meio", valor: s.meio * estilo.meio },
     { nome: "Ataque", valor: s.ataque * estilo.ataque },
   ];
+  const cansaco = cansacoDoJogo(clube.tatica);
   const problemas = titulares.filter((id) => !jog(id) || !disponivel(jog(id)!)).length;
   // Escolhas que não valem mais (o jogador saiu do clube) contam como automático.
   const doClube = (id?: number) => (id != null && estado.jogadores[id]?.clubeId === clube.id ? id : undefined);
@@ -398,7 +400,29 @@ export function Tatica() {
               <Barra valor={x.valor} cor="var(--esmeralda)" />
             </div>
           ))}
+          <div className="linha entre pequeno" style={{ marginTop: 4 }}>
+            <span>Cansaço por jogo</span>
+            <span className={`chip ${cansaco === "Baixo" ? "verde" : cansaco === "Normal" ? "azul" : cansaco === "Alto" ? "amarelo" : "vermelho"}`} data-cansaco={cansaco}>{cansaco}</span>
+          </div>
         </div>
+      </Cartao>
+
+      <ContraOAdversario estado={estado} emCampo={emCampo.map((x) => ({ jogador: x.jogador, pos: x.vaga.pos }))} />
+
+      <Cartao titulo="Formação">
+        <EscolherFormacao tatica={clube.tatica} aoMudar={mudarTatica} />
+      </Cartao>
+      <Cartao titulo="Estilo de jogo">
+        <EscolherEstilo tatica={clube.tatica} aoMudar={mudarTatica} descricao={DESCRICAO_ESTILO[clube.tatica.estilo]} />
+      </Cartao>
+      <Cartao titulo="Como o time joga">
+        <ComoOTimeJoga tatica={clube.tatica} aoMudar={mudarTatica} />
+      </Cartao>
+      <Cartao titulo="Funções">
+        <FuncoesDoTime tatica={clube.tatica} aoMudar={mudarTatica} />
+      </Cartao>
+      <Cartao titulo="Plano de jogo">
+        <PlanoDeJogo tatica={clube.tatica} aoMudar={mudarTatica} />
       </Cartao>
 
       <Cartao titulo="Batedor de pênalti e capitão">
@@ -421,24 +445,6 @@ export function Tatica() {
         </div>
       </Cartao>
 
-      <Cartao titulo="Formação">
-        <Opcoes opcoes={FORMACOES_LISTA.map((f) => ({ valor: f, rotulo: f }))} valor={clube.tatica.formacao} aoMudar={(f) => mudarTatica({ formacao: f })} />
-      </Cartao>
-      <Cartao titulo="Estilo de jogo">
-        <Opcoes
-          opcoes={(Object.keys(ESTILOS) as Estilo[]).map((e) => ({ valor: e, rotulo: ESTILOS[e].nome }))}
-          valor={clube.tatica.estilo}
-          aoMudar={(e) => mudarTatica({ estilo: e })}
-        />
-        <p className="mini muito-fraco" style={{ marginTop: 8 }}>{DESCRICAO_ESTILO[clube.tatica.estilo]}</p>
-      </Cartao>
-      <Cartao titulo="Marcação e jogadas">
-        <div className="coluna">
-          <Opcoes opcoes={[{ valor: "normal", rotulo: "Marcação normal" }, { valor: "pressao", rotulo: "Pressão" }]} valor={clube.tatica.marcacao} aoMudar={(m) => mudarTatica({ marcacao: m })} />
-          <Opcoes opcoes={[{ valor: "meio", rotulo: "Jogadas pelo meio" }, { valor: "pontas", rotulo: "Jogadas pelas pontas" }]} valor={clube.tatica.jogadas} aoMudar={(m) => mudarTatica({ jogadas: m })} />
-          <p className="mini muito-fraco">Pressão rouba mais bolas, mas cansa e dá mais cartões. Pelas pontas valoriza laterais e atacantes com cruzamento e velocidade; pelo meio valoriza meias com passe, armação e drible.</p>
-        </div>
-      </Cartao>
       <label className="cartao linha entre">
         <span className="pequeno">Escalar automaticamente antes de cada jogo</span>
         <input type="checkbox" style={{ width: 24, minHeight: 24 }} checked={estado.config.escalacaoAutomatica} onChange={(e) => { estado.config.escalacaoAutomatica = e.target.checked; atualizar(); }} />

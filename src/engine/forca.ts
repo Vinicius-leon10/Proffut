@@ -1,4 +1,4 @@
-import type { Caracteristica, EstadoJogo, Formacao, Jogadas, Jogador, Lado, Posicao } from "./tipos";
+import type { Caracteristica, EstadoJogo, Formacao, Funcoes, Jogadas, Jogador, Lado, Posicao } from "./tipos";
 import { riscoDeLesao } from "./lesoes";
 
 export interface Vaga {
@@ -50,7 +50,48 @@ export const FORMACOES: Record<Formacao, Vaga[]> = {
     { pos: "M", x: 64, y: 55 }, { pos: "M", x: 36, y: 55 },
     { pos: "A", x: 86, y: 26 }, { pos: "A", x: 62, y: 18 }, { pos: "A", x: 38, y: 18 }, { pos: "A", x: 14, y: 26 },
   ],
+  // Formações do R199 ("mais táticas, mais opções").
+  "4-2-3-1": [
+    G, ...LINHA_DE_4,
+    { pos: "M", x: 62, y: 58 }, { pos: "M", x: 38, y: 58 },
+    { pos: "M", x: 82, y: 36 }, { pos: "M", x: 50, y: 38 }, { pos: "M", x: 18, y: 36 },
+    { pos: "A", x: 50, y: 16 },
+  ],
+  "4-1-4-1": [
+    G, ...LINHA_DE_4,
+    { pos: "M", x: 50, y: 62 },
+    { pos: "M", x: 84, y: 44 }, { pos: "M", x: 62, y: 46 }, { pos: "M", x: 38, y: 46 }, { pos: "M", x: 16, y: 44 },
+    { pos: "A", x: 50, y: 17 },
+  ],
+  "4-3-1-2": [
+    G, ...LINHA_DE_4,
+    { pos: "M", x: 72, y: 56 }, { pos: "M", x: 50, y: 62 }, { pos: "M", x: 28, y: 56 },
+    { pos: "M", x: 50, y: 40 },
+    { pos: "A", x: 62, y: 18 }, { pos: "A", x: 38, y: 18 },
+  ],
+  "3-4-3": [
+    G,
+    { pos: "Z", x: 72, y: 77 }, { pos: "Z", x: 50, y: 79 }, { pos: "Z", x: 28, y: 77 },
+    { pos: "M", x: 88, y: 50 }, { pos: "M", x: 62, y: 56 }, { pos: "M", x: 38, y: 56 }, { pos: "M", x: 12, y: 50 },
+    { pos: "A", x: 80, y: 22 }, { pos: "A", x: 50, y: 16 }, { pos: "A", x: 20, y: 22 },
+  ],
+  "3-4-2-1": [
+    G,
+    { pos: "Z", x: 72, y: 77 }, { pos: "Z", x: 50, y: 79 }, { pos: "Z", x: 28, y: 77 },
+    { pos: "M", x: 88, y: 52 }, { pos: "M", x: 62, y: 58 }, { pos: "M", x: 38, y: 58 }, { pos: "M", x: 12, y: 52 },
+    { pos: "M", x: 64, y: 36 }, { pos: "M", x: 36, y: 36 },
+    { pos: "A", x: 50, y: 16 },
+  ],
+  "5-4-1": [
+    G,
+    { pos: "L", lado: "D", x: 90, y: 66 }, { pos: "Z", x: 70, y: 78 }, { pos: "Z", x: 50, y: 80 }, { pos: "Z", x: 30, y: 78 }, { pos: "L", lado: "E", x: 10, y: 66 },
+    { pos: "M", x: 82, y: 48 }, { pos: "M", x: 60, y: 54 }, { pos: "M", x: 40, y: 54 }, { pos: "M", x: 18, y: 48 },
+    { pos: "A", x: 50, y: 18 },
+  ],
 };
+
+/** A ordem das formações nas telas: as de 4 atrás, as de 3 e as de 5. */
+export const ORDEM_FORMACOES: Formacao[] = ["4-4-2", "4-3-3", "4-2-3-1", "4-1-4-1", "4-3-1-2", "4-5-1", "4-2-4", "3-5-2", "3-4-3", "3-4-2-1", "5-3-2", "5-4-1"];
 
 export const NOMES_POSICAO: Record<Posicao, string> = { G: "Goleiro", L: "Lateral", Z: "Zagueiro", M: "Meio-campo", A: "Atacante" };
 
@@ -106,6 +147,7 @@ export function fatorCaracteristicas(jogador: Pick<Jogador, "caracteristicas">, 
     if (COMPATIVEIS[vaga.pos].includes(c)) f += 0.03;
     if (jogadas === "pontas" && (vaga.pos === "L" || vaga.pos === "A") && (c === "CRU" || c === "VEL")) f += 0.02;
     if (jogadas === "meio" && vaga.pos === "M" && (c === "PAS" || c === "ARM" || c === "DRI")) f += 0.02;
+    if (jogadas === "longa" && ((vaga.pos === "A" && (c === "CAB" || c === "VEL")) || (vaga.pos === "Z" && c === "PAS"))) f += 0.02;
   }
   return f;
 }
@@ -143,7 +185,24 @@ function pesoAtaque(pos: Posicao, jogadas: Jogadas): number {
   if (jogadas === "pontas" && pos === "M") return 0.4;
   if (jogadas === "meio" && pos === "L") return 0.25;
   if (jogadas === "meio" && pos === "M") return 0.6;
+  // Bola longa (R199): pula o meio e vai direto no centroavante.
+  if (jogadas === "longa" && pos === "A") return 1.3;
+  if (jogadas === "longa" && pos === "M") return 0.4;
+  if (jogadas === "longa" && pos === "L") return 0.3;
   return PESO_SETOR.ataque[pos];
+}
+
+/** Quanto a função de cada setor (R199) tira de um setor e põe no outro: [defesa, ataque] somados ao peso. */
+const PESO_FUNCAO: Record<string, [number, number]> = {
+  "L/apoiam": [-0.12, 0.15], "L/ficam": [0.1, -0.15],
+  "M/chegam": [-0.06, 0.1], "M/protegem": [0.08, -0.05],
+  "A/sai": [0, -0.08],
+};
+
+function pesoDaFuncao(pos: Posicao, funcoes: Funcoes | undefined): [number, number] {
+  if (!funcoes) return [0, 0];
+  const f = pos === "L" ? funcoes.laterais : pos === "M" ? funcoes.meias : pos === "A" ? funcoes.centroavante : undefined;
+  return (f && PESO_FUNCAO[`${pos}/${f}`]) || [0, 0];
 }
 
 /** Soma dos pesos de um 4-4-2 completo: é a referência "time normal" de cada setor. */
@@ -167,13 +226,16 @@ export interface EmCampo {
  * Força de cada setor. A soma é dividida pela de um 4-4-2 completo, então
  * formações e expulsões mudam o equilíbrio do time de verdade.
  */
-export function calcularSetores(emCampo: EmCampo[], jogadas: Jogadas): Setores {
+export function calcularSetores(emCampo: EmCampo[], jogadas: Jogadas, funcoes?: Funcoes): Setores {
   let defesa = 0, meio = 0, ataque = 0, goleiro = 0;
+  // Com o centroavante saindo da área, os meias chegam mais (R199).
+  const meiasNaFrente = funcoes?.centroavante === "sai" ? 0.05 : 0;
   for (const { jogador, vaga, energia } of emCampo) {
     const ef = forcaEfetiva(jogador, vaga, energia, jogadas);
-    defesa += PESO_SETOR.defesa[vaga.pos] * ef;
+    const [fd, fa] = pesoDaFuncao(vaga.pos, funcoes);
+    defesa += (PESO_SETOR.defesa[vaga.pos] + fd) * ef;
     meio += PESO_SETOR.meio[vaga.pos] * ef;
-    ataque += pesoAtaque(vaga.pos, jogadas) * ef;
+    ataque += (pesoAtaque(vaga.pos, jogadas) + fa + (vaga.pos === "M" ? meiasNaFrente : 0)) * ef;
     if (vaga.pos === "G") goleiro = ef;
   }
   return {

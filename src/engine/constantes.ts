@@ -74,6 +74,29 @@ export const ESTILOS: Record<Estilo, { nome: string; defesa: number; meio: numbe
 };
 export const PRESSAO = { meio: 1.05, defesa: 1.02, energia: 1.18, faltas: 1.35 };
 
+/**
+ * Opções do R199 ("mais táticas, mais opções"): o que cada uma multiplica nos setores, no gasto de energia, nas
+ * faltas e na quantidade de lances do jogo (`eventos`, a média dos dois times). "normal" não muda nada.
+ */
+type Efeito = { defesa?: number; meio?: number; ataque?: number; energia?: number; faltas?: number; eventos?: number };
+export const EFEITO_LINHA: Record<"recuada" | "alta", Efeito> = {
+  recuada: { defesa: 1.04, meio: 0.98, ataque: 0.98, energia: 0.95 },
+  alta: { defesa: 0.96, meio: 1.04, ataque: 1.03, energia: 1.06 },
+};
+export const EFEITO_MARCACAO_RECUADA: Efeito = { defesa: 1.04, meio: 0.95, energia: 0.9, faltas: 0.8 };
+export const EFEITO_RITMO: Record<"cadenciado" | "acelerado", Efeito> = {
+  cadenciado: { meio: 1.03, ataque: 0.98, energia: 0.92, eventos: 0.94 },
+  acelerado: { meio: 0.97, ataque: 1.04, energia: 1.1, eventos: 1.08 },
+};
+/** Bola longa pula o meio-campo (o peso do ataque muda em forca.ts). */
+export const EFEITO_BOLA_LONGA: Efeito = { meio: 0.97 };
+/** Laterais que apoiam correm mais. */
+export const ENERGIA_LATERAL_APOIA = 1.1;
+/** Escanteio na área: a chance de cabeceio sobe por jogador bom de cabeça (Z e A com CAB), até o teto. Curto: menos cabeceio e às vezes um chute. */
+export const BOLA_PARADA = { porCabeceador: 0.06, teto: 1.3, curtaCabeceio: 0.75, curtaChute: 0.12 };
+/** Táticas que se enfrentam (R199, parte 2): quanto cada regra de `confrontos` (taticas.ts) muda o setor. */
+export const CONFRONTO = { forte: 0.06, medio: 0.04, fraco: 0.025, porVelocista: 0.03, maxVelocistas: 2 };
+
 // ---- estatísticas da partida (só para mostrar: não mudam placar nem lances) ----------
 /**
  * O que a tela de estatísticas soma a cada minuto além dos lances narrados: de 0 a `ataquesPorMinuto` ataques,
