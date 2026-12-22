@@ -44,6 +44,6 @@ test("R40 batedor de pênalti e capitão: escolhidos na Tática, o capitão ganh
   await expect(vagas.nth(1).locator(".capitao")).toBeVisible();
   await expect(page.locator(".tela-cheia .campo .capitao")).toHaveCount(1);
   await botao(page, "Começar o jogo").click();
-  await botao(page, "Fim ⏭").click();
+  await botao(page, "Ir ao fim").click();
   await expect(page.locator(".tela-cheia .lance", { hasText: "ajeita a bola na marca do pênalti" }).first()).toContainText(goleiro);
 });

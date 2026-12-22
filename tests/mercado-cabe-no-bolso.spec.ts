@@ -30,15 +30,18 @@ test("R186 Mercado em lista com o escudo do clube, quanto melhora o time, se cab
   await novoJogo(page);
   // O melhor do meu elenco em cada posição.
   await aba(page, "Elenco");
-  const meus = await page.locator("main .lista .item").evaluateAll((els) =>
-    els.map((e) => ({ pos: e.querySelector(".posicao")?.textContent?.trim() ?? "", forca: Number(e.querySelector(".forca")?.textContent) })),
-  );
+  // Um setor por vez (desde o R202 a linha do Elenco tem a camisa no lugar da letra da posição).
   const melhor: Record<string, number> = {};
-  for (const j of meus) melhor[j.pos] = Math.max(melhor[j.pos] ?? 0, j.forca);
+  for (const pos of ["G", "L", "Z", "M", "A"]) {
+    await page.locator("main .filtro-posicao button").filter({ hasText: new RegExp(`^${pos} \\d+$`) }).click();
+    await expect(page.locator("main .grupo-elenco")).toHaveCount(1);
+    melhor[pos] = Math.max(...(await page.locator("main .lista .item .forca").allTextContents()).map(Number));
+  }
 
   await aba(page, "Mercado");
   await page.getByRole("tab", { name: "Buscar" }).click();
-  const caixa = dinheiro((await page.locator("main .caixa-do-mercado").textContent())!);
+  // O caixa fica no topo, embaixo do nome da aba (desde o R200; antes, também ao lado do título).
+  const caixa = dinheiro((await page.locator(".app > .topo").textContent())!.match(/R\$ .+$/)![0]);
   expect(caixa).toBeGreaterThan(0);
 
   // Cada linha: escudo do clube com a posição, preço com "cabe no bolso" ou "acima do caixa", força num anel e, se ele
@@ -51,7 +54,7 @@ test("R186 Mercado em lista com o escudo do clube, quanto melhora o time, se cab
     if (dinheiro(l.preco) > caixa) expect(l.cabe).toBe("acima do caixa");
     else expect(["cabe no bolso", "acima da folha"]).toContain(l.cabe);
     const ganho = l.forca - melhor[l.pos];
-    expect(l.melhora).toBe(ganho > 0 ? `▲ +${ganho} sobre seu ${NOMES[l.pos as keyof typeof NOMES]}` : "");
+    expect(l.melhora).toBe(ganho > 0 ? `+${ganho} sobre seu ${NOMES[l.pos as keyof typeof NOMES]}` : "");
   }
   // Os primeiros do mundo não cabem no caixa de um clube da Série C.
   expect(todas[0].cabe).toBe("acima do caixa");

@@ -34,7 +34,9 @@ test("R154 venda rápida (leilão): pôs à venda, a proposta do maior lance já
   // esperando rodadas... eu vi no Brasfoot que tem esse modo leilão".
   await novoJogo(page);
   await aba(page, "Elenco");
-  const linha = page.locator("main .lista .item").filter({ has: page.locator(".posicao.M") }).nth(2);
+  // Só os meias (desde o R202 a linha do Elenco tem a camisa no lugar da letra da posição).
+  await page.locator("main .filtro-posicao button").filter({ hasText: /^M \d+$/ }).click();
+  const linha = page.locator("main .lista .item").nth(2);
   const nome = (await linha.locator(".negrito").first().textContent())!.trim();
   await linha.click();
   const ficha = page.getByRole("dialog");

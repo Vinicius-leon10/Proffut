@@ -54,7 +54,7 @@ test("R89 Libertadores do Flamengo: o jogo da fase de grupos no painel, o grupo 
   await page.locator('input[type="file"]').setInputFiles({ name: "save.json", mimeType: "application/json", buffer: Buffer.from(save) });
   await expect(cartaoDoProximoJogo(page)).toBeVisible({ timeout: 20_000 });
   // O jogo de hoje é da Libertadores.
-  await expect(page.locator("main")).toContainText(/Libertadores · Grupo [A-H] · 1ª rodada/);
+  await expect(page.locator("main")).toContainText(/Libertadores.*Grupo [A-H] · 1ª rodada/);
 
   await abrirCopas(page);
   await seletorDaCopa(page).selectOption({ label: "Libertadores (seu time)" });

@@ -44,7 +44,7 @@ function LinhaMercado({ j, clube, preco, rotuloPreco, cabe, ganho, escolhido, ao
         <div className="mini fraco corta">
           {clube ? `${clube.nome} · ` : ""}{j.idade} anos{j.posicao === "L" ? ` · ${j.lado === "D" ? "direita" : "esquerda"}` : ""}
         </div>
-        {ganho > 0 && <span className="melhora">▲ +{ganho} sobre seu {POSICAO_MINUSCULA[j.posicao]}</span>}
+        {ganho > 0 && <span className="melhora">+{ganho} sobre seu {POSICAO_MINUSCULA[j.posicao]}</span>}
       </div>
       <div className="preco-mercado">
         <span className={`num${cabe === "sim" ? "" : " vermelho"}`}>{formatarDinheiro(preco)}{rotuloPreco}</span>
@@ -54,6 +54,7 @@ function LinhaMercado({ j, clube, preco, rotuloPreco, cabe, ganho, escolhido, ao
     </button>
   );
 }
+import { Uniforme } from "./Tatica";
 import { AcoesDaProposta } from "./Mensagens";
 
 type Vista = "buscar" | "livres" | "venda";
@@ -300,11 +301,6 @@ export function Mercado() {
       vazio="Toque num jogador para ver a ficha dele aqui."
       ficha={aberto ? <FolhaOferta j={aberto} aoFechar={() => setAberto(null)} /> : ficha != null ? <FolhaJogador jogadorId={ficha} aoFechar={() => setFicha(null)} /> : null}
     >
-      <div className="linha entre">
-        <h2>Mercado</h2>
-        <span className="pequeno fraco caixa-do-mercado">Caixa <b className={meu.caixa < 0 ? "vermelho" : "verde"}>{formatarDinheiro(meu.caixa)}</b></span>
-      </div>
-      <SeloDaJanela />
       <Segmentado
         opcoes={[
           { valor: "buscar", rotulo: "Buscar" },
@@ -314,6 +310,7 @@ export function Mercado() {
         valor={vista}
         aoMudar={setVista}
       />
+      <SeloDaJanela />
       {vista !== "venda" && (
         <div className="coluna">
           <div className="busca-mercado">
@@ -325,7 +322,7 @@ export function Mercado() {
           </div>
           <div className="chips-do-mercado">
             <button className={`chip-bolso${bolso ? " ligado" : ""}`} aria-pressed={bolso} onClick={() => setBolso(!bolso)}>
-              💰 Cabe no bolso{bolso ? " ✕" : ""}
+              Cabe no bolso{bolso ? " ✕" : ""}
             </button>
             <Opcoes opcoes={[{ valor: "todas", rotulo: "Todas" }, ...(["G", "L", "Z", "M", "A"] as Posicao[]).map((p) => ({ valor: p, rotulo: p }))]} valor={posicao} aoMudar={setPosicao} />
           </div>
@@ -405,13 +402,14 @@ export function Mercado() {
           </div>
           {destaques.map((j) => (
             <button key={j.id} className="destaque" onClick={() => { setFicha(null); setAberto(j); }}>
-              {j.clubeId && <Escudo clube={estado.clubes[j.clubeId]} tamanho={24} />}
-              <div className="cresce">
-                <div className="negrito corta pequeno">{j.nome}</div>
-                <div className="mini corta"><span className="ganho">▲ +{j.forca - melhorMeu[j.posicao]} no time</span> · {NOMES_POSICAO[j.posicao]} · {j.idade} anos</div>
-              </div>
+              <span className="camisa-do-destaque">
+                {j.clubeId && <Uniforme clube={estado.clubes[j.clubeId]} numero={0} goleiro={false} />}
+                <span className="forca-destaque">{j.forca}</span>
+              </span>
+              <span className="negrito corta">{j.nome}</span>
+              <span className="mini corta">{NOMES_POSICAO[j.posicao]}, {j.idade} anos</span>
               <span className="num">{formatarDinheiro(custo(j))}</span>
-              <span className="forca-destaque">{j.forca}</span>
+              <span className="ganho">+{j.forca - melhorMeu[j.posicao]} no time</span>
             </button>
           ))}
         </section>

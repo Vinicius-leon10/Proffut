@@ -70,10 +70,10 @@ test("R118 Modo Copa, a final ao vivo só assistindo: o espectador assiste à fi
   await page.getByRole("button", { name: "Assistir à final ao vivo" }).click({ timeout: 60_000 });
   await page.getByRole("button", { name: "Começar o jogo" }).click();
   const partida = page.locator(".tela-cheia");
-  await expect(partida.getByRole("button", { name: "Fim ⏭" })).toBeVisible();
+  await expect(partida.getByRole("button", { name: "Ir ao fim" })).toBeVisible();
   await expect(partida.getByRole("button", { name: /Substituir/ })).toHaveCount(0);
   await expect(partida.getByRole("button", { name: "Tática", exact: true })).toHaveCount(0);
-  await page.getByRole("button", { name: "Fim ⏭" }).click();
+  await page.getByRole("button", { name: "Ir ao fim" }).click();
   await page.getByRole("button", { name: "Continuar", exact: true }).click();
   await expect(page.locator("main")).toContainText("Campeã da Copa do Mundo 2026", { timeout: 60_000 });
 });

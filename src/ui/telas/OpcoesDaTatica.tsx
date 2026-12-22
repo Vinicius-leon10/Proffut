@@ -12,6 +12,8 @@ import {
 import type { EstadoJogo, Estilo, Formacao, Funcoes, OrdemDoPlano, Tatica } from "../../engine/tipos";
 import { Cartao, Escudo, Folha, Opcoes } from "../componentes";
 
+import { MiniFormacao } from "./Prancheta";
+
 type Mudar = (m: Partial<Tatica>) => void;
 
 export const DESCRICAO_FORMACAO: Record<Formacao, string> = {
@@ -67,7 +69,7 @@ function Item({ rotulo, efeito, children }: { rotulo: string; efeito: string; ch
 export function EscolherFormacao({ tatica, aoMudar }: { tatica: Tatica; aoMudar: Mudar }) {
   return (
     <>
-      <Opcoes opcoes={ORDEM_FORMACOES.filter((f) => FORMACOES[f]).map((f) => ({ valor: f, rotulo: f }))} valor={tatica.formacao} aoMudar={(f) => aoMudar({ formacao: f })} />
+      <div className="escolher-formacao"><Opcoes opcoes={ORDEM_FORMACOES.filter((f) => FORMACOES[f]).map((f) => ({ valor: f, rotulo: <><MiniFormacao formacao={f} />{f}</> }))} valor={tatica.formacao} aoMudar={(f) => aoMudar({ formacao: f })} /></div>
       <p className="mini muito-fraco" style={{ marginTop: 8 }}>{DESCRICAO_FORMACAO[tatica.formacao]}</p>
     </>
   );
@@ -76,7 +78,7 @@ export function EscolherFormacao({ tatica, aoMudar }: { tatica: Tatica; aoMudar:
 export function EscolherEstilo({ tatica, aoMudar, descricao }: { tatica: Tatica; aoMudar: Mudar; descricao?: string }) {
   return (
     <>
-      <Opcoes opcoes={(Object.keys(ESTILOS) as Estilo[]).map((e) => ({ valor: e, rotulo: ESTILOS[e].nome }))} valor={tatica.estilo} aoMudar={(e) => aoMudar({ estilo: e })} />
+      <div className="escolher-estilo"><Opcoes opcoes={(Object.keys(ESTILOS) as Estilo[]).map((e) => ({ valor: e, rotulo: ESTILOS[e].nome }))} valor={tatica.estilo} aoMudar={(e) => aoMudar({ estilo: e })} /></div>
       {descricao && <p className="mini muito-fraco" style={{ marginTop: 8 }}>{descricao}</p>}
     </>
   );

@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import type { Page } from "@playwright/test";
-import { aba, abrirSite, botao, expect, pularTutorial, test } from "./ajuda";
+import { aba, abrirSite, botao, clubeNoTopo, expect, pularTutorial, test } from "./ajuda";
 
 // Parte 4 do projeto "jogo completo" (pedido, nov/2026: "trazer tudo que está faltando, para deixar o jogo agora
 // completo"): a 2ª divisão dos 16 países da Europa que já tinham a 1ª, a 1ª divisão dos 31 países da Europa que faltavam e
@@ -30,7 +30,7 @@ async function assumir(page: Page, clube: Ficha) {
   await botao(page, new RegExp(clube.nome.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))).first().click();
   await botao(page, /^Assumir (o|a) /).click();
   await pularTutorial(page);
-  await expect(page.locator(".topo .titulo")).toHaveText(clube.nome);
+  await expect(clubeNoTopo(page)).toHaveText(clube.nome);
 }
 
 test("R113 o resto da Europa: a Turquia com a 2ª divisão (assumindo o clube mais conhecido dela, o painel mostra o Campeonato Turco – 2ª divisão e as Tabelas, as duas divisões com o acesso) e a Hungria com a 1ª divisão (o Campeonato Húngaro)", async ({ page }) => {

@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { aba, abrirSite, botao, cartaoDoProximoJogo, expect, montarSave, pularTutorial, test } from "./ajuda";
+import { aba, abrirSite, botao, cartaoDoProximoJogo, clubeNoTopo, expect, montarSave, pularTutorial, test } from "./ajuda";
 
 // Europa (pedido, nov/2026: "Vamos fazer primeiro as 7 ligas principais da Europa e apenas a primeira divisão dessas
 // ligas. Mas já introduza os principais campeonatos da Europa").
@@ -38,7 +38,7 @@ test("R98 jogo novo na Europa: o continente Europa com os 54 países (7 até o R
   await botao(page, /Arsenal/).click();
   await botao(page, /^Assumir (o|a) /).click();
   await pularTutorial(page);
-  await expect(page.locator(".topo .titulo")).toHaveText("Arsenal");
+  await expect(clubeNoTopo(page)).toHaveText("Arsenal");
   await expect(page.getByRole("heading", { name: "Campeonato Inglês 2026" })).toBeVisible();
   await expect(cartaoDoProximoJogo(page)).toBeVisible();
   await expect(page.locator("main")).toContainText("Liga dos Campeões");
@@ -149,7 +149,7 @@ test("R103 2ª e 3ª divisão da Europa: no jogo novo, a Inglaterra tem a 2ª di
   await botao(page, /Leicester City/).click();
   await botao(page, /^Assumir (o|a) /).click();
   await pularTutorial(page);
-  await expect(page.locator(".topo .titulo")).toHaveText("Leicester City");
+  await expect(clubeNoTopo(page)).toHaveText("Leicester City");
   await expect(page.getByRole("heading", { name: "Campeonato Inglês – 2ª divisão 2026" })).toBeVisible();
   await aba(page, "Tabelas");
   await page.getByRole("tab", { name: "Outros países" }).click();
@@ -181,7 +181,7 @@ test("R106 Outros países da Europa: no jogo novo, a Escócia (com a bandeira de
   await botao(page, /Galatasaray/).click();
   await botao(page, /^Assumir (o|a) /).click();
   await pularTutorial(page);
-  await expect(page.locator(".topo .titulo")).toHaveText("Galatasaray");
+  await expect(clubeNoTopo(page)).toHaveText("Galatasaray");
   await expect(page.getByRole("heading", { name: "Campeonato Turco 2026" })).toBeVisible();
   await aba(page, "Tabelas");
   await page.getByRole("tab", { name: "Outros países" }).click();

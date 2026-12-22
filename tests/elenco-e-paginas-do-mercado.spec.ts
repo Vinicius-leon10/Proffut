@@ -105,7 +105,7 @@ test("R157 Elenco por setor: resumo no alto, filtros com a contagem numa linha, 
   await novoJogo(page);
   await aba(page, "Elenco");
   const resumo = page.locator("main .resumo-elenco");
-  for (const t of ["força média", "idade média", "contrato no fim", "lesionados"]) await expect(resumo).toContainText(t);
+  for (const t of ["força média", "idade média", "a renovar", "lesionados"]) await expect(resumo).toContainText(t);
 
   // Filtros curtos com a quantidade: "Todos", "G 3", "L 4"...
   const filtros = page.locator("main .filtro-posicao button");

@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 import { botao, expect, irParaOMeuJogo, mexerNoSave, nomeDoAdversario, novoJogo, test, MINUTO_2X, andar } from "./ajuda";
 
 // As da tela do jogo: as do print do usuário (R58). Os chutes saíram da tela; o motor ainda confere (src/engine/testes/).
@@ -26,7 +26,7 @@ test("R34 estatísticas da partida: ataques, ataques perigosos, posse de bola, e
   await andar(page, 5_000);
   expect(soma(await numeros(page, "Ataques")), "os ataques aumentam com o jogo").toBeGreaterThan(ataquesAntes + 5);
 
-  await botao(page, "Fim ⏭").click();
+  await botao(page, "Ir ao fim").click();
   await expect(page.locator(".relogio")).toHaveText("Fim");
   const ataques = await numeros(page, "Ataques");
   const perigosos = await numeros(page, "Ataques perigosos");
@@ -48,17 +48,19 @@ test("R34 estatísticas da partida: ataques, ataques perigosos, posse de bola, e
   const escudoDoMandante = await page.locator(".placar .time").first().locator(".escudo").first()
     .evaluate((el) => (el.tagName.toLowerCase() === "img" ? el.getAttribute("src") : el.querySelector("clipPath")?.id) ?? "");
   expect(escudoDoMandante).not.toBe("");
-  const deCadaTime = async (texto: RegExp): Promise<[number, number]> => {
-    const doMandante = await page.locator(".tela-cheia .lance").filter({ hasText: texto })
+  // O cartãozinho antes do lance (desde o R201, desenhado; antes, emoji).
+  const cartaozinho = (cor: "amarelo" | "vermelho") => page.locator(".tela-cheia .lance").filter({ has: page.locator(`.cartao-juiz.${cor}`) });
+  const deCadaTime = async (doTipo: Locator): Promise<[number, number]> => {
+    const doMandante = await doTipo
       .evaluateAll((els, alvo) => els.map((el) => {
         const e = el.querySelector(".escudo-lance .escudo");
         return !!e && (e.tagName.toLowerCase() === "img" ? e.getAttribute("src") : e.querySelector("clipPath")?.id) === alvo;
       }), escudoDoMandante);
     return [doMandante.filter((x) => x).length, doMandante.filter((x) => !x).length];
   };
-  const [primeiro, segundo] = [await deCadaTime(/🟨/), await deCadaTime(/Segundo amarelo/)];
+  const [primeiro, segundo] = [await deCadaTime(cartaozinho("amarelo")), await deCadaTime(page.locator(".tela-cheia .lance").filter({ hasText: /Segundo amarelo/ }))];
   expect(amarelos).toEqual([primeiro[0] + segundo[0], primeiro[1] + segundo[1]]);
-  expect(vermelhos).toEqual(await deCadaTime(/🟥/));
+  expect(vermelhos).toEqual(await deCadaTime(cartaozinho("vermelho")));
 });
 
 test("R35 aviso de pressão: quando o adversário domina os últimos 15 minutos, a partida avisa e sugere mexer na tática ou substituir", async ({ page }) => {
@@ -132,7 +134,7 @@ test("R56 na partida, as estatísticas ficam fixas na tela do jogo, no lugar da 
 
   // As Notas só no fim (R45), numa caixa ao lado da Rodada; as estatísticas continuam na tela.
   await expect(tela.getByRole("button", { name: "Notas", exact: true })).toHaveCount(0);
-  await botao(page, "Fim ⏭").click();
+  await botao(page, "Ir ao fim").click();
   await expect(relogio).toHaveText("Fim");
   await expect(tela.getByRole("button", { name: "Notas", exact: true })).toBeVisible();
   await expect(tela.getByRole("button", { name: "Rodada", exact: true })).toBeVisible();
@@ -161,7 +163,7 @@ test("R59 as estatísticas ficam travadas em cima da tela do jogo: rolando os la
   await irParaOMeuJogo(page);
   await botao(page, "Começar o jogo").click();
   // No fim, com todos os lances do jogo, a lista é maior que a tela e rola.
-  await botao(page, "Fim ⏭").click();
+  await botao(page, "Ir ao fim").click();
   await expect(page.locator(".relogio")).toHaveText("Fim");
   const painel = page.locator(".tela-cheia .estatisticas");
   const rolagem = page.locator(".tela-cheia .conteudo");

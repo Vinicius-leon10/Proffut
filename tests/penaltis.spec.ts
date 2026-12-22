@@ -10,7 +10,7 @@ test("R165 disputa de pênaltis do usuário: no mata-mata empatado ele escolhe a
   await expect(cartaoDoProximoJogo(page)).toBeVisible({ timeout: 20_000 });
   await irParaOMeuJogo(page);
   await botao(page, "Começar o jogo").click();
-  await botao(page, "Fim ⏭").click();
+  await botao(page, "Ir ao fim").click();
 
   // Empate: no lugar do Continuar, a escolha da ordem dos batedores.
   const tela = page.locator(".tela-cheia");

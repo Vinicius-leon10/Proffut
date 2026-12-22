@@ -45,7 +45,7 @@ export function Financas() {
           <input
             type="range" min={5} max={200} step={5} value={clube.precoIngresso}
             onChange={(e) => { clube.precoIngresso = Number(e.target.value); atualizar(); }}
-            style={{ padding: 0, minHeight: 36, accentColor: "var(--amarelo)" }}
+            style={{ padding: 0, minHeight: 36, accentColor: "var(--floresta)" }}
             aria-label="Preço do ingresso"
           />
           <p className="pequeno fraco">

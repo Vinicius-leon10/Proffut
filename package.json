@@ -19,6 +19,7 @@
     "verificar:tudo": "npm test && npm run build && npm run test:e2e"
   },
   "dependencies": {
+    "@fontsource-variable/archivo": "5.3.1",
     "@fontsource/dm-serif-display": "5.3.0",
     "idb-keyval": "^6.3.0",
     "react": "^19.3.1",

@@ -13,7 +13,7 @@ import { BASE, LESOES } from "../../engine/constantes";
 import { formatarData, somarDias } from "../../engine/calendario";
 import { NOME_DO_RISCO, motivoDoRisco, nomeDaLesao, riscoDeLesao, tempoDeLesao, type Risco } from "../../engine/lesoes";
 import { BaseDoClube } from "./Base";
-import { CampoDaEscalacao, FolhaDosReservas } from "./Tatica";
+import { CampoDaEscalacao, FolhaDosReservas, Uniforme, numerosDoTime } from "./Tatica";
 import type { Jogador, Posicao } from "../../engine/tipos";
 import { BandeiraJogador, Barra, Cartao, ComFichaAoLado, Escudo, Folha, Opcoes, Pos } from "../componentes";
 import { NOMES_NACIONALIDADE } from "../formatos";
@@ -49,32 +49,34 @@ export function SeloDoRisco({ j }: { j: Jogador }) {
   return <span className={`risco-texto ${r}`} data-risco={r}><span className="ponto" aria-hidden="true" />{NOME_DO_RISCO[r]}</span>;
 }
 
-export function LinhaJogador({ j, aoTocar, direita, semAVenda, anel, escolhido }: { j: Jogador; aoTocar?: () => void; direita?: React.ReactNode; semAVenda?: boolean; anel?: boolean; escolhido?: boolean }) {
+export function LinhaJogador({ j, aoTocar, direita, semAVenda, anel, numero, escolhido }: { j: Jogador; /** Com o número, a camisa do clube no lugar da posição. */ numero?: number; aoTocar?: () => void; direita?: React.ReactNode; semAVenda?: boolean; anel?: boolean; escolhido?: boolean }) {
   // No Elenco (R157), a força vai num anel como no campinho; desde o R197 a cor é a do risco de lesão: verde leve, amarelo
   // médio, vermelho alto ou fora de combate. Embaixo do anel, o risco escrito; a faixa da borda tem a mesma cor.
   const fora = j.lesaoDias > 0 || j.suspensaoJogos > 0;
+  const estado = useJogo();
   const risco = riscoDeLesao(j);
   const corDoAnel = fora || risco === "alto" ? "vermelho" : risco === "medio" ? "amarelo" : "verde";
   return (
     <button className={`item${escolhido ? " escolhido" : ""}${anel && !fora ? ` faixa-risco ${risco}` : ""}`} onClick={aoTocar} aria-current={escolhido || undefined}>
-      <Pos pos={j.posicao} />
+      {numero != null && j.clubeId ? <Uniforme clube={estado.clubes[j.clubeId]} numero={numero} goleiro={j.posicao === "G"} /> : <Pos pos={j.posicao} />}
       <div className="cresce">
         <div className="linha" style={{ gap: 6 }}>
+          <span className="negrito corta pequeno nome-do-jogador">{j.nome}</span>
           <BandeiraJogador nacionalidade={j.nacionalidade} />
-          <span className="negrito corta pequeno">{j.nome}</span>
-          <Situacao j={j} semAVenda={semAVenda} />
+          {!anel && <Situacao j={j} semAVenda={semAVenda} />}
         </div>
         <div className="mini fraco corta">
+          {anel && <span className="situacao-na-linha"><Situacao j={j} semAVenda={semAVenda} /></span>}
           {j.idade} anos{j.posicao === "L" ? ` · ${j.lado === "D" ? "direita" : "esquerda"}` : ""}
           {j.caracteristicas.length ? ` · ${j.caracteristicas.map((c) => NOMES_CARACTERISTICA[c]).join(", ")}` : ""}
         </div>
-        <div style={{ width: 70, marginTop: 4 }}><Barra valor={j.energia} cor={anel ? COR_DO_RISCO[risco] : undefined} /></div>
+        {!anel && <div style={{ width: 70, marginTop: 4 }}><Barra valor={j.energia} /></div>}
       </div>
       {direita}
       {anel ? (
         <div className="forca-e-risco">
+          <div className={`energia-e-risco${fora ? " fora" : ""}`}><Barra valor={j.energia} cor={COR_DO_RISCO[risco]} />{!fora && <SeloDoRisco j={j} />}</div>
           <div className={`forca anel ${corDoAnel}`}>{j.forca}</div>
-          {!fora && <SeloDoRisco j={j} />}
         </div>
       ) : <div className="forca" style={{ fontSize: "1.1rem" }}>{j.forca}</div>}
     </button>
@@ -229,6 +231,13 @@ export function FolhaJogador({ jogadorId, aoFechar }: { jogadorId: number; aoFec
   };
   return (
     <Folha titulo={j.nome} aoFechar={aoFechar}>
+      {clube && !j.clubeFora && (
+        <div className="ficha-topo">
+          <Uniforme clube={clube} numero={numerosDoTime(elencoDe(estado, clube.id)).get(j.id) ?? 0} goleiro={j.posicao === "G"} />
+          <div className="cresce" />
+          <div className="forca-da-ficha"><b className="num">{j.forca}</b><span>força</span></div>
+        </div>
+      )}
       <div className="linha" style={{ flexWrap: "wrap", gap: 6 }}>
         <Pos pos={j.posicao} />
         <span className="pequeno">{NOMES_POSICAO[j.posicao]}{j.posicao === "L" ? ` (${j.lado === "D" ? "direita" : "esquerda"})` : ""}</span>
@@ -334,7 +343,6 @@ export function Elenco() {
   const [aba, setAba] = useState<AbaDoElenco>("jogadores");
   const topo = (
     <>
-      <div className="linha entre"><h2>Elenco</h2></div>
       <AbasDoElenco aba={aba} aoMudar={setAba} />
     </>
   );
@@ -442,6 +450,7 @@ function ElencoProfissional({ topo }: { topo: React.ReactNode }) {
     () => elencoDe(estado, estado.tecnico.clubeId).sort((a, b) => ORDEM.indexOf(a.posicao) - ORDEM.indexOf(b.posicao) || b.forca - a.forca),
     [estado, versao],
   );
+  const numeros = useMemo(() => numerosDoTime(elenco), [elenco]);
   const mediaDe = (js: Jogador[]) => Math.round(js.reduce((s, j) => s + j.forca, 0) / Math.max(1, js.length));
   const media = mediaDe(elenco);
   const idadeMedia = elenco.reduce((s, j) => s + j.idade, 0) / Math.max(1, elenco.length);
@@ -457,11 +466,11 @@ function ElencoProfissional({ topo }: { topo: React.ReactNode }) {
   return (
     <ComFichaAoLado vazio="Toque num jogador para ver a ficha dele aqui." ficha={aberto !== null && <FolhaJogador jogadorId={aberto} aoFechar={() => setAberto(null)} />}>
       {topo}
-      <div className="pequeno fraco">{elenco.length} jogadores</div>
       <div className="resumo-elenco">
+        <div><b>{elenco.length}</b><span>jogadores</span></div>
         <div><b>{media}</b><span>força média</span></div>
         <div><b>{idadeMedia.toFixed(1).replace(".", ",")}</b><span>idade média</span></div>
-        <div><b>{terminando}</b><span>contrato no fim</span></div>
+        <div><b>{terminando}</b><span>a renovar</span></div>
         <div><b>{lesionados}</b><span>lesionados</span></div>
       </div>
       <div className="filtro-posicao">
@@ -472,18 +481,18 @@ function ElencoProfissional({ topo }: { topo: React.ReactNode }) {
         />
       </div>
       {terminando > 0 && (
-        <p className="mini fraco">
-          {terminando === 1 ? "1 jogador está" : `${terminando} jogadores estão`} no último ano de contrato: toque no jogador para renovar ou pôr à venda, ou ele sai de graça no fim da temporada.
+        <p className="mini recado">
+          <b>{terminando === 1 ? "1 contrato acaba" : `${terminando} contratos acabam`} neste ano.</b> Toque no jogador para renovar ou vender, ou ele sai de graça.
         </p>
       )}
       <div className="lista">
         {mostrados.map((s) => (
           <Fragment key={s.p}>
             <div className="grupo-elenco">
-              <span>{NOMES_POSICAO[s.p]}s · média {mediaDe(s.js)}</span>
+              <span>{s.p === "L" ? "Laterais" : `${NOMES_POSICAO[s.p]}s`} · média {mediaDe(s.js)}</span>
               {s.p === maisFraco && <span className="vermelho">setor mais fraco</span>}
             </div>
-            {s.js.map((j) => <LinhaJogador key={j.id} j={j} anel escolhido={j.id === aberto} aoTocar={() => setAberto(j.id)} />)}
+            {s.js.map((j) => <LinhaJogador key={j.id} j={j} anel numero={numeros.get(j.id)} escolhido={j.id === aberto} aoTocar={() => setAberto(j.id)} />)}
           </Fragment>
         ))}
       </div>

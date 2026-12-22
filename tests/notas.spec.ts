@@ -7,7 +7,7 @@ test("R41 notas: no fim da partida, a caixa Notas mostra a nota de cada jogador 
   await irParaOMeuJogo(page);
   await botao(page, "Começar o jogo").click();
   // As notas saem no fim da partida (R45).
-  await botao(page, "Fim ⏭").click();
+  await botao(page, "Ir ao fim").click();
   await expect(page.locator(".relogio")).toHaveText("Fim");
   // A caixa Notas abre as notas por cima da tela do jogo (R56).
   await page.locator(".tela-cheia").getByRole("button", { name: "Notas", exact: true }).click();
@@ -69,7 +69,7 @@ test("R45 as Notas só aparecem no fim da partida: durante o jogo e no intervalo
   await expect(caixa("Notas")).toHaveCount(0);
 
   // No fim, a caixa aparece e abre as notas e o melhor em campo.
-  await botao(page, "Fim ⏭").click();
+  await botao(page, "Ir ao fim").click();
   await expect(relogio).toHaveText("Fim");
   await caixa("Notas").click();
   const folha = page.getByRole("dialog");

@@ -87,9 +87,9 @@ test("R21 nos resultados do dia, o Continuar fica no alto da tela, sem precisar 
     await expect(comecar.or(resultados)).toBeVisible({ timeout: 15_000 });
     if (await resultados.isVisible()) break;
     await comecar.click();
-    await botao(page, "Fim ⏭").click();
+    await botao(page, "Ir ao fim").click();
     await continuarDepoisDoJogo(page);
-    await expect(page.getByRole("heading", { name: /^(Próximo jogo|Jogo de hoje)$/ })).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByRole("heading", { name: /^(Próximo jogo|Jogo de hoje)(,|$)/ })).toBeVisible({ timeout: 15_000 });
   }
   await expect(resultados).toBeVisible();
   const continuar = page.getByRole("button", { name: "Continuar", exact: true });
@@ -107,7 +107,7 @@ test("R23 logo depois de um jogo, o aviso do placar não cobre o Continuar dos r
   // Joga e já avança: o dia seguinte com jogos (Copa do Brasil, quarta-feira) não tem jogo do Brusque.
   await botao(page, /Avançar|Ir para o jogo/).click();
   await botao(page, "Começar o jogo").click();
-  await botao(page, "Fim ⏭").click();
+  await botao(page, "Ir ao fim").click();
   await page.getByRole("button", { name: "Continuar", exact: true }).click();
   await expect(page.locator(".aviso")).toContainText(/Vitória|Empate|Derrota/);
   await botao(page, /Avançar|Ir para o jogo/).click();
@@ -130,13 +130,14 @@ test("R33 no app do iPhone a tela desce: o topo e o placar começam com folga em
   const fim = async (alvo: Locator) => { const c = (await alvo.boundingBox())!; return c.y + c.height; };
 
   await novoJogo(page);
-  // Painel: escudo e nome do clube começam pelo menos 20 px abaixo da barra.
-  expect(await comeco(page.locator(".topo .escudo").first()), "escudo do topo").toBeGreaterThanOrEqual(BARRA + FOLGA);
-  expect(await comeco(page.locator(".topo .titulo").first()), "nome do clube").toBeGreaterThanOrEqual(BARRA + FOLGA);
+  // Painel: o título do topo começa pelo menos 20 px abaixo da barra (o dia, com o cartaz do jogo na tela, R201).
+  expect(await comeco(page.locator(".topo .titulo").first()), "título do topo").toBeGreaterThanOrEqual(BARRA + FOLGA);
   // O aviso continua logo abaixo do topo, sem cobrir nada.
   await aba(page, "Tática");
   await page.getByRole("button", { name: "Escalar automático" }).click();
   await expect(page.locator(".aviso")).toBeVisible();
+  // Nas outras abas, o escudo do clube também.
+  expect(await comeco(page.locator(".topo .escudo").first()), "escudo do topo").toBeGreaterThanOrEqual(BARRA + FOLGA);
   expect(await comeco(page.locator(".aviso")), "aviso abaixo do topo").toBeGreaterThanOrEqual(await fim(page.locator(".topo").first()));
 
   // Partida: o rótulo do jogo ("Série B · 1ª rodada") também começa com folga.

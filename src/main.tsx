@@ -9,7 +9,9 @@ import { ocuparTelaInteira } from "./ui/telaInteira";
 import { marcarRecorte, ouvirInstalacao } from "./ui/telaLarga";
 // Letra serifada dos títulos (só o alfabeto latino, que tem os acentos do português), guardada com o app.
 import "@fontsource/dm-serif-display/latin-400.css";
+import "@fontsource-variable/archivo/wdth.css";
 import "./ui/estilo.css";
+import "./ui/repaginada.css";
 
 ocuparTelaInteira();
 // Chrome e Edge: o pedido de instalação fica guardado para o botão das Configurações (R173).

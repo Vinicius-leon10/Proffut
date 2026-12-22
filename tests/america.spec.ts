@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { aba, abrirSite, botao, cartaoDoProximoJogo, expect, novoJogo, pularTutorial, test, escolherPaisNoJogoNovo } from "./ajuda";
+import { aba, abrirSite, botao, cartaoDoProximoJogo, clubeNoTopo, escolherPaisNoJogoNovo, expect, novoJogo, pularTutorial, test } from "./ajuda";
 
 // O resto da América (pedido: "eu quero que agora você traga tudo que tem da América. Tudo da América do Sul, tudo da
 // América Central e tudo da América do Norte").
@@ -18,7 +18,7 @@ test("R82 a Concacaf no jogo: o técnico assume um clube do México e o painel m
   await page.locator(".lista .item").first().click();
   await botao(page, /^Assumir (o|a) /).click();
   await pularTutorial(page);
-  await expect(page.locator(".topo .titulo")).toHaveText(primeiro);
+  await expect(clubeNoTopo(page)).toHaveText(primeiro);
   await expect(page.getByRole("heading", { name: "Campeonato Mexicano 2026" })).toBeVisible();
   await expect(cartaoDoProximoJogo(page)).toBeVisible();
 });

@@ -1,9 +1,9 @@
-import { abrirSite, agora, botao, cartaoDoProximoJogo, esperarNoSave, esperarSalvar, expect, irParaOMeuJogo, montarSave, test } from "./ajuda";
+import { abrirSite, agora, botao, cartaoDoProximoJogo, clubeNoTopo, esperarNoSave, esperarSalvar, expect, irParaOMeuJogo, montarSave, test } from "./ajuda";
 import { readFileSync } from "node:fs";
 
 const CLUBES = (JSON.parse(readFileSync(new URL("../data/brasil-2026/clubes.json", import.meta.url), "utf8")) as { clubes: { id: string; nome: string; serie: string; reputacao: number }[] }).clubes;
 
-const nomeNoTopo = (page: import("@playwright/test").Page) => page.locator(".topo .titulo").first();
+const nomeNoTopo = (page: import("@playwright/test").Page) => clubeNoTopo(page).first();
 
 test("R36 demissão: com a diretoria sem paciência, uma derrota demite o técnico; ele escolhe uma das propostas e assume o novo clube", async ({ page }) => {
   // Jogo montado pelo motor: diretoria quase sem paciência, técnico no clube há tempo e um time sem força para ganhar.
@@ -14,7 +14,7 @@ test("R36 demissão: com a diretoria sem paciência, uma derrota demite o técni
   await expect(cartaoDoProximoJogo(page)).toBeVisible();
   await irParaOMeuJogo(page);
   await botao(page, "Começar o jogo").click();
-  await botao(page, "Fim ⏭").click();
+  await botao(page, "Ir ao fim").click();
   const desde = await agora(page);
   await page.getByRole("button", { name: "Continuar", exact: true }).click();
 
@@ -55,7 +55,7 @@ test("R37 convite: quem vai bem até o meio da temporada recebe o convite de um 
 
   await irParaOMeuJogo(page);
   await botao(page, "Começar o jogo").click();
-  await botao(page, "Fim ⏭").click();
+  await botao(page, "Ir ao fim").click();
   await page.getByRole("button", { name: "Continuar", exact: true }).click();
   await expect(cartaoDoProximoJogo(page)).toBeVisible();
 
