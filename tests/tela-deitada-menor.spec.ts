@@ -49,11 +49,12 @@ test.describe("no celular deitado (iPhone 15, app instalado)", () => {
     const config = await caixa(page.getByRole("button", { name: "Configurações" }));
     expect(config.height, "botões do topo menores").toBeLessThanOrEqual(36);
 
-    // Tática: a força do time à esquerda e o batedor e o capitão à direita (os cartões numa grade de duas colunas, R181).
+    // Tática: a força do time à esquerda e o cartão seguinte à direita (os cartões numa grade de duas colunas, R181; desde o
+    // R199 o segundo cartão é "Contra o próximo adversário", não mais o do batedor e do capitão).
     await page.locator("nav").getByRole("button", { name: "Tática" }).click();
     const forca = page.locator(".cartao").filter({ has: page.getByRole("heading", { name: "Força do time" }) });
-    const batedor = page.locator(".cartao").filter({ has: page.getByRole("heading", { name: "Batedor de pênalti e capitão" }) });
-    await ladoALado(forca, batedor, "Tática");
+    const segundo = page.locator(".cartoes-em-colunas > :nth-child(2)");
+    await ladoALado(forca, segundo, "Tática");
 
     // Finanças: o estádio à esquerda e o caixa à direita; a imagem do estádio pequena.
     await page.locator("nav").getByRole("button", { name: "Clube" }).click();

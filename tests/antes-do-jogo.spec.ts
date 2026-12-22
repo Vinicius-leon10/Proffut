@@ -63,7 +63,7 @@ test("R51 a aba Tática não tem mais o campinho nem os reservas; o resto contin
   await aba(page, "Tática");
   await expect(page.locator("main .campo")).toHaveCount(0);
   await expect(page.locator("main").getByRole("heading", { name: "Reservas" })).toHaveCount(0);
-  for (const titulo of ["Força do time", "Batedor de pênalti e capitão", "Formação", "Estilo de jogo", "Marcação e jogadas"]) {
+  for (const titulo of ["Força do time", "Batedor de pênalti e capitão", "Formação", "Estilo de jogo", "Como o time joga"]) {
     await expect(page.locator("main").getByRole("heading", { name: titulo })).toBeVisible();
   }
   await expect(page.locator("main").getByRole("button", { name: "Escalar automático" })).toBeVisible();

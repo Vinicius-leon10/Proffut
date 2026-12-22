@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { comArtigo } from "../../engine/artigos";
 import { formatarData } from "../../engine/calendario";
 import { ehSerie, nomeDaLigaDoClube, tabelaDoClube, torneioPrincipal } from "../../engine/competicoes";
@@ -40,6 +40,30 @@ function inicioPerto<T extends { clubeId: string }>(tabela: T[], clubeId: string
 
 /** Celular em pé (R196): a classificação mostra só as 4 linhas em volta do clube. */
 const LINHAS_EM_PE = 4;
+
+/** Celular em pé: quantas linhas de competição esconder para a tela do clube caber sem rolar (R198, "A tela inicial está
+ *  tendo rolagem, corrija pra não ter"). Depois de desenhar, se a área rola, esconde mais uma e mede de novo; volta a zero
+ *  quando o jogo ou o tamanho da tela mudam. */
+function useSemRolarEmPe(estado: unknown) {
+  const [escondidas, setEscondidas] = useState(0);
+  const [tamanho, setTamanho] = useState(() => `${window.innerWidth}x${window.innerHeight}`);
+  const ultimo = useRef({ estado, tamanho });
+  useLayoutEffect(() => {
+    const aoMudar = () => setTamanho(`${window.innerWidth}x${window.innerHeight}`);
+    window.addEventListener("resize", aoMudar);
+    return () => window.removeEventListener("resize", aoMudar);
+  }, []);
+  useLayoutEffect(() => {
+    if (ultimo.current.estado !== estado || ultimo.current.tamanho !== tamanho) {
+      ultimo.current = { estado, tamanho };
+      if (escondidas !== 0) { setEscondidas(0); return; }
+    }
+    if (!window.matchMedia("(max-width: 767px) and (orientation: portrait)").matches) return;
+    const area = document.querySelector<HTMLElement>("main.conteudo");
+    if (area && area.scrollHeight - area.clientHeight > 1 && escondidas < 12) setEscondidas(escondidas + 1);
+  });
+  return { escondidas };
+}
 
 export function Painel() {
   const estado = useJogo();
@@ -99,6 +123,10 @@ export function Painel() {
   const meta = estado.objetivo.descricao.match(/\(([^)]+)\)/)?.[1];
   const naoLidas = estado.mensagens.filter((m) => !m.lida).length;
   const irParaTabelas = () => useLoja.getState().irParaAba("tabelas");
+  const sobrando = useSemRolarEmPe(estado);
+  // As copas que não cabem (as últimas primeiro) viram uma linha "+N competições" (R198); o estadual fica sempre.
+  const escondidas = Math.min(sobrando.escondidas, minhasCopas.length);
+  const copasVisiveis = minhasCopas.length - escondidas;
   const ondeJoga = proximo ? (proximo.neutro ? "campo neutro" : proximo.mandante === meuNoJogo ? "em casa" : "fora de casa") : "";
 
   // Celular em pé: uma coluna, como sempre (as duas divs somem, display: contents). Deitado (R177): o jogo do dia e os
@@ -189,17 +217,22 @@ export function Painel() {
       <section className="cartao lista-do-painel">
         {estadual && (
           <div className="linha-do-painel" onClick={irParaTabelas}>
-            <h4 className="com-simbolo"><SimboloDaLiga competicao={estadual.id} />{estadual.nome} {estado.temporada}</h4><span><b>{textoDoEstadual}</b><span className="seta">›</span></span>
+            <h4 className="com-simbolo"><SimboloDaLiga competicao={estadual.id} /><span className="cortar">{estadual.nome} {estado.temporada}</span></h4><span><b>{textoDoEstadual}</b><span className="seta">›</span></span>
           </div>
         )}
-        {minhasCopas.map((c) => {
+        {minhasCopas.map((c, i) => {
           const { copa, situacao: sit } = situacaoCurtaNaCopa(estado, c.id, meuId);
           return (
-            <button key={c.id} className="linha-do-painel" onClick={irParaTabelas}>
-              <span className="com-simbolo"><SimboloDaLiga competicao={c.id} />{copa}</span><span><b>{sit}</b><span className="seta">›</span></span>
+            <button key={c.id} className={`linha-do-painel${i >= copasVisiveis ? " nao-cabe" : ""}`} onClick={irParaTabelas}>
+              <span className="com-simbolo"><SimboloDaLiga competicao={c.id} /><span className="cortar">{copa}</span></span><span><b>{sit}</b><span className="seta">›</span></span>
             </button>
           );
         })}
+        {escondidas > 0 && (
+          <button className="linha-do-painel mais-competicoes" onClick={irParaTabelas}>
+            <span>+{escondidas} {escondidas === 1 ? "competição" : "competições"}</span><span className="mini fraco">ver nas Tabelas<span className="seta">›</span></span>
+          </button>
+        )}
         <button className="linha-do-painel" onClick={() => abrir({ tipo: "mensagens" })}>
           <span className="com-simbolo icone-da-linha"><Icone nome="mensagens" /><span className="cortar">{recente ? recente.titulo : "Mensagens"}</span></span>
           <span className="mini fraco">{naoLidas ? `${naoLidas > 9 ? "9+" : naoLidas} ${naoLidas === 1 ? "nova" : "novas"}` : "ver todas"}<span className="seta">›</span></span>
@@ -213,7 +246,7 @@ export function Painel() {
         <section className="cartao mini-tabela" aria-label="Classificação">
           <button className="cabeca-da-tabela" onClick={irParaTabelas}>
             <h3 className="com-simbolo"><SimboloDaLiga competicao={ehSerie(serie) ? serie : principal?.id} tamanho={16} />{nomeDaLiga} {estado.temporada}</h3>
-            <span className="com-simbolo"><span className={`chip so-em-pe ${SITUACAO[situacao].cor}`}>{SITUACAO[situacao].texto}</span><span className="seta">›</span></span>
+            <span className="com-simbolo">{meta && <span className="mini fraco so-em-pe meta-da-tabela">meta: {meta}</span>}<span className={`chip so-em-pe ${SITUACAO[situacao].cor}`}>{SITUACAO[situacao].texto}</span><span className="seta">›</span></span>
           </button>
           <table>
             <thead><tr><th>#</th><th className="esq">Clube</th><th>J</th><th>SG</th><th>Pts</th></tr></thead>
@@ -231,7 +264,6 @@ export function Painel() {
               })}
             </tbody>
           </table>
-          {meta && <div className="mini fraco so-em-pe meta-da-tabela">meta: {meta}</div>}
         </section>
       )}
       </div>

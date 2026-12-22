@@ -56,6 +56,8 @@
    fixo e nada fica escondido atrás das barras do Safari no iPhone. */
 html.app-iphone { --altura: var(--altura-app); }
 html, body { height: 100%; height: var(--altura); margin: 0; overflow: hidden; background: var(--floresta); }
+/* Sem zoom no toque duplo (R198); a pinça é barrada em semZoom.ts. */
+html { touch-action: manipulation; }
 #root { height: 100%; height: var(--altura); }
 
 body {
@@ -315,6 +317,28 @@ p { margin: 0; }
 .pais.ativo { background: var(--floresta); border-color: var(--floresta); color: #fff; }
 
 .opcoes { display: flex; flex-wrap: wrap; gap: 8px; }
+/* Opções de tática do R199: cada item com o rótulo, as opções e o efeito numa linha. */
+.itens-tatica { display: flex; flex-direction: column; }
+.item-tatica { display: flex; flex-direction: column; gap: 6px; padding: 10px 0; border-top: 1px solid var(--divisor); }
+.item-tatica:first-child { border-top: 0; padding-top: 0; }
+.item-tatica .rotulo { font-size: 0.82rem; font-weight: 700; }
+.item-tatica .opcoes { flex-wrap: nowrap; }
+.item-tatica .opcao { flex: 1; padding-left: 4px; padding-right: 4px; font-size: 0.8rem; white-space: nowrap; }
+.adversario-da-tatica { display: flex; gap: 10px; align-items: center; margin-bottom: 6px; }
+.dica-da-tatica { display: flex; gap: 8px; align-items: flex-start; font-size: 0.8rem; line-height: 1.3; padding: 7px 0; border-top: 1px solid var(--divisor); }
+.dica-da-tatica .sinal { flex: 0 0 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 0.85rem; color: #fff; background: var(--verde); }
+.dica-da-tatica[data-sinal="menos"] .sinal { background: var(--vermelho); }
+.ordem-do-plano { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid var(--divisor); }
+.ordem-do-plano:first-of-type { border-top: 0; }
+.ordem-do-plano .texto-da-ordem { flex: 1; text-align: left; background: none; border: 0; padding: 0; color: var(--texto); font: inherit; font-size: 0.82rem; line-height: 1.3; cursor: pointer; }
+.ordem-do-plano .texto-da-ordem span { display: block; }
+.chave { position: relative; flex: 0 0 auto; width: 42px; height: 24px; }
+.chave input { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
+.chave span { position: absolute; inset: 0; border-radius: 99px; background: #cfd5cb; pointer-events: none; transition: background 0.15s; }
+.chave span::after { content: ""; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform 0.15s; }
+.chave input:checked + span { background: var(--esmeralda); }
+.chave input:checked + span::after { transform: translateX(18px); }
+
 .opcao {
   padding: 8px 12px;
   min-height: 38px;
@@ -996,6 +1020,7 @@ div.linha-do-painel { cursor: pointer; }
 .simbolo-liga { flex-shrink: 0; width: auto; max-width: 44px; object-fit: contain; background: #fff; border-radius: 4px; padding: 1px; margin-block: -4px; }
 .linha-do-painel b { font-weight: 700; }
 .linha-do-painel .seta { color: var(--texto-3); margin-left: 6px; }
+.linha-do-painel.nao-cabe { display: none; }
 .linha-do-painel .cortar { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .linha-do-painel > span:last-child { flex-shrink: 0; }
 .faixa-status .chip { white-space: nowrap; max-width: 100%; line-height: 1.2; } /* uma linha só (R160) */
@@ -1296,7 +1321,6 @@ div.linha-do-painel { cursor: pointer; }
 /* A classificação em volta do clube: em pé (R196) e nas telas altas; no celular deitado, não. */
 .so-tela-alta, .mini-tabela, .so-em-pe { display: none; }
 .mini-tabela { padding: 4px 14px 10px; }
-.mini-tabela .meta-da-tabela { padding-top: 6px; }
 .linha-do-painel .icone-da-linha svg { width: 18px; height: 18px; flex-shrink: 0; color: var(--texto-2); }
 /* O título abre as Tabelas (não é uma .linha-do-painel: os testes contam essas linhas, R137). */
 .mini-tabela > .cabeca-da-tabela {
@@ -1337,17 +1361,23 @@ div.linha-do-painel { cursor: pointer; }
    o Caixa e a Confiança em dois cartões lado a lado, as competições e as mensagens, e Troféus e Histórico. Cabe na tela do
    iPhone sem rolar. */
 @media (max-width: 767px) and (orientation: portrait) {
-  .conteudo:has(> .painel) { gap: 12px; padding-bottom: 14px; }
-  .painel .placar-do-dia { order: -2; gap: 6px; padding: 12px 14px; }
-  .painel .placar-do-dia .botao.grande { font-size: 1rem; white-space: nowrap; min-height: 48px; }
-  .painel .mini-tabela { display: block; order: -1; padding-bottom: 8px; }
+  /* No app do iPhone a hora e a barrinha de baixo tiram ~90 px: tudo mais justo para caber sem rolar (R198). */
+  .conteudo:has(> .painel) { gap: 8px; padding-top: 10px; padding-bottom: 10px; }
+  .painel .placar-do-dia { order: -2; gap: 4px; padding: 10px 14px; }
+  .painel .placar-do-dia .botao.grande { font-size: 1rem; white-space: nowrap; min-height: 44px; padding-top: 8px; padding-bottom: 8px; }
+  .painel .mini-tabela { display: block; order: -1; padding-bottom: 4px; }
   .mini-tabela .chip.so-em-pe { display: inline-flex; }
-  .mini-tabela .meta-da-tabela.so-em-pe { display: block; }
+  .mini-tabela .meta-da-tabela.so-em-pe { display: block; margin-right: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .mini-tabela > .cabeca-da-tabela h3 { white-space: nowrap; flex-shrink: 0; }
+  .mini-tabela > .cabeca-da-tabela > span { min-width: 0; }
+  .mini-tabela > .cabeca-da-tabela .chip { flex-shrink: 0; }
+  .painel .linha-do-painel > :first-child { min-width: 0; }
+  .painel .linha-do-painel > :last-child { flex-shrink: 0; }
   .mini-tabela tr.fora-em-pe { display: none; }
-  .mini-tabela > .cabeca-da-tabela { padding: 6px 0; }
-  .mini-tabela th { padding: 2px 4px 3px; }
-  .mini-tabela td { padding: 2px 4px; font-size: 0.86rem; vertical-align: middle; }
-  .mini-tabela .meta-da-tabela { padding-top: 4px; }
+  .mini-tabela > .cabeca-da-tabela { padding: 4px 0; }
+  .mini-tabela th { padding: 1px 4px 2px; }
+  .mini-tabela td { padding: 1px 4px; font-size: 0.86rem; line-height: 1.25; vertical-align: middle; }
+  .mini-tabela td .escudo { width: 18px; height: 18px; }
   .frente-a-frente { align-items: center; gap: 8px; }
   .frente-a-frente .time { flex-direction: row; gap: 8px; min-width: 0; }
   .frente-a-frente .time:last-child { flex-direction: row-reverse; }
@@ -1355,18 +1385,19 @@ div.linha-do-painel { cursor: pointer; }
   .frente-a-frente .time:last-child b { text-align: right; }
   .frente-a-frente .escudo { width: 42px; height: 42px; }
   .frente-a-frente .versus { padding-top: 0; font-size: 1.1rem; }
-  .faixa-status.com-tabela { grid-template-columns: 1fr 1fr; gap: 12px; padding: 0; background: none; border: 0; box-shadow: none; }
+  .faixa-status.com-tabela { grid-template-columns: 1fr 1fr; gap: 8px; padding: 0; background: none; border: 0; box-shadow: none; }
   .faixa-status.com-tabela > :first-child { display: none; }
   .faixa-status.com-tabela > * {
-    flex-direction: row; flex-wrap: wrap; align-content: flex-start; column-gap: 4px; row-gap: 0; padding: 8px 14px;
+    flex-direction: row; flex-wrap: wrap; align-content: flex-start; column-gap: 4px; row-gap: 0; padding: 6px 14px;
     background: var(--cartao); border: 1px solid var(--borda); border-radius: var(--raio); box-shadow: var(--sombra-cartao);
   }
   .faixa-status.com-tabela > * > :not(.mini) { flex-basis: 100%; }
   .faixa-status.com-tabela .mini + .mini::before { content: "· "; }
   .faixa-status.com-tabela .numero { font-size: 1.1rem; }
   .faixa-status.com-tabela .chip { flex-basis: auto; margin-top: 4px; }
-  .painel .linha-do-painel { padding: 7px 0; }
-  .painel .botoes-duplos .botao { border-radius: 12px; font-weight: 700; }
+  .painel .linha-do-painel { padding: 5px 0; }
+  .painel .botoes-duplos { gap: 8px; }
+  .painel .botoes-duplos .botao { border-radius: 12px; font-weight: 700; min-height: 40px; }
 }
 /* Tablet em pé: o cartaz do jogo com a altura dele e a classificação embaixo, até o fim da tela. */
 @media (min-width: 768px) and (min-height: 600px) and (orientation: portrait) {

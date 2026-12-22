@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { comArtigo } from "../../engine/artigos";
-import { MAX_SUBSTITUICOES, ESTILOS } from "../../engine/constantes";
+import { MAX_SUBSTITUICOES } from "../../engine/constantes";
 import { FORMACOES, corForca, forcaEfetiva } from "../../engine/forca";
 import { desfechoDoConfronto } from "../../engine/copa";
 import { concluirJogos, elencoDoTime, vaiParaOsPenaltis } from "../../engine/jogo";
@@ -8,11 +8,11 @@ import {
   avancarMinuto, cartoes, formatarMinuto, montarLado, mudarTatica, posseDeBola, simularAteOFim, sobPressao, substituir, trocarQuemEntrou,
   type EstatisticasLado, type LadoVivo, type PartidaViva,
 } from "../../engine/partida";
-import type { Clube, Competicao, Estilo, EventoPartida, Formacao, Partida } from "../../engine/tipos";
+import type { Clube, Competicao, EventoPartida, Partida } from "../../engine/tipos";
 import { nomeDaCompeticao } from "../../engine/competicoes";
 import { competicoesDoUsuario } from "../../engine/torneios";
 import { formatarNota, melhorEmCampo, notasDaPartida, type NotaDoJogador } from "../../engine/notas";
-import { Barra, Escudo, Folha, Icone, Opcoes, Pos, Segmentado, SimboloDaLiga } from "../componentes";
+import { Barra, Escudo, Folha, Icone, Pos, Segmentado, SimboloDaLiga } from "../componentes";
 import { classesDoTema, estiloDoTema, temaDaCompeticao, useFaixaDoTopo } from "../temasDasCopas";
 import { rotuloPartida } from "../formatos";
 import { apito, liberarSom, pararSons, tocarLances } from "../sons";
@@ -20,6 +20,7 @@ import { useJogo, useLoja } from "../store";
 import { CampoDaPartida } from "./CampoDaPartida";
 import { DisputaDePenaltisNaTela } from "./Penaltis";
 import { CampoDaEscalacao, FolhaDoTime, FolhaDosReservas, forcaMediaDoTime, mudarTaticaDoClube } from "./Tatica";
+import { ComoOTimeJoga, EscolherEstilo, EscolherFormacao, FuncoesDoTime } from "./OpcoesDaTatica";
 
 /** Um minuto de jogo, em ms. Mais devagar desde nov/2026 (R128, "Deixar as partidas mais lentas"): eram 700 e 340. */
 const INTERVALO_MS: Record<1 | 2, number> = { 1: 1300, 2: 650 };
@@ -657,13 +658,17 @@ function PainelTatica({ pv, lado, antesDoJogo, aoFechar }: { pv: PartidaViva; la
   };
   return (
     <Folha titulo={antesDoJogo ? (l.clubeId.startsWith("sel-") ? "Tática da sua seleção" : "Tática do seu time") : "Tática durante o jogo"} aoFechar={aoFechar}>
+      {!antesDoJogo && !l.semPlano && l.ordemDoPlano !== undefined && l.ordemDoPlano >= 0 && (
+        <p className="chip amarelo" style={{ whiteSpace: "normal" }}>O plano de jogo mudou a tática. Se você mudar agora, o plano para neste jogo.</p>
+      )}
       <h3 className="pequeno fraco">Formação</h3>
-      <Opcoes opcoes={(Object.keys(FORMACOES) as Formacao[]).map((f) => ({ valor: f, rotulo: f }))} valor={l.tatica.formacao} aoMudar={(f) => mudar({ formacao: f })} />
+      <EscolherFormacao tatica={l.tatica} aoMudar={mudar} />
       <h3 className="pequeno fraco">Estilo</h3>
-      <Opcoes opcoes={(Object.keys(ESTILOS) as Estilo[]).map((e) => ({ valor: e, rotulo: ESTILOS[e].nome }))} valor={l.tatica.estilo} aoMudar={(e) => mudar({ estilo: e })} />
-      <h3 className="pequeno fraco">Marcação e jogadas</h3>
-      <Opcoes opcoes={[{ valor: "normal", rotulo: "Normal" }, { valor: "pressao", rotulo: "Pressão" }]} valor={l.tatica.marcacao} aoMudar={(m) => mudar({ marcacao: m })} />
-      <Opcoes opcoes={[{ valor: "meio", rotulo: "Pelo meio" }, { valor: "pontas", rotulo: "Pelas pontas" }]} valor={l.tatica.jogadas} aoMudar={(m) => mudar({ jogadas: m })} />
+      <EscolherEstilo tatica={l.tatica} aoMudar={mudar} />
+      <h3 className="pequeno fraco">Como o time joga</h3>
+      <ComoOTimeJoga tatica={l.tatica} aoMudar={mudar} />
+      <h3 className="pequeno fraco">Funções</h3>
+      <FuncoesDoTime tatica={l.tatica} aoMudar={mudar} />
       <button className="botao primario cheio" onClick={aoFechar}>{antesDoJogo ? "Pronto" : "Voltar ao jogo"}</button>
     </Folha>
   );

@@ -2,8 +2,8 @@
 // assistido ao vivo (a tela chama `avancarMinuto` no ritmo do relógio) e para os
 // jogos simulados de uma vez (`simularAteOFim`).
 import {
-  AVISO_PRESSAO, CHANCE_EVENTO, CONVERSAO, CONVERSAO_PENALTI, ESTATISTICAS, ESTILOS, EXPOENTE_DISPUTA, EXPOENTE_POSSE, MANDO,
-  MAX_SUBSTITUICOES, PESO_LANCE, PRESSAO, PROB_AMARELO_FALTA, PROB_ASSISTENCIA, PROB_CABECEIO_ESCANTEIO,
+  AVISO_PRESSAO, CHANCE_EVENTO, CONVERSAO, CONVERSAO_PENALTI, ESTATISTICAS, EXPOENTE_DISPUTA, EXPOENTE_POSSE, MANDO,
+  BOLA_PARADA, MAX_SUBSTITUICOES, PESO_LANCE, PROB_AMARELO_FALTA, PROB_ASSISTENCIA, PROB_CABECEIO_ESCANTEIO,
   PROB_PENALTI_FALTA, PROB_VERMELHO_FALTA,
 } from "./constantes";
 import { FORMACOES, calcularSetores, disponivel, forcaEfetiva, type EmCampo, type Setores, type Vaga } from "./forca";
@@ -11,6 +11,10 @@ import { lanceDoMinuto, lanceInicial, type MinutoEmNumeros } from "./campo";
 import { chanceNoMinuto, nomeDaLesao, riscoDeLesao, sortearLesao, type LesaoSorteada, type Risco } from "./lesoes";
 import type { Rng } from "./rng";
 import type { Clube, Estilo, EventoPartida, Jogador, Partida, Tatica } from "./tipos";
+import {
+  NOME_SITUACAO, confronto, energiaDaVaga, fatorDoEscanteio, fatoresDaTatica, ordemQueVale, perfilDoTime, resumoDaMudanca,
+  taticaDoComputador, type PerfilDoTime,
+} from "./taticas";
 
 export interface Atuacao {
   jogadorId: number;
@@ -39,6 +43,11 @@ export interface LadoVivo {
   controlado: boolean;
   /** Batedor de pênalti escolhido: cobra quando está em campo (e bate primeiro na disputa por pênaltis). */
   batedor?: number;
+  /** Plano de jogo (R199): a tática escolhida, sem a ordem que vale agora, e o número da ordem que vale (ou nenhuma). */
+  taticaBase?: Tatica;
+  ordemDoPlano?: number;
+  /** O usuário mudou a tática enquanto uma ordem valia: o plano fica desligado até o fim do jogo. */
+  semPlano?: boolean;
 }
 
 /** Números de um lado para a tela de estatísticas (cartões saem do `LadoVivo`). */
@@ -192,7 +201,7 @@ export function montarLado(clube: Clube, jogadores: Jogadores, elenco: Jogador[]
   for (const id of banco) energia[id] = jogadores[id].energia;
   return {
     clubeId: clube.id,
-    tatica: { ...clube.tatica },
+    tatica: controlado ? { ...clube.tatica } : taticaDoComputador(clube),
     estiloBase: clube.tatica.estilo,
     emCampo,
     banco,
@@ -234,14 +243,31 @@ export function iniciarPartida(partida: Partida, mandante: LadoVivo, visitante: 
 
 function setoresDoLado(lado: LadoVivo, jogadores: Jogadores, mandante: boolean): Setores {
   const emCampo: EmCampo[] = lado.emCampo.map((a) => ({ jogador: jogadores[a.jogadorId], vaga: a.vaga, energia: lado.energia[a.jogadorId] }));
-  const s = calcularSetores(emCampo, lado.tatica.jogadas);
-  const estilo = ESTILOS[lado.tatica.estilo];
-  const pressao = lado.tatica.marcacao === "pressao";
+  const s = calcularSetores(emCampo, lado.tatica.jogadas, lado.tatica.funcoes);
+  const f = fatoresDaTatica(lado.tatica);
   const moral = 0.95 + 0.1 * (lado.moral / 100);
-  s.defesa *= estilo.defesa * (pressao ? PRESSAO.defesa : 1) * (mandante ? MANDO.defesa : 1) * moral;
-  s.meio *= estilo.meio * (pressao ? PRESSAO.meio : 1) * (mandante ? MANDO.meio : 1) * moral;
-  s.ataque *= estilo.ataque * (mandante ? MANDO.ataque : 1) * moral;
+  s.defesa *= f.defesa * (mandante ? MANDO.defesa : 1) * moral;
+  s.meio *= f.meio * (mandante ? MANDO.meio : 1) * moral;
+  s.ataque *= f.ataque * (mandante ? MANDO.ataque : 1) * moral;
   return s;
+}
+
+export function perfilDoLado(lado: LadoVivo, jogadores: Jogadores): PerfilDoTime {
+  return perfilDoTime(lado.tatica, lado.emCampo.map((a) => ({ jogador: jogadores[a.jogadorId], pos: a.vaga.pos })));
+}
+
+/** Os setores dos dois lados no minuto, com as táticas que se enfrentam (R199). */
+function setoresDoMinuto(pv: PartidaViva, jogadores: Jogadores): [Setores, Setores] {
+  const [m, v] = pv.lados;
+  const sM = setoresDoLado(m, jogadores, !pv.neutro);
+  const sV = setoresDoLado(v, jogadores, false);
+  const { fatores } = confronto(perfilDoLado(m, jogadores), perfilDoLado(v, jogadores));
+  for (const [s, f] of [[sM, fatores[0]], [sV, fatores[1]]] as const) {
+    s.defesa *= f.defesa;
+    s.meio *= f.meio;
+    s.ataque *= f.ataque;
+  }
+  return [sM, sV];
 }
 
 function disputa(a: number, b: number, expoente = EXPOENTE_DISPUTA): number {
@@ -390,7 +416,7 @@ function escolherFinalizador(rng: Rng, lado: LadoVivo, jogadores: Jogadores, cab
       const peso = cabeceio
         ? { G: 0, L: 0.5, Z: 2.5, M: 1, A: 3 }[a.vaga.pos] * (j.caracteristicas.includes("CAB") ? 2.5 : 1)
         : { G: 0, L: 0.6, Z: 0.35, M: 2, A: 3.5 }[a.vaga.pos] * (j.caracteristicas.includes("FIN") ? 1.5 : 1);
-      return peso * j.forca;
+      return peso * j.forca * pesoDoFinalizador(lado.tatica, a.vaga.pos);
     }).jogadorId
   ];
 }
@@ -500,7 +526,7 @@ function falta(pv: PartidaViva, iAtk: 0 | 1, atk: Setores, def: Setores, jogador
   const autor = jogadores[
     rng.escolherPeso(defesa.emCampo, (a) => ({ G: 0.1, L: 1.2, Z: 1.5, M: 1.3, A: 0.6 })[a.vaga.pos]).jogadorId
   ];
-  const pressao = defesa.tatica.marcacao === "pressao" ? PRESSAO.faltas : 1;
+  const pressao = fatoresDaTatica(defesa.tatica).faltas;
 
   if (rng.chance(PROB_VERMELHO_FALTA * pressao)) {
     registrar(pv, { tipo: "vermelho", lado: iDef, jogador: autor.id, texto: `CARTÃO VERMELHO! ${autor.nome} entra duro e é expulso!` });
@@ -589,6 +615,10 @@ export function trocarQuemEntrou(pv: PartidaViva, novoId: number, jogadores: Jog
 export function mudarTatica(pv: PartidaViva, iLado: 0 | 1, tatica: Tatica, jogadores: Jogadores) {
   const lado = pv.lados[iLado];
   const mudouFormacao = tatica.formacao !== lado.tatica.formacao;
+  // Com uma ordem do plano valendo, a mudança do usuário manda até o fim do jogo (R199).
+  if (lado.ordemDoPlano !== undefined && lado.ordemDoPlano >= 0) lado.semPlano = true;
+  lado.ordemDoPlano = undefined;
+  lado.taticaBase = undefined;
   lado.tatica = { ...tatica };
   lado.estiloBase = tatica.estilo;
   if (mudouFormacao) {
@@ -656,13 +686,48 @@ function taticaDaIa(pv: PartidaViva, iLado: 0 | 1) {
   lado.tatica.estilo = estilo;
 }
 
+/** Centroavante fixo finaliza mais; saindo da área, os meias e os laterais que apoiam chegam mais (R199). */
+function pesoDoFinalizador(t: Tatica, pos: Vaga["pos"]): number {
+  const f = t.funcoes;
+  if (!f) return 1;
+  let p = 1;
+  if (pos === "A") p *= f.centroavante === "fixo" ? 1.2 : f.centroavante === "sai" ? 0.8 : 1;
+  if (pos === "M") p *= (f.centroavante === "sai" ? 1.3 : 1) * (f.meias === "chegam" ? 1.25 : f.meias === "protegem" ? 0.75 : 1);
+  if (pos === "L" && f.laterais === "apoiam") p *= 1.3;
+  return p;
+}
+
+/** O plano de jogo do time do usuário (R199, parte 3): o auxiliar muda a tática quando uma ordem ligada vale. */
+function seguirPlano(pv: PartidaViva, iLado: 0 | 1) {
+  const lado = pv.lados[iLado];
+  if (lado.semPlano || pv.intervalo) return;
+  const base = lado.taticaBase ?? lado.tatica;
+  const plano = base.plano;
+  if (!plano?.some((o) => o.ligada)) return;
+  const outro = pv.lados[iLado === 0 ? 1 : 0];
+  const minuto = pv.tempo === 2 ? pv.minuto : Math.min(pv.minuto, 45);
+  const aMenos = lado.emCampo.length < outro.emCampo.length && lado.expulsos.length > 0;
+  const i = ordemQueVale(plano, minuto, lado.gols - outro.gols, aMenos);
+  const atual = lado.ordemDoPlano ?? -1;
+  if (i === atual) return;
+  lado.taticaBase = base;
+  lado.ordemDoPlano = i;
+  if (i >= 0) {
+    lado.tatica = { ...base, ...plano[i].muda };
+    pv.avisos.push(`${formatarMinuto(pv)}' · Plano de jogo (${NOME_SITUACAO[plano[i].quando].toLowerCase()}): ${resumoDaMudanca(plano[i].muda)}.`);
+  } else {
+    lado.tatica = { ...base };
+    pv.avisos.push(`${formatarMinuto(pv)}' · Plano de jogo: o time volta à tática de antes.`);
+  }
+}
+
 // ---- relógio ---------------------------------------------------------------------
 
 function gastarEnergia(lado: LadoVivo, jogadores: Jogadores) {
-  const base = ESTILOS[lado.tatica.estilo].energia * (lado.tatica.marcacao === "pressao" ? PRESSAO.energia : 1);
+  const fatores = fatoresDaTatica(lado.tatica);
   for (const a of lado.emCampo) {
     const j = jogadores[a.jogadorId];
-    let gasto = base;
+    let gasto = energiaDaVaga(fatores, lado.tatica, a.vaga.pos);
     if (j.caracteristicas.includes("RES")) gasto *= 0.8;
     if (j.idade >= 31) gasto *= 1.1;
     if (a.vaga.pos === "G") gasto *= 0.3;
@@ -734,6 +799,7 @@ export function avancarMinuto(pv: PartidaViva, jogadores: Jogadores): EventoPart
   if (pv.tempo === 2 && pv.minuto >= 70) {
     for (const i of [0, 1] as const) if (!pv.lados[i].controlado) taticaDaIa(pv, i);
   }
+  for (const i of [0, 1] as const) if (pv.lados[i].controlado) seguirPlano(pv, i);
 
   if (pv.penaltiPendente !== undefined) {
     const lado = pv.penaltiPendente;
@@ -743,8 +809,9 @@ export function avancarMinuto(pv: PartidaViva, jogadores: Jogadores): EventoPart
   } else {
     // Forças dos dois lados neste minuto, para o lance e para as estatísticas (calculadas só se precisar).
     let setores: [Setores, Setores] | undefined;
-    const forcas = () => (setores ??= [setoresDoLado(mandante, jogadores, !pv.neutro), setoresDoLado(visitante, jogadores, false)]);
-    if (pv.rng.chance(CHANCE_EVENTO)) {
+    const forcas = () => (setores ??= setoresDoMinuto(pv, jogadores));
+    const ritmo = (fatoresDaTatica(mandante.tatica).eventos + fatoresDaTatica(visitante.tatica).eventos) / 2;
+    if (pv.rng.chance(CHANCE_EVENTO * ritmo)) {
       const [sM, sV] = forcas();
       const casaAtaca = pv.rng.chance(disputa(sM.meio, sV.meio, EXPOENTE_POSSE));
       const iAtk: 0 | 1 = casaAtaca ? 0 : 1;
@@ -760,7 +827,10 @@ export function avancarMinuto(pv: PartidaViva, jogadores: Jogadores): EventoPart
       } else if (tipo === "escanteio") {
         contarAtaque(pv.estatisticas, iAtk, true);
         if (pv.estatisticas) pv.estatisticas.lados[iAtk].escanteios++;
-        if (pv.rng.chance(PROB_CABECEIO_ESCANTEIO)) finalizacao(pv, iAtk, atk, def, jogadores, 0.55, true);
+        const lado = pv.lados[iAtk];
+        const cabeceadores = lado.emCampo.filter((a) => (a.vaga.pos === "Z" || a.vaga.pos === "A") && jogadores[a.jogadorId].caracteristicas.includes("CAB")).length;
+        if (pv.rng.chance(PROB_CABECEIO_ESCANTEIO * fatorDoEscanteio(lado.tatica, cabeceadores))) finalizacao(pv, iAtk, atk, def, jogadores, 0.55, true);
+        else if (lado.tatica.bolaParada === "curta" && pv.rng.chance(BOLA_PARADA.curtaChute)) finalizacao(pv, iAtk, atk, def, jogadores, 0.5, false);
         else if (pv.rng.chance(0.4)) registrar(pv, { tipo: "lance", lado: iAtk, texto: pv.rng.escolher(TEXTO_ESCANTEIO) });
       } else {
         falta(pv, iAtk, atk, def, jogadores);
