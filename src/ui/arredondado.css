@@ -1,0 +1,90 @@
+/* Cantos arredondados (22/dez/2026: "gostava do visual mais arredondado"): as cores, a letra e o cartaz da repaginada, com os
+   blocos soltos e redondos, os botões em pílula e as abas de dentro numa barra redonda. */
+:root { --canto: 22px; --canto-menor: 16px; }
+.botao, .botao.grande, .botao.pequeno, .painel .placar-do-dia .acao-do-dia .botao.grande { border-radius: 999px; }
+.opcao, .chip-bolso, .chip-filtro { border-radius: 999px; }
+.escolher-formacao .opcao { border-radius: var(--canto-menor); }
+.escolher-estilo .opcao { border-radius: 999px; }
+input:not([type="range"]):not([type="checkbox"]), select { border-radius: 999px; padding-inline: 18px; }
+.botao-filtro { border-radius: 50%; }
+.ultimos-jogos i { border-radius: 50%; }
+.barra { height: 6px; }
+.tabela tr.meu td:first-child, .mini-tabela tr.meu td:first-child { border-radius: 999px 0 0 999px; }
+.tabela tr.meu td:last-child, .mini-tabela tr.meu td:last-child { border-radius: 0 999px 999px 0; }
+.folha { border-radius: 30px 30px 0 0; }
+.folha .cartao { border-radius: 18px; }
+.cabem-no-bolso .forca-destaque { border-radius: 999px; padding: 4px 9px; }
+.topo { border-radius: 0 0 26px 26px; }
+.abas { border-top: 0; border-radius: 26px 26px 0 0; box-shadow: 0 -4px 18px rgb(20 28 24 / 7%); }
+.aba.ativa::after { display: none; }
+.aba svg { padding: 2px 13px; box-sizing: content-box; border-radius: 999px; }
+.aba.ativa svg { background: var(--floresta); color: #fff; }
+
+@media (max-width: 767px) and (orientation: portrait) {
+  .app > .conteudo, .tela-cheia:not(.partida) > .conteudo { gap: 10px; padding: 10px 12px 20px; }
+  .app > .conteudo > :not(.painel):not(.cartao):not(.prancheta):not(.segmentado):not(.em-colunas):not(.cartoes-em-colunas):not(.resumo-elenco) { padding-inline: 4px; }
+  .conteudo .cartao { border-radius: var(--canto); }
+  .conteudo:not(.pre-jogo) > :is(.botao, input, select) { margin-inline: 0 !important; width: 100%; }
+
+  /* Abas de dentro: uma barra redonda, com a escolhida em pílula na cor do clube. */
+  .app > .conteudo > .segmentado:first-child, .app > .conteudo .coluna-principal > .segmentado:first-child, .app > .conteudo > .segmentado:not(:first-child),
+  .app > .conteudo > .segmentado ~ .segmentado ~ .segmentado {
+    position: static; background: #fff; border: 0; border-radius: 999px; padding: 4px; margin: 0; gap: 2px;
+  }
+  .app > .conteudo .segmentado:first-child button, .app > .conteudo > .segmentado button, .app > .conteudo > .segmentado ~ .segmentado ~ .segmentado button { min-height: 38px; border-radius: 999px; color: var(--texto-2); }
+  .app > .conteudo .segmentado:first-child button.ativo, .app > .conteudo > .segmentado button.ativo { background: var(--floresta); color: #fff; box-shadow: none; }
+  .app > .conteudo > .segmentado ~ .segmentado ~ .segmentado { background: none; }
+  .app > .conteudo > .segmentado ~ .segmentado ~ .segmentado button.ativo { background: var(--destaque); color: var(--floresta); box-shadow: none; }
+  .app > .conteudo > .abas-elenco, .app > .conteudo .coluna-principal > .abas-elenco { position: static; background: #fff; border-radius: 999px; padding: 4px !important; }
+  .app > .conteudo .abas-elenco .opcoes { gap: 2px; }
+  .app > .conteudo .abas-elenco .opcao { min-height: 38px; border-radius: 999px; color: var(--texto-2); }
+  .app > .conteudo .abas-elenco .opcao.ativa { background: var(--floresta) !important; color: #fff; box-shadow: none; }
+  .abas-elenco .contador-medico { background: var(--floresta); color: #fff; }
+
+  /* Clube. */
+  .app > .conteudo:has(> .painel) { padding: 7px 10px; gap: 6px; }
+  .painel { gap: 6px; }
+  .painel .mini-tabela { padding: 6px 14px 5px; }
+  .painel .faixa-status.com-tabela { padding: 7px 16px; }
+  .mini-tabela > .cabeca-da-tabela { gap: 6px; }
+  .mini-tabela > .cabeca-da-tabela .com-simbolo { gap: 5px; }
+  .meta-da-tabela { font-stretch: 86%; }
+  .painel .placar-do-dia .cartaz { padding: 12px 10px 9px; }
+  .painel .lista-do-painel { padding: 1px 16px; }
+  .painel .linha-do-painel { padding: 4px 0; }
+  .painel .cartao.placar-do-dia { border-radius: 26px; overflow: hidden; flex-shrink: 0; background: none; }
+  .painel .placar-do-dia .acao-do-dia { background: var(--clube-escuro, var(--floresta)); padding: 7px 8px 7px 18px; }
+  .painel .botoes-duplos.atalhos { background: none; gap: 8px; }
+  .atalho, .atalho:first-child { background: var(--cartao); border: 0; border-radius: var(--canto); padding: 9px 13px; }
+  .atalho:nth-child(2) img { right: 7px; top: 6px; height: calc(100% - 28px); max-width: 60%; }
+  .ano-do-atalho { right: 12px; font-size: 1.3rem; }
+
+  /* Elenco, Mercado, Tática. */
+  .resumo-elenco { border-radius: var(--canto); margin-top: 0 !important; padding: 11px 8px; }
+  .app > .conteudo > .lista, .app > .conteudo .coluna-principal > .lista { border-radius: var(--canto); padding: 4px 14px 6px !important; }
+  .app > .conteudo > .grupo-elenco { background: none; padding: 6px 8px 0 !important; margin-bottom: -4px; }
+  .tela-cheia:not(.partida) > .conteudo > .lista, .tela-cheia:not(.partida) > .conteudo > .grupo-posicao { border-radius: var(--canto); }
+  .cabem-no-bolso { border-radius: var(--canto); padding: 12px 14px 14px; }
+  .app > .conteudo .cabem-no-bolso { padding-inline: 14px !important; }
+  .prancheta { border-radius: var(--canto); overflow: hidden; }
+  .app > .conteudo > .chip:not(.vermelho) { border-radius: 999px; }
+  .app > .conteudo > .chip.vermelho, .app > .conteudo .coluna-principal > .chip.vermelho, .aviso-risco { border-radius: 18px; padding: 10px 16px !important; }
+  .campo-dos-titulares .campo { border-radius: var(--canto); }
+  .financas .cartao:first-child { overflow: hidden; }
+
+  /* Antes do jogo e partida. */
+  .partida.antes > .placar { padding-inline: 10px; padding-bottom: 10px; border-radius: 0 0 28px 28px; background: var(--clube-escuro, var(--floresta)); }
+  .partida.antes > .placar .cartaz { border-radius: 20px; }
+  .partida.iniciada .placar.ao-vivo { padding-inline: 8px; padding-bottom: 8px; border-radius: 0 0 26px 26px; }
+  .partida.iniciada .campo-2d { border-radius: 20px; overflow: hidden; margin-inline: 0; }
+  .partida.iniciada .placar.ao-vivo .times { margin: 7px 0 0; border-radius: 18px; overflow: hidden; }
+  .placar.ao-vivo .time { padding-inline: 10px 6px; gap: 6px; }
+  .placar.ao-vivo .time:last-child { padding-inline: 6px 10px; }
+  .placar.ao-vivo .gols { padding-inline: 10px; gap: 7px; }
+  .partida.iniciada .segmentado, .partida.iniciada .segmentado button, .partida.iniciada .icone-botao { border-radius: 999px; }
+  .partida .estatisticas-da-partida .cartao { border-radius: var(--canto); }
+  .partida.antes > .pre-jogo { padding: 8px 10px calc(var(--base) + 6px); gap: 8px; }
+  .partida.antes > .pre-jogo > .campo { border-radius: var(--canto); }
+  .partida.antes > .pre-jogo > .linha { background: none; padding: 0; }
+  .partida.antes > .pre-jogo > .botao.primario { margin: 0; }
+}
