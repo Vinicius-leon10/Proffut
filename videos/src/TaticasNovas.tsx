@@ -2,7 +2,7 @@
 // (uma tática ganha da outra), o cansaço por jogo e o plano de jogo virando um São Paulo x Corinthians de verdade do jogo.
 // Padrão de sempre (frases animadas, Troca, Flashes, Sons), sem legenda e sem voz (a fala em FALAS), com a música padrão.
 // Telas de videos/taticas/capturar.mjs.
-import type { ReactNode } from "react";
+import { createContext, useContext, type ReactNode } from "react";
 import { AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { FORMACOES } from "../../src/engine/forca";
 import type { Formacao } from "../../src/engine/tipos";
@@ -28,32 +28,38 @@ export const FALAS = [
   "Monte a sua tática. Proffut ponto com ponto br.",
 ];
 const CENAS_SEM_VOZ = [0, 3.4, 11.8, 18.0, 24.4, 31.6, 38.2, 43.8, 50.8, 58.2, 62.8];
-/** Cortes pelas pausas da voz do usuário (silencedetect); preencher quando a voz chegar em public/voz-taticas.mp3. */
-const CENAS_VOZ = CENAS_SEM_VOZ;
+/** Cortes pelas pausas da voz do usuário (silencedetect; voz cortada 2,69 s no começo). */
+const CENAS_VOZ = [0, 3.31, 11.41, 16.23, 21.91, 27.68, 33.2, 38.19, 43.51, 48.84, 53.6];
+/** Momentos dentro das cenas que seguem a fala: itens de "como joga", a ordem ligada e a partida (plano, empate, virada). */
+const TEMPOS_SEM_VOZ = { itens: [0.7, 1.6, 2.5, 3.4, 4.3], favor: 4.4, liga: 2.4, perdendo: 4.6, plano: 2.0, empate: 4.2, virada: 5.5 };
+const TEMPOS_VOZ: typeof TEMPOS_SEM_VOZ = { itens: [0.5, 1.2, 1.9, 2.6, 3.3], favor: 3.9, liga: 1.6, perdendo: 2.8, plano: 2.4, empate: 3.4, virada: 4.2 };
+const Tempos = createContext(TEMPOS_SEM_VOZ);
 export const DURACAO_TATICAS = s(CENAS_SEM_VOZ[CENAS_SEM_VOZ.length - 1]);
 export const DURACAO_TATICAS_VOZ = s(CENAS_VOZ[CENAS_VOZ.length - 1]);
 const VOZ = "voz-taticas.mp3";
 
 const tela = (nome: string) => staticFile(`taticas/${nome}.png`);
 
-const efeitos = (C: number[]): [number, string, number][] => [
+const efeitos = (C: number[], T: typeof TEMPOS_SEM_VOZ): [number, string, number][] => [
   [0.1, "drone", 0.5], [0.3, "boom", 0.7], [1.5, "boom", 0.5],
   [C[1] + 0.3, "boom", 0.5], ...TROCAS.map((t) => [C[1] + t, "tecla", 0.5] as [number, string, number]),
-  [C[2] + 0.3, "boom", 0.5], ...[0.7, 1.6, 2.5, 3.4, 4.3].map((t) => [C[2] + t, "tecla", 0.5] as [number, string, number]),
+  [C[2] + 0.3, "boom", 0.5], ...T.itens.map((t) => [C[2] + t, "tecla", 0.5] as [number, string, number]),
   [C[3] + 0.3, "boom", 0.5], ...[1.4, 2.7, 4.2].map((t) => [C[3] + t, "tecla", 0.5] as [number, string, number]),
   [C[4] + 0.3, "boom", 0.5], [C[4] + 3.4, "vaia", 0.2],
-  [C[5] + 0.3, "tecla", 0.5], [C[5] + 1.5, "tecla", 0.6], [C[5] + 2.7, "tecla", 0.6], [C[5] + 4.2, "boom", 0.6], [C[5] + 4.3, "torcida", 0.25],
+  [C[5] + 0.3, "tecla", 0.5], [C[5] + 1.5, "tecla", 0.6], [C[5] + 2.7, "tecla", 0.6], [C[5] + T.favor, "boom", 0.6], [C[5] + T.favor, "torcida", 0.25],
   [C[6] + 0.3, "boom", 0.5], [C[6] + 1.6, "coracao", 0.5],
-  [C[7] + 0.3, "boom", 0.5], [C[7] + 2.4, "tecla", 0.7], [C[7] + 3.4, "riser", 0.35],
-  [C[8] + 0.2, "tique", 0.4], [C[8] + 2.0, "apito", 0.3], [C[8] + 4.2, "torcida", 0.35], [C[8] + 5.6, "torcida", 0.45], [C[8] + 5.6, "boom", 0.6],
+  [C[7] + 0.3, "boom", 0.5], [C[7] + T.liga, "tecla", 0.7], [C[7] + T.liga + 0.8, "riser", 0.35],
+  [C[8] + 0.2, "tique", 0.4], [C[8] + T.plano, "apito", 0.3], [C[8] + T.empate, "torcida", 0.35], [C[8] + T.virada, "torcida", 0.45], [C[8] + T.virada, "boom", 0.6],
   [C[9] + 0.3, "apito", 0.35], [C[9] + 2.0, "boom", 0.6],
 ];
 
 export function TaticasNovas({ comVoz = false }: { comVoz?: boolean }) {
   useFontes();
   const CENAS = comVoz ? CENAS_VOZ : CENAS_SEM_VOZ;
+  const TEMPOS = comVoz ? TEMPOS_VOZ : TEMPOS_SEM_VOZ;
   const partes = [Gancho, Formacoes, ComoJoga, Funcoes, Ruim, Boa, Cansaco, Plano, Partida, Final];
   return (
+    <Tempos.Provider value={TEMPOS}>
     <AbsoluteFill style={{ fontFamily: FONTE }}>
       <Fundo />
       {partes.map((Parte, i) => {
@@ -66,10 +72,11 @@ export function TaticasNovas({ comVoz = false }: { comVoz?: boolean }) {
         );
       })}
       <Flashes cenas={CENAS} />
-      <Sons cenas={CENAS} efeitos={efeitos(CENAS)} escala={0.1} />
+      <Sons cenas={CENAS} efeitos={efeitos(CENAS, TEMPOS)} escala={0.1} />
       {comVoz && <Audio src={staticFile(VOZ)} volume={1} />}
       <Musica volume={0.02} />
     </AbsoluteFill>
+    </Tempos.Provider>
   );
 }
 
@@ -159,11 +166,12 @@ function Formacoes() {
 }
 
 function ComoJoga() {
+  const T = useContext(Tempos);
   const itens = ["linha", "marcacao", "ritmo", "jogadas", "escanteios"];
   return (
     <AbsoluteFill style={{ ...topo, gap: 22, paddingTop: 110 }}>
       <Titulo texto="Como o time joga" desde={2} tamanho={92} />
-      {itens.map((n, i) => <Recorte key={n} src={tela(`item-${n}`)} largura={880} folga={26} corte={i ? 0.235 : 0.2} desde={s(0.7 + i * 0.9)} giro={i % 2 ? 3 : -3} />)}
+      {itens.map((n, i) => <Recorte key={n} src={tela(`item-${n}`)} largura={880} folga={26} corte={i ? 0.235 : 0.2} desde={s(T.itens[i])} giro={i % 2 ? 3 : -3} />)}
     </AbsoluteFill>
   );
 }
@@ -193,6 +201,7 @@ function Ruim() {
 
 /** Mudando a tática, as dicas viram a favor. */
 function Boa() {
+  const T = useContext(Tempos);
   const f = useCurrentFrame();
   const qual = naHora(f, [[0, "rival-1"], [0.6, "rival-2"], [1.9, "rival-3"], [3.4, "rival-4"]]);
   const quando = { "rival-1": 0, "rival-2": s(0.6), "rival-3": s(1.9), "rival-4": s(3.4) }[qual] ?? 0;
@@ -207,7 +216,7 @@ function Boa() {
         <Pilula desde={s(3.4)} fundo={COR.esmeralda} cor="white" tamanho={40}>Pelas pontas</Pilula>
       </div>
       <Balanca desde={quando} key={qual}><Recorte src={tela(qual)} largura={1000} desde={-60} /></Balanca>
-      <Pilula desde={s(4.4)} fundo={COR.dourado} cor={TINTA} tamanho={48}>✓ Tudo a seu favor</Pilula>
+      <Pilula desde={s(T.favor)} fundo={COR.dourado} cor={TINTA} tamanho={48}>✓ Tudo a seu favor</Pilula>
     </AbsoluteFill>
   );
 }
@@ -225,27 +234,29 @@ function Cansaco() {
 }
 
 function Plano() {
+  const T = useContext(Tempos);
   const f = useCurrentFrame();
-  const ligado = f >= s(2.4);
+  const ligado = f >= s(T.liga);
   return (
     <Palco gap={48}>
       <Titulo texto="Plano de jogo" desde={2} tamanho={124} />
-      <Balanca desde={ligado ? s(2.4) : 0} key={String(ligado)}><Recorte src={tela(ligado ? "plano-ligado" : "plano-desligado")} largura={1000} desde={ligado ? -60 : s(0.4)} /></Balanca>
-      <Pilula desde={s(2.7)} fundo={COR.esmeralda} cor="white" tamanho={44}>O auxiliar muda sozinho</Pilula>
-      <Pilula desde={s(4.6)} fundo={VERMELHO} cor="white" tamanho={48}>Perdendo aos 70' → Ataque total</Pilula>
+      <Balanca desde={ligado ? s(T.liga) : 0} key={String(ligado)}><Recorte src={tela(ligado ? "plano-ligado" : "plano-desligado")} largura={1000} desde={ligado ? -60 : s(0.4)} /></Balanca>
+      <Pilula desde={s(T.liga + 0.3)} fundo={COR.esmeralda} cor="white" tamanho={44}>O auxiliar muda sozinho</Pilula>
+      <Pilula desde={s(T.perdendo)} fundo={VERMELHO} cor="white" tamanho={48}>Perdendo aos 70' → Ataque total</Pilula>
     </Palco>
   );
 }
 
 /** A partida: 0 x 1 aos 70, o plano entra, empate aos 80 e virada aos 81. */
 function Partida() {
+  const T = useContext(Tempos);
   const f = useCurrentFrame();
-  const qual = naHora(f, [[0, "jogo-plano-1"], [4.2, "jogo-1x1"], [5.5, "jogo-2x1"]]);
-  const [texto, fundo, cor, desde] = f < s(4.2) ? ["70' · O plano entrou", COR.dourado, TINTA, 2.0] as const : f < s(5.5) ? ["80' · Empatou!", COR.esmeralda, "white", 4.2] as const : ["81' · Virou!", COR.esmeralda, "white", 5.5] as const;
-  const placar = f < s(4.2) ? "0 x 1" : f < s(5.5) ? "1 x 1" : "2 x 1";
+  const qual = naHora(f, [[0, "jogo-plano-1"], [T.empate, "jogo-1x1"], [T.virada, "jogo-2x1"]]);
+  const [texto, fundo, cor, desde] = f < s(T.empate) ? ["70' · O plano entrou", COR.dourado, TINTA, T.plano] as const : f < s(T.virada) ? ["80' · Empatou!", COR.esmeralda, "white", T.empate] as const : ["81' · Virou!", COR.esmeralda, "white", T.virada] as const;
+  const placar = f < s(T.empate) ? "0 x 1" : f < s(T.virada) ? "1 x 1" : "2 x 1";
   return (
     <AbsoluteFill style={{ ...topo, gap: 24, paddingTop: 110 }}>
-      <Balanca key={placar} desde={f < s(4.2) ? 0 : s(desde)}><div style={{ fontFamily: SERIFADA, fontSize: 170, lineHeight: 1, color: f < s(4.2) ? "white" : COR.dourado, textShadow: "0 10px 40px rgba(0,0,0,0.6)" }}>{placar}</div></Balanca>
+      <Balanca key={placar} desde={f < s(T.empate) ? 0 : s(desde)}><div style={{ fontFamily: SERIFADA, fontSize: 170, lineHeight: 1, color: f < s(T.empate) ? "white" : COR.dourado, textShadow: "0 10px 40px rgba(0,0,0,0.6)" }}>{placar}</div></Balanca>
       <div style={{ height: 90 }}><Pilula key={texto} desde={s(desde)} fundo={fundo} cor={cor} tamanho={50}>{texto}</Pilula></div>
       <Celular src={tela(qual)} desde={s(0.2)} largura={720} />
     </AbsoluteFill>
