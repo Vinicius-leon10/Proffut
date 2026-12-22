@@ -1,4 +1,4 @@
-import { abrirSite, botao, cartaoDoProximoJogo, expect, novoJogo, pularTutorial, test } from "./ajuda";
+import { abrirSite, botao, cartaoDoProximoJogo, clubeNoTopo, expect, novoJogo, pularTutorial, test } from "./ajuda";
 
 // Pré-temporada e pré-simulação do mundo (R144; etapa 3 do plano das temporadas reais, pedido: "quando eu escolher o europeu,
 // o jogo vai gerar lá com a pré-temporada e com a opção de pular para o início da temporada").
@@ -17,14 +17,14 @@ test("R144 jogo novo na Europa: tela 'Preparando o mundo…' com barra de progre
   await expect(page.locator(".topo .sub")).toContainText("jul 2026");
   await expect(page.getByRole("meter")).toBeVisible();
   await pularTutorial(page);
-  await expect(page.locator(".topo .titulo")).toHaveText("Arsenal");
+  await expect(clubeNoTopo(page)).toHaveText("Arsenal");
   await expect(cartaoDoProximoJogo(page)).toBeVisible();
   const botaoPrincipal = page.locator(".placar-do-dia").getByRole("button", { name: /Avançar|Ir para o jogo/ });
   await expect(botaoPrincipal).toContainText("Pular para o início da temporada");
   // O botão leva ao primeiro dia de jogo das competições dele.
   await botaoPrincipal.click();
-  await expect(page.locator(".topo .titulo").first()).toHaveText(/Resultados do dia|Arsenal/);
-  await expect(page.locator(".topo .sub").first()).not.toContainText("01 jul");
+  await expect(page.locator(".topo").first()).toContainText(/Resultados do dia|Arsenal/);
+  await expect(page.locator(".topo").first()).not.toContainText("01 jul");
 });
 
 test("R144 jogo novo no Brasil: começa em 3 de janeiro, sem esperar nenhum mundo, já com o botão de pular a pré-temporada", async ({ page }) => {

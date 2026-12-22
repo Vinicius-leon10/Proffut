@@ -45,16 +45,23 @@ test("R188 antes do jogo, o Começar o jogo e o Voltar ficam à vista sem rolar,
     }
 });
 
-test("R190 antes do jogo, o 0 x 0 fica na mesma linha dos escudos dos dois times, com o 0' embaixo", async ({ page }) => {
+test("R190 os escudos dos dois times ficam na mesma linha antes do jogo e, na partida, o 0 x 0 fica na mesma linha dos escudos (desde o R201, antes do jogo o cartaz não tem o 0 x 0)", async ({ page }) => {
+  await page.clock.install();
   await novoJogo(page);
   await irParaOMeuJogo(page);
   await comoNoApp(page);
   const meio = (b: { y: number; height: number }) => b.y + b.height / 2;
-  const gols = (await page.locator(".placar .gols").boundingBox())!;
-  for (const time of await page.locator(".placar .time").all()) {
-    const escudo = (await time.locator(".escudo").first().boundingBox())!;
-    expect(Math.abs(meio(gols) - meio(escudo)), "o placar no meio do escudo").toBeLessThanOrEqual(3);
-  }
-  const relogio = (await page.locator(".placar .relogio").boundingBox())!;
-  expect(relogio.y, "o 0' embaixo do placar").toBeGreaterThanOrEqual(gols.y + gols.height - 2);
+  const escudos = async () => page.locator(".placar .time .escudo").evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return { y: r.y, height: r.height }; }));
+  const antes = await escudos();
+  expect(antes).toHaveLength(2);
+  expect(Math.abs(meio(antes[0]) - meio(antes[1])), "os dois escudos na mesma linha").toBeLessThanOrEqual(1);
+  await expect(page.locator(".placar .gols")).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Começar o jogo" }).click();
+  const gols = page.locator(".placar.ao-vivo .gols");
+  await expect(gols).toHaveText(/^0 x 0$/);
+  const placar = (await gols.boundingBox())!;
+  const naPartida = await escudos();
+  expect(naPartida).toHaveLength(2);
+  for (const e of naPartida) expect(Math.abs(meio(placar) - meio(e)), "o placar no meio do escudo").toBeLessThanOrEqual(3);
 });

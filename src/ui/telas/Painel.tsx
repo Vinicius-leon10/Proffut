@@ -143,17 +143,23 @@ export function Painel() {
   // Meta curta: "Terminar na primeira metade (até 10º)" vira "meta: até 10º".
   const meta = estado.objetivo.descricao.match(/\(([^)]+)\)/)?.[1];
   const naoLidas = estado.mensagens.filter((m) => !m.lida).length;
+  // As duas linhas da classificação mais longe do clube: as primeiras a sair quando falta altura.
+  const inicioEmPe = inicioPerto(tabela, meuId, LINHAS_EM_PE);
+  const longe = tabela.slice(inicioEmPe, inicioEmPe + LINHAS_EM_PE).filter((l) => l.clubeId !== meuId)
+    .sort((a, b) => Math.abs(b.pos - linha.pos) - Math.abs(a.pos - linha.pos)).slice(0, 2).map((l) => l.clubeId);
   const irParaTabelas = () => useLoja.getState().irParaAba("tabelas");
   const sobrando = useSemRolarEmPe(estado);
   // As copas que não cabem (as últimas primeiro) viram uma linha "+N competições" (R198); o estadual fica sempre.
   const escondidas = Math.min(sobrando.escondidas, minhasCopas.length);
   const copasVisiveis = minhasCopas.length - escondidas;
+  // Ainda não coube: aperta o resto (repaginada.css). Com convites ou a seleção na tela, ela rola como sempre.
+  const aperto = convites.length || estado.tecnico.selecao ? 0 : Math.min(3, sobrando.escondidas - escondidas);
   const ondeJoga = proximo ? (proximo.neutro ? "campo neutro" : proximo.mandante === meuNoJogo ? "em casa" : "fora de casa") : "";
 
   // Celular em pé: uma coluna, como sempre (as duas divs somem, display: contents). Deitado (R177): o jogo do dia e os
   // botões de troféus e histórico à esquerda, a situação, as competições e as mensagens à direita, sem rolar.
   return (
-    <div className="painel">
+    <div className="painel" data-aperto={aperto > 0 ? aperto : undefined}>
       <div className="painel-jogo">
       <section className="cartao placar-do-dia">
         {proximo && adversario ? (
@@ -176,7 +182,7 @@ export function Painel() {
               <span className="com-simbolo"><SimboloDaLiga competicao={diaDeCopa ? undefined : proximo.serie} tamanho={16} /><span className="corta">{diaDeCopa ? rotuloPartida(proximo).split(" · ").slice(1).join(" · ") : rotuloPartida(proximo)}{hoje ? "" : ` · ${formatarData(proximo.data)}`}</span></span>
             </div>
           )}
-          <button className="botao primario grande" aria-label={rotuloBotao} onClick={avancarJogo}>{encerrada ? `Encerrar ${estado.temporada}` : hoje ? "Jogar" : preTemporada ? "Pular para o início da temporada" : "Avançar"}<Icone nome="play" /></button>
+          <button className={`botao primario grande${preTemporada ? " comprido" : ""}`} aria-label={rotuloBotao} onClick={avancarJogo}>{encerrada ? `Encerrar ${estado.temporada}` : hoje ? "Jogar" : preTemporada ? "Pular para o início da temporada" : "Avançar"}<Icone nome="play" /></button>
         </div>
       </section>
 
@@ -270,7 +276,7 @@ export function Painel() {
           </button>
           <div className="campanha">
           <div className="posicao-no-campeonato so-em-pe">
-            <span className="grande num">{linha.j ? linha.pos : "–"}<sup>º</sup></span>
+            {linha.j ? <span className="grande num">{linha.pos}<sup>º</sup></span> : <span className="ainda">O campeonato ainda não começou.</span>}
             <UltimosJogos competicao={ehSerie(serie) ? serie : principal?.id} clubeId={meuId} />
           </div>
           <table>
@@ -278,9 +284,9 @@ export function Painel() {
             <tbody>
               {pertoDoClube(tabela, meuId, 12).map((l, k) => {
                 const n = inicioPerto(tabela, meuId, 5) + k;
-                const emPe = n >= inicioPerto(tabela, meuId, LINHAS_EM_PE) && n < inicioPerto(tabela, meuId, LINHAS_EM_PE) + LINHAS_EM_PE;
+                const emPe = n >= inicioEmPe && n < inicioEmPe + LINHAS_EM_PE;
                 return (
-                  <tr key={l.clubeId} className={[l.clubeId === meuId ? "meu" : "", emPe ? "" : "fora-em-pe"].join(" ").trim() || undefined}>
+                  <tr key={l.clubeId} className={[l.clubeId === meuId ? "meu" : "", emPe ? "" : "fora-em-pe", emPe && longe.indexOf(l.clubeId) >= 0 ? `em-pe-${4 - longe.indexOf(l.clubeId)}` : ""].filter(Boolean).join(" ") || undefined}>
                     <td>{l.pos}</td>
                     <td className="esq"><span className="com-simbolo"><Escudo clube={estado.clubes[l.clubeId]} tamanho={20} /><span className="corta">{estado.clubes[l.clubeId].nome}</span></span></td>
                     <td>{l.j}</td><td>{l.sg}</td><td><b>{l.pts}</b></td>

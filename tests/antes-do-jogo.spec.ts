@@ -1,6 +1,6 @@
 import { aba, botao, expect, irParaOMeuJogo, novoJogo, test } from "./ajuda";
 
-test("R46 antes do jogo, a força média de cada time aparece em cima do time, no placar, e não no cartão do resumo", async ({ page }) => {
+test("R46 antes do jogo, a força média de cada time aparece junto do time, no placar, embaixo do nome dele (desde o R200; antes, em cima do escudo), e não no cartão do resumo", async ({ page }) => {
   await novoJogo(page);
   await irParaOMeuJogo(page);
   const times = page.locator(".placar .time");
@@ -8,10 +8,11 @@ test("R46 antes do jogo, a força média de cada time aparece em cima do time, n
   for (const time of await times.all()) {
     const media = time.locator(".forca-media");
     await expect(media).toHaveText(/^força média \d+$/);
-    // Em cima do time: acima do escudo.
-    const caixaMedia = (await media.boundingBox())!;
-    const caixaEscudo = (await time.locator(".escudo").first().boundingBox())!;
-    expect(caixaMedia.y + caixaMedia.height, "a força média fica acima do escudo").toBeLessThanOrEqual(caixaEscudo.y + 1);
+    // No cartaz do jogo (R201): logo embaixo do nome do time, dentro do lado dele.
+    const [caixaMedia, caixaNome, lado] = await Promise.all([media.boundingBox(), time.locator(".nome").boundingBox(), time.boundingBox()]);
+    expect(caixaMedia!.y, "a força média embaixo do nome").toBeGreaterThanOrEqual(caixaNome!.y + caixaNome!.height - 3);
+    expect(caixaMedia!.y - (caixaNome!.y + caixaNome!.height), "logo embaixo").toBeLessThan(16);
+    expect(caixaMedia!.x >= lado!.x && caixaMedia!.x + caixaMedia!.width <= lado!.x + lado!.width, "no lado do time").toBe(true);
   }
   await expect(page.locator(".tela-cheia .conteudo")).not.toContainText("força média");
 

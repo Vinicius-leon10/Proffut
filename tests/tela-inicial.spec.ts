@@ -1,9 +1,19 @@
+import type { Page } from "@playwright/test";
 import { botao, cartaoDoProximoJogo, expect, mexerNoSave, novoJogo, test } from "./ajuda";
+
+/** Como no app instalado no iPhone (hora em cima, barra do gesto embaixo): o painel inteiro cabe, sem rolar. */
+async function cabeNoIphoneInstalado(page: Page) {
+  await page.addStyleTag({ content: ":root { --topo: 47px !important; --base: 34px !important; }" });
+  await page.setViewportSize({ width: 390, height: 843 }); // a tela mede de novo quando o tamanho muda
+  const area = page.locator("main.conteudo");
+  await expect.poll(() => area.evaluate((el) => el.scrollHeight - el.clientHeight), "o painel não precisa rolar").toBeLessThanOrEqual(1);
+  for (const nome of ["Finanças", "Sala de troféus e recordes", "Histórico e campeões"]) await expect(botao(page, nome)).toBeInViewport({ ratio: 1 });
+}
 
 // Tela inicial em blocos (pedido: "Mande exemplos de como podemos melhorar essa tela inicial, otimizar as informações, tem
 // muita coisa, temos que rolar muito pra baixo"; ele escolheu a opção C: "Gostei letra C, guarde a informação, utilizaremos
 // depois"; depois: "Tela inicial" e "Pode começar").
-test("R135 tela inicial (opção D desde o R137): o jogo com os dois escudos e o botão largo, a faixa com campeonato, caixa e confiança, a lista com as competições e a mensagem e os botões de troféus e histórico, tudo na tela do iPhone sem rolar", async ({ page }) => {
+test("R135 tela inicial (opção D desde o R137): o jogo com os dois escudos e o botão largo, a faixa com campeonato, caixa e, desde o R200, os medidores de diretoria, torcida, moral e reputação no lugar da Confiança, a lista com as competições e a mensagem e os botões de troféus e histórico, tudo na tela do iPhone sem rolar", async ({ page }) => {
   // A tela do iPhone com o app instalado (a altura de 664 é a do Safari com as barras).
   await page.setViewportSize({ width: 390, height: 844 });
   await novoJogo(page);
@@ -14,20 +24,22 @@ test("R135 tela inicial (opção D desde o R137): o jogo com os dois escudos e o
   const avancar = botao(page, /Avançar|Ir para o jogo/);
   await expect(principal.locator(".placar-do-dia").getByRole("button", { name: /Avançar|Ir para o jogo/ })).toBeVisible();
 
-  // A faixa com três colunas: o campeonato, o Caixa e a Confiança, lado a lado.
+  // A faixa: o campeonato, o Caixa e um medidor (número e barrinha) para cada parte da confiança, lado a lado.
   const colunas = principal.locator(".faixa-status > *");
-  await expect(colunas).toHaveCount(3);
+  await expect(colunas).toHaveCount(6);
   const titulos = (await colunas.locator("h3").allTextContents()).map((t) => t.trim());
-  expect(titulos[1]).toBe("Caixa");
-  expect(titulos[2]).toBe("Confiança");
+  expect(titulos.slice(1)).toEqual(["Caixa", "Diretoria", "Torcida", "Moral", "Reputação"]);
   await expect(colunas.nth(1)).toContainText(/folha/);
-  await expect(colunas.nth(2)).toContainText(/torcida \d+/);
-  await expect(colunas.nth(2)).toContainText(/reputação \d+/);
-  // Desde o R196 (opção A), em pé o campeonato vai para o alto da classificação e o Caixa e a Confiança ficam lado a lado.
+  for (const i of [2, 3, 4, 5]) {
+    await expect(colunas.nth(i).locator(".numero")).toHaveText(/^\d+$/);
+    await expect(colunas.nth(i).locator(".barra")).toBeVisible();
+  }
+  // Desde o R196 (opção A), em pé o campeonato vai para o alto da classificação.
   await expect(colunas.first()).toBeHidden();
   await expect(principal.locator(".mini-tabela h3")).toContainText(/Série/);
   const caixas = await colunas.evaluateAll((els) => els.map((e) => e.getBoundingClientRect()));
-  expect(Math.abs(caixas[1].y - caixas[2].y), "Caixa e Confiança na mesma linha").toBeLessThan(2);
+  for (const c of caixas.slice(3)) expect(Math.abs(c.y - caixas[2].y), "os medidores na mesma linha").toBeLessThan(2);
+  expect(caixas[2].x, "ao lado do Caixa").toBeGreaterThanOrEqual(caixas[1].right - 1);
 
   // Os cartões antigos saíram.
   await expect(principal.getByRole("heading", { name: "Últimas mensagens" })).toHaveCount(0);
@@ -58,18 +70,16 @@ test("R136 tela inicial compacta: as competições em linhas curtas e tudo cabe 
   await expect(lista).not.toContainText(/O Bahia (está|entra|não joga)/);
   for (const n of (await lista.locator(".linha-do-painel").allTextContents()).map((t) => t.length)) expect(n, "cada linha em poucas palavras").toBeLessThan(60);
 
-  // O Caixa mostra a moral e abre Finanças.
-  await expect(principal.locator(".faixa-status")).toContainText(/moral \d+/);
+  // A moral do time na faixa (um medidor, desde o R200); o Caixa abre Finanças.
+  await expect(principal.locator(".faixa-status .medidor", { has: page.getByRole("heading", { name: "Moral" }) }).locator(".numero")).toHaveText(/^\d+$/);
 
-  // Antes do primeiro jogo, um traço no lugar da posição (sem número inventado).
+  // Antes do primeiro jogo, nenhum número inventado de posição.
+  await expect(principal.locator(".posicao-no-campeonato")).toHaveText("O campeonato ainda não começou.");
   await expect(principal.locator(".faixa-status > *").first().locator(".numero")).toHaveText("—");
 
-  // Do primeiro cartão ao último botão: cabe na área livre do iPhone com o app instalado (cerca de 620 pt), com folga.
-  const altura = await principal.locator("> *").evaluateAll((els) => {
-    const r = els.map((e) => e.getBoundingClientRect());
-    return r[r.length - 1].bottom - r[0].top;
-  });
-  expect(altura, "altura do painel").toBeLessThan(600);
+  // Do primeiro cartão ao último botão: cabe na área livre do iPhone com o app instalado (a barra da hora em cima e a do
+  // gesto embaixo), sem rolar. Desde o R200 o painel ocupa a tela toda em vez de ficar abaixo de um número de pontos.
+  await cabeNoIphoneInstalado(page);
 
   await botao(page, "Finanças").click();
   await expect(page.locator(".tela-cheia .topo .titulo")).toHaveText("Finanças");
@@ -82,13 +92,15 @@ test("R137 tela inicial opção D (pedido: \"Aplique a D em um cenário real pra
   const placar = principal.locator(".placar-do-dia");
 
   // Os dois times, cada um com o escudo e o nome, o Bahia e o adversário; embaixo, a competição e onde é o jogo.
-  await expect(placar.locator(".frente-a-frente .time")).toHaveCount(2);
-  await expect(placar.locator(".frente-a-frente .time").first()).toContainText("Bahia");
-  await expect(placar.locator(".frente-a-frente .escudo")).toHaveCount(2);
+  await expect(placar.locator(".cartaz .time")).toHaveCount(2);
+  await expect(placar.locator(".cartaz .time").first()).toContainText("Bahia");
+  await expect(placar.locator(".cartaz .escudo")).toHaveCount(2);
   await expect(placar).toContainText(/(em casa|fora de casa|campo neutro)/);
-  // O botão largo, do tamanho do cartão.
-  const [cartao, avancar] = await Promise.all([placar.boundingBox(), placar.getByRole("button", { name: /Avançar|Ir para o jogo/ }).boundingBox()]);
-  expect(avancar!.width, "botão largo").toBeGreaterThan(cartao!.width * 0.8);
+  // O botão principal dentro do cartão, embaixo dos dois times, bom de tocar (desde o R201, na linha do "Próximo jogo").
+  const [cartao, avancar] = await Promise.all([placar.boundingBox(), placar.getByRole("button", { name: /Avançar|Ir para o jogo|Pular para/ }).boundingBox()]);
+  expect(avancar!.height, "botão bom de tocar").toBeGreaterThanOrEqual(44);
+  expect(avancar!.width).toBeGreaterThanOrEqual(100);
+  expect(avancar!.x + avancar!.width, "dentro do cartão").toBeLessThanOrEqual(cartao!.x + cartao!.width);
 
   // O escudo do adversário mostra o provável time titular.
   await page.getByRole("button", { name: /^Ver o provável time titular d[oa] / }).click();
@@ -122,9 +134,5 @@ test("R160 o selo da meta no painel fica numa linha só, também quando o time e
   });
   expect(medida.altura, "o selo numa linha só").toBeLessThan(medida.linha * 2);
   expect(medida.dentro, "o selo cabe na coluna, sem cortar o texto").toBe(true);
-  const altura = await principal.locator("> *").evaluateAll((els) => {
-    const r = els.map((e) => e.getBoundingClientRect());
-    return r[r.length - 1].bottom - r[0].top;
-  });
-  expect(altura, "altura do painel").toBeLessThan(600);
+  await cabeNoIphoneInstalado(page);
 });

@@ -93,7 +93,7 @@ export const botao = (page: Page, nome: string | RegExp) => page.getByRole("butt
  * Título do cartão do próximo jogo no painel do clube. Procurar só o texto "Próximo jogo" pega
  * também avisos como "Fulano está suspenso para o próximo jogo".
  */
-export const cartaoDoProximoJogo = (page: Page) => page.getByRole("heading", { name: /^(Próximo jogo|Jogo de hoje)$/ });
+export const cartaoDoProximoJogo = (page: Page) => page.getByRole("heading", { name: /^(Próximo jogo|Jogo de hoje)(,|$)/ });
 export const voltar = (page: Page) => page.getByRole("button", { name: "Voltar", exact: true }).click();
 export const aba = (page: Page, nome: string) => page.locator("nav").getByRole("button", { name: nome }).click();
 
@@ -200,11 +200,14 @@ export async function abrirJogosSalvos(page: Page) {
 /** O adversário no placar da partida: a coluna com o escudo que mostra o time titular dele. */
 export const adversarioNoPlacar = (page: Page) =>
   page.locator(".placar .time").filter({ has: page.getByRole("button", { name: /^Ver o time titular d[oa] / }) });
-export const nomeDoAdversario = async (page: Page) => (await adversarioNoPlacar(page).locator("span.corta").textContent())!.trim();
+export const nomeDoAdversario = async (page: Page) => (await adversarioNoPlacar(page).locator(".nome, span.corta").first().textContent())!.trim();
+
+/** O nome do clube no topo da aba Clube: em cima ou, com o cartaz do jogo na tela, embaixo da data (R200). */
+export const clubeNoTopo = (page: Page) => page.locator(".topo .clube-no-topo");
 
 /** Data mostrada no topo do painel, ex.: "sáb, 04 abr 2026". */
 export async function dataNoTopo(page: Page) {
-  return (await page.locator(".topo .sub").first().textContent())?.split("·")[0].trim();
+  return (await page.locator(".topo .data-no-topo").first().textContent())?.trim();
 }
 
 /**
@@ -232,7 +235,7 @@ export async function jogarPartida(page: Page) {
   let placar = "";
   if (await comecar.isVisible()) {
     await comecar.click();
-    await botao(page, "Fim ⏭").click();
+    await botao(page, "Ir ao fim").click();
     placar = ((await page.locator(".placar .gols").textContent()) ?? "").replace(/\s+/g, " ").trim();
     await continuarDepoisDoJogo(page);
   } else await continuar.click();

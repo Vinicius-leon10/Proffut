@@ -29,7 +29,7 @@ test("R22 Copa do Brasil: tabela com as fases, meu time da Série B entra na 2ª
     }
     jogouACopa = (await page.locator(".placar").textContent())!.includes("Copa do Brasil · 2ª fase");
     await comecar.click();
-    await botao(page, "Fim ⏭").click();
+    await botao(page, "Ir ao fim").click();
     await page.getByRole("button", { name: "Continuar", exact: true }).click();
     if (jogouACopa) {
       // Empate na Copa vai para os pênaltis, e o aviso diz quem passou.

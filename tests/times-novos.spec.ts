@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { aba, abrirFiltros, abrirSite, fecharFiltros, botao, cartaoDoProximoJogo, dataNoTopo, esperarNoSave, expect, montarSave, novoJogo, pularTutorial, test } from "./ajuda";
+import { aba, abrirFiltros, abrirSite, botao, cartaoDoProximoJogo, clubeNoTopo, dataNoTopo, esperarNoSave, expect, fecharFiltros, montarSave, novoJogo, pularTutorial, test } from "./ajuda";
 
 type Ficha = { nome: string; pais?: string; liga?: string };
 const ler = (arquivo: string) => JSON.parse(readFileSync(arquivo, "utf8")) as { clubes: Ficha[] };
@@ -58,7 +58,7 @@ test("R68 o jogo novo começa em janeiro com o estadual: o primeiro jogo é do C
   await expect(page.getByRole("heading", { name: "Campeonato Paulista 2026" })).toBeVisible();
   await botao(page, /Avançar|Ir para o jogo/).click();
   await botao(page, "Começar o jogo").click();
-  await botao(page, "Fim ⏭").click();
+  await botao(page, "Ir ao fim").click();
   await page.getByRole("button", { name: "Continuar", exact: true }).click();
   await expect(cartaoDoProximoJogo(page)).toBeVisible();
   // O próximo dia que para é o do próximo jogo do Paulista: os outros estaduais do mesmo domingo, não.
@@ -108,7 +108,7 @@ test("R80 jogo novo: o técnico escolhe o país pela bandeira, a divisão e o cl
   await botao(page, /Boca Juniors/).click();
   await botao(page, /^Assumir (o|a) /).click();
   await pularTutorial(page);
-  await expect(page.locator(".topo .titulo")).toHaveText("Boca Juniors");
+  await expect(clubeNoTopo(page)).toHaveText("Boca Juniors");
   await expect(page.getByRole("heading", { name: "Campeonato Argentino 2026" })).toBeVisible();
   await expect(cartaoDoProximoJogo(page)).toBeVisible();
 });
@@ -123,13 +123,13 @@ test("R81 o técnico treina qualquer clube: com o clube rebaixado para a Série 
   await botao(page, "Encerrar a temporada 2026").click();
   await expect(page.getByRole("heading", { name: "Propostas de emprego" })).toHaveCount(0);
   await botao(page, "Começar 2027").click();
-  await expect(page.locator(".topo .titulo")).toHaveText("Brusque");
+  await expect(clubeNoTopo(page)).toHaveText("Brusque");
   await esperarNoSave(page, "estado.clubes.brusque.serie === 'D' && estado.temporada === 2027 && estado.tecnico.clubeId === 'brusque'");
   // Fechando e abrindo o app, continua no Brusque, no painel.
   await page.reload();
   await botao(page, /Continuar/).click();
   await expect(cartaoDoProximoJogo(page)).toBeVisible();
-  await expect(page.locator(".topo .titulo")).toHaveText("Brusque");
+  await expect(clubeNoTopo(page)).toHaveText("Brusque");
 });
 
 test("R74 as listas dos campeonatos estão certas: nos estaduais não entram os rebaixados do ano anterior nem quem desistiu; nas ligas de fora, só a primeira divisão de 2026 (Bolívia com o Real Oruro e sem o IN San Juan, Venezuela com o Anzoátegui e sem o Titanes); na Série D, o Ivinhema", async ({ page }) => {
@@ -205,7 +205,7 @@ test("R94 jogo novo em três páginas: primeiro só o nome do técnico; depois s
   await botao(page, /Ponte Preta/).click();
   await botao(page, /^Assumir (o|a) /).click();
   await pularTutorial(page);
-  await expect(page.locator(".topo .titulo")).toHaveText("Ponte Preta");
+  await expect(clubeNoTopo(page)).toHaveText("Ponte Preta");
 });
 
 test("R96 jogo novo: depois do nome, o continente (América) e então a lista completa dos países em ordem, sem divisão por região, com busca pelo nome", async ({ page }) => {

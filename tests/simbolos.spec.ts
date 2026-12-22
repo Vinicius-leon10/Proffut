@@ -52,9 +52,9 @@ test("R162 dia de copa: no dia do jogo da Libertadores o painel e a partida fica
   // O painel inteiro na cor da Libertadores, com a faixa da copa (símbolo e nome).
   const app = page.locator(".app");
   await expect(app).toHaveAttribute("data-copa", "K-LIB");
-  const faixa = page.locator("main .faixa-da-copa");
-  await expect(faixa).toContainText("Libertadores");
-  await expect(faixa.locator('img.simbolo-liga[data-liga="K-LIB"]')).toBeVisible();
+  // Desde o R201, no cartaz do jogo: o nome da copa e o símbolo dela ao lado do Jogar.
+  await expect(page.locator("main .nome-da-copa")).toHaveText("Libertadores");
+  await expect(page.locator("main .placar-do-dia .acao-do-dia").locator('img.simbolo-liga[data-liga="K-LIB"]')).toBeVisible();
   // O degradê da copa (desde o R166, por cima do fundo pintado dela, no .app).
   const fundo = await page.locator(".app.tema-copa").evaluate((el) => getComputedStyle(el).backgroundImage);
   expect(fundo, "o fundo do painel vira o degradê da copa").toContain("gradient");
@@ -68,7 +68,7 @@ test("R162 dia de copa: no dia do jogo da Libertadores o painel e a partida fica
   // Depois de jogar, o painel volta ao visual normal do campeonato.
   await jogarPartida(page);
   await expect(app).not.toHaveAttribute("data-copa", /.+/);
-  await expect(page.locator("main .faixa-da-copa")).toHaveCount(0);
+  await expect(page.locator("main .nome-da-copa")).toHaveCount(0);
 });
 
 test("R166 dia de copa com o fundo pintado da copa: no dia do jogo da Libertadores o painel e a tela do jogo têm o estádio da Libertadores no fundo (a imagem carrega), com o degradê da copa por cima", async ({ page }) => {

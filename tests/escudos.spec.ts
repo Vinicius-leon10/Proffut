@@ -11,7 +11,7 @@ const carregado = (img: Locator) => img.evaluate((el: HTMLImageElement) => el.co
 
 test("R28 escudos importados: ficam no aparelho, aparecem no lugar do escudo do jogo e dá para apagar", async ({ page }) => {
   await novoJogo(page); // Ponte Preta
-  const topo = page.locator(".topo").first();
+  const topo = page.locator(".placar-do-dia .time", { hasText: "Ponte Preta" }); // no cartaz do jogo (R201)
   await expect(topo.locator("img.escudo")).toHaveAttribute("src", "escudos/ponte-preta.png");
 
   // Um arquivo que não é de escudos: aviso, e nada muda.
@@ -58,7 +58,7 @@ test("R30 o jogo já vem com os escudos que o usuário mandou: aparecem sem impo
   const desde = await agora(page);
   await novoJogo(page); // Ponte Preta
   await esperarSalvar(page, desde);
-  const meu = page.locator(".topo img.escudo").first();
+  const meu = page.locator(".placar-do-dia .time", { hasText: "Ponte Preta" }).locator("img.escudo"); // no cartaz do jogo (R201)
   await expect(meu).toHaveAttribute("src", "escudos/ponte-preta.png");
   await expect.poll(() => carregado(meu)).toBe(true);
   // Os clubes das séries têm o seu: na tabela da Série B, nenhum escudo desenhado, e todos carregam. (Desde nov/2026 o

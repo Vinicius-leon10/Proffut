@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { aba, abrirSite, botao, expect, pularTutorial, test } from "./ajuda";
+import { aba, abrirSite, botao, clubeNoTopo, expect, pularTutorial, test } from "./ajuda";
 
 // Ásia (projeto "jogo completo", parte 2, nov/2026: "trazer tudo que está faltando, para deixar o jogo agora completo").
 
@@ -23,7 +23,7 @@ test("R108 Ásia no jogo novo: o continente Ásia com Arábia Saudita, Austráli
   await botao(page, /Urawa Reds/).click();
   await botao(page, /^Assumir (o|a) /).click();
   await pularTutorial(page);
-  await expect(page.locator(".topo .titulo")).toHaveText("Urawa Reds");
+  await expect(clubeNoTopo(page)).toHaveText("Urawa Reds");
   await expect(page.getByRole("heading", { name: "Campeonato Japonês 2026" })).toBeVisible();
   await aba(page, "Tabelas");
   await page.getByRole("tab", { name: "Outros países" }).click();
@@ -71,7 +71,7 @@ test("R110 África e o resto da Ásia: no jogo novo, o continente África com o 
   await botao(page, /Al Ahly/).click();
   await botao(page, /^Assumir (o|a) /).click();
   await pularTutorial(page);
-  await expect(page.locator(".topo .titulo")).toHaveText("Al Ahly");
+  await expect(clubeNoTopo(page)).toHaveText("Al Ahly");
   await expect(page.getByRole("heading", { name: "Campeonato Egípcio 2026" })).toBeVisible();
   await aba(page, "Tabelas");
   await page.getByRole("tab", { name: "Outros países" }).click();

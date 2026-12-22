@@ -511,7 +511,7 @@ Conferido no código em 18/dez/2026 (`main` 5b5ddaf). Pedido do usuário: "Entã
 - Carreira: demissão, convites (só depois da primeira temporada no clube, R153), reputação, contratos, empréstimos, leilão/venda rápida, batedor e capitão, notas, sala de troféus com fotos reais.
 - Regras reais: temporadas por calendário de cada país (R140–R148), janelas de transferência e limite de estrangeiros (R139), folha cara (encargos, luvas, limite da diretoria, R138), força máxima 99 (R152).
 - Partida: campo 2D, estatísticas, sons, **disputa de pênaltis do usuário** (escolher a ordem e ver as cobranças, R165), troca manual do machucado.
-- Visual: tema de cada copa e fundos pintados (R162, R166), animações (R164), camisas oficiais no campinho (R133), estádio por nível, abertura nova, jogo em qualquer tela, domínio proffut.com.br.
+- Visual: a repaginada (o jogo nas cores do clube, o cartaz de cada jogo, a prancheta da Tática, o placar de TV, R200–R203), tema de cada copa e fundos pintados (R162, R166), animações (R164), camisas oficiais no campinho (R133), estádio por nível, abertura nova, jogo em qualquer tela, domínio proffut.com.br.
 
 **O que de fato falta (só começar quando o usuário pedir):**
 1. Treino da semana (foco físico, ataque ou defesa).

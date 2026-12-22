@@ -37,7 +37,7 @@ export function Cartaz({ clubes, notas, centro, aoTocar, rotuloDoToque, meuLado 
             {escudo}
           </button>
         ) : escudo}
-        <b className={`nome${clubes[i].nome.length > 14 ? " comprido" : ""}`}>{clubes[i].nome}</b>
+        <b className={`nome${clubes[i].nome.length > 14 ? " comprido" : clubes[i].nome.length > 10 ? " medio" : ""}`}>{clubes[i].nome}</b>
         {notas?.[i] && <span className="nota-do-time">{notas[i]}</span>}
       </div>
     );

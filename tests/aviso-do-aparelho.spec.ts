@@ -36,7 +36,7 @@ test("R44 aviso que chega com uma tela aberta por cima espera ela fechar: o \"Jo
   // Joga e já avança: o dia seguinte com jogos (Copa do Brasil, quarta-feira) não tem jogo do Brusque.
   await botao(page, /Avançar|Ir para o jogo/).click();
   await botao(page, "Começar o jogo").click();
-  await botao(page, "Fim ⏭").click();
+  await botao(page, "Ir ao fim").click();
   await page.getByRole("button", { name: "Continuar", exact: true }).click();
   await botao(page, /Avançar|Ir para o jogo/).click();
   await expect(resultados).toBeVisible();
@@ -91,7 +91,7 @@ test("R44 o \"Jogo guardado no aparelho\" que chega durante a partida não toma 
   await botao(page, "Começar o jogo").click();
   // O service worker termina no meio do jogo: nada por cima da partida...
   await terminarSemAviso(page);
-  await botao(page, "Fim ⏭").click();
+  await botao(page, "Ir ao fim").click();
   await page.getByRole("button", { name: "Continuar", exact: true }).click();
   // ...e, no fim, primeiro o aviso do placar (o R23 pegou o do aparelho no lugar dele), depois o do aparelho.
   await expect(page.locator(".aviso")).toContainText(/Vitória|Empate|Derrota/);

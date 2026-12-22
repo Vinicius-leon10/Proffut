@@ -95,7 +95,7 @@ test("R52 antes do jogo, o campinho fica no lugar da lista de titulares: um toqu
   // E vale para a partida: no fim, as notas mostram que ele começou jogando (jogou sem entrar numa substituição) e o
   // que saiu não, a não ser chamado do banco numa substituição: a automática, de quem se machuca, pode chamá-lo.
   await botao(page, "Começar o jogo").click();
-  await botao(page, "Fim ⏭").click();
+  await botao(page, "Ir ao fim").click();
   const caixaNotas = page.locator(".tela-cheia").getByRole("button", { name: "Notas", exact: true });
   await expect(caixaNotas).toBeVisible();
   const [entraEntrou, saiEntrou] = [await entrouNoJogo(page, entra), await entrouNoJogo(page, sai)];

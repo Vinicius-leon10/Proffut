@@ -61,9 +61,9 @@ export function Principal() {
       <header className="topo">
         {!(aba === "clube" && jogoNoCartaz) && <Escudo clube={clube} tamanho={40} />}
         <div className="cresce">
-          {aba === "clube" ? <div className="titulo corta">{jogoNoCartaz ? formatarData(estado.data, true) : clube.nome}</div> : <h2 className="titulo corta">{ABAS.find((a) => a.aba === aba)!.rotulo}</h2>}
+          {aba === "clube" ? <div className="titulo corta">{jogoNoCartaz ? <span className="data-no-topo">{formatarData(estado.data, true)}</span> : <span className="clube-no-topo">{clube.nome}</span>}</div> : <h2 className="titulo corta">{ABAS.find((a) => a.aba === aba)!.rotulo}</h2>}
           <div className="sub corta">
-            {aba === "clube" && jogoNoCartaz ? clube.nome : formatarData(estado.data, true)} · <span className={clube.caixa < 0 ? "vermelho" : ""}>{formatarDinheiro(clube.caixa)}</span>
+            {aba === "clube" && jogoNoCartaz ? <span className="clube-no-topo">{clube.nome}</span> : <span className="data-no-topo">{formatarData(estado.data, true)}</span>} · <span className={clube.caixa < 0 ? "vermelho" : ""}>{formatarDinheiro(clube.caixa)}</span>
           </div>
         </div>
         <button className="icone-botao" onClick={() => abrir({ tipo: "mensagens" })} aria-label={`Mensagens${novas ? `, ${novas} novas` : ""}`} style={{ position: "relative" }}>

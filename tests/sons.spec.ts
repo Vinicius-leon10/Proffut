@@ -50,7 +50,7 @@ test("R25 sons da partida: apito no início, pênalti com narrador e apito final
   }
   await comecar.click();
   await expect(page.getByRole("button", { name: "Ligar o som" })).toBeVisible();
-  await botao(page, "Fim ⏭").click();
+  await botao(page, "Ir ao fim").click();
   await expect(page.locator(".relogio")).toHaveText("Fim");
   expect((await sons()).length, "nenhum som com os sons desligados").toBe(antes);
 });
