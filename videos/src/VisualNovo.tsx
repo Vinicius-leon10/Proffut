@@ -23,11 +23,11 @@ export const FALAS = [
   "Feche e abra o app para atualizar. E comenta aqui, qual é o seu time? Proffut ponto com ponto br.",
 ];
 const CENAS_SEM_VOZ = [0, 5.2, 13.4, 20.2, 25.4, 32.2, 40.6, 47.0, 54.2];
-/** Cortes pelas pausas da voz do usuário: preencher quando ela chegar (voz-visual.mp3). */
-const CENAS_VOZ = CENAS_SEM_VOZ;
+/** Cortes pelas pausas da voz do usuário (silencedetect; voz-visual.mp3 cortada 1,1 s no começo). */
+const CENAS_VOZ = [0, 4.25, 11.08, 17.26, 21.18, 26.26, 32.58, 37.7, 45.6];
 /** Momentos dentro das cenas que seguem a fala. */
-const TEMPOS_SEM_VOZ = { depois: 2.7, clubes: [2.9, 4.2, 5.4, 6.6], todos: 3.6, gols: [2.9, 4.2, 5.2], prancheta: [2.2, 3.7, 5.0], mercado: 3.5, time: 2.6 };
-const TEMPOS_VOZ = TEMPOS_SEM_VOZ;
+const TEMPOS_SEM_VOZ = { depois: 2.7, clubes: [2.9, 4.2, 5.4, 6.6], todos: 3.6, gols: [2.9, 4.2, 5.2], prancheta: [2.2, 3.7, 5.0], mercado: 3.5, time: 2.6, cartazes: 1 };
+const TEMPOS_VOZ: typeof TEMPOS_SEM_VOZ = { depois: 2.8, clubes: [2.3, 3.7, 4.85, 5.8], todos: 3.5, gols: [2.9, 3.75, 4.2], prancheta: [1.9, 2.85, 3.8], mercado: 3.4, time: 3.1, cartazes: 0.72 };
 const Tempos = createContext(TEMPOS_SEM_VOZ);
 export const DURACAO_VISUAL = s(CENAS_SEM_VOZ[CENAS_SEM_VOZ.length - 1]);
 export const DURACAO_VISUAL_VOZ = s(CENAS_VOZ[CENAS_VOZ.length - 1]);
@@ -46,7 +46,7 @@ const efeitos = (C: number[], T: typeof TEMPOS_SEM_VOZ): [number, string, number
   [0.1, "drone", 0.5], [0.3, "boom", 0.6], [T.depois - 1.2, "riser", 0.35], [T.depois, "boom", 0.8],
   [C[1] + 0.3, "tecla", 0.5], ...T.clubes.map((t) => [C[1] + t, "boom", 0.55] as [number, string, number]),
   [C[2] + 0.3, "boom", 0.5], [C[2] + T.todos, "boom", 0.6],
-  ...[0.3, 0.8, 1.3, 1.8, 2.3, 2.8].map((t) => [C[3] + t, "tecla", 0.6] as [number, string, number]),
+  ...[0.3, 0.8, 1.3, 1.8, 2.3, 2.8].map((t) => [C[3] + t * T.cartazes, "tecla", 0.6] as [number, string, number]),
   [C[4] + 0.3, "apito", 0.3], [C[4] + T.gols[0], "vaia", 0.25], [C[4] + T.gols[1], "torcida", 0.35], [C[4] + T.gols[2], "torcida", 0.45], [C[4] + T.gols[2], "boom", 0.6],
   [C[5] + 0.3, "boom", 0.5], ...T.prancheta.map((t) => [C[5] + t, "tecla", 0.7] as [number, string, number]),
   [C[6] + 0.3, "boom", 0.5], [C[6] + T.mercado, "boom", 0.5],
@@ -235,9 +235,10 @@ function Cartazes() {
   );
 }
 function Faixa({ nome, i, f }: { nome: string; i: number; f: number }) {
-  const m = useMola(s(0.3 + i * 0.5), 110);
+  const { cartazes } = useContext(Tempos);
+  const m = useMola(s((0.3 + i * 0.5) * cartazes), 110);
   // Os seis cabem na tela dois a dois na altura: a pilha sobe devagar para mostrar todos.
-  const sobe = interpolate(f, [s(1.6), s(4.4)], [0, -560], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: (t) => t * t * (3 - 2 * t) });
+  const sobe = interpolate(f, [s(1.6 * cartazes), s(4.4 * cartazes)], [0, -560], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: (t) => t * t * (3 - 2 * t) });
   return (
     <div style={{ position: "absolute", left: 50, top: i * 392 + sobe, width: 980, height: 360, borderRadius: 72, overflow: "hidden", opacity: Math.min(1, m * 1.5), transform: `translateX(${(1 - m) * (i % 2 ? 1000 : -1000)}px)`, boxShadow: "0 26px 60px rgba(20,23,26,0.3)" }}>
       <Img src={tela(`cartaz-${nome}`)} style={{ position: "absolute", left: -4, top: -8, width: 988 }} />
