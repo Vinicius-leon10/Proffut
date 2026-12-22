@@ -109,3 +109,70 @@ test("R203 a tela do clube com o cargo em risco e o botão comprido da pré-temp
   // O meu clube nunca sai da classificação.
   await expect(page.locator(".mini-tabela tr.meu")).toBeInViewport({ ratio: 1 });
 });
+
+// R204 (22/dez/2026). Pedido: "Gostei, mas gostava do visual mais arredondado. Mande um exemplo" e, depois das imagens:
+// "Melhor, gostei".
+test("R204 o visual é arredondado: na tela do clube e nas abas, em pé e deitado, os blocos ficam soltos das bordas com os cantos redondos, e os botões, os filtros e a aba de dentro escolhida ficam ovais", async ({ page }) => {
+  await novoJogo(page, { serie: "Série C", clube: "Avaí" });
+  const largura = () => page.evaluate(() => innerWidth);
+  const forma = (l: Locator) => l.evaluateAll((els) => els.map((e) => {
+    const r = e.getBoundingClientRect();
+    return { nome: e.className, x: r.x, fim: r.right, altura: r.height, canto: parseFloat(getComputedStyle(e).borderTopLeftRadius) };
+  }).filter((f) => f.altura > 0));
+  const conferir = async (onde: string, blocos: string, ovais: string) => {
+    const bs = await forma(page.locator(blocos));
+    expect(bs.length, `${onde}: tem blocos`).toBeGreaterThan(0);
+    for (const b of bs) {
+      expect(b.canto, `${onde}: canto de "${b.nome}"`).toBeGreaterThanOrEqual(14);
+      expect(b.x, `${onde}: "${b.nome}" solto da borda esquerda`).toBeGreaterThanOrEqual(6);
+      expect((await largura()) - b.fim, `${onde}: "${b.nome}" solto da borda direita`).toBeGreaterThanOrEqual(6);
+    }
+    const os = await forma(page.locator(ovais));
+    expect(os.length, `${onde}: tem botões`).toBeGreaterThan(0);
+    for (const o of os) expect(o.canto, `${onde}: "${o.nome}" oval`).toBeGreaterThanOrEqual(o.altura / 2 - 1);
+  };
+  for (const [jeito, tamanho] of [["em pé", { width: 393, height: 852 }], ["deitado", { width: 844, height: 390 }], ["notebook", { width: 1366, height: 768 }]] as const) {
+    await page.setViewportSize(tamanho);
+    await aba(page, "Clube");
+    await conferir(`Clube ${jeito}`, ".painel .cartao, .painel .atalho", ".painel .botao");
+    await aba(page, "Elenco");
+    await conferir(`Elenco ${jeito}`, "main .resumo-elenco, main .lista", "main .abas-elenco .opcao, main .opcoes .opcao");
+    await aba(page, "Tática");
+    await conferir(`Tática ${jeito}`, "main .prancheta, main .cartao", "main .botao");
+    await aba(page, "Mercado");
+    await conferir(`Mercado ${jeito}`, "main .cabem-no-bolso, main .lista", "main .segmentado button.ativo, main .chip-bolso, main .botao-filtro");
+    await aba(page, "Tabelas");
+    await conferir(`Tabelas ${jeito}`, "main .cartao", "main .segmentado button.ativo");
+  }
+});
+
+// R205 (22/dez/2026), achado ao conferir o arredondado: no dia de copa, os botões de antes do jogo ficavam brancos com a
+// letra clara (não dava para ler "Voltar", "Mudar a tática" e "Reservas").
+test("R205 no dia de copa os botões de antes do jogo e da partida dão para ler, em pé e deitado", async ({ page }) => {
+  const save = montarSave("libertadores-grupos");
+  await abrirSite(page);
+  await page.locator('input[type="file"]').setInputFiles({ name: "save.json", mimeType: "application/json", buffer: Buffer.from(save) });
+  await expect(page.locator(".app.tema-copa")).toBeVisible({ timeout: 20_000 });
+  await irParaOMeuJogo(page);
+  const legiveis = async (onde: string) => {
+    const botoes = await page.locator(".tela-cheia .botao").evaluateAll((els) => els.filter((e) => e.getBoundingClientRect().height > 0).map((e) => {
+      const c = getComputedStyle(e);
+      return { nome: e.textContent, letra: c.color, fundo: c.backgroundColor };
+    }));
+    expect(botoes.length, onde).toBeGreaterThan(2);
+    for (const b of botoes) {
+      // O fundo pode deixar passar um pouco da imagem escura do estádio.
+      const [r, g, az, a = 1] = b.fundo.match(/\d+(\.\d+)?/g)!.map(Number);
+      const fundo = [r, g, az].map((v) => v * a) as Rgb;
+      expect(contraste(rgb(b.letra), fundo), `${onde}: "${b.nome}" (${b.letra} em ${b.fundo})`).toBeGreaterThanOrEqual(4.5);
+    }
+  };
+  for (const tamanho of [{ width: 393, height: 852 }, { width: 844, height: 390 }]) {
+    await page.setViewportSize(tamanho);
+    await legiveis(`antes do jogo ${tamanho.width}`);
+  }
+  await page.setViewportSize({ width: 393, height: 852 });
+  await botao(page, "Começar o jogo").click();
+  await expect(page.locator(".placar.ao-vivo")).toBeVisible();
+  await legiveis("na partida");
+});

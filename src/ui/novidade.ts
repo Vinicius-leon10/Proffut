@@ -5,7 +5,7 @@
  */
 export const NOVIDADE: { curto: string; titulo: string } | null = {
   curto: "Visual novo",
-  titulo: "O jogo inteiro nas cores do seu clube, com cartaz em cada partida",
+  titulo: "O jogo nas cores do seu clube, com cartaz em cada partida e tudo arredondado",
 };
 
 export const INSTAGRAM = "https://www.instagram.com/proffutoficial";

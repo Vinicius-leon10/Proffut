@@ -49,7 +49,7 @@ input:not([type="range"]):not([type="checkbox"]), select { border-radius: 999px;
   .mini-tabela > .cabeca-da-tabela { gap: 6px; }
   .mini-tabela > .cabeca-da-tabela .com-simbolo { gap: 5px; }
   .meta-da-tabela { font-stretch: 86%; }
-  .painel .placar-do-dia .cartaz { padding: 12px 10px 9px; }
+  .painel .placar-do-dia .cartaz { padding: 11px 10px 9px; }
   .painel .lista-do-painel { padding: 1px 16px; }
   .painel .linha-do-painel { padding: 4px 0; }
   .painel .cartao.placar-do-dia { border-radius: 26px; overflow: hidden; flex-shrink: 0; background: none; }
@@ -88,3 +88,68 @@ input:not([type="range"]):not([type="checkbox"]), select { border-radius: 999px;
   .partida.antes > .pre-jogo > .linha { background: none; padding: 0; }
   .partida.antes > .pre-jogo > .botao.primario { margin: 0; }
 }
+
+/* Telas mais baixas: tudo mais junto, para continuar cabendo sem rolar. */
+@media (max-width: 767px) and (orientation: portrait) and (max-height: 760px) {
+  .app > .conteudo:has(> .painel) { padding: 5px 10px 4px; gap: 4px; }
+  .painel { gap: 4px; }
+  .painel .placar-do-dia .cartaz { padding: 7px 10px 6px; }
+  .painel .placar-do-dia .acao-do-dia { padding-block: 5px; }
+  .painel .mini-tabela { padding-block: 4px 3px; }
+  .painel .faixa-status.com-tabela { padding-block: 5px; }
+  .painel .linha-do-painel { padding: 2px 0; }
+  .atalho, .atalho:first-child { align-items: center; }
+}
+
+/* ---- tela larga: notebook, tablet e celular deitado ---- */
+@media (min-width: 768px), (min-width: 560px) and (max-height: 520px) {
+  .conteudo .cartao, .conteudo:not(.modo-copa) > .lista, .grupo-posicao > .lista, .coluna-principal > .lista, .ficha-vazia,
+  .resumo-elenco, .resumo-elenco.resumo-base, .prancheta, .cabem-no-bolso, .campo { border-radius: var(--canto); }
+  .conteudo:not(.modo-copa) .segmentado, .conteudo .segmentado, .segmentado button, .abas-elenco .opcoes { border-radius: 999px; }
+  .conteudo > .chip.vermelho, .coluna-principal > .chip.vermelho, .aviso-risco { border-radius: 18px; padding-inline: 16px; }
+  .conteudo:not(.modo-copa) > .botao:not(.primario):not(.verde), .conteudo:not(.modo-copa) > .linha .botao:not(.primario):not(.verde), .paginas .botao, .campo-dos-titulares .botao { background-color: #fff; }
+  .item.escolhido { border-radius: 14px; }
+  .folha-na-pagina { border-radius: var(--canto); overflow: hidden auto; }
+  .veu .folha { border-radius: 30px; }
+  .app.com-menu .abas { border-radius: 0; box-shadow: none; }
+  .app.com-menu > .topo { border-radius: 0 0 26px 26px; }
+  .painel .botoes-duplos.atalhos { background: none; border-radius: 0; gap: 8px; }
+  .atalho, .atalho:first-child { background: var(--cartao); border: 0; border-radius: var(--canto); padding-left: 16px; }
+  .painel .cartao.placar-do-dia { background: none; border-radius: 26px; }
+  .painel .placar-do-dia .acao-do-dia { background: var(--clube-escuro, var(--floresta)); }
+  .partida.antes .cartaz { border-radius: 26px; }
+  .partida .estatisticas-da-partida .cartao { padding: 14px 16px; }
+  .partida.iniciada .icone-botao { border-radius: 999px; }
+  .placar.ao-vivo .time { padding-inline: 10px 6px; gap: 6px; }
+  .placar.ao-vivo .time:last-child { padding-inline: 6px 10px; }
+  .conteudo:not(.modo-copa) .opcoes:not(.cartao *):not(.abas-elenco *) > .opcao:not(.ativa) { background: #fff; }
+}
+/* Deitado: o cartaz de antes do jogo e o campo da partida também ficam soltos. */
+@media (orientation: landscape) and (min-width: 560px) {
+  .partida.antes > .placar { padding: 0 0 10px calc(10px + var(--seguro-e)); margin-right: 0; border-radius: 0 0 30px 0; }
+  .partida.antes > .placar .cartaz { padding-left: 10px; margin-right: 10px; }
+}
+@media (min-width: 768px) and (orientation: portrait) {
+  .partida.antes > .placar { padding-inline: 12px; padding-bottom: 12px; border-radius: 0 0 34px 34px; background: var(--clube-escuro, var(--floresta)); }
+}
+@media (min-width: 560px) and (max-height: 520px) {
+  :root { --canto: 18px; }
+  .painel .botoes-duplos.atalhos { gap: 6px; }
+}
+
+/* ---- detalhes em qualquer tela ---- */
+.aviso { border-radius: 18px; }
+.painel .cartao.placar-do-dia:has(> .sem-jogo) { background: var(--clube-escuro, var(--floresta)); }
+.painel .placar-do-dia .sem-jogo { margin: auto 0; }
+.abas-elenco .opcao.ativa .contador-medico { background: #fff; color: var(--clube-escuro, var(--floresta)); }
+.cargo-em-risco, .painel .faixa-status .cargo-em-risco { border-radius: 999px !important; padding-inline: 14px !important; }
+.jogo-rodada.meu { border-radius: 14px; }
+.app > .conteudo > :is(input, select), .tela-cheia > .conteudo > :is(input, select) { padding-inline: 18px !important; }
+.app > .conteudo > .chip { padding-inline: 16px !important; }
+/* Modo Copa: a página inteira azul-noite, também atrás dos cantos do topo e do menu. */
+.app:has(> .modo-copa) { background: #0e1a33; }
+.app:has(> .modo-copa) > .topo { border-radius: 0; }
+/* Dia de copa: os botões e a aba nas cores da copa (branco com letra clara não se lia, R205). */
+.tema-copa .conteudo:not(.modo-copa) .botao:not(.primario):not(.verde) { background-color: var(--cartao-2) !important; color: var(--texto); }
+.tema-copa .pre-jogo > .linha { background: none !important; }
+.tema-copa .aba.ativa svg { background: var(--copa-destaque); color: var(--copa-tinta); }
