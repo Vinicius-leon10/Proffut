@@ -1,0 +1,7 @@
+{
+  "name": "proffut-filme3d",
+  "private": true,
+  "type": "module",
+  "scripts": { "render": "node render.mjs" },
+  "dependencies": { "esbuild": "^0.25.0", "three": "^0.180.0" }
+}
